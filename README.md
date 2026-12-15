@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-15` | Stories indexed: `103` | Standalone advisories: `3`
+Snapshot date (UTC): `2026-12-15` | Stories indexed: `104` | Standalone advisories: `3`
 
 ## What is in this repository
 

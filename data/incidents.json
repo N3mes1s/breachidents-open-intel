@@ -3,8 +3,59 @@
   "asOfUtcDay": "2026-12-15",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 103,
+  "count": 104,
   "incidents": [
+    {
+      "slug": "woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
+      "organization": "Woolworths Group",
+      "title": "Woolworths Group: 14M customer breach escalates into A$180M trans-Tasman shutdown",
+      "canonicalUrl": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
+      "incidentDate": "Dec 4–14, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized criminal access to customer database (Dec 4) and additional systems (Dec 8); entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~14M Australian customer records (names, DOBs, contacts, loyalty numbers) plus a trans-Tasman e-commerce shutdown costing ~A$180M in six days",
+      "whatHeldShort": "Physical stores, distribution centers, and Dec 4 payment cards, bank details, and passwords stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T12:18:00.000Z",
+      "modifiedDateValue": "2026-12-15T12:18:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ww-asx-dec04",
+          "label": "Woolworths Group Limited (ASX: WOW, 4 December 2026)",
+          "url": "https://announcements.asx.com.au/asxpdf/20261204/pdf/077gx3xp5414tp.pdf",
+          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec04",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-15T12:09:11Z",
+          "sha256": "376680a4d7fc5764b3fe2621234207b1ecb884562b03c8011fb74252b758c9c4"
+        },
+        {
+          "id": "ww-asx-dec08",
+          "label": "Woolworths Group Limited (ASX: WOW, 8 December 2026)",
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03172292-2A1715955",
+          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec08",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-15T12:08:20Z",
+          "sha256": "41dbc5adf280fe49f00dce651364aae042b9d64c0d82b5e3504d1fa00817ab9b"
+        },
+        {
+          "id": "ww-asx-dec14",
+          "label": "Woolworths Group Limited (ASX: WOW, 14 December 2026)",
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03174199-2A1716747",
+          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T12:08:20Z",
+          "sha256": "a33af4e79effe3fe96162b73706029013ec9dea02aee3fadcc217d3a570f4b4a"
+        }
+      ]
+    },
     {
       "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
       "organization": "Microsoft IIS (NemesIIS)",
