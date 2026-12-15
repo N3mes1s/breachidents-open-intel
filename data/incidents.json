@@ -3,8 +3,163 @@
   "asOfUtcDay": "2026-12-15",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 104,
+  "count": 105,
   "incidents": [
+    {
+      "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "incidentDate": "Dec 9–15, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Pre-auth IIS RCE",
+        "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
+      "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-13T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-15T16:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 7,
+      "primarySources": [
+        {
+          "id": "nm-slcyber-writeup-dec09",
+          "label": "Searchlight Cyber Research (Adam Kues)",
+          "url": "https://www.slcyber.io/research/nemesiis-writeup",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-writeup-dec09",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-15T13:13:12Z",
+          "sha256": "d293328c195c05f8e8d07c86c486e4106696a1a6b9913217c1ab325cbd3e41f4"
+        },
+        {
+          "id": "nm-cisa-kev",
+          "label": "CISA KEV Feed (JSON)",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+          "published": "Dec 13, 2026",
+          "savedAt": "2026-12-13T07:32:26Z",
+          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
+        },
+        {
+          "id": "nm-etherscan-dec14",
+          "label": "Etherscan Statuspage (Incident q6ybsk24b2rw)",
+          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-etherscan-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
+        },
+        {
+          "id": "nm-lupovis-ai-dec14",
+          "label": "Lupovis Threat Research",
+          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        },
+        {
+          "id": "nm-microsoft-dec11",
+          "label": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-15T10:19:57Z",
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1"
+        },
+        {
+          "id": "nm-slcyber-advisory-dec08",
+          "label": "Searchlight Cyber Advisory (Adam Kues)",
+          "url": "https://www.slcyber.io/research/nemesiis",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-advisory-dec08",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-15T13:11:34Z",
+          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e"
+        },
+        {
+          "id": "nm-trendmicro-dec15",
+          "label": "Trend Micro Official Announcement",
+          "url": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-trendmicro-dec15",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T16:18:59Z",
+          "sha256": "ac54da0bf10f00c221c97e356bc184325d3886c5fa263fa36691bc661550318d"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
+      ]
+    },
+    {
+      "slug": "trend-micro-dec-2026-nemesiis-iis-data-breach",
+      "organization": "Trend Micro",
+      "title": "Trend Micro: NemesIIS (CVE-2026-142748) breach leaks Partner Portal logins from IIS server",
+      "canonicalUrl": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach",
+      "incidentDate": "Dec 8–15, 2026",
+      "incidentDateIso": "2026-12-08",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "NemesIIS pre-auth RCE",
+        "detail": "CVE-2026-142748 exploited on an affected Microsoft IIS server tied to the Partner Portal",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "One affected Microsoft IIS server leaked Partner Portal names, company names, emails, usernames, and login passwords (count and password format withheld)",
+      "whatHeldShort": "Core products, services, and customer contracts stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T16:28:00.000Z",
+      "modifiedDateValue": "2026-12-15T16:28:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "tm-announce-jp",
+          "label": "Trend Micro Japan Official Announcement",
+          "url": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-announce-jp",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T16:18:59Z",
+          "sha256": "ac54da0bf10f00c221c97e356bc184325d3886c5fa263fa36691bc661550318d"
+        },
+        {
+          "id": "tm-slcyber-writeup",
+          "label": "Searchlight Cyber Research (Adam Kues)",
+          "url": "https://www.slcyber.io/research/nemesiis-writeup",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-writeup",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-15T13:13:12Z",
+          "sha256": "d293328c195c05f8e8d07c86c486e4106696a1a6b9913217c1ab325cbd3e41f4"
+        },
+        {
+          "id": "tm-slcyber-advisory",
+          "label": "Searchlight Cyber Advisory (Adam Kues)",
+          "url": "https://www.slcyber.io/research/nemesiis",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-15T13:11:34Z",
+          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e"
+        },
+        {
+          "id": "tm-microsoft-dec11",
+          "label": "Microsoft Security Blog",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-microsoft-dec11",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-15T10:19:57Z",
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-142748"
+      ]
+    },
     {
       "slug": "intersolve-dec-2026-partner-incident-platform-outage",
       "organization": "Intersolve",
@@ -307,89 +462,6 @@
       "advisoryIds": [
         "CVE-2026-140097",
         "GHSA-p4f5-76q4-ffq7"
-      ]
-    },
-    {
-      "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
-      "organization": "Microsoft IIS (NemesIIS)",
-      "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
-      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
-      "incidentDate": "Dec 9–14, 2026",
-      "incidentDateIso": "2026-12-09",
-      "disclosedDate": "Dec 11, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "Pre-auth IIS RCE",
-        "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
-      "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-13T07:46:00.000Z",
-      "modifiedDateValue": "2026-12-15T14:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 6,
-      "primarySources": [
-        {
-          "id": "nm-slcyber-writeup-dec09",
-          "label": "Searchlight Cyber Research (Adam Kues)",
-          "url": "https://www.slcyber.io/research/nemesiis-writeup",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-writeup-dec09",
-          "published": "Dec 9, 2026",
-          "savedAt": "2026-12-15T13:13:12Z",
-          "sha256": "d293328c195c05f8e8d07c86c486e4106696a1a6b9913217c1ab325cbd3e41f4"
-        },
-        {
-          "id": "nm-cisa-kev",
-          "label": "CISA KEV Feed (JSON)",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
-          "published": "Dec 13, 2026",
-          "savedAt": "2026-12-13T07:32:26Z",
-          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
-        },
-        {
-          "id": "nm-etherscan-dec14",
-          "label": "Etherscan Statuspage (Incident q6ybsk24b2rw)",
-          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-etherscan-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-14T11:17:11Z",
-          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
-        },
-        {
-          "id": "nm-lupovis-ai-dec14",
-          "label": "Lupovis Threat Research",
-          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
-        },
-        {
-          "id": "nm-microsoft-dec11",
-          "label": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
-          "published": "Dec 11, 2026",
-          "savedAt": "2026-12-15T10:19:57Z",
-          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1"
-        },
-        {
-          "id": "nm-slcyber-advisory-dec08",
-          "label": "Searchlight Cyber Advisory (Adam Kues)",
-          "url": "https://www.slcyber.io/research/nemesiis",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-advisory-dec08",
-          "published": "Dec 8, 2026",
-          "savedAt": "2026-12-15T13:11:34Z",
-          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e"
-        }
-      ],
-      "advisoryIds": [
-        "CVE-2026-142748",
-        "CVE-2026-145705",
-        "CVE-2026-105519"
       ]
     },
     {

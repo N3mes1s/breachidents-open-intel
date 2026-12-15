@@ -6,6 +6,145 @@
   "count": 3,
   "advisories": [
     {
+      "id": "CVE-2026-142748",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
+      "relation": "cve",
+      "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Trend Micro, Etherscan)",
+      "deck": "Chronological reference for CVE-2026-142748 connecting 3 documented incident investigations and 7 distinct SHA-256 archived primary disclosures.",
+      "latestDateValue": "2026-12-15T16:30:00.000Z",
+      "uniquePrimaryCount": 7,
+      "stories": [
+        {
+          "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
+          "incidentDate": "Dec 9–15, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        },
+        {
+          "slug": "trend-micro-dec-2026-nemesiis-iis-data-breach",
+          "organization": "Trend Micro",
+          "canonicalUrl": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach",
+          "title": "Trend Micro: NemesIIS (CVE-2026-142748) breach leaks Partner Portal logins from IIS server",
+          "incidentDate": "Dec 8–15, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        },
+        {
+          "slug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "organization": "Etherscan",
+          "canonicalUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "title": "Etherscan: Servers exploited through NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+          "incidentDate": "Dec 8–14, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ac54da0bf10f00c221c97e356bc184325d3886c5fa263fa36691bc661550318d",
+          "receiptId": "nm-trendmicro-dec15",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-trendmicro-dec15",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Trend Micro Dec 15 official disclosure confirming NemesIIS Partner Portal IIS data leak",
+          "sourceName": "Trend Micro Official Announcement",
+          "sourceUrl": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html",
+          "date": "Dec 15, 2026",
+          "savedAt": "2026-12-15T16:18:59Z",
+          "shows": "Confirms Trend Micro as the second named victim in the December 2026 NemesIIS exploitation wave, leaking Partner Portal credentials from one affected IIS server despite defending 50,000+ corporate assets.",
+          "leavesOut": "Total affected partner count, compromised IIS hostname, password storage format, and which NemesIIS attacker cluster hit the host."
+        },
+        {
+          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e",
+          "receiptId": "tm-slcyber-advisory",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory",
+          "organization": "Trend Micro",
+          "title": "Searchlight Cyber Dec 8 advisory confirming default Windows IIS/ASP.NET exposure",
+          "sourceName": "Searchlight Cyber Advisory (Adam Kues)",
+          "sourceUrl": "https://www.slcyber.io/research/nemesiis",
+          "date": "Dec 8, 2026",
+          "savedAt": "2026-12-15T13:11:34Z",
+          "shows": "Confirms that CVE-2026-142748 affects stock IIS servers with classic ASP.NET enabled from Windows Server 2012 through 2025 regardless of whether a custom ASP.NET app is deployed.",
+          "leavesOut": "Specific customer telemetry or which Windows Server build Trend Micro ran."
+        },
+        {
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
+          "receiptId": "nm-microsoft-dec11",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Microsoft Security Blog Dec 11 primary guidance on CVE-2026-142748 & CVE-2026-105519",
+          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "date": "Dec 11, 2026",
+          "savedAt": "2026-12-15T10:19:57Z",
+          "shows": "Provides official vendor confirmation of ARTEX-driven exploitation, pairs CVE-2026-142748 with Microsoft's December 10 out-of-band IIS update (CVE-2026-105519), and establishes that restarting IIS alone leaves patching incomplete without a full server reboot.",
+          "leavesOut": "Total customer compromise counts across Microsoft Defender telemetry."
+        },
+        {
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "nm-lupovis-ai-dec14",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Lupovis Dec 14 telemetry of NemesIIS AI-key PowerShell sweep",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "shows": "Shows a third NemesIIS exploitation wave prioritizing AI model provider credentials ahead of traditional IIS configuration files on December 11.",
+          "leavesOut": "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
+        },
+        {
+          "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf",
+          "receiptId": "es-x-disclosure",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
+          "organization": "Etherscan",
+          "title": "Etherscan official X security disclosure (Dec 14, 2026 06:49 UTC)",
+          "sourceName": "Etherscan Official X (@etherscan)",
+          "sourceUrl": "https://x.com/etherscan/status/2132367269229711599",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:22Z",
+          "shows": "Confirms remediation actions (patching, key and credential rotation), ongoing scope investigation, and Etherscan's official phishing warning linking back to status.etherscan.io.",
+          "leavesOut": "Whether user API keys, account emails, or explorer frontend integrity were impacted; does not name any threat group or claim third-party attribution."
+        },
+        {
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
+          "receiptId": "es-status-q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+          "organization": "Etherscan",
+          "title": "Etherscan Statuspage API incident q6ybsk24b2rw (Dec 14, 2026)",
+          "sourceName": "Etherscan Statuspage API",
+          "sourceUrl": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "shows": "Confirms directly from Etherscan's Atlassian Statuspage API that attackers exploited NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) on some Etherscan servers and triggered patching plus security key and credential rotation.",
+          "leavesOut": "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed."
+        },
+        {
+          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e",
+          "receiptId": "nm-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Live CISA KEV catalog entry for CVE-2026-142748 (NemesIIS)",
+          "sourceName": "CISA KEV Feed (JSON)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 13, 2026",
+          "savedAt": "2026-12-13T07:32:26Z",
+          "shows": "Confirms federal emergency status, pre-auth ASP.NET dynamic compilation code injection, ransomware campaign linkage, and mandatory forensic triage beyond simple patching.",
+          "leavesOut": "Individual compromised government agencies or enterprise victim identities."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed.",
+        "Whether user API keys, account emails, or explorer frontend integrity were impacted; does not name any threat group or claim third-party attribution.",
+        "Individual compromised government agencies or enterprise victim identities.",
+        "Total customer compromise counts across Microsoft Defender telemetry.",
+        "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
+        "Total affected partner count, compromised IIS hostname, password storage format, and which NemesIIS attacker cluster hit the host."
+      ]
+    },
+    {
       "id": "HCSEC-2026-64",
       "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
       "relation": "vendor-advisory",
@@ -149,110 +288,6 @@
         "Real-world attacker timelines, in-memory backdoor code, or which developer files were targeted in active campaigns.",
         "Early November sensor detections prior to CVE publication and individual attacker payload families.",
         "Named victim organizations or total downstream repository and cloud account compromises caused by stolen AI coding-agent tokens."
-      ]
-    },
-    {
-      "id": "CVE-2026-142748",
-      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
-      "relation": "cve",
-      "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Etherscan)",
-      "deck": "Chronological reference for CVE-2026-142748 connecting 2 documented incident investigations and 5 distinct SHA-256 archived primary disclosures.",
-      "latestDateValue": "2026-12-15T14:00:00.000Z",
-      "uniquePrimaryCount": 5,
-      "stories": [
-        {
-          "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
-          "organization": "Microsoft IIS (NemesIIS)",
-          "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
-          "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
-          "incidentDate": "Dec 9–14, 2026",
-          "relation": "cve",
-          "evidence": "confirmed"
-        },
-        {
-          "slug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
-          "organization": "Etherscan",
-          "canonicalUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
-          "title": "Etherscan: Servers exploited through NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
-          "incidentDate": "Dec 8–14, 2026",
-          "relation": "cve",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
-          "receiptId": "nm-microsoft-dec11",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
-          "organization": "Microsoft IIS (NemesIIS)",
-          "title": "Microsoft Security Blog Dec 11 primary guidance on CVE-2026-142748 & CVE-2026-105519",
-          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
-          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
-          "date": "Dec 11, 2026",
-          "savedAt": "2026-12-15T10:19:57Z",
-          "shows": "Provides official vendor confirmation of ARTEX-driven exploitation, pairs CVE-2026-142748 with Microsoft's December 10 out-of-band IIS update (CVE-2026-105519), and establishes that restarting IIS alone leaves patching incomplete without a full server reboot.",
-          "leavesOut": "Total customer compromise counts across Microsoft Defender telemetry."
-        },
-        {
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
-          "receiptId": "nm-lupovis-ai-dec14",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
-          "organization": "Microsoft IIS (NemesIIS)",
-          "title": "Lupovis Dec 14 telemetry of NemesIIS AI-key PowerShell sweep",
-          "sourceName": "Lupovis Threat Research",
-          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "date": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "shows": "Shows a third NemesIIS exploitation wave prioritizing AI model provider credentials ahead of traditional IIS configuration files on December 11.",
-          "leavesOut": "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
-        },
-        {
-          "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf",
-          "receiptId": "es-x-disclosure",
-          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
-          "organization": "Etherscan",
-          "title": "Etherscan official X security disclosure (Dec 14, 2026 06:49 UTC)",
-          "sourceName": "Etherscan Official X (@etherscan)",
-          "sourceUrl": "https://x.com/etherscan/status/2132367269229711599",
-          "date": "Dec 14, 2026",
-          "savedAt": "2026-12-14T11:17:22Z",
-          "shows": "Confirms remediation actions (patching, key and credential rotation), ongoing scope investigation, and Etherscan's official phishing warning linking back to status.etherscan.io.",
-          "leavesOut": "Whether user API keys, account emails, or explorer frontend integrity were impacted; does not name any threat group or claim third-party attribution."
-        },
-        {
-          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
-          "receiptId": "es-status-q6ybsk24b2rw",
-          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
-          "organization": "Etherscan",
-          "title": "Etherscan Statuspage API incident q6ybsk24b2rw (Dec 14, 2026)",
-          "sourceName": "Etherscan Statuspage API",
-          "sourceUrl": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
-          "date": "Dec 14, 2026",
-          "savedAt": "2026-12-14T11:17:11Z",
-          "shows": "Confirms directly from Etherscan's Atlassian Statuspage API that attackers exploited NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) on some Etherscan servers and triggered patching plus security key and credential rotation.",
-          "leavesOut": "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed."
-        },
-        {
-          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e",
-          "receiptId": "nm-cisa-kev",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
-          "organization": "Microsoft IIS (NemesIIS)",
-          "title": "Live CISA KEV catalog entry for CVE-2026-142748 (NemesIIS)",
-          "sourceName": "CISA KEV Feed (JSON)",
-          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "date": "Dec 13, 2026",
-          "savedAt": "2026-12-13T07:32:26Z",
-          "shows": "Confirms federal emergency status, pre-auth ASP.NET dynamic compilation code injection, ransomware campaign linkage, and mandatory forensic triage beyond simple patching.",
-          "leavesOut": "Individual compromised government agencies or enterprise victim identities."
-        }
-      ],
-      "unresolvedQuestions": [
-        "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed.",
-        "Whether user API keys, account emails, or explorer frontend integrity were impacted; does not name any threat group or claim third-party attribution.",
-        "Individual compromised government agencies or enterprise victim identities.",
-        "Total customer compromise counts across Microsoft Defender telemetry.",
-        "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
-        "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
       ]
     }
   ]

@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-15` | Stories indexed: `104` | Standalone advisories: `3`
+Snapshot date (UTC): `2026-12-15` | Stories indexed: `105` | Standalone advisories: `3`
 
 ## What is in this repository
 
@@ -14,9 +14,9 @@ Snapshot date (UTC): `2026-12-15` | Stories indexed: `104` | Standalone advisori
 
 ## Tracked standalone advisories
 
+- [`CVE-2026-142748`](https://breachidents.com/advisories/CVE-2026-142748): 3 documented stories, 7 distinct SHA-256 archived primary disclosures
 - [`HCSEC-2026-64`](https://breachidents.com/advisories/HCSEC-2026-64): 1 documented story, 4 distinct SHA-256 archived primary disclosures
 - [`CVE-2026-140097`](https://breachidents.com/advisories/CVE-2026-140097): 1 documented story, 3 distinct SHA-256 archived primary disclosures
-- [`CVE-2026-142748`](https://breachidents.com/advisories/CVE-2026-142748): 2 documented stories, 5 distinct SHA-256 archived primary disclosures
 
 ## Live feeds and machine-readable endpoints
 
