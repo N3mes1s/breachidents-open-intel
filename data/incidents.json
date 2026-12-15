@@ -6,51 +6,9 @@
   "count": 106,
   "incidents": [
     {
-      "slug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
-      "organization": "Bex",
-      "title": "Bex: Attackers patch CI log redactor to dump Kubernetes and cloud secrets into public GitHub logs",
-      "canonicalUrl": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak",
-      "incidentDate": "Dec 15, 2026",
-      "incidentDateIso": "2026-12-15",
-      "disclosedDate": "Dec 15, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Maintainer & bot push creds",
-        "detail": "Unsigned direct pushes under puncsky and API commits under bex-co[bot]; initial credential theft path undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "~264,000 chars of cloud tokens, kubeconfigs, OpenBao root/unseal keys, and Kubernetes Secrets in public Actions logs; Stage 2 hooks still live on main at 18:08 UTC",
-      "whatHeldShort": "Branch-restricted prod environments isolated bot branch runs; 30 deploy push runs had zero dumps",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-15T18:16:00.000Z",
-      "modifiedDateValue": "2026-12-15T18:16:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "bx-commit-64453c17",
-          "label": "GitHub API (bex-co/bex commit 64453c172c)",
-          "url": "https://github.com/bex-co/bex/commit/64453c172c5a03a418ec1b38527be004fcfadca4",
-          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-commit-64453c17",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-15T18:08:27Z",
-          "sha256": "b5116f8b007f99f6780b4cdcc92da4c19c8f7a1913c304adafc3019170760e38"
-        },
-        {
-          "id": "bx-issue-516",
-          "label": "GitHub Issues (bex-co/bex Issue 516)",
-          "url": "https://github.com/bex-co/bex/issues/516",
-          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-issue-516",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-15T18:07:37Z",
-          "sha256": "4b85ac4cd345e15470a95654d28eeff08deac35f2c9eb349dc4d85dc5dff2b2c"
-        }
-      ]
-    },
-    {
       "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
       "organization": "Microsoft IIS (NemesIIS)",
-      "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
+      "title": "NemesIIS (CVE-2026-142748): 6,000+ cloud IIS VMs, Autohunt worm, and ransomware",
       "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
       "incidentDate": "Dec 9–15, 2026",
       "incidentDateIso": "2026-12-09",
@@ -65,7 +23,7 @@
       "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
       "safetyBoundaryConfirmed": true,
       "publishedAt": "2026-12-13T07:46:00.000Z",
-      "modifiedDateValue": "2026-12-15T16:30:00.000Z",
+      "modifiedDateValue": "2026-12-15T21:12:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 7,
       "primarySources": [
@@ -137,6 +95,48 @@
         "CVE-2026-142748",
         "CVE-2026-145705",
         "CVE-2026-105519"
+      ]
+    },
+    {
+      "slug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "organization": "Bex",
+      "title": "Bex: Attackers patch CI log redactor to dump Kubernetes and cloud secrets into public GitHub logs",
+      "canonicalUrl": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "incidentDate": "Dec 15, 2026",
+      "incidentDateIso": "2026-12-15",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Maintainer & bot push creds",
+        "detail": "Unsigned direct pushes under puncsky and API commits under bex-co[bot]; initial credential theft path undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~264,000 chars of cloud tokens, kubeconfigs, OpenBao root/unseal keys, and Kubernetes Secrets in public Actions logs; Stage 2 hooks still live on main at 18:08 UTC",
+      "whatHeldShort": "Branch-restricted prod environments isolated bot branch runs; 30 deploy push runs had zero dumps",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-15T18:16:00.000Z",
+      "modifiedDateValue": "2026-12-15T18:16:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "bx-commit-64453c17",
+          "label": "GitHub API (bex-co/bex commit 64453c172c)",
+          "url": "https://github.com/bex-co/bex/commit/64453c172c5a03a418ec1b38527be004fcfadca4",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-commit-64453c17",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T18:08:27Z",
+          "sha256": "b5116f8b007f99f6780b4cdcc92da4c19c8f7a1913c304adafc3019170760e38"
+        },
+        {
+          "id": "bx-issue-516",
+          "label": "GitHub Issues (bex-co/bex Issue 516)",
+          "url": "https://github.com/bex-co/bex/issues/516",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-issue-516",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T18:07:37Z",
+          "sha256": "4b85ac4cd345e15470a95654d28eeff08deac35f2c9eb349dc4d85dc5dff2b2c"
+        }
       ]
     },
     {

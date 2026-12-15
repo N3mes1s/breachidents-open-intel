@@ -11,14 +11,14 @@
       "relation": "cve",
       "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Trend Micro, Etherscan)",
       "deck": "Chronological reference for CVE-2026-142748 connecting 3 documented incident investigations and 7 distinct SHA-256 archived primary disclosures.",
-      "latestDateValue": "2026-12-15T16:30:00.000Z",
+      "latestDateValue": "2026-12-15T21:12:00.000Z",
       "uniquePrimaryCount": 7,
       "stories": [
         {
           "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
           "organization": "Microsoft IIS (NemesIIS)",
           "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
-          "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
+          "title": "NemesIIS (CVE-2026-142748): 6,000+ cloud IIS VMs, Autohunt worm, and ransomware",
           "incidentDate": "Dec 9–15, 2026",
           "relation": "cve",
           "evidence": "confirmed"
