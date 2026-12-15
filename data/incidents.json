@@ -6,6 +6,129 @@
   "count": 104,
   "incidents": [
     {
+      "slug": "intersolve-dec-2026-partner-incident-platform-outage",
+      "organization": "Intersolve",
+      "title": "Intersolve day 13: Museumkaart and loyalty reconnect while Dutch gift cards stay offline",
+      "canonicalUrl": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage",
+      "incidentDate": "Dec 2–15, 2026",
+      "incidentDateIso": "2026-12-02",
+      "disclosedDate": "Dec 3, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry point withheld",
+        "detail": "Entry point withheld; earlier Webterminal and SFTP cutoffs were precautions after a partner alert",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Confirmed GDPR personal-data leak (notices Dec 5); Red Cross/OVM (Dec 11), wallets (Dec 14), and loyalty/Museumkaart (Dec 15) restoring in phases while ~800 gift-card brands stay offline all week",
+      "whatHeldShort": "Stored data was not manipulated; gift-card balances stayed intact and ring-fenced",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-03T14:15:00.000Z",
+      "modifiedDateValue": "2026-12-15T15:18:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "is-precaution",
+          "label": "Intersolve Statuspage API",
+          "url": "https://www.status.intersolve.com/incidents/m2m7qm8d2phc",
+          "permalink": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage#receipt-is-precaution",
+          "published": "Dec 2, 2026",
+          "savedAt": "2026-12-05T08:07:34Z",
+          "sha256": "f086e1a2c1189580b89d8e488463e7b4e329ce2c4742e5fb2455f65a1156ec80"
+        },
+        {
+          "id": "is-blackout",
+          "label": "Intersolve Statuspage API",
+          "url": "https://www.status.intersolve.com/incidents/8lsx6dnxvnfz",
+          "permalink": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage#receipt-is-blackout",
+          "published": "Dec 2, 2026",
+          "savedAt": "2026-12-05T08:07:34Z",
+          "sha256": "f086e1a2c1189580b89d8e488463e7b4e329ce2c4742e5fb2455f65a1156ec80"
+        },
+        {
+          "id": "is-dec15-summary",
+          "label": "Intersolve Statuspage Summary API",
+          "url": "https://www.status.intersolve.com/api/v2/summary.json",
+          "permalink": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage#receipt-is-dec15-summary",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T15:11:06Z",
+          "sha256": "4eebfbb3d4ff543a989afe4829b2138118df94531e0a9c86e6ce7f18c40b69c2"
+        }
+      ]
+    },
+    {
+      "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
+      "organization": "HashiCorp",
+      "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
+      "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
+      "incidentDate": "Dec 5–15, 2026",
+      "incidentDateIso": "2026-12-05",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Three hijacked GitHub bots",
+        "detail": "Bot PATs hit 12 public repos across two orgs plus private vault-enterprise",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "CI/cloud creds across 2 GitHub orgs + private vault-enterprise (Dec 5); HCP Terraform subset hit, restored Dec 15",
+      "whatHeldShort": "Self-managed products untouched; Signore1, releases, CI Vault, and private runs held",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-07T16:25:00.000Z",
+      "modifiedDateValue": "2026-12-15T15:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 5,
+      "primarySources": [
+        {
+          "id": "hc-hcsec-dec15",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T06:05:39Z",
+          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d"
+        },
+        {
+          "id": "hc-status-dec15-resolved",
+          "label": "HashiCorp Status Page API (incident.io)",
+          "url": "https://status.hashicorp.com/incidents/01M9K5WY0RV2QVQ3CG9ZPWTGAY",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec15-resolved",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T15:08:48Z",
+          "sha256": "2ded5e2f72bf483846b80298af2135527ba0d2a374e61fef6e1b2a6a6dee40e9"
+        },
+        {
+          "id": "hc-hcsec-dec14",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070"
+        },
+        {
+          "id": "hc-status-dec14",
+          "label": "HashiCorp Status Page API (incident.io)",
+          "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "sha256": "c9b09b74e64a0db549dbdea1e949cc34b53d125b53cd181703fa124c4cf89dff"
+        },
+        {
+          "id": "hc-hcsec-dec9",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-09T19:26:15Z",
+          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85"
+        }
+      ],
+      "advisoryIds": [
+        "HCSEC-2026-64"
+      ]
+    },
+    {
       "slug": "redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
       "organization": "Redsys",
       "title": "Redsys: Cyber Monday e-commerce gateway breach exposes ~500,000 cards including CVV codes",
@@ -393,69 +516,6 @@
           "savedAt": "2026-12-15T08:39:56Z",
           "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
         }
-      ]
-    },
-    {
-      "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
-      "organization": "HashiCorp",
-      "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
-      "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
-      "incidentDate": "Dec 5–15, 2026",
-      "incidentDateIso": "2026-12-05",
-      "disclosedDate": "Dec 7, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Three hijacked GitHub bots",
-        "detail": "Bot PATs hit 12 public repos across two orgs plus private vault-enterprise",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "CI/cloud creds across 2 GitHub orgs + private vault-enterprise (Dec 5); HCP Terraform subset hit, restored Dec 15",
-      "whatHeldShort": "Self-managed products untouched; Signore1, releases, CI Vault, and private runs held",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-07T16:25:00.000Z",
-      "modifiedDateValue": "2026-12-15T06:13:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 4,
-      "primarySources": [
-        {
-          "id": "hc-hcsec-dec15",
-          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-15T06:05:39Z",
-          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d"
-        },
-        {
-          "id": "hc-hcsec-dec14",
-          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-14T21:07:34Z",
-          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070"
-        },
-        {
-          "id": "hc-status-dec14",
-          "label": "HashiCorp Status Page API (incident.io)",
-          "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-14T21:07:34Z",
-          "sha256": "c9b09b74e64a0db549dbdea1e949cc34b53d125b53cd181703fa124c4cf89dff"
-        },
-        {
-          "id": "hc-hcsec-dec9",
-          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
-          "published": "Dec 9, 2026",
-          "savedAt": "2026-12-09T19:26:15Z",
-          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85"
-        }
-      ],
-      "advisoryIds": [
-        "HCSEC-2026-64"
       ]
     },
     {
@@ -2193,48 +2253,6 @@
           "published": "Nov 23, 2026",
           "savedAt": "2026-12-05T08:07:36Z",
           "sha256": "e9bb7f672aca6796f242f02829c9058f9d3b3cab4f1d0ce2e9b6d1a075a06e8e"
-        }
-      ]
-    },
-    {
-      "slug": "intersolve-dec-2026-partner-incident-platform-outage",
-      "organization": "Intersolve",
-      "title": "Intersolve: GDPR leaks confirmed, phishing wave hits, and blackout stretches into Monday",
-      "canonicalUrl": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage",
-      "incidentDate": "Dec 2–5, 2026",
-      "incidentDateIso": "2026-12-02",
-      "disclosedDate": "Dec 3, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry point withheld",
-        "detail": "Entry point withheld; earlier Webterminal and SFTP cutoffs were precautions after a partner alert",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Confirmed GDPR personal-data compromise (affected customers notified Dec 5) and active support@intersolve phishing; all 9 services offline at least through Monday Dec 7 (~800 brands, 4 city passes)",
-      "whatHeldShort": "Data not manipulated; balances intact & DNB ring-fenced; external validation underway",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-03T14:15:00.000Z",
-      "modifiedDateValue": "2026-12-05",
-      "hasPreciseModifiedTime": false,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "is-precaution",
-          "label": "Intersolve Statuspage API",
-          "url": "https://www.status.intersolve.com/incidents/m2m7qm8d2phc",
-          "permalink": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage#receipt-is-precaution",
-          "published": "Dec 2, 2026",
-          "savedAt": "2026-12-05T08:07:34Z",
-          "sha256": "f086e1a2c1189580b89d8e488463e7b4e329ce2c4742e5fb2455f65a1156ec80"
-        },
-        {
-          "id": "is-blackout",
-          "label": "Intersolve Statuspage API",
-          "url": "https://www.status.intersolve.com/incidents/8lsx6dnxvnfz",
-          "permalink": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage#receipt-is-blackout",
-          "published": "Dec 2, 2026",
-          "savedAt": "2026-12-05T08:07:34Z",
-          "sha256": "f086e1a2c1189580b89d8e488463e7b4e329ce2c4742e5fb2455f65a1156ec80"
         }
       ]
     },
