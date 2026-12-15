@@ -6,6 +6,81 @@
   "count": 104,
   "incidents": [
     {
+      "slug": "redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
+      "organization": "Redsys",
+      "title": "Redsys: Cyber Monday e-commerce gateway breach exposes ~500,000 cards including CVV codes",
+      "canonicalUrl": "https://breachidents.com/incidents/redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
+      "incidentDate": "Nov 30, 2026",
+      "incidentDateIso": "2026-11-30",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized extraction on manual-entry e-commerce gateway; entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Cardholder data, card numbers, and CVV codes for ~500,000 manually entered e-commerce cards",
+      "whatHeldShort": "Physical terminals, Bizum transfers, stored-card checkouts, and payment uptime stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:18:00.000Z",
+      "modifiedDateValue": "2026-12-15T14:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "rs-redsys-x-dec14",
+          "label": "Redsys Official Account (@Redsys_es)",
+          "url": "https://x.com/Redsys_es/status/2132588359050461221",
+          "permalink": "https://breachidents.com/incidents/redsys-nov-2026-ecommerce-gateway-500k-cards-cvv#receipt-rs-redsys-x-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T13:45:09Z",
+          "sha256": "aa5eea60f310e7ebf4ab1c891a781981d9afbbadaf6f8fb1e66218340fe8c962"
+        }
+      ]
+    },
+    {
+      "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "organization": "Yotpo",
+      "title": "Yotpo: Internal-system breach exposes shopper order data across Barnes & Noble, Filter by Molly-Mae, and Lumene",
+      "canonicalUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "incidentDate": "Dec 10–14, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized access to an undisclosed Yotpo internal system; entry path still withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
+      "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:10:00.000Z",
+      "modifiedDateValue": "2026-12-15T14:12:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "yt-ceo-notice",
+          "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        },
+        {
+          "id": "yt-rotate-guide",
+          "label": "Yotpo Official Blog",
+          "url": "https://www.yotpo.com/blog/rotate-yotpo-api-keys",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-rotate-guide",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:54Z",
+          "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
+        }
+      ]
+    },
+    {
       "slug": "woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
       "organization": "Woolworths Group",
       "title": "Woolworths Group: 14M customer breach escalates into A$180M trans-Tasman shutdown",
@@ -23,7 +98,7 @@
       "whatHeldShort": "Physical stores, distribution centers, and Dec 4 payment cards, bank details, and passwords stayed unaffected",
       "safetyBoundaryConfirmed": true,
       "publishedAt": "2026-12-15T12:18:00.000Z",
-      "modifiedDateValue": "2026-12-15T12:18:00.000Z",
+      "modifiedDateValue": "2026-12-15T14:10:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 3,
       "primarySources": [
@@ -57,6 +132,61 @@
       ]
     },
     {
+      "slug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "organization": "Vite (LILITH_VITE_V3)",
+      "title": "Vite (CVE-2026-140097): LILITH_VITE_V3 dev-server backdoor steals Claude, Codex, and cloud keys",
+      "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "incidentDate": "Nov 15–Dec 14, 2026",
+      "incidentDateIso": "2026-11-15",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Vite virtual-module RCE",
+        "detail": "CVE-2026-140097 (CWE-116) unescaped module ID injection on exposed --host dev servers",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Claude Code, Codex, Cursor, Gemini, GitHub CLI, MCP configs, process env vars, and in-memory Node HTTP server hooks",
+      "whatHeldShort": "Loopback-only dev servers and patched Vite 6.4.6, 7.3.8, and 8.x builds stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:00:00.000Z",
+      "modifiedDateValue": "2026-12-15T14:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "vt-ghsa",
+          "label": "Vite GitHub Security Advisory",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "published": "Nov 10, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8"
+        },
+        {
+          "id": "vt-lupovis",
+          "label": "Lupovis Threat Research",
+          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        },
+        {
+          "id": "vt-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-cisa-kev",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-140097",
+        "GHSA-p4f5-76q4-ffq7"
+      ]
+    },
+    {
       "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
       "organization": "Microsoft IIS (NemesIIS)",
       "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
@@ -64,7 +194,7 @@
       "incidentDate": "Dec 9–14, 2026",
       "incidentDateIso": "2026-12-09",
       "disclosedDate": "Dec 11, 2026",
-      "vectorFilter": "API and secrets",
+      "vectorFilter": "Server and web RCE",
       "initialAccess": {
         "label": "Pre-auth IIS RCE",
         "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
@@ -74,10 +204,19 @@
       "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
       "safetyBoundaryConfirmed": true,
       "publishedAt": "2026-12-13T07:46:00.000Z",
-      "modifiedDateValue": "2026-12-15T10:25:00.000Z",
+      "modifiedDateValue": "2026-12-15T14:00:00.000Z",
       "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 4,
+      "primaryReceiptCount": 6,
       "primarySources": [
+        {
+          "id": "nm-slcyber-writeup-dec09",
+          "label": "Searchlight Cyber Research (Adam Kues)",
+          "url": "https://www.slcyber.io/research/nemesiis-writeup",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-writeup-dec09",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-15T13:13:12Z",
+          "sha256": "d293328c195c05f8e8d07c86c486e4106696a1a6b9913217c1ab325cbd3e41f4"
+        },
         {
           "id": "nm-cisa-kev",
           "label": "CISA KEV Feed (JSON)",
@@ -86,15 +225,6 @@
           "published": "Dec 13, 2026",
           "savedAt": "2026-12-13T07:32:26Z",
           "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
-        },
-        {
-          "id": "nm-microsoft-dec11",
-          "label": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
-          "published": "Dec 11, 2026",
-          "savedAt": "2026-12-15T10:19:57Z",
-          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1"
         },
         {
           "id": "nm-etherscan-dec14",
@@ -113,6 +243,24 @@
           "published": "Dec 14, 2026",
           "savedAt": "2026-12-15T08:38:05Z",
           "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        },
+        {
+          "id": "nm-microsoft-dec11",
+          "label": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-15T10:19:57Z",
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1"
+        },
+        {
+          "id": "nm-slcyber-advisory-dec08",
+          "label": "Searchlight Cyber Advisory (Adam Kues)",
+          "url": "https://www.slcyber.io/research/nemesiis",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-advisory-dec08",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-15T13:11:34Z",
+          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e"
         }
       ],
       "advisoryIds": [
@@ -120,29 +268,6 @@
         "CVE-2026-145705",
         "CVE-2026-105519"
       ]
-    },
-    {
-      "slug": "redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
-      "organization": "Redsys",
-      "title": "Redsys: Black Friday e-commerce gateway breach exposes ~500,000 cards including CVV codes",
-      "canonicalUrl": "https://breachidents.com/incidents/redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
-      "incidentDate": "Nov 30, 2026",
-      "incidentDateIso": "2026-11-30",
-      "disclosedDate": "Dec 14, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Unauthorized extraction on manual-entry e-commerce gateway; entry vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Cardholder data, card numbers, and CVV codes for ~500,000 manually entered e-commerce cards",
-      "whatHeldShort": "Physical terminals, Bizum transfers, stored-card checkouts, and payment uptime stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-15T09:18:00.000Z",
-      "modifiedDateValue": "2026-12-15T09:18:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 0,
-      "primarySources": []
     },
     {
       "slug": "lumene-dec-2026-yotpo-reviews-loyalty-breach",
@@ -268,103 +393,6 @@
           "savedAt": "2026-12-15T08:39:56Z",
           "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
         }
-      ]
-    },
-    {
-      "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
-      "organization": "Yotpo",
-      "title": "Yotpo: Internal-system breach exposes shopper order data across Barnes & Noble, Filter by Molly-Mae, and Lumene",
-      "canonicalUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
-      "incidentDate": "Dec 10–14, 2026",
-      "incidentDateIso": "2026-12-10",
-      "disclosedDate": "Dec 10, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Unauthorized access to an undisclosed Yotpo internal system; entry path still withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
-      "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-15T09:10:00.000Z",
-      "modifiedDateValue": "2026-12-15T09:10:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "yt-ceo-notice",
-          "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
-          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
-          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:39:56Z",
-          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
-        },
-        {
-          "id": "yt-rotate-guide",
-          "label": "Yotpo Official Blog",
-          "url": "https://www.yotpo.com/blog/rotate-yotpo-api-keys",
-          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-rotate-guide",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:39:54Z",
-          "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
-        }
-      ]
-    },
-    {
-      "slug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
-      "organization": "Vite (LILITH_VITE_V3)",
-      "title": "Vite (CVE-2026-140097): LILITH_VITE_V3 dev-server backdoor steals Claude, Codex, and cloud keys",
-      "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
-      "incidentDate": "Nov 15–Dec 14, 2026",
-      "incidentDateIso": "2026-11-15",
-      "disclosedDate": "Dec 14, 2026",
-      "vectorFilter": "API and secrets",
-      "initialAccess": {
-        "label": "Vite virtual-module RCE",
-        "detail": "CVE-2026-140097 (CWE-116) unescaped module ID injection on exposed --host dev servers",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Claude Code, Codex, Cursor, Gemini, GitHub CLI, MCP configs, process env vars, and in-memory Node HTTP server hooks",
-      "whatHeldShort": "Loopback-only dev servers and patched Vite 6.4.6, 7.3.8, and 8.x builds stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-15T09:00:00.000Z",
-      "modifiedDateValue": "2026-12-15T09:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "vt-ghsa",
-          "label": "Vite GitHub Security Advisory",
-          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
-          "published": "Nov 10, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8"
-        },
-        {
-          "id": "vt-lupovis",
-          "label": "Lupovis Threat Research",
-          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
-        },
-        {
-          "id": "vt-cisa-kev",
-          "label": "CISA Known Exploited Vulnerabilities Catalog",
-          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-cisa-kev",
-          "published": "Dec 11, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357"
-        }
-      ],
-      "advisoryIds": [
-        "CVE-2026-140097",
-        "GHSA-p4f5-76q4-ffq7"
       ]
     },
     {
@@ -708,7 +736,7 @@
       "incidentDate": "Dec 8–14, 2026",
       "incidentDateIso": "2026-12-08",
       "disclosedDate": "Dec 14, 2026",
-      "vectorFilter": "API and secrets",
+      "vectorFilter": "Server and web RCE",
       "initialAccess": {
         "label": "NemesIIS & IIS2Bleed",
         "detail": "Exploitation of CVE-2026-142748 and CVE-2026-145705 on some Etherscan ASP.NET/IIS servers",
@@ -1065,7 +1093,7 @@
       "incidentDate": "Dec 6–8, 2026",
       "incidentDateIso": "2026-12-06",
       "disclosedDate": "Dec 11, 2026",
-      "vectorFilter": "API and secrets",
+      "vectorFilter": "Server and web RCE",
       "initialAccess": {
         "label": "MCP internal SSRF bug",
         "detail": "MCP server reached internal US services, metrics, logs, and a SQLi API",
@@ -1443,7 +1471,7 @@
       "incidentDate": "Nov 23, 2026",
       "incidentDateIso": "2026-11-23",
       "disclosedDate": "Nov 24, 2026",
-      "vectorFilter": "API and secrets",
+      "vectorFilter": "Server and web RCE",
       "initialAccess": {
         "label": "Erlang struct RCE",
         "detail": "Forged :struct maps bypassed binary_to_term :safe and fired on Sentry inspect",
@@ -1593,7 +1621,7 @@
       "incidentDate": "Oct 4–9, 2026",
       "incidentDateIso": "2026-10-04",
       "disclosedDate": "Dec 7, 2026",
-      "vectorFilter": "API and secrets",
+      "vectorFilter": "Server and web RCE",
       "initialAccess": {
         "label": "No-CVE SpEL RCE",
         "detail": "Crafted theme header on /cas/login yields unauthenticated SpEL RCE in CAS 7.3.x (< 7.3.8.3)",
@@ -2134,7 +2162,7 @@
       "incidentDate": "Nov 18–19, 2026",
       "incidentDateIso": "2026-11-18",
       "disclosedDate": "Nov 19, 2026",
-      "vectorFilter": "API and secrets",
+      "vectorFilter": "Server and web RCE",
       "initialAccess": {
         "label": "Handlebars RCE in lagging UK region",
         "detail": "Crafted template hit unpatched UK email preview endpoint ~40h after US/EU moved to v3.20.0",

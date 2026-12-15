@@ -6,12 +6,78 @@
   "count": 3,
   "advisories": [
     {
+      "id": "CVE-2026-140097",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-140097",
+      "relation": "cve",
+      "headline": "CVE-2026-140097: Vite (LILITH_VITE_V3) security advisory timeline and archived disclosures",
+      "deck": "Chronological reference for CVE-2026-140097 tracking 3 distinct SHA-256 archived primary disclosures across Vite (LILITH_VITE_V3)'s multi-day response.",
+      "latestDateValue": "2026-12-15T14:05:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+          "organization": "Vite (LILITH_VITE_V3)",
+          "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+          "title": "Vite (CVE-2026-140097): LILITH_VITE_V3 dev-server backdoor steals Claude, Codex, and cloud keys",
+          "incidentDate": "Nov 15–Dec 14, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
+          "receiptId": "vt-ghsa",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "organization": "Vite (LILITH_VITE_V3)",
+          "title": "Vite Security Advisory GHSA-p4f5-76q4-ffq7 (Nov 10, 2026)",
+          "sourceName": "Vite GitHub Security Advisory",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "date": "Nov 10, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "shows": "Exact vulnerable virtual modules, affected versions across Vite 4 through 8 and vite-plus, fixed releases, and the precondition that --host or server.host exposes the dev server.",
+          "leavesOut": "Real-world attacker timelines, in-memory backdoor code, or which developer files were targeted in active campaigns."
+        },
+        {
+          "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357",
+          "receiptId": "vt-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-cisa-kev",
+          "organization": "Vite (LILITH_VITE_V3)",
+          "title": "CISA KEV catalog entry for CVE-2026-140097 (Dec 11, 2026)",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 11, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "shows": "Official US federal confirmation of active exploitation on December 11, 2026, a 3-day BOD 26-04 due date of December 14, and forensicTriage set to Yes.",
+          "leavesOut": "Early November sensor detections prior to CVE publication and individual attacker payload families."
+        },
+        {
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "vt-lupovis",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "organization": "Vite (LILITH_VITE_V3)",
+          "title": "Lupovis sensor telemetry decoding LILITH_VITE_V3 (Dec 14, 2026)",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "shows": "Exact UTC timestamps of pre-CVE exploitation, complete payload mechanics for Stages 1 through 3, fake AWS trace trigger format, host artifacts, and the December 12–14 multi-crew wave.",
+          "leavesOut": "Named victim organizations or total downstream repository and cloud account compromises caused by stolen AI coding-agent tokens."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Real-world attacker timelines, in-memory backdoor code, or which developer files were targeted in active campaigns.",
+        "Early November sensor detections prior to CVE publication and individual attacker payload families.",
+        "Named victim organizations or total downstream repository and cloud account compromises caused by stolen AI coding-agent tokens."
+      ]
+    },
+    {
       "id": "CVE-2026-142748",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
       "relation": "cve",
       "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Etherscan)",
       "deck": "Chronological reference for CVE-2026-142748 connecting 2 documented incident investigations and 5 distinct SHA-256 archived primary disclosures.",
-      "latestDateValue": "2026-12-15T10:25:00.000Z",
+      "latestDateValue": "2026-12-15T14:00:00.000Z",
       "uniquePrimaryCount": 5,
       "stories": [
         {
@@ -107,72 +173,6 @@
         "Total customer compromise counts across Microsoft Defender telemetry.",
         "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
         "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
-      ]
-    },
-    {
-      "id": "CVE-2026-140097",
-      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-140097",
-      "relation": "cve",
-      "headline": "CVE-2026-140097: Vite (LILITH_VITE_V3) security advisory timeline and archived disclosures",
-      "deck": "Chronological reference for CVE-2026-140097 tracking 3 distinct SHA-256 archived primary disclosures across Vite (LILITH_VITE_V3)'s multi-day response.",
-      "latestDateValue": "2026-12-15T09:00:00.000Z",
-      "uniquePrimaryCount": 3,
-      "stories": [
-        {
-          "slug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
-          "organization": "Vite (LILITH_VITE_V3)",
-          "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
-          "title": "Vite (CVE-2026-140097): LILITH_VITE_V3 dev-server backdoor steals Claude, Codex, and cloud keys",
-          "incidentDate": "Nov 15–Dec 14, 2026",
-          "relation": "cve",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
-          "receiptId": "vt-ghsa",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
-          "organization": "Vite (LILITH_VITE_V3)",
-          "title": "Vite Security Advisory GHSA-p4f5-76q4-ffq7 (Nov 10, 2026)",
-          "sourceName": "Vite GitHub Security Advisory",
-          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
-          "date": "Nov 10, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "shows": "Exact vulnerable virtual modules, affected versions across Vite 4 through 8 and vite-plus, fixed releases, and the precondition that --host or server.host exposes the dev server.",
-          "leavesOut": "Real-world attacker timelines, in-memory backdoor code, or which developer files were targeted in active campaigns."
-        },
-        {
-          "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357",
-          "receiptId": "vt-cisa-kev",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-cisa-kev",
-          "organization": "Vite (LILITH_VITE_V3)",
-          "title": "CISA KEV catalog entry for CVE-2026-140097 (Dec 11, 2026)",
-          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
-          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "date": "Dec 11, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "shows": "Official US federal confirmation of active exploitation on December 11, 2026, a 3-day BOD 26-04 due date of December 14, and forensicTriage set to Yes.",
-          "leavesOut": "Early November sensor detections prior to CVE publication and individual attacker payload families."
-        },
-        {
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
-          "receiptId": "vt-lupovis",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
-          "organization": "Vite (LILITH_VITE_V3)",
-          "title": "Lupovis sensor telemetry decoding LILITH_VITE_V3 (Dec 14, 2026)",
-          "sourceName": "Lupovis Threat Research",
-          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "date": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "shows": "Exact UTC timestamps of pre-CVE exploitation, complete payload mechanics for Stages 1 through 3, fake AWS trace trigger format, host artifacts, and the December 12–14 multi-crew wave.",
-          "leavesOut": "Named victim organizations or total downstream repository and cloud account compromises caused by stolen AI coding-agent tokens."
-        }
-      ],
-      "unresolvedQuestions": [
-        "Real-world attacker timelines, in-memory backdoor code, or which developer files were targeted in active campaigns.",
-        "Early November sensor detections prior to CVE publication and individual attacker payload families.",
-        "Named victim organizations or total downstream repository and cloud account compromises caused by stolen AI coding-agent tokens."
       ]
     },
     {

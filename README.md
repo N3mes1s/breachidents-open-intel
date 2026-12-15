@@ -14,8 +14,8 @@ Snapshot date (UTC): `2026-12-15` | Stories indexed: `104` | Standalone advisori
 
 ## Tracked standalone advisories
 
-- [`CVE-2026-142748`](https://breachidents.com/advisories/CVE-2026-142748): 2 documented stories, 5 distinct SHA-256 archived primary disclosures
 - [`CVE-2026-140097`](https://breachidents.com/advisories/CVE-2026-140097): 1 documented story, 3 distinct SHA-256 archived primary disclosures
+- [`CVE-2026-142748`](https://breachidents.com/advisories/CVE-2026-142748): 2 documented stories, 5 distinct SHA-256 archived primary disclosures
 - [`HCSEC-2026-64`](https://breachidents.com/advisories/HCSEC-2026-64): 1 documented story, 4 distinct SHA-256 archived primary disclosures
 
 ## Live feeds and machine-readable endpoints
