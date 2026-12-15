@@ -6,6 +6,71 @@
   "count": 103,
   "incidents": [
     {
+      "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "incidentDate": "Dec 9–14, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Pre-auth IIS RCE",
+        "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
+      "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-13T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-15T10:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "nm-cisa-kev",
+          "label": "CISA KEV Feed (JSON)",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+          "published": "Dec 13, 2026",
+          "savedAt": "2026-12-13T07:32:26Z",
+          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
+        },
+        {
+          "id": "nm-microsoft-dec11",
+          "label": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-15T10:19:57Z",
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1"
+        },
+        {
+          "id": "nm-etherscan-dec14",
+          "label": "Etherscan Statuspage (Incident q6ybsk24b2rw)",
+          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-etherscan-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
+        },
+        {
+          "id": "nm-lupovis-ai-dec14",
+          "label": "Lupovis Threat Research",
+          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
+      ]
+    },
+    {
       "slug": "redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
       "organization": "Redsys",
       "title": "Redsys: Black Friday e-commerce gateway breach exposes ~500,000 cards including CVV codes",
@@ -194,61 +259,6 @@
           "savedAt": "2026-12-15T08:39:54Z",
           "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
         }
-      ]
-    },
-    {
-      "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
-      "organization": "Microsoft IIS (NemesIIS)",
-      "title": "NemesIIS (CVE-2026-142748): Two open attacker servers expose mass IIS RCE across 613 hosts",
-      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
-      "incidentDate": "Dec 9–12, 2026",
-      "incidentDateIso": "2026-12-09",
-      "disclosedDate": "Dec 11, 2026",
-      "vectorFilter": "API and secrets",
-      "initialAccess": {
-        "label": "Pre-auth IIS RCE",
-        "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
-      "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-13T07:46:00.000Z",
-      "modifiedDateValue": "2026-12-15T09:05:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "nm-cisa-kev",
-          "label": "CISA KEV Feed (JSON)",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
-          "published": "Dec 13, 2026",
-          "savedAt": "2026-12-13T07:32:26Z",
-          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
-        },
-        {
-          "id": "nm-etherscan-dec14",
-          "label": "Etherscan Statuspage (Incident q6ybsk24b2rw)",
-          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-etherscan-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-14T11:17:11Z",
-          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
-        },
-        {
-          "id": "nm-lupovis-ai-dec14",
-          "label": "Lupovis Threat Research",
-          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
-        }
-      ],
-      "advisoryIds": [
-        "CVE-2026-142748",
-        "CVE-2026-145705"
       ]
     },
     {

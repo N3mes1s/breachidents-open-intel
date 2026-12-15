@@ -10,16 +10,16 @@
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
       "relation": "cve",
       "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Etherscan)",
-      "deck": "Chronological reference for CVE-2026-142748 connecting 2 documented incident investigations and 4 distinct SHA-256 archived primary disclosures.",
-      "latestDateValue": "2026-12-15T09:05:00.000Z",
-      "uniquePrimaryCount": 4,
+      "deck": "Chronological reference for CVE-2026-142748 connecting 2 documented incident investigations and 5 distinct SHA-256 archived primary disclosures.",
+      "latestDateValue": "2026-12-15T10:25:00.000Z",
+      "uniquePrimaryCount": 5,
       "stories": [
         {
           "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
           "organization": "Microsoft IIS (NemesIIS)",
           "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
-          "title": "NemesIIS (CVE-2026-142748): Two open attacker servers expose mass IIS RCE across 613 hosts",
-          "incidentDate": "Dec 9–12, 2026",
+          "title": "NemesIIS (CVE-2026-142748): Autohunt self-spreading worm, ransomware, and 613+ exposed IIS hosts",
+          "incidentDate": "Dec 9–14, 2026",
           "relation": "cve",
           "evidence": "confirmed"
         },
@@ -34,6 +34,19 @@
         }
       ],
       "disclosures": [
+        {
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
+          "receiptId": "nm-microsoft-dec11",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Microsoft Security Blog Dec 11 primary guidance on CVE-2026-142748 & CVE-2026-105519",
+          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "date": "Dec 11, 2026",
+          "savedAt": "2026-12-15T10:19:57Z",
+          "shows": "Provides official vendor confirmation of ARTEX-driven exploitation, pairs CVE-2026-142748 with Microsoft's December 10 out-of-band IIS update (CVE-2026-105519), and establishes that restarting IIS alone leaves patching incomplete without a full server reboot.",
+          "leavesOut": "Total customer compromise counts across Microsoft Defender telemetry."
+        },
         {
           "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
           "receiptId": "nm-lupovis-ai-dec14",
@@ -91,6 +104,7 @@
         "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed.",
         "Whether user API keys, account emails, or explorer frontend integrity were impacted; does not name any threat group or claim third-party attribution.",
         "Individual compromised government agencies or enterprise victim identities.",
+        "Total customer compromise counts across Microsoft Defender telemetry.",
         "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
         "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
       ]
