@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOfUtcDay": "2026-12-15",
+  "source": "https://breachidents.com",
+  "license": "CC-BY-4.0",
+  "count": 2,
+  "advisories": [
+    {
+      "id": "HCSEC-2026-64",
+      "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
+      "relation": "vendor-advisory",
+      "headline": "HCSEC-2026-64: HashiCorp security advisory timeline and archived disclosures",
+      "deck": "Chronological reference for HCSEC-2026-64 tracking 4 distinct SHA-256 archived primary disclosures across HashiCorp's multi-day response.",
+      "latestDateValue": "2026-12-15T06:13:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
+          "organization": "HashiCorp",
+          "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
+          "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
+          "incidentDate": "Dec 5–15, 2026",
+          "relation": "vendor-advisory",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d",
+          "receiptId": "hc-hcsec-dec15",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
+          "organization": "HashiCorp",
+          "title": "HashiCorp HCSEC-2026-64 Dec 15 Restoration, Rebuild, Bot Purge & 16-Channel Audit",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
+          "date": "Dec 15, 2026",
+          "savedAt": "2026-12-15T06:05:39Z",
+          "shows": "Confirms full HCP Terraform restoration after 133h 21m offline, global auto-apply disablement, extended audit-trail retention back to November 26 (expiring December 28), full internal credential/key rotation and infrastructure rebuild, removal of all bots from the main HashiCorp GitHub org, and release clearance through December 12 across 16 channels.",
+          "leavesOut": "Does not disclose why extended audit retention starts on November 26 (nine days before the Dec 5 CI raid), how many customers were directly notified, how the attacker entered either GitHub bots or HCP Terraform, or whether sibling org hashicorp-forge bots were also removed."
+        },
+        {
+          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070",
+          "receiptId": "hc-hcsec-dec14",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
+          "organization": "HashiCorp",
+          "title": "Updated HashiCorp Bulletin HCSEC-2026-64 (Dec 11 subset impact & Dec 14 restore plan)",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "shows": "Confirms both major post-Dec 9 milestones directly from HashiCorp's official bulletin: a small subset of HCP Terraform customers was impacted and notified directly (Dec 11), and HashiCorp expects return to service by 8pm ET / 5pm PT on Dec 14 with a mandatory customer tenant re-enablement gate.",
+          "leavesOut": "Does not disclose how many customers were notified, what data or credentials were accessed for impacted tenants, whether the Dec 5 CI raid caused the HCP Terraform intrusion, or whether app.terraform.io OIDC signing keys were rotated during hardening."
+        },
+        {
+          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85",
+          "receiptId": "hc-hcsec-dec9",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
+          "organization": "HashiCorp",
+          "title": "Updated HashiCorp Bulletin HCSEC-2026-64 (Dec 8 Signore1 clearance & Dec 9 HCP Terraform)",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 9, 2026",
+          "savedAt": "2026-12-09T19:26:15Z",
+          "shows": "Documents both official HashiCorp inflection points in one bulletin: clearing Signore1 and published releases/providers on Dec 8–9, then disclosing unauthorized access inside HCP Terraform and suspending the SaaS platform at 16:13 UTC on Dec 9.",
+          "leavesOut": "Does not confirm whether the Dec 5 CI breach caused the Dec 9 HCP Terraform access, does not state when HCP Terraform was first accessed, does not clear customer state, variables, VCS tokens, or OIDC keys, and does not mention Terraform Registry modules or HCP Waypoint."
+        },
+        {
+          "sha256": "316b2d648bc6700c7d2f76c6f6cc17647c21e48293f5b5fc03b9e0bf525a5393",
+          "receiptId": "hc-hcsec-64",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-64",
+          "organization": "HashiCorp",
+          "title": "Initial HashiCorp Security Bulletin HCSEC-2026-64 (Dec 7, 2026 18:51 UTC)",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 7, 2026",
+          "savedAt": "2026-12-08T07:32:19Z",
+          "shows": "Preserves HashiCorp's initial December 7 confirmation of the CI intrusion, release-freeze restrictions, customer lockfile guidance, and five network indicators of compromise.",
+          "leavesOut": "Predates HashiCorp's December 8 Signore1 clearance and December 9 HCP Terraform unauthorized access disclosure."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Does not disclose why extended audit retention starts on November 26 (nine days before the Dec 5 CI raid), how many customers were directly notified, how the attacker entered either GitHub bots or HCP Terraform, or whether sibling org hashicorp-forge bots were also removed.",
+        "Does not disclose how many customers were notified, what data or credentials were accessed for impacted tenants, whether the Dec 5 CI raid caused the HCP Terraform intrusion, or whether app.terraform.io OIDC signing keys were rotated during hardening.",
+        "Does not confirm whether the Dec 5 CI breach caused the Dec 9 HCP Terraform access, does not state when HCP Terraform was first accessed, does not clear customer state, variables, VCS tokens, or OIDC keys, and does not mention Terraform Registry modules or HCP Waypoint.",
+        "Predates HashiCorp's December 8 Signore1 clearance and December 9 HCP Terraform unauthorized access disclosure."
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
+      "relation": "cve",
+      "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Etherscan, Microsoft IIS (NemesIIS))",
+      "deck": "Chronological reference for CVE-2026-142748 connecting 2 documented incident investigations and 3 distinct SHA-256 archived primary disclosures.",
+      "latestDateValue": "2026-12-14T11:30:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "organization": "Etherscan",
+          "canonicalUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "title": "Etherscan: Servers exploited through NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+          "incidentDate": "Dec 8–14, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        },
+        {
+          "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "title": "NemesIIS (CVE-2026-142748): Two open attacker servers expose mass IIS RCE across 613 hosts",
+          "incidentDate": "Dec 9–12, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf",
+          "receiptId": "es-x-disclosure",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
+          "organization": "Etherscan",
+          "title": "Etherscan official X security disclosure (Dec 14, 2026 06:49 UTC)",
+          "sourceName": "Etherscan Official X (@etherscan)",
+          "sourceUrl": "https://x.com/etherscan/status/2132367269229711599",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:22Z",
+          "shows": "Confirms remediation actions (patching, key and credential rotation), ongoing scope investigation, and Etherscan's official phishing warning linking back to status.etherscan.io.",
+          "leavesOut": "Whether user API keys, account emails, or explorer frontend integrity were impacted; does not name any threat group or claim third-party attribution."
+        },
+        {
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
+          "receiptId": "es-status-q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+          "organization": "Etherscan",
+          "title": "Etherscan Statuspage API incident q6ybsk24b2rw (Dec 14, 2026)",
+          "sourceName": "Etherscan Statuspage API",
+          "sourceUrl": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "shows": "Confirms directly from Etherscan's Atlassian Statuspage API that attackers exploited NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) on some Etherscan servers and triggered patching plus security key and credential rotation.",
+          "leavesOut": "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed."
+        },
+        {
+          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e",
+          "receiptId": "nm-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Live CISA KEV catalog entry for CVE-2026-142748 (NemesIIS)",
+          "sourceName": "CISA KEV Feed (JSON)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 13, 2026",
+          "savedAt": "2026-12-13T07:32:26Z",
+          "shows": "Confirms federal emergency status, pre-auth ASP.NET dynamic compilation code injection, ransomware campaign linkage, and mandatory forensic triage beyond simple patching.",
+          "leavesOut": "Individual compromised government agencies or enterprise victim identities."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed.",
+        "Whether user API keys, account emails, or explorer frontend integrity were impacted; does not name any threat group or claim third-party attribution.",
+        "Individual compromised government agencies or enterprise victim identities.",
+        "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor."
+      ]
+    }
+  ]
+}

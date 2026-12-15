@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://breachidents.com/schemas/open-intel-incidents.v1.json",
+  "title": "Breachidents Open-Intel Incidents Dataset",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "asOfUtcDay",
+    "source",
+    "license",
+    "count",
+    "incidents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "asOfUtcDay": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "const": "https://breachidents.com"
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "incidents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "slug",
+          "organization",
+          "title",
+          "canonicalUrl",
+          "incidentDate",
+          "incidentDateIso",
+          "disclosedDate",
+          "vectorFilter",
+          "initialAccess",
+          "whatItReachedShort",
+          "whatHeldShort",
+          "safetyBoundaryConfirmed",
+          "publishedAt",
+          "modifiedDateValue",
+          "hasPreciseModifiedTime",
+          "primaryReceiptCount",
+          "primarySources"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "canonicalUrl": {
+            "type": "string",
+            "pattern": "^https://breachidents\\.com/incidents/[a-z0-9-]+$"
+          },
+          "incidentDate": {
+            "type": "string"
+          },
+          "incidentDateIso": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "disclosedDate": {
+            "type": "string"
+          },
+          "vectorFilter": {
+            "type": "string"
+          },
+          "initialAccess": {
+            "type": "object",
+            "required": [
+              "label",
+              "detail",
+              "evidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "evidence": {
+                "enum": [
+                  "confirmed",
+                  "inferred",
+                  "withheld"
+                ]
+              }
+            }
+          },
+          "whatItReachedShort": {
+            "type": "string"
+          },
+          "whatHeldShort": {
+            "type": "string"
+          },
+          "safetyBoundaryConfirmed": {
+            "type": "boolean"
+          },
+          "publishedAt": {
+            "type": "string"
+          },
+          "modifiedDateValue": {
+            "type": "string"
+          },
+          "hasPreciseModifiedTime": {
+            "type": "boolean"
+          },
+          "primaryReceiptCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "primarySources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "label",
+                "url",
+                "permalink"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://"
+                },
+                "permalink": {
+                  "type": "string",
+                  "pattern": "^https://breachidents\\.com/incidents/"
+                },
+                "published": {
+                  "type": "string"
+                },
+                "savedAt": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          },
+          "advisoryIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

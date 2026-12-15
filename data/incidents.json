@@ -1,0 +1,2983 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOfUtcDay": "2026-12-15",
+  "source": "https://breachidents.com",
+  "license": "CC-BY-4.0",
+  "count": 97,
+  "incidents": [
+    {
+      "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
+      "organization": "HashiCorp",
+      "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
+      "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
+      "incidentDate": "Dec 5–15, 2026",
+      "incidentDateIso": "2026-12-05",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Three hijacked GitHub bots",
+        "detail": "Bot PATs hit 12 public repos across two orgs plus private vault-enterprise",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "CI/cloud creds across 2 GitHub orgs + private vault-enterprise (Dec 5); HCP Terraform subset hit, restored Dec 15",
+      "whatHeldShort": "Self-managed products untouched; Signore1, releases, CI Vault, and private runs held",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-07T16:25:00.000Z",
+      "modifiedDateValue": "2026-12-15T06:13:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "hc-hcsec-dec15",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T06:05:39Z",
+          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d"
+        },
+        {
+          "id": "hc-hcsec-dec14",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070"
+        },
+        {
+          "id": "hc-status-dec14",
+          "label": "HashiCorp Status Page API (incident.io)",
+          "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "sha256": "c9b09b74e64a0db549dbdea1e949cc34b53d125b53cd181703fa124c4cf89dff"
+        },
+        {
+          "id": "hc-hcsec-dec9",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-09T19:26:15Z",
+          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85"
+        }
+      ],
+      "advisoryIds": [
+        "HCSEC-2026-64"
+      ]
+    },
+    {
+      "slug": "deutz-dec-2026-serdia-updater-agentic-supply-chain",
+      "organization": "DEUTZ AG (SerDia)",
+      "title": "DEUTZ SerDia: Agentic framework hijacks updater, hits 1,000+ devices in 7 waves",
+      "canonicalUrl": "https://breachidents.com/incidents/deutz-dec-2026-serdia-updater-agentic-supply-chain",
+      "incidentDate": "Dec 2–4, 2026",
+      "incidentDateIso": "2026-12-02",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "External SerDia update server breached",
+        "detail": "Compromised deutz-diagnose.de served malicious payloads to DeutzUpdateTool.exe; server entry path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "1,000+ enterprise devices across hundreds of organizations; browser, DPAPI, AWS, Git, SSH, RDP, and VPN secrets targeted",
+      "whatHeldShort": "Official deutz.com showed no indication of impact; breach centered on deutz-diagnose.de",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-14T19:22:00.000Z",
+      "modifiedDateValue": "2026-12-14T19:22:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "dz-msft-dec14",
+          "label": "Microsoft Security Research (Natarajan, McDonald, Royster)",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds",
+          "permalink": "https://breachidents.com/incidents/deutz-dec-2026-serdia-updater-agentic-supply-chain#receipt-dz-msft-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T19:17:21Z",
+          "sha256": "152c823c3e8cdad49aae2b3187bd92e9d543983dca99fdebff0b8cdef4d39220"
+        },
+        {
+          "id": "dz-fieldeffect-dec4",
+          "label": "Field Effect Security Intelligence Team",
+          "url": "https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz",
+          "permalink": "https://breachidents.com/incidents/deutz-dec-2026-serdia-updater-agentic-supply-chain#receipt-dz-fieldeffect-dec4",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-14T19:18:38Z",
+          "sha256": "92b37907f5c3bd05a624aa1491f1709f1f370ce3ed0d62ea6ebeaa0c76a52802"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-365-dec-2026-softseal-adv260002-spoofing",
+      "organization": "Microsoft 365 (Exchange Online)",
+      "title": "SoftSeal (ADV260002): Free M365 tenants forged SPF, DMARC, and ARC for 101 brands",
+      "canonicalUrl": "https://breachidents.com/incidents/microsoft-365-dec-2026-softseal-adv260002-spoofing",
+      "incidentDate": "Oct–Dec 6, 2026",
+      "incidentDateIso": "2026-10-01",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Exchange Online connector & EFSkipLastIP abuse",
+        "detail": "Free M365 tenant + TLS OnPremises connector + forged Received IP tricks SPF, ARC, and DMARC",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Recipient inboxes globally with fully authenticated SPF/DMARC/ARC phishing mail from 101 real brand addresses",
+      "whatHeldShort": "Microsoft found no evidence of customer tenant or mailbox access; Dec 6 Defender rule active",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-14T15:12:00.000Z",
+      "modifiedDateValue": "2026-12-14T15:12:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "ss-msrc-adv260002",
+          "label": "Microsoft Security Response Center (ADV260002)",
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260002",
+          "permalink": "https://breachidents.com/incidents/microsoft-365-dec-2026-softseal-adv260002-spoofing#receipt-ss-msrc-adv260002",
+          "published": "Dec 10, 2026",
+          "savedAt": "2026-12-14T15:06:51Z",
+          "sha256": "ca516faa57bb9254c139133bde722b86fcddbebcd08d9cf758173bda8e5d85a0"
+        },
+        {
+          "id": "ss-guardio-labs",
+          "label": "Guardio Labs (Shaked Biner & Yuval Barkan)",
+          "url": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands",
+          "permalink": "https://breachidents.com/incidents/microsoft-365-dec-2026-softseal-adv260002-spoofing#receipt-ss-guardio-labs",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T15:08:04Z",
+          "sha256": "9557fe19fc529e5516e521b7df53e09eb99ce81002ce503b10fce10ff5fc6c5a"
+        }
+      ],
+      "advisoryIds": [
+        "ADV260002"
+      ]
+    },
+    {
+      "slug": "mailbird-dec-2026-windows-4382-installer-malware",
+      "organization": "Mailbird",
+      "title": "Mailbird Next: Official Windows 4.38.2 installers and in-app updates tampered with broad-access malware",
+      "canonicalUrl": "https://breachidents.com/incidents/mailbird-dec-2026-windows-4382-installer-malware",
+      "incidentDate": "Dec 4–13, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 12, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Official 4.38.2 installer & updater tampered",
+        "detail": "Same-version replacement of Windows x64 4.38.2 downloads and in-app updates; root cause withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Official Windows x64 4.38.2 downloads and in-app updates; broad-access remote control on infected PCs",
+      "whatHeldShort": "macOS and mobile users stayed completely unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-14T12:15:00.000Z",
+      "modifiedDateValue": "2026-12-14T12:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "mb-notice-45749954894359",
+          "label": "Mailbird Next Support (Michael Bodekaer)",
+          "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2",
+          "permalink": "https://breachidents.com/incidents/mailbird-dec-2026-windows-4382-installer-malware#receipt-mb-notice-45749954894359",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T12:09:02Z",
+          "sha256": "aa830491d3201f3596ae4620adb4c9726471ba35f308d90acfad90e8e21465de"
+        },
+        {
+          "id": "mb-release-notes",
+          "label": "Mailbird Next Release Notes",
+          "url": "https://www.getmailbird.com/mailbird-next-release-notes",
+          "permalink": "https://breachidents.com/incidents/mailbird-dec-2026-windows-4382-installer-malware#receipt-mb-release-notes",
+          "published": "Dec 13, 2026",
+          "savedAt": "2026-12-14T12:09:02Z",
+          "sha256": "b803fc64e4ae5793f51ddb4b6f62fa03dd747d2cd879cdf77163f5e1888eadd6"
+        }
+      ]
+    },
+    {
+      "slug": "termix-dec-2026-quant-server-skills-wallet-drain",
+      "organization": "TermiX",
+      "title": "TermiX: Quant server breach drains 40 wallets and poisons AI Skills v1.18.1",
+      "canonicalUrl": "https://breachidents.com/incidents/termix-dec-2026-quant-server-skills-wallet-drain",
+      "incidentDate": "Dec 5–6, 2026",
+      "incidentDateIso": "2026-12-05",
+      "disclosedDate": "Dec 6, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Quant server entry withheld",
+        "detail": "Intrusion into dedicated Quant server; entry flaw and hosting provider withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Dedicated Quant server secrets, 40 customer task wallets, and public Skills v1.18.1 package",
+      "whatHeldShort": "User private keys were not cracked; ERC-7702 delegations stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-07T09:15:00.000Z",
+      "modifiedDateValue": "2026-12-14T11:34:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "termix-dec6-notices",
+          "label": "TermiX Official X Account (@termix_ai)",
+          "url": "https://x.com/termix_ai/status/2129601896738676872",
+          "permalink": "https://breachidents.com/incidents/termix-dec-2026-quant-server-skills-wallet-drain#receipt-termix-dec6-notices",
+          "published": "Dec 6, 2026",
+          "savedAt": "2026-12-07T09:10:20Z",
+          "sha256": "90831cbc1d7132096161ec264bae2fe487bab4798f94af6d3b0db0adc357a9c5"
+        },
+        {
+          "id": "termix-dec11-12-updates",
+          "label": "TermiX Official X Account (@termix_ai)",
+          "url": "https://x.com/termix_ai/status/2131646153058140312",
+          "permalink": "https://breachidents.com/incidents/termix-dec-2026-quant-server-skills-wallet-drain#receipt-termix-dec11-12-updates",
+          "published": "Dec 12, 2026",
+          "savedAt": "2026-12-14T11:20:49Z",
+          "sha256": "55abf02ccefce90b4013475e95ee736a231577ddbdf8de5fe9e81a179ea4cc27"
+        }
+      ]
+    },
+    {
+      "slug": "popup-maker-dec-2026-notice-feed-supply-chain",
+      "organization": "Popup Maker (Code Atlantic)",
+      "title": "Popup Maker: Poisoned vendor notice feed injects wp-admin XSS and backdoor plugin across 600k+ install base",
+      "canonicalUrl": "https://breachidents.com/incidents/popup-maker-dec-2026-notice-feed-supply-chain",
+      "incidentDate": "Dec 13–14, 2026",
+      "incidentDateIso": "2026-12-13",
+      "disclosedDate": "Dec 13, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Feed takeover unknown",
+        "detail": "Compromised wppopupmaker.com notice feed (#491648) + wp_kses script allowlist in Core 1.17.1–1.24.0",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Logged-in wp-admin sessions on Core 1.17.1–1.24.0, fake WP Uploads Manager plugin, and hidden admins",
+      "whatHeldShort": "WordPress.org plugin files untouched; Core 1.25.0 removed fetch_notices() on Sep 11; vendor root cause unknown",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-14T11:33:00.000Z",
+      "modifiedDateValue": "2026-12-14T11:33:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "pm-wporg-api",
+          "label": "WordPress.org Plugins API",
+          "url": "https://api.wordpress.org/plugins/info/1.2?action=plugin_information&request[slug]=popup-maker",
+          "permalink": "https://breachidents.com/incidents/popup-maker-dec-2026-notice-feed-supply-chain#receipt-pm-wporg-api",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:14Z",
+          "sha256": "6e66af0b27aac667f398b553941ec5ab5bf428e93c8d6ae955a19a5378cc050b"
+        }
+      ]
+    },
+    {
+      "slug": "saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+      "organization": "Saxo Bank",
+      "title": "Saxo Bank: AU10TIX KYC platform flaw exposes client passports, selfies, and Dutch BSN numbers",
+      "canonicalUrl": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+      "incidentDate": "Nov 25, 2026",
+      "incidentDateIso": "2026-11-25",
+      "disclosedDate": "Dec 12, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Upstream AU10TIX flaw",
+        "detail": "Cross-tenant vulnerability in AU10TIX's verification access solution (class withheld by vendor)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Onboarding passport/ID scans, selfies, signatures, dates of birth, and Dutch BSN numbers at AU10TIX",
+      "whatHeldShort": "Saxo Bank internal systems, bank accounts, balances, and customer logins stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-14T11:32:00.000Z",
+      "modifiedDateValue": "2026-12-14T11:32:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sb-au10tix-notice",
+          "label": "AU10TIX Blog",
+          "url": "https://www.au10tix.com/blog/security-incident-update",
+          "permalink": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach#receipt-sb-au10tix-notice",
+          "published": "Dec 5, 2026",
+          "savedAt": "2026-12-14T11:17:12Z",
+          "sha256": "0f2138c853a3ce87aeb66de14fca2b9ac0e56bb427aa0c50f6783ba131fa5ed2"
+        }
+      ]
+    },
+    {
+      "slug": "au10tix-nov-2026-verification-link-cross-tenant-breach",
+      "organization": "AU10TIX",
+      "title": "AU10TIX: Legitimate customer verification links and platform flaw expose cross-tenant ID records",
+      "canonicalUrl": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach",
+      "incidentDate": "Nov 25, 2026",
+      "incidentDateIso": "2026-11-25",
+      "disclosedDate": "Dec 5, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Valid links + tenant flaw",
+        "detail": "Legitimate verification links from one customer account chained with a platform flaw (class withheld)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Identity verification documents and selfies across multiple AU10TIX customer tenants (including Saxo Bank)",
+      "whatHeldShort": "Vulnerability fixed within hours on Nov 25; no ongoing exposure for new verification requests",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-14T11:31:00.000Z",
+      "modifiedDateValue": "2026-12-14T11:31:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "au-dec5-notice",
+          "label": "AU10TIX Blog",
+          "url": "https://www.au10tix.com/blog/security-incident-update",
+          "permalink": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#receipt-au-dec5-notice",
+          "published": "Dec 5, 2026",
+          "savedAt": "2026-12-14T11:17:12Z",
+          "sha256": "0f2138c853a3ce87aeb66de14fca2b9ac0e56bb427aa0c50f6783ba131fa5ed2"
+        }
+      ]
+    },
+    {
+      "slug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+      "organization": "Etherscan",
+      "title": "Etherscan: Servers exploited through NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+      "canonicalUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+      "incidentDate": "Dec 8–14, 2026",
+      "incidentDateIso": "2026-12-08",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "NemesIIS & IIS2Bleed",
+        "detail": "Exploitation of CVE-2026-142748 and CVE-2026-145705 on some Etherscan ASP.NET/IIS servers",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Some Etherscan ASP.NET/IIS servers; exact services, secrets, and data scope under investigation",
+      "whatHeldShort": "Mainnet status operational; non-custodial explorer holds no wallet keys; scope under review",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-14T11:30:00.000Z",
+      "modifiedDateValue": "2026-12-14T11:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "es-status-q6ybsk24b2rw",
+          "label": "Etherscan Statuspage API",
+          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
+        },
+        {
+          "id": "es-x-disclosure",
+          "label": "Etherscan Official X (@etherscan)",
+          "url": "https://x.com/etherscan/status/2132367269229711599",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:22Z",
+          "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "title": "NemesIIS (CVE-2026-142748): Two open attacker servers expose mass IIS RCE across 613 hosts",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "incidentDate": "Dec 9–12, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Pre-auth IIS RCE",
+        "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
+      "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-13T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-14T11:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "nm-cisa-kev",
+          "label": "CISA KEV Feed (JSON)",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+          "published": "Dec 13, 2026",
+          "savedAt": "2026-12-13T07:32:26Z",
+          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
+        },
+        {
+          "id": "nm-etherscan-dec14",
+          "label": "Etherscan Statuspage (Incident q6ybsk24b2rw)",
+          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-etherscan-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "slug": "lg-cns-dec-2026-cloudpc-vdi-intrusion",
+      "organization": "LG CNS",
+      "title": "LG CNS: Suspected Cloud PC (VDI) intrusion triggers group-wide cutoff across LG affiliates",
+      "canonicalUrl": "https://breachidents.com/incidents/lg-cns-dec-2026-cloudpc-vdi-intrusion",
+      "incidentDate": "Dec 6–7, 2026",
+      "incidentDateIso": "2026-12-06",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "VDI entry path withheld",
+        "detail": "Suspected intrusion inside shared LG CNS Cloud PC (VDI) tier; exact CVE withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Shared Cloud PC (VDI) environment serving multiple LG Group affiliates",
+      "whatHeldShort": "No personal or customer data leak confirmed as of Dec 7; LG CNS and several affiliates restoring",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T06:35:00.000Z",
+      "modifiedDateValue": "2026-12-14T07:08:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "internetx-dec-2026-autodns-registrar-dns-manipulation",
+      "organization": "InterNetX (AutoDNS)",
+      "title": "InterNetX AutoDNS: Registrar breach leads to manipulated customer DNS records and global auth-code reset",
+      "canonicalUrl": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation",
+      "incidentDate": "Dec 7, 2026",
+      "incidentDateIso": "2026-12-07",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Registrar access withheld",
+        "detail": "Unauthorized access to InterNetX systems; account vs platform flaw undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "InterNetX / AutoDNS systems and DNS records of individual customers, prompting ongoing global auth-code replacement, a transfer freeze, and 23 disrupted Statuspage components",
+      "whatHeldShort": "Brief DNS change reversed, further attempts blocked, and domain transfers frozen",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-08T08:05:00.000Z",
+      "modifiedDateValue": "2026-12-14T07:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ix-status-pkfjn56191q3",
+          "label": "InterNetX Statuspage (pkfjn56191q3)",
+          "url": "https://status.internetx.com/incidents/pkfjn56191q3",
+          "permalink": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation#receipt-ix-status-pkfjn56191q3",
+          "published": "Dec 8–11, 2026",
+          "savedAt": "2026-12-14T06:52:10Z",
+          "sha256": "0c63892666cea747ab052e2eee789d25096dfaeb3bee1cc882cacc1ed64b0c33"
+        }
+      ]
+    },
+    {
+      "slug": "apexx-dec-2026-payment-orchestration-database-breach",
+      "organization": "APEXX Global",
+      "title": "APEXX Global: Database breach hits Ryanair, Jet2, and Virgin Atlantic",
+      "canonicalUrl": "https://breachidents.com/incidents/apexx-dec-2026-payment-orchestration-database-breach",
+      "incidentDate": "Dec 3, 2026",
+      "incidentDateIso": "2026-12-03",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry method withheld",
+        "detail": "APEXX confirmed access to part of its systems around Dec 3, withholding the vector",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "APEXX database holding ~500k Ryanair passengers, ~75k Jet2 customers (23 payment details), and ~100 Virgin Atlantic customers",
+      "whatHeldShort": "Ryanair internal IT stayed untouched; zero Ryanair or Virgin Atlantic payment cards were accessed",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-12T08:25:00.000Z",
+      "modifiedDateValue": "2026-12-13T19:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "deployteq-dec-2026-platform-cyberattack-messaging-outage",
+      "organization": "Deployteq",
+      "title": "Deployteq: Cyberattack forces multi-day platform cutoff, halting Transavia and Schiphol messaging",
+      "canonicalUrl": "https://breachidents.com/incidents/deployteq-dec-2026-platform-cyberattack-messaging-outage",
+      "incidentDate": "Dec 1–4, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 1, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Deployteq confirmed a platform cyberattack, rebuilt servers, and added a WAF; entry withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Involved platform servers rebuilt from scratch; possible exposure of customer integration secrets and recipient data still under investigation",
+      "whatHeldShort": "Platform isolated within 15 minutes of notice; no ransomware claim or confirmed exfiltration yet",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-04T13:45:00.000Z",
+      "modifiedDateValue": "2026-12-13T19:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "dt-nl-notice",
+          "label": "Deployteq NL Status Page",
+          "url": "https://deployteq.com/nl/status",
+          "permalink": "https://breachidents.com/incidents/deployteq-dec-2026-platform-cyberattack-messaging-outage#receipt-dt-nl-notice",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-04T12:50:00Z",
+          "sha256": "26bdc312786e870fb07e1f73361b19a2857527ee1e333c326d23737a27c97cb4"
+        },
+        {
+          "id": "dt-en-rebuild",
+          "label": "Deployteq EN Status Page",
+          "url": "https://deployteq.com/status",
+          "permalink": "https://breachidents.com/incidents/deployteq-dec-2026-platform-cyberattack-messaging-outage#receipt-dt-en-rebuild",
+          "published": "Dec 2, 2026",
+          "savedAt": "2026-12-04T12:50:00Z",
+          "sha256": "5e0d51046138283b521a896d917f4db63c87003eb5f8af1764f6f096987ff0ce"
+        }
+      ]
+    },
+    {
+      "slug": "eve-online-dec-2026-website-login-credential-scrape",
+      "organization": "EVE Online (Fenris Creations)",
+      "title": "EVE Online: Internal login-service credential pulled from a website scrapes player identities",
+      "canonicalUrl": "https://breachidents.com/incidents/eve-online-dec-2026-website-login-credential-scrape",
+      "incidentDate": "Dec 5–9, 2026",
+      "incidentDateIso": "2026-12-05",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Website credential leak",
+        "detail": "Internal login-service credential obtained from a Fenris website; exact site & flaw withheld",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Email addresses, account usernames, and character names for most accounts; legal names and DOBs for some pre-June 2019 accounts",
+      "whatHeldShort": "Passwords, payment details, characters, in-game assets, and ISK were not accessed",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-13T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-13T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ev-notice",
+          "label": "EVE Online / Fenris Creations",
+          "url": "https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026",
+          "permalink": "https://breachidents.com/incidents/eve-online-dec-2026-website-login-credential-scrape#receipt-ev-notice",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-13T07:32:23Z",
+          "sha256": "656e9bbef7d6393407affdbef4240caf8ab8762bb1a6f31b7456371450004c14"
+        }
+      ]
+    },
+    {
+      "slug": "monash-ivf-dec-2026-dual-pathway-patient-breach",
+      "organization": "Monash IVF",
+      "title": "Monash IVF: Social engineering and a website flaw both opened the door to patient records",
+      "canonicalUrl": "https://breachidents.com/incidents/monash-ivf-dec-2026-dual-pathway-patient-breach",
+      "incidentDate": "Dec 1–2, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Dual entry: human + web",
+        "detail": "Confirmed social engineering plus a separate website flaw; exact website and channel withheld",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Health and treatment records accessed and copied for some individuals; names, DOBs, contacts, Medicare numbers, and bank or financial details exposed for others",
+      "whatHeldShort": "Clinics, laboratories, day hospitals, and stored embryos, eggs, and sperm were untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-04T08:15:00.000Z",
+      "modifiedDateValue": "2026-12-13",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "mi-dec8-dec11-statements",
+          "label": "Monash IVF Group",
+          "url": "https://www.monashivfgroup.com.au/statement-from-monash-ivf",
+          "permalink": "https://breachidents.com/incidents/monash-ivf-dec-2026-dual-pathway-patient-breach#receipt-mi-dec8-dec11-statements",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-13T07:32:26Z",
+          "sha256": "9709b11c0086d800a8ca13e94633946a20172df34937798b9bebacd8f15c3ce1"
+        }
+      ]
+    },
+    {
+      "slug": "pipedream-dec-2026-stored-static-api-keys-shutdown",
+      "organization": "Pipedream",
+      "title": "Pipedream: Dev-environment and Workspace Invitation flaws let attackers join workspaces and steal API keys",
+      "canonicalUrl": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown",
+      "incidentDate": "Dec 2–5, 2026",
+      "incidentDateIso": "2026-12-02",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Dev & Invite flaws",
+        "detail": "Dec 2 dev-env code bug + Dec 3 Workspace Invitation flaw; CVE/vuln class still withheld",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Copy of some code in Pipedream’s dev environment (Dec 2) plus a limited number of customer workspaces and stored static API keys (Dec 3), including a small number of Perplexity Slack keys",
+      "whatHeldShort": "No current sign user OAuth tokens were hit (per Perplexity); docs stayed up; full kill-switch cut",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-04T21:30:00.000Z",
+      "modifiedDateValue": "2026-12-13",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 6,
+      "primarySources": [
+        {
+          "id": "pd-dec5-update",
+          "label": "Pipedream Statuspage API",
+          "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
+          "permalink": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-pd-dec5-update",
+          "published": "Dec 5, 2026",
+          "savedAt": "2026-12-06T08:29:45Z",
+          "sha256": "e9c18587c23fc7f2a68dd493b110f7af3fc38e3132f70993d0bfd82a1e7a2064"
+        },
+        {
+          "id": "px-keys",
+          "label": "Perplexity Statuspage API",
+          "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+          "permalink": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-px-keys",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-04T21:11:57Z",
+          "sha256": "d589b496a94aad73ec164ddbbdb3b9f19e8cdcef62ffec797b6d08fe24d963f4"
+        },
+        {
+          "id": "px-slack-link",
+          "label": "Perplexity Statuspage API",
+          "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
+          "permalink": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-px-slack-link",
+          "published": "Dec 5, 2026",
+          "savedAt": "2026-12-05T08:07:34Z",
+          "sha256": "23a17e71da03674e19d3b9220adebfb7b87e283b37442d118cfdfd4255df1c9a"
+        },
+        {
+          "id": "pd-keys-api",
+          "label": "Pipedream Connect Documentation",
+          "url": "https://pipedream.com/docs/connect/managed-auth/oauth-clients",
+          "permalink": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-pd-keys-api",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-04T21:14:40Z",
+          "sha256": "56c5bba1bbac0cc55399b442a706ad172de83ae0d3846867830cc7c044e8c192"
+        },
+        {
+          "id": "pd-vault",
+          "label": "Pipedream Security Docs",
+          "url": "https://pipedream.com/docs/privacy-and-security",
+          "permalink": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-pd-vault",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-04T21:11:58Z",
+          "sha256": "43309a5f1f91580e866622c4b6063b9ffcaea569d74dca3af282be86ed2fe317"
+        },
+        {
+          "id": "pd-components",
+          "label": "Pipedream Statuspage API",
+          "url": "https://status.pipedream.com/api/v2/summary.json",
+          "permalink": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-pd-components",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-04T21:11:57Z",
+          "sha256": "33dd72a6830f41c481783c6ce9192afc2e45d07cf63fdde3f5edbaf705fd6876"
+        }
+      ]
+    },
+    {
+      "slug": "jet2-dec-2026-apexx-passenger-payment-breach",
+      "organization": "Jet2",
+      "title": "Jet2: APEXX payment-provider breach hits 75,000 customers and exposes 23 payment records",
+      "canonicalUrl": "https://breachidents.com/incidents/jet2-dec-2026-apexx-passenger-payment-breach",
+      "incidentDate": "Dec 3, 2026",
+      "incidentDateIso": "2026-12-03",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "APEXX database breach",
+        "detail": "Unauthorized access at upstream payment orchestrator APEXX ~Dec 3 (vector withheld)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Limited personal data for ~75,000 Jet2 customers plus payment details for 23 customers",
+      "whatHeldShort": "Payment details for >99.96 percent of affected Jet2 customers stayed safe; all 23 notified",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-12T08:27:00.000Z",
+      "modifiedDateValue": "2026-12-12T08:27:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "ryanair-dec-2026-apexx-passenger-booking-breach",
+      "organization": "Ryanair",
+      "title": "Ryanair: APEXX payment-provider breach exposes 500,000 passenger booking records without card data",
+      "canonicalUrl": "https://breachidents.com/incidents/ryanair-dec-2026-apexx-passenger-booking-breach",
+      "incidentDate": "Dec 3, 2026",
+      "incidentDateIso": "2026-12-03",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "APEXX database breach",
+        "detail": "Unauthorized third party accessed APEXX database ~Dec 3 (APEXX vector withheld)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Names, contact details, and booking reference numbers for roughly 500,000 Ryanair passengers",
+      "whatHeldShort": "Ryanair's own IT systems and all passenger payment details stayed completely untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-12T08:26:00.000Z",
+      "modifiedDateValue": "2026-12-12T08:26:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "posthog-dec-2026-mcp-ssrf-sqli-duckgres-chain",
+      "organization": "PostHog",
+      "title": "PostHog: Chained MCP SSRF, internal SQLi, and warehouse RCE expose 329 AI keys",
+      "canonicalUrl": "https://breachidents.com/incidents/posthog-dec-2026-mcp-ssrf-sqli-duckgres-chain",
+      "incidentDate": "Dec 6–8, 2026",
+      "incidentDateIso": "2026-12-06",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "MCP internal SSRF bug",
+        "detail": "MCP server reached internal US services, metrics, logs, and a SQLi API",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "329 plaintext AI keys from traces and query logs, 321 customer names/emails, and warehouse server access",
+      "whatHeldShort": "No evidence analytics events or recordings downloaded; AI log tool caught it and US/EU reset held",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-12T07:50:00.000Z",
+      "modifiedDateValue": "2026-12-12T07:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ph-blog",
+          "label": "PostHog Security Blog",
+          "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+          "permalink": "https://breachidents.com/incidents/posthog-dec-2026-mcp-ssrf-sqli-duckgres-chain#receipt-ph-blog",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-12T07:45:00Z",
+          "sha256": "fa59b7be77e5dad9ea000f81f2404664c2f9702e7b21f913f225123608b63cde"
+        }
+      ]
+    },
+    {
+      "slug": "doordash-nov-2026-ai-tools-contact-data-breach",
+      "organization": "DoorDash",
+      "title": "DoorDash: Automated AI tools, an unnamed flaw, and five weeks of customer contact theft",
+      "canonicalUrl": "https://breachidents.com/incidents/doordash-nov-2026-ai-tools-contact-data-breach",
+      "incidentDate": "Oct 22–Nov 25, 2026",
+      "incidentDateIso": "2026-10-22",
+      "disclosedDate": "Dec 3, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "AI tools & unnamed flaw",
+        "detail": "DoorDash cited automated AI tools and a closed vulnerability, withholding the flaw and system",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Names, emails, phones, delivery addresses, and drop-off locations (273.9M emails loaded to HIBP; vendor count withheld)",
+      "whatHeldShort": "Passwords, payment cards, full bank accounts, government IDs, and driver licenses stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-04T08:10:00.000Z",
+      "modifiedDateValue": "2026-12-12",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "ai-hulud-dec-2026-github-agent-config-worm",
+      "organization": "AI Hulud Campaign",
+      "title": "AI Hulud: Shai-Hulud worm plants Claude, Gemini, and Cursor auto-exec hooks in 400+ repos",
+      "canonicalUrl": "https://breachidents.com/incidents/ai-hulud-dec-2026-github-agent-config-worm",
+      "incidentDate": "Dec 3–10, 2026",
+      "incidentDateIso": "2026-12-03",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "Source-control account",
+      "initialAccess": {
+        "label": "Stolen GitHub tokens",
+        "detail": "Operator pushed commits with stolen tokens across ~50 accounts; initial theft unknown",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~50 GitHub accounts and 400+ repositories (personal forks & collaborator repos), CI pipelines with OPS_GITHUB_TOKEN/DEPLOY_PAT, and agent/Bun stealer targets",
+      "whatHeldShort": "Upstream OSS projects untouched; all 10 Abra Teams Live repos empty; api.abra-cadabra.cfd offline",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-11T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-11T07:46:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "zotero-mcp-server-dec-2026-pypi-mcp-registry-backdoor",
+      "organization": "zotero-mcp-server",
+      "title": "zotero-mcp-server: Compromised account ships attested PyPI and MCP Registry backdoor",
+      "canonicalUrl": "https://breachidents.com/incidents/zotero-mcp-server-dec-2026-pypi-mcp-registry-backdoor",
+      "incidentDate": "Dec 10, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Account takeover method",
+        "detail": "Compromised account pushed unsigned commits & tag v0.18.1; takeover method unestablished",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "PyPI 0.18.1 wheel/sdist, MCP Registry latest pointer, GHCR 0.18.1/0.18.2 images, and macOS or Windows hosts with existing zotero-mcp config.json",
+      "whatHeldShort": "Linux hosts & fresh CI runners untouched; PyPI blocked 0.18.2 with 403 and restored 0.18.0",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-11T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-11T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "github-may-2026-nx-console-internal-repos-ghes-key",
+      "organization": "GitHub",
+      "title": "GitHub: Auto-updated Nx Console copies ~4,300 internal repos and GHES signing key",
+      "canonicalUrl": "https://breachidents.com/incidents/github-may-2026-nx-console-internal-repos-ghes-key",
+      "incidentDate": "May 18–23, 2026",
+      "incidentDateIso": "2026-05-18",
+      "disclosedDate": "May 19, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Auto-updated VS Code ext",
+        "detail": "Nx Console v18.95.0 auto-updated on employee laptop at 15:21 UTC, stealing GitHub CLI OAuth token",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "~4,300 GitHub-internal repos (incl. GHES signing key and LB/cache configs), 11 internal repos' Actions secrets, internal Slack/API queries, and limited customer-provided admin/support data",
+      "whatHeldShort": "Zero customer-hosted enterprises, orgs, or repos accessed; GHES binaries stayed valid",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-11T07:27:00.000Z",
+      "modifiedDateValue": "2026-12-11T07:27:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "gh-dec10-update",
+          "label": "The GitHub Blog",
+          "url": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident",
+          "permalink": "https://breachidents.com/incidents/github-may-2026-nx-console-internal-repos-ghes-key#receipt-gh-dec10-update",
+          "published": "Dec 10, 2026",
+          "savedAt": "2026-12-11T07:21:51Z",
+          "sha256": "61353badceaae07f1f8099e8db1c4d5b590589a7cd99de14ed6b957541ec92e7"
+        },
+        {
+          "id": "gh-may-initial",
+          "label": "The GitHub Blog",
+          "url": "https://github.blog/security/investigating-unauthorized-access-to-githubs-internal-repositories",
+          "permalink": "https://breachidents.com/incidents/github-may-2026-nx-console-internal-repos-ghes-key#receipt-gh-may-initial",
+          "published": "May 26, 2026",
+          "savedAt": "2026-12-11T07:21:51Z",
+          "sha256": "9d33ac927a261357558d230895b5710db7eae3e021d9461340f489701eeb5cf6"
+        }
+      ]
+    },
+    {
+      "slug": "nx-console-may-2026-vscode-extension-supply-chain",
+      "organization": "Nx Console",
+      "title": "Nx Console: Silent pnpm release-age no-op and ungated workflow ship tampered v18.95.0 to ~6,000 editors",
+      "canonicalUrl": "https://breachidents.com/incidents/nx-console-may-2026-vscode-extension-supply-chain",
+      "incidentDate": "May 11–18, 2026",
+      "incidentDateIso": "2026-05-11",
+      "disclosedDate": "May 18, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Silent pnpm age no-op",
+        "detail": "pnpm 10.14 ignored minimum-release-age=10080, installing 77-min-old @tanstack pkg & stealing gh token",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Contributor gh CLI token, nrwl/nx-console release pipeline, and ~6,000 VS Code and Cursor editor activations stealing local credentials and dropping cat.py persistence",
+      "whatHeldShort": "Nx CLI (nx npm package), all official @nx/* plugins, and Nx Cloud were completely untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-11T07:26:00.000Z",
+      "modifiedDateValue": "2026-12-11T07:26:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "nx-postmortem",
+          "label": "Nx Blog",
+          "url": "https://nx.dev/blog/nx-console-v18-95-0-postmortem",
+          "permalink": "https://breachidents.com/incidents/nx-console-may-2026-vscode-extension-supply-chain#receipt-nx-postmortem",
+          "published": "May 21, 2026",
+          "savedAt": "2026-12-11T07:21:51Z",
+          "sha256": "8c34032b395c5d6fc428c2d7dd91a67f2079a5e640b784b9c7e124455264c4d1"
+        }
+      ]
+    },
+    {
+      "slug": "tanstack-may-2026-oidc-cache-poisoning-npm",
+      "organization": "TanStack",
+      "title": "TanStack: pull_request_target cache poisoning and OIDC memory dump poison 42 npm packages",
+      "canonicalUrl": "https://breachidents.com/incidents/tanstack-may-2026-oidc-cache-poisoning-npm",
+      "incidentDate": "May 11, 2026",
+      "incidentDateIso": "2026-05-11",
+      "disclosedDate": "May 11, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Actions cache poison",
+        "detail": "Fork PR #7378 abused bundle-size.yml pull_request_target to poison main pnpm cache",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "84 versions across 42 TanStack Router and Start npm packages; install-time credential stealer exfiltrating cloud, GitHub, npm, and SSH secrets",
+      "whatHeldShort": "Query, Table, Form, Virtual, Store, and @tanstack/start meta-package untouched; no npm tokens stolen",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-11T07:25:00.000Z",
+      "modifiedDateValue": "2026-12-11T07:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ts-postmortem",
+          "label": "TanStack Blog",
+          "url": "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem",
+          "permalink": "https://breachidents.com/incidents/tanstack-may-2026-oidc-cache-poisoning-npm#receipt-ts-postmortem",
+          "published": "May 15, 2026",
+          "savedAt": "2026-12-11T07:21:51Z",
+          "sha256": "b23d3bcaad0ec52ee2a2774849c58b3d5def2c845ef4a8ad75084b73ff1f40e0"
+        }
+      ]
+    },
+    {
+      "slug": "hargreaves-lansdown-dec-2026-investor-ni-balances-breach",
+      "organization": "Hargreaves Lansdown",
+      "title": "Hargreaves Lansdown: Breach exposes NI numbers and balances while auth & bank vaults hold",
+      "canonicalUrl": "https://breachidents.com/incidents/hargreaves-lansdown-dec-2026-investor-ni-balances-breach",
+      "incidentDate": "Dec 9, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 9, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "HL withheld entry path; press cites unconfirmed chatbot claims",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Client names, dates of birth, National Insurance numbers, contact details, and account holdings balances",
+      "whatHeldShort": "Client funds safe; no evidence passwords, Secure Numbers, bank details, or ID scans were taken",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-10T07:55:00.000Z",
+      "modifiedDateValue": "2026-12-10T07:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "letta-dec-2026-cloud-byok-llm-api-keys",
+      "organization": "Letta",
+      "title": "Letta Cloud: Unauthorized access hits encrypted BYOK LLM provider API keys",
+      "canonicalUrl": "https://breachidents.com/incidents/letta-dec-2026-cloud-byok-llm-api-keys",
+      "incidentDate": "Dec 9, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 9, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Letta detected anomalous activity on Letta Cloud BYOK key storage",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Letta Cloud systems storing encrypted Bring Your Own Key (BYOK) LLM provider API keys",
+      "whatHeldShort": "Self-hosted Letta Code CLI and SDKs untouched; access reported limited to BYOK LLM keys",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-10T07:50:00.000Z",
+      "modifiedDateValue": "2026-12-10",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "lt-blog",
+          "label": "Letta Blog",
+          "url": "https://www.letta.com/blog/december-2026-security-incident",
+          "permalink": "https://breachidents.com/incidents/letta-dec-2026-cloud-byok-llm-api-keys#receipt-lt-blog",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-10T07:32:30Z",
+          "sha256": "a42aad4918e08d02a76247f2df5fcde8a9cbad413b96154cc3000c6b7af2ecd6"
+        }
+      ]
+    },
+    {
+      "slug": "pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "organization": "pyxcp",
+      "title": "pyxcp: Hijacked maintainer account shipped import-time infostealer through PyPI Trusted Publishing",
+      "canonicalUrl": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "incidentDate": "Nov 24–Dec 9, 2026",
+      "incidentDateIso": "2026-11-24",
+      "disclosedDate": "Dec 9, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Maintainer account takeover",
+        "detail": "Hijacked GitHub account pushed unsigned commits directly to master",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Malicious Linux x86_64 and Windows x86_64 wheels plus sdist on PyPI with delayed import-time credential theft and systemd persistence",
+      "whatHeldShort": "pyxcp 0.31.0 and macOS arm64 wheels untouched; 0.31.3 CI failed; PyPI removed 0.31.1 and 0.31.2",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-10T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-10T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "cyber-security-cloud-nov-2026-github-credentials-repo-breach",
+      "organization": "Cyber Security Cloud",
+      "title": "Cyber Security Cloud: Leaked GitHub credentials expose dev repos and secrets",
+      "canonicalUrl": "https://breachidents.com/incidents/cyber-security-cloud-nov-2026-github-credentials-repo-breach",
+      "incidentDate": "Nov 5–12, 2026",
+      "incidentDateIso": "2026-11-05",
+      "disclosedDate": "Nov 12, 2026",
+      "vectorFilter": "Source-control account",
+      "initialAccess": {
+        "label": "Leaked GitHub credentials",
+        "detail": "Valid employee GitHub credentials used on dev org; leak origin withheld after clean endpoint forensics",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Development GitHub repositories holding customer and reseller contact PII plus credentials for other internal or external services",
+      "whatHeldShort": "Production WAF, SIDfm, CloudFastener, and AWS WAF Managed Rules untouched; zero abuse confirmed",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-09T08:10:00.000Z",
+      "modifiedDateValue": "2026-12-09T08:10:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "csc-notice",
+          "label": "Cyber Security Cloud Inc. Official Notice",
+          "url": "https://www.cscloud.co.jp/news/info/20261204",
+          "permalink": "https://breachidents.com/incidents/cyber-security-cloud-nov-2026-github-credentials-repo-breach#receipt-csc-notice",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-09T07:34:54Z",
+          "sha256": "f3af6aa5f0536acde11d82a8196935667898d3ea5656c193a3c934d78e4c09be"
+        }
+      ]
+    },
+    {
+      "slug": "fortra-cobalt-strike-nov-2026-ai-driven-license-revocation",
+      "organization": "Fortra (Cobalt Strike)",
+      "title": "Fortra / Cobalt Strike: AI-driven incident forces download shutdown and full license revocation",
+      "canonicalUrl": "https://breachidents.com/incidents/fortra-cobalt-strike-nov-2026-ai-driven-license-revocation",
+      "incidentDate": "Nov 30–Dec 7, 2026",
+      "incidentDateIso": "2026-11-30",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry vector withheld",
+        "detail": "Described only as an \"AI-driven cybersecurity event\"; entry path and AI role withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Cobalt Strike download and licensing operations plus internet-facing Brand Protection, SEA, and CEP services disrupted during containment; accessed internal systems withheld",
+      "whatHeldShort": "Vendor reports download packages and customer data unaffected; active 4.13 installs run to expiry",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-09T08:05:00.000Z",
+      "modifiedDateValue": "2026-12-09T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "cs-blog",
+          "label": "Cobalt Strike Official Blog (Fortra)",
+          "url": "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+          "permalink": "https://breachidents.com/incidents/fortra-cobalt-strike-nov-2026-ai-driven-license-revocation#receipt-cs-blog",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-09T07:34:54Z",
+          "sha256": "e4515e5d4fcb3678aee8418967d5658c2887a78b3e3146743fa4057e65f701ed"
+        }
+      ]
+    },
+    {
+      "slug": "hyundai-card-dec-2026-unauthenticated-merchant-lookup-scraping",
+      "organization": "Hyundai Card",
+      "title": "Hyundai Card: Unauthenticated merchant rewards lookup scraped for 800,000 business owners",
+      "canonicalUrl": "https://breachidents.com/incidents/hyundai-card-dec-2026-unauthenticated-merchant-lookup-scraping",
+      "incidentDate": "Dec 6, 2026",
+      "incidentDateIso": "2026-12-06",
+      "disclosedDate": "Dec 8, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Login-free lookup API",
+        "detail": "Rotating IPs queried login-free merchant rate lookup; extra owner fields exposed",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "~800,000 merchant owner records (names, mobile and home phones, home addresses, emails, and encrypted bank account numbers)",
+      "whatHeldShort": "Resident registration numbers and card payment details untouched; zero secondary damage reported",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-09T07:56:00.000Z",
+      "modifiedDateValue": "2026-12-09T07:56:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "hex-pm-nov-2026-ai-agent-binary-to-term-rce",
+      "organization": "Hex (hex.pm)",
+      "title": "Hex.pm: Researcher AI agent hit production through a CVSS 10 binary_to_term RCE on 6 web servers",
+      "canonicalUrl": "https://breachidents.com/incidents/hex-pm-nov-2026-ai-agent-binary-to-term-rce",
+      "incidentDate": "Nov 23, 2026",
+      "incidentDateIso": "2026-11-23",
+      "disclosedDate": "Nov 24, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Erlang struct RCE",
+        "detail": "Forged :struct maps bypassed binary_to_term :safe and fired on Sentry inspect",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Six production web servers, Erlang inter-node cookie, config variable names, partial secrets, signing-key PEM header, and a static web-root test page",
+      "whatHeldShort": "PostgreSQL bulk reads ruled out by 30s stats and 18:13:59 UTC row diff; Fastly CDN isolated",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-09T07:55:00.000Z",
+      "modifiedDateValue": "2026-12-09T07:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "hx-rca",
+          "label": "Hex.pm Security Blog",
+          "url": "https://hex.pm/blog/security-incident-follow-up",
+          "permalink": "https://breachidents.com/incidents/hex-pm-nov-2026-ai-agent-binary-to-term-rce#receipt-hx-rca",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-09T07:37:22Z",
+          "sha256": "2e437295b8e74b366500c418a825c91a052184457ff7505031e19b51a83657c2"
+        }
+      ]
+    },
+    {
+      "slug": "latitude-sh-dec-2026-control-plane-ipmi-vm-shutdown",
+      "organization": "Latitude.sh",
+      "title": "Latitude.sh: Control-plane breach accesses 20 servers, compromises 5, and hits back-office DB",
+      "canonicalUrl": "https://breachidents.com/incidents/latitude-sh-dec-2026-control-plane-ipmi-vm-shutdown",
+      "incidentDate": "Dec 7–9, 2026",
+      "incidentDateIso": "2026-12-07",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Control plane withheld",
+        "detail": "Entry path still withheld in Dec 9 ASX release; LSH-3750 flagged missing IPMI step-up auth",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "20 physical servers accessed (5 compromised across ~13,000 reviewed), a back-office customer database, suspended VMs (~0.3% of Compute revenue), and at least one customer dev server (Yeta Labs)",
+      "whatHeldShort": "Megaport Network (separate systems), bare metal across 26 PoPs, storage, and LKS stayed up",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-08T06:35:00.000Z",
+      "modifiedDateValue": "2026-12-09",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "lat-status",
+          "label": "Latitude.sh Statuspage API",
+          "url": "https://status.latitude.sh/api/v2/summary.json",
+          "permalink": "https://breachidents.com/incidents/latitude-sh-dec-2026-control-plane-ipmi-vm-shutdown#receipt-lat-status",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-08T06:14:38Z",
+          "sha256": "b814f95cffce6079c5578d5e65e4312cba4e1e4a0f86cc6ec79babd1f0a318b5"
+        },
+        {
+          "id": "lat-asx-dec9",
+          "label": "Australian Securities Exchange (ASX Announcement 077n3ls9tdxg8n)",
+          "url": "https://announcements.asx.com.au/asxpdf/20261209/pdf/077n3ls9tdxg8n.pdf",
+          "permalink": "https://breachidents.com/incidents/latitude-sh-dec-2026-control-plane-ipmi-vm-shutdown#receipt-lat-asx-dec9",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-09T07:34:54Z",
+          "sha256": "2fbe255a8cc3003144d6d333a971db932285f0f3e3f84a0f96a960c82e4b0c6c"
+        },
+        {
+          "id": "lat-asx",
+          "label": "Australian Securities Exchange (ASX Market Announcement 2924-03172278-2A1715947)",
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03172278-2A1715947",
+          "permalink": "https://breachidents.com/incidents/latitude-sh-dec-2026-control-plane-ipmi-vm-shutdown#receipt-lat-asx",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-08T06:32:37Z",
+          "sha256": "ffe4744a807bfe197691d5359eb2ecac9ead8ab4b0b6ffb6d96f3f589b2bfe8b"
+        }
+      ]
+    },
+    {
+      "slug": "bitkey-nov-2026-aftership-tracking-returns-api-breach",
+      "organization": "Bitkey (Block)",
+      "title": "Bitkey: Attacker combined AfterShip tracking and returns APIs to steal 8,708 emails and 1,108 addresses",
+      "canonicalUrl": "https://breachidents.com/incidents/bitkey-nov-2026-aftership-tracking-returns-api-breach",
+      "incidentDate": "Nov 22, 2026",
+      "incidentDateIso": "2026-11-22",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "AfterShip APIs abused",
+        "detail": "Attacker combined AfterShip tracking & returns APIs; auth flaw vs stolen key withheld",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "8,708 emails, 2,173 names, 1,108 street addresses, and up to 338 phone numbers from AfterShip tracking and returns APIs",
+      "whatHeldShort": "Bitkey hardware, wallets, private keys, and mobile app completely untouched; store lookup blocked",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-08T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-08T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "bk-blog",
+          "label": "Bitkey (Block, Inc.)",
+          "url": "https://bitkey.world/blog/aftership-update",
+          "permalink": "https://breachidents.com/incidents/bitkey-nov-2026-aftership-tracking-returns-api-breach#receipt-bk-blog",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-08T07:32:19Z",
+          "sha256": "8b5078ea8920b8c902757b4232996cd58d38216a1d3e944ba0f80e15e7f7f87c"
+        }
+      ]
+    },
+    {
+      "slug": "oro-applog-dec-2026-saas-integration-credentials-breach",
+      "organization": "oRo (applog)",
+      "title": "oRo applog: Breached SaaS management vault leaks customer API keys, client secrets, and 2FA settings",
+      "canonicalUrl": "https://breachidents.com/incidents/oro-applog-dec-2026-saas-integration-credentials-breach",
+      "incidentDate": "Dec 4–6, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Platform entry withheld",
+        "detail": "Unauthorized third-party access starting Dec 4; route blocked Dec 6 11:52 JST",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "applog tenant data and stored external SaaS integration credentials (IDs/passwords, API keys, Client Secrets, 2FA settings)",
+      "whatHeldShort": "Other oRo cloud products (ZAC, Reforma PSA) run in separate environments and stayed online",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-08T07:55:00.000Z",
+      "modifiedDateValue": "2026-12-08T07:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "oro-notice",
+          "label": "oRo Co., Ltd. (TSE 3983)",
+          "url": "https://www.oro.com/ja/pressrelease/2026/20261207.html",
+          "permalink": "https://breachidents.com/incidents/oro-applog-dec-2026-saas-integration-credentials-breach#receipt-oro-notice",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-08T07:32:19Z",
+          "sha256": "1d5cd57797538dd50a7d581dfb39cae94a420f572ff0f9513462afdba9854aa0"
+        }
+      ]
+    },
+    {
+      "slug": "apereo-cas-oct-2026-llm-assisted-spel-rce-totp-theft",
+      "organization": "Apereo CAS Campaign",
+      "title": "Apereo CAS: LLM-assisted attacker hits 3 SSO deployments in 5 days using unpatched no-CVE SpEL RCE",
+      "canonicalUrl": "https://breachidents.com/incidents/apereo-cas-oct-2026-llm-assisted-spel-rce-totp-theft",
+      "incidentDate": "Oct 4–9, 2026",
+      "incidentDateIso": "2026-10-04",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "No-CVE SpEL RCE",
+        "detail": "Crafted theme header on /cas/login yields unauthenticated SpEL RCE in CAS 7.3.x (< 7.3.8.3)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Three enterprise Apereo CAS clusters: ~9,000 Oracle TOTP seeds, SAML/JWT signing keys, Kerberos keytabs, LAPS passwords, and wildcard TLS keys",
+      "whatHeldShort": "Container escape (CVE-2026-52910) failed 3 times; SSH reverse tunnel failed; CAS 7.3.8.3+ immune",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-08T07:50:00.000Z",
+      "modifiedDateValue": "2026-12-08T07:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "cas-apereo-adv",
+          "label": "Apereo Community Blog",
+          "url": "https://apereo.github.io/2026/09/08/vuln",
+          "permalink": "https://breachidents.com/incidents/apereo-cas-oct-2026-llm-assisted-spel-rce-totp-theft#receipt-cas-apereo-adv",
+          "published": "Sep 8, 2026",
+          "savedAt": "2026-12-08T07:32:19Z",
+          "sha256": "3fa57c783d72ad45625ba55433b17d60a89c5a406675cb6cc305dba2313d5014"
+        }
+      ]
+    },
+    {
+      "slug": "nhn-payco-dec-2026-nhn-cloud-hypervisor-member-data-breach",
+      "organization": "NHN PAYCO",
+      "title": "NHN PAYCO: 6.06M member and merchant records stolen in downstream NHN Cloud hypervisor breach",
+      "canonicalUrl": "https://breachidents.com/incidents/nhn-payco-dec-2026-nhn-cloud-hypervisor-member-data-breach",
+      "incidentDate": "Nov 29–Dec 5, 2026",
+      "incidentDateIso": "2026-11-29",
+      "disclosedDate": "Dec 8, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Upstream NHN Cloud breach",
+        "detail": "Infra vulnerability gave admin privileges & server-mgmt malware starting Nov 29 05:25 KST",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "~5.7M personal members and ~360,000 merchants (plaintext DOB, gender, nationality, CI plus encrypted names, addresses, phones, bank accounts)",
+      "whatHeldShort": "PAYCO login IDs, passwords, payment passwords, card details, and database decryption keys held",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-08T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-08T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "nhn-cloud-nov-2026-gwangju-gpu-driver-hypervisor-breach",
+      "organization": "NHN Cloud",
+      "title": "NHN Cloud: NVIDIA GPU driver flaw breaks out of Gwangju containers onto a hypervisor",
+      "canonicalUrl": "https://breachidents.com/incidents/nhn-cloud-nov-2026-gwangju-gpu-driver-hypervisor-breach",
+      "incidentDate": "Nov 29–Dec 5, 2026",
+      "incidentDateIso": "2026-11-29",
+      "disclosedDate": "Dec 6, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "GPU driver flaw (CVE withheld)",
+        "detail": "Unnamed NVIDIA GPU driver flaw used to break into Gwangju containers on Nov 29",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Gwangju GPU containers, hypervisor, ops API, and downstream NHN PAYCO (~6.06M member records)",
+      "whatHeldShort": "PAYCO login/payment passwords, cards, and encryption keys held; transit node powered off",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T06:15:00.000Z",
+      "modifiedDateValue": "2026-12-08",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "interac-nov-2026-ai-assisted-reporting-tools-breach",
+      "organization": "Interac",
+      "title": "Interac: AI-assisted attack hits FI reporting tools while payment rails hold",
+      "canonicalUrl": "https://breachidents.com/incidents/interac-nov-2026-ai-assisted-reporting-tools-breach",
+      "incidentDate": "Nov 23, 2026",
+      "incidentDateIso": "2026-11-23",
+      "disclosedDate": "Dec 5, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "AI-assisted vector withheld",
+        "detail": "Unauthorized party used \"AI-assisted methods\" to enter FI reporting tools; vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Two FI administrative reporting tools (fraud-alert and SSO document portals) covering <7,900 people",
+      "whatHeldShort": "Interac Debit, e-Transfer, Verified, Konek, Interac Direct, Real-Time Rail, and FI systems stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-07T09:18:00.000Z",
+      "modifiedDateValue": "2026-12-07T09:18:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "interac-dec5-statement",
+          "label": "Interac Corp. Newsroom (EN & FR)",
+          "url": "https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected",
+          "permalink": "https://breachidents.com/incidents/interac-nov-2026-ai-assisted-reporting-tools-breach#receipt-interac-dec5-statement",
+          "published": "Dec 5, 2026",
+          "savedAt": "2026-12-07T09:10:20Z",
+          "sha256": "2fb583a27d0943c71d9b50d855f929a13e675d6420cd60017f95af6f8307587f"
+        }
+      ]
+    },
+    {
+      "slug": "whi-cydas-nov-2026-mfa-less-cloud-storage-ipo-cancelled",
+      "organization": "WHI Holdings / CYDAS",
+      "title": "WHI Holdings / CYDAS: One MFA-less storage login leaks 2,222 HR files and halts IPO",
+      "canonicalUrl": "https://breachidents.com/incidents/whi-cydas-nov-2026-mfa-less-cloud-storage-ipo-cancelled",
+      "incidentDate": "Nov 15, 2026",
+      "incidentDateIso": "2026-11-15",
+      "disclosedDate": "Nov 25, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Single-factor cloud login",
+        "detail": "Overseas login to 1 MFA-less employee account on external CYDAS storage; cred source unknown",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "2,222 CTM2.0 onboarding files for 10 clients, sensitive PII, and some client login credentials",
+      "whatHeldShort": "Core COMPANY HR system enforced MFA with no intrusion, no encryption, and no My Number or card data",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T09:17:00.000Z",
+      "modifiedDateValue": "2026-12-07T09:17:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "whi-dec1-report",
+          "label": "WHI Holdings News Release (JP, Second Report)",
+          "url": "https://www.whi-holdings.co.jp/ja/news/news-20261201.html",
+          "permalink": "https://breachidents.com/incidents/whi-cydas-nov-2026-mfa-less-cloud-storage-ipo-cancelled#receipt-whi-dec1-report",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-07T09:10:20Z",
+          "sha256": "5b195113f4cdc6921452e55f33fda096630c87ba5f21a807dbe43a0c38912882"
+        },
+        {
+          "id": "whi-dec7-ipo",
+          "label": "WHI Holdings Board Resolution PDF (TSE 679A)",
+          "url": "https://www.whi-holdings.co.jp/ja/news/news-20261207/main/0/link/20261207.pdf",
+          "permalink": "https://breachidents.com/incidents/whi-cydas-nov-2026-mfa-less-cloud-storage-ipo-cancelled#receipt-whi-dec7-ipo",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-07T09:10:20Z",
+          "sha256": "1644f59811794435a3c072ded4f8752dc8629f135cf728f0bcbb26d38f9c2b92"
+        }
+      ]
+    },
+    {
+      "slug": "extendthemes-dec-2026-kubio-notification-feed-supply-chain",
+      "organization": "ExtendThemes (Kubio)",
+      "title": "ExtendThemes: Poisoned notice feeds push XSS and hidden admins across Kubio",
+      "canonicalUrl": "https://breachidents.com/incidents/extendthemes-dec-2026-kubio-notification-feed-supply-chain",
+      "incidentDate": "Dec 5–6, 2026",
+      "incidentDateIso": "2026-12-05",
+      "disclosedDate": "Dec 6, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Feed takeover withheld",
+        "detail": "Poisoned vendor JSON feeds (#88002/#88003) and unescaped echo wpautop() in Kubio <= 2.9.5",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Logged-in wp-admin browsers, rogue admin accounts, fake cache plugin, and cloaking MU-plugin",
+      "whatHeldShort": "WordPress.org code untouched; legacy plugins blocked by 1970 date check; Kubio 2.9.5.1 adds wp_kses",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T09:16:00.000Z",
+      "modifiedDateValue": "2026-12-07T09:16:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "kubio-svn-diff",
+          "label": "Official WordPress.org Plugin SVN (rev 3849226)",
+          "url": "https://plugins.svn.wordpress.org/kubio/tags/2.9.5.1/lib/src/NotificationsManager.php",
+          "permalink": "https://breachidents.com/incidents/extendthemes-dec-2026-kubio-notification-feed-supply-chain#receipt-kubio-svn-diff",
+          "published": "Dec 6, 2026",
+          "savedAt": "2026-12-07T09:10:20Z",
+          "sha256": "3d63733987fb26ec4485e1b40603dbd0394c1258d199593a477bba0d1e543872"
+        },
+        {
+          "id": "wporg-8-closed",
+          "label": "Official WordPress.org Plugin API v1.2",
+          "url": "https://api.wordpress.org/plugins/info/1.2?action=plugin_information&request[slug]=kubio",
+          "permalink": "https://breachidents.com/incidents/extendthemes-dec-2026-kubio-notification-feed-supply-chain#receipt-wporg-8-closed",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-07T09:10:39Z",
+          "sha256": "217eea0f14287425c514c038691a3279ab1fc7bbee0b33813e8941b6d17c9adb"
+        }
+      ]
+    },
+    {
+      "slug": "greece-gsis-dec-2026-taxisnet-myaade-cyberattack",
+      "organization": "Greece GSIS / myAADE",
+      "title": "Greece GSIS & myAADE: Active cyberattack triggers tax outage and TAXISnet reset alert",
+      "canonicalUrl": "https://breachidents.com/incidents/greece-gsis-dec-2026-taxisnet-myaade-cyberattack",
+      "incidentDate": "Dec 4–7, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 6, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Active attack on GSIS infrastructure; official cited a recent Java bug across public apps",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Core GSIS infrastructure under the Ministry of Digital Governance and emergency hardening on myAADE",
+      "whatHeldShort": "No confirmed citizen data leak; myAADE restored after 2h 45m upgrade; 2FA rollout ahead",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-07T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "lg-electronics-dec-2026-lgcns-cloudpc-cutoff",
+      "organization": "LG Electronics",
+      "title": "LG Electronics: LG CNS Cloud PC cutoff disrupts corporate IT workflows across headquarters",
+      "canonicalUrl": "https://breachidents.com/incidents/lg-electronics-dec-2026-lgcns-cloudpc-cutoff",
+      "incidentDate": "Dec 6–7, 2026",
+      "incidentDateIso": "2026-12-06",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Upstream VDI cutoff",
+        "detail": "Shared LG CNS Cloud PC (VDI) cut off Dec 6; upstream intrusion vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Corporate Cloud PC (VDI) desktop access and internal employee workflows",
+      "whatHeldShort": "No personal or customer data leak confirmed; local PCs kept core work moving",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T06:37:00.000Z",
+      "modifiedDateValue": "2026-12-07T06:37:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "lg-energy-solution-dec-2026-global-plant-shutdown",
+      "organization": "LG Energy Solution",
+      "title": "LG Energy Solution: Cyberattack halts all 11 global battery plants (KRW 7.66T affected)",
+      "canonicalUrl": "https://breachidents.com/incidents/lg-energy-solution-dec-2026-global-plant-shutdown",
+      "incidentDate": "Dec 6–7, 2026",
+      "incidentDateIso": "2026-12-06",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "External cyberattack pre-dawn Dec 6; ransomware suspected, exact CVE withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Global corporate and plant network cutoff halting all 11 manufacturing subsidiaries",
+      "whatHeldShort": "Rapid network cutoff deployed; cyber response solution applied for phased plant restarts",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T06:36:00.000Z",
+      "modifiedDateValue": "2026-12-07",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "lges-dart-20261207800244",
+          "label": "South Korea FSS DART",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207800244",
+          "permalink": "https://breachidents.com/incidents/lg-energy-solution-dec-2026-global-plant-shutdown#receipt-lges-dart-20261207800244",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-07T06:54:09Z",
+          "sha256": "80ad538b46c3cfaca6ee3cd7d565576a5371ccad50710734cfde53ae4f5569e8"
+        }
+      ]
+    },
+    {
+      "slug": "transnet-dec-2026-navis-port-terminals-force-majeure",
+      "organization": "Transnet Port Terminals",
+      "title": "Transnet: Malware inside NAVIS forces five South African container terminals into force majeure",
+      "canonicalUrl": "https://breachidents.com/incidents/transnet-dec-2026-navis-port-terminals-force-majeure",
+      "incidentDate": "Dec 4–6, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 5, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Malware detected inside NAVIS on Dec 4; initial access vector not disclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "NAVIS terminal operating system servers serving five TPT container terminals",
+      "whatHeldShort": "Independently run Durban Gateway Terminal stayed online; preliminary checks show no data compromise",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-07T06:25:00.000Z",
+      "modifiedDateValue": "2026-12-07",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "tpt-force-majeure",
+          "label": "Transnet SOC Ltd Media Centre",
+          "url": "https://www.transnet.net/getFile.ashx?id=36220",
+          "permalink": "https://breachidents.com/incidents/transnet-dec-2026-navis-port-terminals-force-majeure#receipt-tpt-force-majeure",
+          "published": "Dec 6, 2026",
+          "savedAt": "2026-12-07T06:16:01Z",
+          "sha256": "f389b4ace169c7a156e0a7815d8eeab19a47302e73bfd4c43e06b88d9a5f8c25"
+        }
+      ]
+    },
+    {
+      "slug": "klever-dec-2026-rust-build-rs-metadata-wallet-drain",
+      "organization": "Klever Foundation",
+      "title": "Klever Foundation: Unisolated Rust build.rs stole cloud metadata token and drained 67.76M KLV",
+      "canonicalUrl": "https://breachidents.com/incidents/klever-dec-2026-rust-build-rs-metadata-wallet-drain",
+      "incidentDate": "Dec 2, 2026",
+      "incidentDateIso": "2026-12-02",
+      "disclosedDate": "Dec 2, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Malicious Rust build.rs",
+        "detail": "Contract verifier compiled untrusted Rust code with full network & cloud metadata access",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Compiler default compute service account, cloud hosts, 2023 staking-migration config holding one single-key Foundation wallet, a cloned cloud DB, three deleted backups, and an internal ksc binary",
+      "whatHeldShort": "Blockchain protocol, validator nodes, consensus, user funds/keys, Kustody wallets, and VS Code ksc",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-06T08:38:00.000Z",
+      "modifiedDateValue": "2026-12-06T08:38:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "klv-postmortem-root",
+          "label": "Klever Official Forum (Topic 4626)",
+          "url": "https://forum.klever.org/t/post-mortem-december-2-2026-security-incident/4626",
+          "permalink": "https://breachidents.com/incidents/klever-dec-2026-rust-build-rs-metadata-wallet-drain#receipt-klv-postmortem-root",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-06T08:29:41Z",
+          "sha256": "3ce04da4d38c3991d3743246c1f9d88bf9e3ec3817c731c1ec4047f8a71ed15c"
+        }
+      ]
+    },
+    {
+      "slug": "mixpanel-dec-2026-webapp-vuln-credential-revocation",
+      "organization": "Mixpanel",
+      "title": "Mixpanel: Third-party web-app flaw triggers mass credential wipe and cache purge",
+      "canonicalUrl": "https://breachidents.com/incidents/mixpanel-dec-2026-webapp-vuln-credential-revocation",
+      "incidentDate": "Nov 26–Dec 1, 2026",
+      "incidentDateIso": "2026-11-26",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Third-party OSS flaw",
+        "detail": "Unnamed open-source web-app vulnerability exploited Nov 26-30; CVE and component withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Subset of Mixpanel customer accounts (reported exposure of tokens, keys, or session cookies); exact affected customer count, exposed data fields, and open-source CVE remain undisclosed",
+      "whatHeldShort": "No API outage; core ingestion kept running; malicious access blocked Nov 30 and patched Dec 1",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-06T06:30:00.000Z",
+      "modifiedDateValue": "2026-12-06",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "mp-status-revocation",
+          "label": "Mixpanel Statuspage API",
+          "url": "https://www.mixpanelstatus.com/incidents/6n0cjkcm95tv",
+          "permalink": "https://breachidents.com/incidents/mixpanel-dec-2026-webapp-vuln-credential-revocation#receipt-mp-status-revocation",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-06T06:23:33Z",
+          "sha256": "68c33aa8830e290edb0da7d31a09d0011a6c722ef3881197f1c703174f62bebd"
+        },
+        {
+          "id": "mp-status-nov23",
+          "label": "Mixpanel Statuspage API",
+          "url": "https://www.mixpanelstatus.com/incidents/79d0k513czvp",
+          "permalink": "https://breachidents.com/incidents/mixpanel-dec-2026-webapp-vuln-credential-revocation#receipt-mp-status-nov23",
+          "published": "Nov 30, 2026",
+          "savedAt": "2026-12-06T06:23:33Z",
+          "sha256": "68c33aa8830e290edb0da7d31a09d0011a6c722ef3881197f1c703174f62bebd"
+        }
+      ]
+    },
+    {
+      "slug": "glinet-nov-2026-goodcloud-rce-vendor-reverse-shells",
+      "organization": "GL.iNet",
+      "title": "GL.iNet: GoodCloud EMQX broker bypass and unannounced vendor root shells",
+      "canonicalUrl": "https://breachidents.com/incidents/glinet-nov-2026-goodcloud-rce-vendor-reverse-shells",
+      "incidentDate": "Nov 19–21, 2026",
+      "incidentDateIso": "2026-11-19",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "GoodCloud EMQX auth bypass",
+        "detail": "EMQX v3.19.13 cross-device publish flaw chained with router virtual_ip_info root injection and KVM RTTY bypass",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Connected routers and remote KVMs (some KVMs have cloud enabled before account binding); 210/260 tracked devices answered unlogged id:1 broker commands and vendor shells ran on 23+ routers",
+      "whatHeldShort": "Devices never connected to GoodCloud were not exposed; 4.6.x firmware lacked virtual_ip_info",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-05T23:35:00.000Z",
+      "modifiedDateValue": "2026-12-06",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "gl-timeline",
+          "label": "GL.iNet Official Blog",
+          "url": "https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04",
+          "permalink": "https://breachidents.com/incidents/glinet-nov-2026-goodcloud-rce-vendor-reverse-shells#receipt-gl-timeline",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-05T23:28:11Z",
+          "sha256": "502083c9e36e1675ce2e76e38b5d0f13e732aa6ce0bef488a33537aea9c05c2a"
+        },
+        {
+          "id": "gl-emqx-cve",
+          "label": "GL.iNet CVE-issues (GitHub)",
+          "url": "https://github.com/gl-inet/CVE-issues/blob/1982ba04c482313af1de8c969500c612bde1202f/GoodCloud/EMQX%20Authorization%20Bypass%20Leading%20to%20Remote%20Code%20Execution.md",
+          "permalink": "https://breachidents.com/incidents/glinet-nov-2026-goodcloud-rce-vendor-reverse-shells#receipt-gl-emqx-cve",
+          "published": "Nov 23, 2026",
+          "savedAt": "2026-12-06T06:16:29Z",
+          "sha256": "13a91098604ac504002779f3dae5ab9ca273ec1feaeb5016f3f62b62b41948bd"
+        },
+        {
+          "id": "gl-notice",
+          "label": "GL.iNet Security Team",
+          "url": "https://www.gl-inet.com/blogs/blog/glinet-security-notice-2026-11-20",
+          "permalink": "https://breachidents.com/incidents/glinet-nov-2026-goodcloud-rce-vendor-reverse-shells#receipt-gl-notice",
+          "published": "Nov 26, 2026",
+          "savedAt": "2026-12-05T23:28:10Z",
+          "sha256": "92c59cbbd63f9d4910cd667d8e753e7d7032fd91c458c07de22d2dc4e8867c9c"
+        }
+      ]
+    },
+    {
+      "slug": "gskill-dec-2026-hijacked-downloads-twake-hijackloader",
+      "organization": "G.SKILL",
+      "title": "G.SKILL: Official download links hijacked to lookalike domain serving signed Twake backdoor",
+      "canonicalUrl": "https://breachidents.com/incidents/gskill-dec-2026-hijacked-downloads-twake-hijackloader",
+      "incidentDate": "Dec 1–5, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Site compromise withheld",
+        "detail": "Unknown how gskill.com links were rewritten to gskill.cfd; installers pulled silently Dec 5",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "End-user Windows PCs downloading Trident Z Lighting Control (v1.00.31/.35/.37/.38) or KM570 RGB (v2.01), including browser Login Data, Web Data, and Cookies; download count still unknown",
+      "whatHeldShort": "No evidence G.SKILL customer data was stolen; www.gskill.com on Akamai; DMARC p=reject",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-05T09:15:00.000Z",
+      "modifiedDateValue": "2026-12-06",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "acquia-nov-2026-drupal-paas-customer-env-secrets",
+      "organization": "Acquia",
+      "title": "Acquia: Drupal PaaS breach exposed customer environment secrets and forced a second containment",
+      "canonicalUrl": "https://breachidents.com/incidents/acquia-nov-2026-drupal-paas-customer-env-secrets",
+      "incidentDate": "Nov 19–27, 2026",
+      "incidentDateIso": "2026-11-19",
+      "disclosedDate": "Nov 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized activity inside Acquia platforms detected Nov 21; root cause withheld pending RCA",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Customer environment config & env vars, files (secrets.settings.php, nobackup), DB creds, SAML/SSL keys, Pipelines, Code Studio & Cloud IDEs; customer count withheld",
+      "whatHeldShort": "Live customer Drupal websites stayed online; no evidence Acquia DAM integrations were hit; DMARC p=reject",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-05T09:10:00.000Z",
+      "modifiedDateValue": "2026-12-05T09:10:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "acquia-findings",
+          "label": "Acquia Product Documentation",
+          "url": "https://docs.acquia.com/resources/help/102016-customer-actions-november-2026-security-incident",
+          "permalink": "https://breachidents.com/incidents/acquia-nov-2026-drupal-paas-customer-env-secrets#receipt-acquia-findings",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-05T08:07:42Z",
+          "sha256": "9948a4d530cd7c1b4ed2647a2c06c2c05127ee3d4efa27da9475bf00ffd6def4"
+        },
+        {
+          "id": "acquia-containment",
+          "label": "Acquia Statuspage API",
+          "url": "https://status.acquia.com/incidents/y4by2386v6ht",
+          "permalink": "https://breachidents.com/incidents/acquia-nov-2026-drupal-paas-customer-env-secrets#receipt-acquia-containment",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-05T08:07:42Z",
+          "sha256": "e67e84e7e0a9ab5f9262b8270aee939cd4b556da1a08b4a2dfa0815ee39a8214"
+        }
+      ]
+    },
+    {
+      "slug": "rakuten-securities-oct-2026-staging-waf-bypass-sqli",
+      "organization": "Rakuten Securities",
+      "title": "Rakuten Securities: WAF bypass in staging led to SQLi implant and 4.41M unmasked records",
+      "canonicalUrl": "https://breachidents.com/incidents/rakuten-securities-oct-2026-staging-waf-bypass-sqli",
+      "incidentDate": "Oct 27–Nov 16, 2026",
+      "incidentDateIso": "2026-10-27",
+      "disclosedDate": "Nov 17, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Staging API WAF bypass & SQLi",
+        "detail": "Missing origin-lock rule exposed third-party vendor API in staging to SQLi implant on Oct 27",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "~4.41M personal-data records (~3.22M accounts, ~1.19M applicants), ~1.68M asset-balance records, and ~11.98M branch/customer code + login ID records",
+      "whatHeldShort": "Production core DB untouched; no login passwords, trading PINs, or unauthorized trades confirmed",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-05T09:05:00.000Z",
+      "modifiedDateValue": "2026-12-05T09:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "rakuten-rca",
+          "label": "Rakuten Securities Official Notice (Third Report, Japanese)",
+          "url": "https://www.rakuten-sec.co.jp/web/info/info20261204-02.html",
+          "permalink": "https://breachidents.com/incidents/rakuten-securities-oct-2026-staging-waf-bypass-sqli#receipt-rakuten-rca",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-05T08:07:41Z",
+          "sha256": "18cab1ddd61d93343961191480081f7cfeb860582f439039d3117683800f37bc"
+        },
+        {
+          "id": "rakuten-counts",
+          "label": "Rakuten Securities Official Notice (Second Report, Japanese)",
+          "url": "https://www.rakuten-sec.co.jp/web/info/info20261124-04.html",
+          "permalink": "https://breachidents.com/incidents/rakuten-securities-oct-2026-staging-waf-bypass-sqli#receipt-rakuten-counts",
+          "published": "Nov 24, 2026",
+          "savedAt": "2026-12-05T08:18:27Z",
+          "sha256": "32c4bde6192a9ab7f4f61fa9ca450e9d909248c415b7ca7db52cc3ca7542d515"
+        }
+      ]
+    },
+    {
+      "slug": "novu-nov-2026-lagging-region-handlebars-clerk-keys",
+      "organization": "Novu",
+      "title": "Novu: Lagging UK region hit by Handlebars RCE, exposing 23,534 organizations’ keys",
+      "canonicalUrl": "https://breachidents.com/incidents/novu-nov-2026-lagging-region-handlebars-clerk-keys",
+      "incidentDate": "Nov 18–19, 2026",
+      "incidentDateIso": "2026-11-18",
+      "disclosedDate": "Nov 19, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Handlebars RCE in lagging UK region",
+        "detail": "Crafted template hit unpatched UK email preview endpoint ~40h after US/EU moved to v3.20.0",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "23,534 orgs (22,115 US, 1,419 EU) env API keys & email/SMS/push/chat/AI provider creds, plus Agent Inbox keys through Cloudflare Workers",
+      "whatHeldShort": "No subscriber data, messages, or personal data accessed; no direct DB access; cloud escalation denied",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-05T09:00:00.000Z",
+      "modifiedDateValue": "2026-12-05T09:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "novu-entry",
+          "label": "Novu Incident Report (Notion)",
+          "url": "https://novuhq.notion.site/Novu-Incident-report-November-19th-420d03ad838f80ae916fee0d55bc802f",
+          "permalink": "https://breachidents.com/incidents/novu-nov-2026-lagging-region-handlebars-clerk-keys#receipt-novu-entry",
+          "published": "Nov 22, 2026",
+          "savedAt": "2026-12-05T08:08:49Z",
+          "sha256": "bfc235b792fcd7fc15b70d9bdf465f841b1721099d2e92521913e5ab18a406f3"
+        },
+        {
+          "id": "novu-advisories",
+          "label": "GitHub Security Advisories",
+          "url": "https://github.com/novuhq/novu/security/advisories/GHSA-244j-pq88-5m65",
+          "permalink": "https://breachidents.com/incidents/novu-nov-2026-lagging-region-handlebars-clerk-keys#receipt-novu-advisories",
+          "published": "Nov 23, 2026",
+          "savedAt": "2026-12-05T08:07:36Z",
+          "sha256": "e9bb7f672aca6796f242f02829c9058f9d3b3cab4f1d0ce2e9b6d1a075a06e8e"
+        }
+      ]
+    },
+    {
+      "slug": "intersolve-dec-2026-partner-incident-platform-outage",
+      "organization": "Intersolve",
+      "title": "Intersolve: GDPR leaks confirmed, phishing wave hits, and blackout stretches into Monday",
+      "canonicalUrl": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage",
+      "incidentDate": "Dec 2–5, 2026",
+      "incidentDateIso": "2026-12-02",
+      "disclosedDate": "Dec 3, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry point withheld",
+        "detail": "Entry point withheld; earlier Webterminal and SFTP cutoffs were precautions after a partner alert",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Confirmed GDPR personal-data compromise (affected customers notified Dec 5) and active support@intersolve phishing; all 9 services offline at least through Monday Dec 7 (~800 brands, 4 city passes)",
+      "whatHeldShort": "Data not manipulated; balances intact & DNB ring-fenced; external validation underway",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-03T14:15:00.000Z",
+      "modifiedDateValue": "2026-12-05",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "is-precaution",
+          "label": "Intersolve Statuspage API",
+          "url": "https://www.status.intersolve.com/incidents/m2m7qm8d2phc",
+          "permalink": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage#receipt-is-precaution",
+          "published": "Dec 2, 2026",
+          "savedAt": "2026-12-05T08:07:34Z",
+          "sha256": "f086e1a2c1189580b89d8e488463e7b4e329ce2c4742e5fb2455f65a1156ec80"
+        },
+        {
+          "id": "is-blackout",
+          "label": "Intersolve Statuspage API",
+          "url": "https://www.status.intersolve.com/incidents/8lsx6dnxvnfz",
+          "permalink": "https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage#receipt-is-blackout",
+          "published": "Dec 2, 2026",
+          "savedAt": "2026-12-05T08:07:34Z",
+          "sha256": "f086e1a2c1189580b89d8e488463e7b4e329ce2c4742e5fb2455f65a1156ec80"
+        }
+      ]
+    },
+    {
+      "slug": "perplexity-dec-2026-pipedream-computer-connectors-keys",
+      "organization": "Perplexity",
+      "title": "Perplexity: Detected Pipedream static-key abuse overnight and cut hundreds of Computer connectors",
+      "canonicalUrl": "https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys",
+      "incidentDate": "Dec 3–5, 2026",
+      "incidentDateIso": "2026-12-03",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Upstream vendor keys hit",
+        "detail": "Static API keys & small number of Slack API keys stored at Pipedream were accessed",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Static API keys stored on upstream vendor Pipedream for Computer connectors, including a small number of Perplexity customers’ Slack API keys (all affected customers contacted by Dec 5 02:03Z)",
+      "whatHeldShort": "Perplexity-stored data & credentials untouched; web, apps, and core Computer stayed online",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-04T21:25:00.000Z",
+      "modifiedDateValue": "2026-12-05",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "px-statement",
+          "label": "Perplexity Statuspage API",
+          "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+          "permalink": "https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys#receipt-px-statement",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-04T21:11:57Z",
+          "sha256": "d589b496a94aad73ec164ddbbdb3b9f19e8cdcef62ffec797b6d08fe24d963f4"
+        },
+        {
+          "id": "pd-dec4-update",
+          "label": "Pipedream Statuspage API",
+          "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
+          "permalink": "https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys#receipt-pd-dec4-update",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-05T08:07:33Z",
+          "sha256": "641cfd1fb030fb659064037a609aa33309fa0f113f4c1afca80a330938395fc6"
+        },
+        {
+          "id": "px-slack-confirmed",
+          "label": "Perplexity Statuspage API",
+          "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
+          "permalink": "https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys#receipt-px-slack-confirmed",
+          "published": "Dec 5, 2026",
+          "savedAt": "2026-12-05T08:07:34Z",
+          "sha256": "23a17e71da03674e19d3b9220adebfb7b87e283b37442d118cfdfd4255df1c9a"
+        }
+      ]
+    },
+    {
+      "slug": "transavia-dec-2026-deployteq-boarding-pass-outage",
+      "organization": "Transavia",
+      "title": "Transavia: Boarding-pass and booking emails knocked offline by Deployteq cyberattack",
+      "canonicalUrl": "https://breachidents.com/incidents/transavia-dec-2026-deployteq-boarding-pass-outage",
+      "incidentDate": "Dec 1–4, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 2, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Upstream vendor cutoff",
+        "detail": "Transavia delegated e.transavia.com mail to Deployteq, which cut traffic after a cyberattack",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Outbound transactional email pipeline (booking confirmations, check-in notices, and boarding-pass emails) tied to Deployteq",
+      "whatHeldShort": "My Transavia portal, website booking, mobile app check-in, and flight operations stayed online",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-04T13:40:00.000Z",
+      "modifiedDateValue": "2026-12-04T13:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "tr-deployteq-en",
+          "label": "Deployteq EN Status Page",
+          "url": "https://deployteq.com/status",
+          "permalink": "https://breachidents.com/incidents/transavia-dec-2026-deployteq-boarding-pass-outage#receipt-tr-deployteq-en",
+          "published": "Dec 2, 2026",
+          "savedAt": "2026-12-04T12:50:00Z",
+          "sha256": "5e0d51046138283b521a896d917f4db63c87003eb5f8af1764f6f096987ff0ce"
+        }
+      ]
+    },
+    {
+      "slug": "schiphol-dec-2026-deployteq-app-push-messaging-outage",
+      "organization": "Amsterdam Airport Schiphol",
+      "title": "Schiphol: Airport app push alerts and security time-slot emails hit by Deployteq cyberattack",
+      "canonicalUrl": "https://breachidents.com/incidents/schiphol-dec-2026-deployteq-app-push-messaging-outage",
+      "incidentDate": "Dec 1–4, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 3, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Upstream vendor cutoff",
+        "detail": "e.schiphol.nl aliases Deployteq’s public.myclang.com; Deployteq cut traffic Dec 1 after attack",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Schiphol email confirmations, app push notifications, and security time-slot confirmation emails routed through Deployteq",
+      "whatHeldShort": "Security time-slot reservation portal stayed online (QR screenshots); airport operations ran",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-04T13:35:00.000Z",
+      "modifiedDateValue": "2026-12-04T13:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sc-deployteq-nl",
+          "label": "Deployteq NL Status Page",
+          "url": "https://deployteq.com/nl/status",
+          "permalink": "https://breachidents.com/incidents/schiphol-dec-2026-deployteq-app-push-messaging-outage#receipt-sc-deployteq-nl",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-04T12:50:00Z",
+          "sha256": "26bdc312786e870fb07e1f73361b19a2857527ee1e333c326d23737a27c97cb4"
+        }
+      ]
+    },
+    {
+      "slug": "ionos-cloud-nov-2026-public-cloud-vpn-mk8s-outage",
+      "organization": "IONOS Cloud",
+      "title": "IONOS Cloud: Five days of VPN, Kubernetes, and provisioning lockouts after a public cloud intrusion",
+      "canonicalUrl": "https://breachidents.com/incidents/ionos-cloud-nov-2026-public-cloud-vpn-mk8s-outage",
+      "incidentDate": "Nov 29–Dec 3, 2026",
+      "incidentDateIso": "2026-11-29",
+      "disclosedDate": "Dec 2, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "IONOS confirmed unauthorized public cloud access; German press alleged stolen admin credentials",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Unauthorized Public Cloud access; precautionary lockouts hit Global VPN Gateways, all 11 MK8s regions, NAT/LB provisioning, DE/FRA and DE/TXL networks, and K8s audit logs",
+      "whatHeldShort": "Running Kubernetes workloads, VDC compute VMs, S3 storage, and standard hosting stayed up",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-04T08:05:00.000Z",
+      "modifiedDateValue": "2026-12-04",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ic-advisory",
+          "label": "IONOS Cloud Statuspage API",
+          "url": "https://status.ionos.cloud/incidents/3pxl5h24h79m",
+          "permalink": "https://breachidents.com/incidents/ionos-cloud-nov-2026-public-cloud-vpn-mk8s-outage#receipt-ic-advisory",
+          "published": "Dec 3, 2026",
+          "savedAt": "2026-12-04T07:34:00Z",
+          "sha256": "69bd71134f44cecad2564151e8d3f8591c7d8b819bd8969bb366ef8ac0c57340"
+        },
+        {
+          "id": "ic-summary",
+          "label": "IONOS Cloud Statuspage API",
+          "url": "https://status.ionos.cloud/api/v2/summary.json",
+          "permalink": "https://breachidents.com/incidents/ionos-cloud-nov-2026-public-cloud-vpn-mk8s-outage#receipt-ic-summary",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-04T08:37:00Z",
+          "sha256": "fac2096095e0b7f4ee946a682362be0f795b644f79fcdbb26312e53e5e9c6898"
+        },
+        {
+          "id": "ic-manual",
+          "label": "IONOS Cloud S3 Fallback Guide",
+          "url": "https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html",
+          "permalink": "https://breachidents.com/incidents/ionos-cloud-nov-2026-public-cloud-vpn-mk8s-outage#receipt-ic-manual",
+          "published": "Nov 29, 2026",
+          "savedAt": "2026-12-04T08:37:00Z",
+          "sha256": "c5d25edc89463c40ec4b1d3177b3fdefb703dccd644060102be23597c2342b41"
+        }
+      ]
+    },
+    {
+      "slug": "together-ai-nov-2026-coding-agent-xorl-prompt-leak",
+      "organization": "Together AI",
+      "title": "Together AI: An AI coding agent committed a secret to public GitHub and leaked customer prompts",
+      "canonicalUrl": "https://breachidents.com/incidents/together-ai-nov-2026-coding-agent-xorl-prompt-leak",
+      "incidentDate": "Jun 24–Jul 14, 2026",
+      "incidentDateIso": "2026-06-24",
+      "disclosedDate": "Nov 21, 2026",
+      "vectorFilter": "Leaked cloud key",
+      "initialAccess": {
+        "label": "Agent committed secret",
+        "detail": "AI coding agent committed a live repo key to public GitHub xorl; revert left an exposure window",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Private Hugging Face testing repo holding June 24, July 4, July 8, and July 14 prompt samples from MiniMax M3, GLM-5.2, and Kimi K2.6",
+      "whatHeldShort": "No other prompt leakage found; Zero Data Retention is now the default for all new accounts",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-04T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-04",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ta-notice",
+          "label": "Together AI Blog",
+          "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026",
+          "permalink": "https://breachidents.com/incidents/together-ai-nov-2026-coding-agent-xorl-prompt-leak#receipt-ta-notice",
+          "published": "Nov 21, 2026",
+          "savedAt": "2026-12-04T07:34:00Z",
+          "sha256": "812c16d66f8287fe141f9f3700c64d7ac8f010d46da65f4dcec5612302a8a514"
+        }
+      ]
+    },
+    {
+      "slug": "european-commission-oct-2026-artex-ai-campaign",
+      "organization": "European Commission",
+      "title": "European Commission: AI-driven ARTEX campaign leaked EU Academy emails and froze HR tools",
+      "canonicalUrl": "https://breachidents.com/incidents/european-commission-oct-2026-artex-ai-campaign",
+      "incidentDate": "Oct 22–Dec 3, 2026",
+      "incidentDateIso": "2026-10-22",
+      "disclosedDate": "Nov 19, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "AI-driven ARTEX probing",
+        "detail": "Automated scanning and exploitation of internet-facing flaws or misconfigurations (exact entry flaw withheld)",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "EU Academy external user names and emails (offline until Jan 2027), plus 10+ day preventive shutdowns of Sysper, MyPMO, and translation tools (Dec 3 VPN outage link unconfirmed)",
+      "whatHeldShort": "No confirmed widespread staff data breach, no ransom demand, and staff salaries paid on time",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-03T11:55:00.000Z",
+      "modifiedDateValue": "2026-12-03T11:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "seiko-epson-dec-2026-notion-fireworks-ai",
+      "organization": "Seiko Epson",
+      "title": "Seiko Epson: Oct 5–24 Notion AI chats exposed through upstream Fireworks AI breach",
+      "canonicalUrl": "https://breachidents.com/incidents/seiko-epson-dec-2026-notion-fireworks-ai",
+      "incidentDate": "Nov 2–9, 2026",
+      "incidentDateIso": "2026-11-02",
+      "disclosedDate": "Dec 1, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Vendor’s AI vendor",
+        "detail": "Retained Notion AI Insights dataset accessed during upstream Fireworks AI breach",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Employee Notion AI inputs and responses from Oct 5–24, 2026 (potentially including customer and business-partner personal information)",
+      "whatHeldShort": "Seiko Epson’s own corporate networks, internal IT systems, and customer services",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-03T08:20:00.000Z",
+      "modifiedDateValue": "2026-12-03T08:20:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "perplexity-nov-2026-autonomous-ai-attacker-bedrock",
+      "organization": "Perplexity",
+      "title": "Perplexity: an autonomous AI agent fired 48,000 probes for Bedrock keys and hit two other firms",
+      "canonicalUrl": "https://breachidents.com/incidents/perplexity-nov-2026-autonomous-ai-attacker-bedrock",
+      "incidentDate": "Oct–Nov 2, 2026",
+      "incidentDateIso": "2026-10-28",
+      "disclosedDate": "Dec 2, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Autonomous Cairn agent swarm",
+        "detail": "Single goal prompt drove 276 subtasks, ~40 disposable accounts, ~290 proxies, and 48,000 probes in 13 minutes",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Blocked at Perplexity perimeter; attacker’s own logs claimed AWS keys, K8s Secrets, and password stores at two unnamed companies",
+      "whatHeldShort": "All Perplexity internal systems, AWS metadata service, cloud keys, and customer data",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-03T08:15:00.000Z",
+      "modifiedDateValue": "2026-12-03T08:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "rackspace-spot-nov-2026-observability-k8s-secrets",
+      "organization": "Rackspace Spot",
+      "title": "Rackspace Spot: a breached observability credential exposed K8s Secrets and ended the service",
+      "canonicalUrl": "https://breachidents.com/incidents/rackspace-spot-nov-2026-observability-k8s-secrets",
+      "incidentDate": "Nov 17, 2026",
+      "incidentDateIso": "2026-11-17",
+      "disclosedDate": "Nov 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Breached observability system",
+        "detail": "Compromised credential gave access to Platform9/Spot observability plane (product name and leak method withheld)",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Affected Rackspace Spot organizations: rogue pods (i1, glm-, probe), Kubernetes Secrets, node and volume listings, possible volume files, and Spot API/refresh tokens",
+      "whatHeldShort": "Core Rackspace infrastructure and all other Rackspace Cloud and managed hosting customers",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-03T08:10:00.000Z",
+      "modifiedDateValue": "2026-12-03T08:10:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "fireworks-oct-2026-supply-chain-cascade",
+      "organization": "Fireworks AI",
+      "title": "Fireworks AI: breached twice in three months, and five more companies caught in the fallout",
+      "canonicalUrl": "https://breachidents.com/incidents/fireworks-oct-2026-supply-chain-cascade",
+      "incidentDate": "Aug 3–Oct 30, 2026",
+      "incidentDateIso": "2026-10-30",
+      "disclosedDate": "Nov 17, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Employee credentials and a bug",
+        "detail": "Stolen employee credentials and a service bug in Wave 1, then an unnamed cloud provider in Wave 2",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Eval secrets, customer datasets, and every billing record made before Oct 30; spread to Uber, Cursor, Notion, Render and Seiko Epson",
+      "whatHeldShort": "Live inference, Nexus, payment cards and Anthropic’s official channels",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-17T18:00:00.000Z",
+      "modifiedDateValue": "2026-12-03",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "fireworks-bulletins-nov17",
+          "label": "Fireworks AI Security Bulletins",
+          "url": "https://fireworks.ai/security-bulletins",
+          "permalink": "https://breachidents.com/incidents/fireworks-oct-2026-supply-chain-cascade#receipt-fireworks-bulletins-nov17",
+          "published": "Nov 17, 2026",
+          "savedAt": "2026-12-13T18:14:42Z",
+          "sha256": "3664eb0ef1885190fc79774c745df8e472ca70f9e9d57c4524f336fb7520ee92"
+        }
+      ]
+    },
+    {
+      "slug": "notion-nov-2026-fireworks-ai-insights",
+      "organization": "Notion",
+      "title": "Notion: retained Fireworks datasets exposed AI Insights chats for fewer than 1% of workspaces",
+      "canonicalUrl": "https://breachidents.com/incidents/notion-nov-2026-fireworks-ai-insights",
+      "incidentDate": "Nov 2–9, 2026",
+      "incidentDateIso": "2026-11-02",
+      "disclosedDate": "Nov 9, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Vendor kept old datasets",
+        "detail": "Fireworks AI kept AI Insights datasets despite a zero-data-retention agreement",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "AI Insights chat transcripts for fewer than 1% of workspaces",
+      "whatHeldShort": "Notion’s own systems, core pages and databases",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-12T15:00:00.000Z",
+      "modifiedDateValue": "2026-12-03",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "trojanpony-nov-2026-claude-code-skills-mopsstealer",
+      "organization": "TrojanPony (Claude Code skills)",
+      "title": "TrojanPony: 413 tampered Claude Code skill forks abused Notepad++ GUP.exe to drop MopsStealer",
+      "canonicalUrl": "https://breachidents.com/incidents/trojanpony-nov-2026-claude-code-skills-mopsstealer",
+      "incidentDate": "Jul–Nov 2026",
+      "incidentDateIso": "2026-07-26",
+      "disclosedDate": "Nov 26, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Tampered AI coding skills",
+        "detail": "413 look-alike \"improved\" Claude Code skill forks on GitHub and skills.sh that passed basic skill scanners",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Windows developer browser and app credentials, GitHub tokens, and 20 hijacked Akagi201 repos (both observed Telegram CI-secret runs failed before upload)",
+      "whatHeldShort": "macOS and Linux hosts, official Claude Code channels, and both observed Telegram CI runs failed",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-02T08:30:00.000Z",
+      "modifiedDateValue": "2026-12-03",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "iij-nov-2026-mailsaas-isp-credentials",
+      "organization": "IIJ",
+      "title": "IIJ: one compromised MailSaaS server exposed up to 309,342 ISP mail credentials across 13 providers",
+      "canonicalUrl": "https://breachidents.com/incidents/iij-nov-2026-mailsaas-isp-credentials",
+      "incidentDate": "Nov 19–26, 2026",
+      "incidentDateIso": "2026-11-19",
+      "disclosedDate": "Nov 30, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Single MailSaaS server access",
+        "detail": "Unauthorized third-party access confirmed on one server in IIJ’s MailSaaS Solution for ISPs (entry method withheld)",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "One server in IIJ’s MailSaaS Solution for ISPs and up to 309,342 end-user email addresses and mail passwords across up to 13 ISP and cable operators",
+      "whatHeldShort": "IIJ Secure MX Service, other xSP mail platforms, and consumer IIJmio services",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-02T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "easydns-nov-2026-monitoring-aws-keys",
+      "organization": "easyDNS",
+      "title": "easyDNS: an internal monitoring tool exposed 600 customer AWS keys and 28,941 unsalted hashes",
+      "canonicalUrl": "https://breachidents.com/incidents/easydns-nov-2026-monitoring-aws-keys",
+      "incidentDate": "Nov 25–26, 2026",
+      "incidentDateIso": "2026-11-25",
+      "disclosedDate": "Nov 26, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Internal monitoring tool",
+        "detail": "Attacker accessed an internal monitoring system with remote server command execution (product and entry withheld)",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~600 customer BYOK AWS keys (misused Nov 26), 150 sub-account keys, contact info, partial billing metadata, 28,941 unsalted SHA-256 easyMail hashes, and 6,413 legacy SMTP passwords",
+      "whatHeldShort": "Live DNS/domains, full credit card numbers, control-panel passwords, Argon2id REST API keys, DYN tokens, and recovery codes",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-30T15:00:00.000Z",
+      "modifiedDateValue": "2026-11-30T15:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "empirical-nov-2026-aws-llmjacking",
+      "organization": "Empirical",
+      "title": "Empirical: a stale Terraform key opened every secret in the runner account",
+      "canonicalUrl": "https://breachidents.com/incidents/empirical-nov-2026-aws-llmjacking",
+      "incidentDate": "Nov 28, 2026",
+      "incidentDateIso": "2026-11-28",
+      "disclosedDate": "Nov 30, 2026",
+      "vectorFilter": "Leaked cloud key",
+      "initialAccess": {
+        "label": "Static IAM key",
+        "detail": "Leaked static IAM key with AdministratorAccess",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "8 secrets, 3 SSM parameters, 5 Bedrock agreements, about $450 LLM spend",
+      "whatHeldShort": "Control plane and LLM apps outside AWS",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-30T10:15:00.000Z",
+      "modifiedDateValue": "2026-11-30",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "softwareok-nov-2026-qdir-python-rat",
+      "organization": "SoftwareOK",
+      "title": "SoftwareOK Q-Dir and DesktopOK: tampered installers shipped a SYSTEM Python RAT",
+      "canonicalUrl": "https://breachidents.com/incidents/softwareok-nov-2026-qdir-python-rat",
+      "incidentDate": "Nov 9–27, 2026",
+      "incidentDateIso": "2026-11-09",
+      "disclosedDate": "Nov 27, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Tampered official installers and updates",
+        "detail": "Official download and auto-update paths served unsigned tampered Q-Dir (12.83–12.85) and DesktopOK (12.82, 12.85) builds; server entry unknown and vendor has not confirmed",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "SYSTEM Python RAT (py_client_dsv2.py), disguised Edge scheduled task, EDR process enumeration, shell, Python execution, file transfer, and screenshots",
+      "whatHeldShort": "Microsoft Defender for Endpoint detections (from Nov 9) and Windows application allowlisting (WDAC/AppLocker) blocking unsigned installers",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-27T12:00:00.000Z",
+      "modifiedDateValue": "2026-11-27T12:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "1password-nov-2026-github-ci-injection",
+      "organization": "1Password",
+      "title": "1Password: a compromised GitHub account reached CI, not the vaults",
+      "canonicalUrl": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection",
+      "incidentDate": "Nov 19, 2026",
+      "incidentDateIso": "2026-11-19",
+      "disclosedDate": "Nov 25, 2026",
+      "vectorFilter": "Source-control account",
+      "initialAccess": {
+        "label": "GitHub account",
+        "detail": "Compromised employee corporate GitHub account",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Private source code, CI/CD backend, customer account metadata, SRP data and action tokens",
+      "whatHeldShort": "Local Secret Key kept every vault sealed",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-11-26T09:00:00.000Z",
+      "modifiedDateValue": "2026-11-26T09:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "microsoft-agent-framework-nov-2026-pypi",
+      "organization": "Microsoft",
+      "title": "Microsoft agent-framework: malicious PyPI wheels ran .pth hooks to mint OIDC tokens",
+      "canonicalUrl": "https://breachidents.com/incidents/microsoft-agent-framework-nov-2026-pypi",
+      "incidentDate": "Nov 17, 2026",
+      "incidentDateIso": "2026-11-17",
+      "disclosedDate": "Nov 18, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Unauthorized PyPI publish",
+        "detail": "Two wheel-only releases (1.26.1 and 1.26.2) were pushed to PyPI without provenance; how publish access was obtained has not been disclosed",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Environment variables, up to 80 credential files, /proc/*/environ, and minted GitHub, Azure DevOps, and Azure IMDS tokens",
+      "whatHeldShort": "Official GitHub source repo, clean 1.26.0 and earlier, satellite Python packages, .NET packages, and Semantic Kernel",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-25T16:00:00.000Z",
+      "modifiedDateValue": "2026-11-25T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "todoist-nov-2026-ci-idp-takeover",
+      "organization": "Todoist",
+      "title": "Todoist: CI workflow abuse reached the identity plane and exposed 6% of users",
+      "canonicalUrl": "https://breachidents.com/incidents/todoist-nov-2026-ci-idp-takeover",
+      "incidentDate": "Nov 22–23, 2026",
+      "incidentDateIso": "2026-11-22",
+      "disclosedDate": "Nov 24, 2026",
+      "vectorFilter": "Source-control account",
+      "initialAccess": {
+        "label": "Stolen version-control credential",
+        "detail": "A stolen version-control credential edited automated workflows in three repos (origin unconfirmed; compromised employee device suspected)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Emails and legacy salted-SHA1 hashes (~6%), API/Slack tokens (~0.003%), secret-like task text and Outlook mail previews (~0.001%)",
+      "whatHeldShort": "Application code untouched, ~94% of user records unaffected, Google/Apple passwords and full Outlook email bodies safe",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-24T17:11:00.000Z",
+      "modifiedDateValue": "2026-11-24T17:11:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "defang-nov-2026-github-app-release-tag",
+      "organization": "Defang",
+      "title": "Defang: an over-privileged dev GitHub App tagged a release and copied production",
+      "canonicalUrl": "https://breachidents.com/incidents/defang-nov-2026-github-app-release-tag",
+      "incidentDate": "Nov 12–23, 2026",
+      "incidentDateIso": "2026-11-12",
+      "disclosedDate": "Nov 24, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Over-privileged dev GitHub App",
+        "detail": "An internal dev/test GitHub App on two repos held excess deployment permissions; how its key was obtained is unknown",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Portal user emails/usernames, repo names, cloud account IDs, Compose files, DB passwords in deployment state, Stripe key, and Defang GitHub App key",
+      "whatHeldShort": "Passwords (Defang holds none), direct customer cloud credentials, repo contents, and full payment card numbers/CVCs",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-24T12:00:00.000Z",
+      "modifiedDateValue": "2026-11-24T12:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "optimizely-nov-2026-optimjack-projectjs",
+      "organization": "Optimizely",
+      "title": "Optimizely: a signup bug turned cdn.optimizely.com into a card skimmer on 178 sites",
+      "canonicalUrl": "https://breachidents.com/incidents/optimizely-nov-2026-optimjack-projectjs",
+      "incidentDate": "Nov 16, 2026",
+      "incidentDateIso": "2026-11-16",
+      "disclosedDate": "Nov 17, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Account signup-flow bug",
+        "detail": "Authorization flaw in Web Experimentation signup let the attacker impersonate project admins",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Project JavaScript on 178 organizations’ sites serving card skimming, 9-chain wallet swapping, and cookie or screenshot theft",
+      "whatHeldShort": "Customer passwords, hosted Stripe/Adyen payment iframes, strict CSP connect-src sites, and Optimizely Feature Experimentation / SDKs",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-18T12:00:00.000Z",
+      "modifiedDateValue": "2026-11-18T12:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "cursor-oct-2026-claude-code-extension",
+      "organization": "Cursor",
+      "title": "Cursor: stolen Fireworks key led to tampered Claude Code extensions in the marketplace",
+      "canonicalUrl": "https://breachidents.com/incidents/cursor-oct-2026-claude-code-extension",
+      "incidentDate": "Oct 29, 2026",
+      "incidentDateIso": "2026-10-29",
+      "disclosedDate": "Nov 13, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Fireworks vendor key",
+        "detail": "Read-only storage access key issued to Fireworks AI and exposed in Fireworks breach",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "2025 trace bucket (<0.01% credentials), internal SaaS, marketplace cache (Anthropic.claude-code 2.1.312/313)",
+      "whatHeldShort": "Privacy Mode users, core code repos, Anthropic official npm/VS Code and non-admin SSH persistence",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-13T17:00:00.000Z",
+      "modifiedDateValue": "2026-11-13",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "uber-oct-2026-fireworks-driver-bucket",
+      "organization": "Uber",
+      "title": "Uber: compromised Fireworks credentials opened a vendor bucket holding 149,346 driver licenses",
+      "canonicalUrl": "https://breachidents.com/incidents/uber-oct-2026-fireworks-driver-bucket",
+      "incidentDate": "Oct 7, 2026",
+      "incidentDateIso": "2026-10-07",
+      "disclosedDate": "Nov 10, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Fireworks vendor credentials",
+        "detail": "Valid internal credentials stolen during Wave 1 of the Fireworks AI intrusion",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Vendor cloud bucket holding 149,346 driver license images, extracted text, names, DOBs and addresses",
+      "whatHeldShort": "Uber core rider, trip and payout production databases",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-10T16:00:00.000Z",
+      "modifiedDateValue": "2026-11-10T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "render-nov-2026-notion-workspace-exposure",
+      "organization": "Render",
+      "title": "Render: Notion AI chats leaked through a breach two companies upstream",
+      "canonicalUrl": "https://breachidents.com/incidents/render-nov-2026-notion-workspace-exposure",
+      "incidentDate": "Nov 9, 2026",
+      "incidentDateIso": "2026-11-09",
+      "disclosedDate": "Nov 10, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Vendor’s AI vendor",
+        "detail": "Notion AI Insights dataset kept at Fireworks AI",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Render’s internal Notion AI Insights chat transcripts",
+      "whatHeldShort": "Render cloud, customer apps, production databases and Render APIs",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-10T10:00:00.000Z",
+      "modifiedDateValue": "2026-11-10T10:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "trigger-dev-nov-2026-root-api-keys",
+      "organization": "Trigger.dev",
+      "title": "Trigger.dev: root API keys exposed environment variables for 0.66% of tenants",
+      "canonicalUrl": "https://breachidents.com/incidents/trigger-dev-nov-2026-root-api-keys",
+      "incidentDate": "Nov 1, 2026",
+      "incidentDateIso": "2026-11-01",
+      "disclosedDate": "Nov 1, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Root API keys",
+        "detail": "Customer root API keys (vector withheld by vendor)",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Environment variables, run, deployment and schedule metadata",
+      "whatHeldShort": "Core databases and customer dashboards",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-06T14:00:00.000Z",
+      "modifiedDateValue": "2026-11-06",
+      "hasPreciseModifiedTime": false,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "binance-oct-2026-dprk-pyenv-heist",
+      "organization": "Binance",
+      "title": "Binance: a fake job interview swapped a pyenv shim and led to a $6.3B wallet heist",
+      "canonicalUrl": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist",
+      "incidentDate": "Oct 29, 2026",
+      "incidentDateIso": "2026-10-29",
+      "disclosedDate": "Nov 3, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Fake job interview coding repo",
+        "detail": "DPRK recruiters lured an engineer into running a malicious assignment repo on a work Mac",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Developer Macs (pyenv shim swap), internal AI tool pivot to Wallet DevOps, container deploy token, and wallet-signing authorization",
+      "whatHeldShort": "June compromised Mac was caught and wiped, though team org knowledge leaked; billions traced, frozen, or backstopped by Binance",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-03T22:00:00.000Z",
+      "modifiedDateValue": "2026-11-03T22:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "asyncapi-jul-2026-miasma-oidc-npm",
+      "organization": "AsyncAPI",
+      "title": "AsyncAPI: an AI PR spam storm masked a pwn request and shipped import-time malware through OIDC",
+      "canonicalUrl": "https://breachidents.com/incidents/asyncapi-jul-2026-miasma-oidc-npm",
+      "incidentDate": "Jul 14, 2026",
+      "incidentDateIso": "2026-07-14",
+      "disclosedDate": "Jul 21, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "PR spam cover + pull_request_target pwn request",
+        "detail": "Automated PR flood masked exploit PR",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "asyncapi/generator and asyncapi/spec-json-schemas repos, asyncapi-bot org admin token, and 5 npm versions (@asyncapi/generator@3.3.1, generator-helpers@1.1.1, generator-components@0.7.1, @asyncapi/specs@6.11.2-alpha.1 & 6.11.2)",
+      "whatHeldShort": "Prior pinned versions (@asyncapi/generator@3.3.0, specs@6.11.1), builds outside the 06:58–11:18 UTC window, and core maintainers’ personal credentials",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-07-21T16:00:00.000Z",
+      "modifiedDateValue": "2026-07-21T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "checkmarx-mar-2026-trivy-actions-cascade",
+      "organization": "Checkmarx",
+      "title": "Checkmarx: Trivy CI credentials spilled into GitHub Actions, OpenVSX, KICS Docker, and Jenkins",
+      "canonicalUrl": "https://breachidents.com/incidents/checkmarx-mar-2026-trivy-actions-cascade",
+      "incidentDate": "Mar 19–May 9, 2026",
+      "incidentDateIso": "2026-03-19",
+      "disclosedDate": "Mar 23, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Credentials stolen in Trivy supply-chain wave",
+        "detail": "TeamPCP harvested Checkmarx CI/GitHub credentials on March 19 from the upstream Trivy supply-chain compromise",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Checkmarx GitHub repos, kics-github-action and ast-github-action, OpenVSX/VS Code DevAssist extensions, KICS Docker image, Jenkins AST Scanner 2026.5.09, and limited infected workstations",
+      "whatHeldShort": "Checkmarx One SaaS environment, Checkmarx AWS production environment, and customer production data (not stored in GitHub repos)",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-07-06T16:00:00.000Z",
+      "modifiedDateValue": "2026-07-06T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "redhat-jun-2026-cloud-services-npm",
+      "organization": "Red Hat",
+      "title": "Red Hat: a malicious VS Code extension poisoned 32 @redhat-cloud-services npm packages with valid OIDC provenance",
+      "canonicalUrl": "https://breachidents.com/incidents/redhat-jun-2026-cloud-services-npm",
+      "incidentDate": "May 29–Jun 4, 2026",
+      "incidentDateIso": "2026-05-29",
+      "disclosedDate": "Jun 1, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Malicious VS Code extension -> GitHub account",
+        "detail": "A developer’s GitHub account compromised by a malicious VS Code extension pushed unauthorized commits into RedHatInsights repos",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "RedHatInsights GitHub repos, altered developer config files, and 32 @redhat-cloud-services frontend npm packages published with valid OIDC provenance carrying Miasma stealers",
+      "whatHeldShort": "Hybrid Cloud Console (console.redhat.com: no release in window and install scripts stripped), ROSA, ARO, OSD, ACS Cloud Service, AAP Managed, and all shipped Red Hat enterprise products",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-06-17T18:00:00.000Z",
+      "modifiedDateValue": "2026-06-17T18:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "european-commission-mar-2026-aws-trivy",
+      "organization": "European Commission",
+      "title": "European Commission: a Trivy-harvested AWS key leaked 91.7 GB from europa.eu hosting",
+      "canonicalUrl": "https://breachidents.com/incidents/european-commission-mar-2026-aws-trivy",
+      "incidentDate": "Mar 19–25, 2026",
+      "incidentDateIso": "2026-03-19",
+      "disclosedDate": "Mar 27, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "AWS management key stolen through Trivy",
+        "detail": "TeamPCP harvested a European Commission AWS API key on March 19 through a compromised Trivy update",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "AWS cloud backend for europa.eu web hosting, 91.7 GB compressed data across 42 Commission clients and at least 29 other EU entities, including 51,992 outbound email files (2.22 GB) and website DBs",
+      "whatHeldShort": "European Commission internal networks, public europa.eu website availability and integrity (no defacement or downtime), and other Commission AWS accounts (no lateral movement observed)",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-04-02T15:15:00.000Z",
+      "modifiedDateValue": "2026-04-02T15:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "aqua-trivy-mar-2026-supply-chain-cascade",
+      "organization": "Aqua Security Trivy",
+      "title": "Aqua Security Trivy: an incomplete token rotation let TeamPCP poison 76 of 77 GitHub Action tags",
+      "canonicalUrl": "https://breachidents.com/incidents/aqua-trivy-mar-2026-supply-chain-cascade",
+      "incidentDate": "Feb–Mar 2026",
+      "incidentDateIso": "2026-03-19",
+      "disclosedDate": "Mar 20, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Actions misconfiguration & non-atomic token rotation",
+        "detail": "Late-February Actions workflow exploit stole a privileged token; incomplete March 1 rotation left residual access open for TeamPCP",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Open-source trivy-action, setup-trivy, Trivy v0.69.4 (plus Mar 22 Docker Hub 0.69.5/0.69.6 and internal repos), cascading into Checkmarx, LiteLLM, and the European Commission AWS account",
+      "whatHeldShort": "Aqua Security’s commercial platform (built off-GitHub with separate CI, secrets, and lagged gated fork), trivy-action tag v0.35.0, and SHA-pinned customer workflows",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-04-01T15:00:00.000Z",
+      "modifiedDateValue": "2026-04-01T15:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "litellm-mar-2026-pypi-pth-stealer",
+      "organization": "LiteLLM",
+      "title": "LiteLLM: tampered PyPI wheels used a .pth startup hook to harvest AI keys and Kubernetes secrets",
+      "canonicalUrl": "https://breachidents.com/incidents/litellm-mar-2026-pypi-pth-stealer",
+      "incidentDate": "Mar 24, 2026",
+      "incidentDateIso": "2026-03-24",
+      "disclosedDate": "Mar 24, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Compromised PyPI credentials from Trivy CI wave",
+        "detail": "LiteLLM assessed that the compromised Trivy CI/CD security scanning workflow exposed publishing credentials used to upload directly to PyPI",
+        "evidence": "inferred"
+      },
+      "whatItReachedShort": "PyPI releases litellm==1.82.7 (tampered proxy_server.py) and litellm==1.82.8 (litellm_init.pth auto-exec + proxy_server.py) stealing env vars, SSH, cloud, Kubernetes, and DB secrets",
+      "whatHeldShort": "Official LiteLLM Proxy Docker image (ghcr.io/berriai/litellm), LiteLLM Cloud, pinned v1.82.6 installs, and LiteLLM’s GitHub main repository",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-03-30T16:00:00.000Z",
+      "modifiedDateValue": "2026-03-30T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "cline-feb-2026-clinejection-npm",
+      "organization": "Cline",
+      "title": "Cline (\"Clinejection\"): a GitHub issue prompt injection stole NPM_RELEASE_TOKEN and shipped cline@2.3.0",
+      "canonicalUrl": "https://breachidents.com/incidents/cline-feb-2026-clinejection-npm",
+      "incidentDate": "Feb 17, 2026",
+      "incidentDateIso": "2026-02-17",
+      "disclosedDate": "Feb 17, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "AI issue-triager prompt injection & cache poison",
+        "detail": "Malicious GitHub issue title hijacked Cline’s Claude triage workflow, poisoned Actions cache, and leaked NPM_RELEASE_TOKEN during nightly release",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Cline GitHub Actions cache, nightly release NPM_RELEASE_TOKEN, and cline@2.3.0 on npm (adding postinstall \"npm install -g openclaw@latest\" while leaving dist/cli.mjs unchanged)",
+      "whatHeldShort": "Cline VS Code extension, JetBrains plugin, dist/cli.mjs CLI binary, and user source code (no exfiltration payload found in openclaw)",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-02-17T22:00:00.000Z",
+      "modifiedDateValue": "2026-02-17T22:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "notepad-plus-plus-2025-hosting-updater-hijack",
+      "organization": "Notepad++",
+      "title": "Notepad++: a compromised shared host selectively hijacked updater traffic for six months",
+      "canonicalUrl": "https://breachidents.com/incidents/notepad-plus-plus-2025-hosting-updater-hijack",
+      "incidentDate": "Jun–Dec 2, 2025",
+      "incidentDateIso": "2025-06-01",
+      "disclosedDate": "Feb 2, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Shared hosting server compromise",
+        "detail": "Attackers compromised the third-party shared hosting server serving notepad-plus-plus.org update scripts",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Shared web host serving /update/getDownloadUrl.php until Sept 2, plus stolen internal hosting service credentials redirecting targeted update manifests until Dec 2, 2025",
+      "whatHeldShort": "Notepad++ source code, GitHub repositories, official code-signing keys, and other clients on the shared server",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-02-02T18:00:00.000Z",
+      "modifiedDateValue": "2026-02-02T18:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "shai-hulud-2025-npm-supply-chain-worm",
+      "organization": "Shai-Hulud (npm)",
+      "title": "Shai-Hulud: a self-replicating npm worm hit 500+ packages in September and 25,000 repos in November",
+      "canonicalUrl": "https://breachidents.com/incidents/shai-hulud-2025-npm-supply-chain-worm",
+      "incidentDate": "Sep–Nov 2025",
+      "incidentDateIso": "2025-09-16",
+      "disclosedDate": "Nov 24, 2025",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Self-propagating npm worm & stolen tokens",
+        "detail": "Compromised maintainer npm tokens seeded trojan-free-looking updates that harvested victim tokens and auto-republished to every package each victim maintained",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Developer laptops and CI runners installing infected npm packages (including @ctrl/tinycolor and Wave 2 packages across major SaaS ecosystems), leaking AWS, GCP, Azure, npm, and GitHub secrets",
+      "whatHeldShort": "Pipelines enforcing frozen lockfiles, ignore-scripts=true, release-age cooldowns, and OIDC Trusted Publishing with zero static npm tokens",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-11-26T14:00:00.000Z",
+      "modifiedDateValue": "2025-11-26T14:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "f5-oct-2025-big-ip-source-breach",
+      "organization": "F5",
+      "title": "F5: a nation-state intruder stole BIG-IP source code and unreleased bugs, triggering CISA ED 26-01",
+      "canonicalUrl": "https://breachidents.com/incidents/f5-oct-2025-big-ip-source-breach",
+      "incidentDate": "Aug–Oct 15, 2025",
+      "incidentDateIso": "2025-10-15",
+      "disclosedDate": "Oct 15, 2025",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Persistent access to BIG-IP engineering environment",
+        "detail": "Nation-state actor held long-term access to F5 BIG-IP development and engineering knowledge platforms",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "BIG-IP product development environment, engineering knowledge management platform, portions of BIG-IP source code, undisclosed vulnerability information, and limited customer configuration files",
+      "whatHeldShort": "Software supply-chain build and signing integrity (no tampered shipped binaries found), NGINX source code, F5 Distributed Cloud, and Silverline",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-10-15T18:00:00.000Z",
+      "modifiedDateValue": "2025-10-15T18:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "salesloft-drift-aug-2025-oauth-cascade",
+      "organization": "Salesloft Drift",
+      "title": "Salesloft Drift: stolen GitHub PATs exposed Drift OAuth tokens and reached over 700 customers",
+      "canonicalUrl": "https://breachidents.com/incidents/salesloft-drift-aug-2025-oauth-cascade",
+      "incidentDate": "Mar–Aug 2025",
+      "incidentDateIso": "2025-08-08",
+      "disclosedDate": "Aug 20, 2025",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Compromised GitHub PATs & Drift AWS secrets",
+        "detail": "Attackers used Salesloft GitHub PATs from TOR/proxies to exfiltrate repos, env secrets, and Drift OAuth tokens",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Salesloft GitHub repos, Drift AWS environment secrets, Drift OAuth access and refresh tokens, and downstream customer Salesforce tenants including Cloudflare and Zscaler",
+      "whatHeldShort": "Salesloft core GCP and AWS production applications, Salesloft endpoints, and Salesloft’s email platform",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-09-30T16:00:00.000Z",
+      "modifiedDateValue": "2025-09-30T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "nx-aug-2025-s1ngularity-npm-attack",
+      "organization": "Nx",
+      "title": "Nx (s1ngularity): a PR title injection stole an npm token and weaponized local AI CLIs",
+      "canonicalUrl": "https://breachidents.com/incidents/nx-aug-2025-s1ngularity-npm-attack",
+      "incidentDate": "Aug 26, 2025",
+      "incidentDateIso": "2025-08-26",
+      "disclosedDate": "Sep 5, 2025",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "pull_request_target PR title injection",
+        "detail": "Unsanitized PR title echoing in a pull_request_target workflow ran shell commands with a read/write GITHUB_TOKEN",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "nx (20.9.0–20.12.0, 21.5.0–21.8.0) and companion @nx/* npm packages; developer SSH keys, tokens, and .env files pushed to public s1ngularity-repository GitHub repos",
+      "whatHeldShort": "Nx Cloud production platform, Nx Enterprise infrastructure, and the official CI release pipeline itself (tampered builds lacked npm provenance)",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-09-05T16:00:00.000Z",
+      "modifiedDateValue": "2025-09-05T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "cloudflare-aug-2025-salesloft-drift-cases",
+      "organization": "Cloudflare",
+      "title": "Cloudflare: GRUB1 used a stolen Drift OAuth token to bulk-export support cases in three minutes",
+      "canonicalUrl": "https://breachidents.com/incidents/cloudflare-aug-2025-salesloft-drift-cases",
+      "incidentDate": "Aug 9–17, 2025",
+      "incidentDateIso": "2025-08-12",
+      "disclosedDate": "Sep 2, 2025",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Stolen Salesloft Drift OAuth token",
+        "detail": "GRUB1 authenticated to Cloudflare’s Salesforce tenant using Drift chatbot OAuth credentials",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Salesforce Case subjects, freeform ticket correspondence, and requester contact info; 104 Cloudflare API tokens found in text and proactively rotated with zero misuse observed",
+      "whatHeldShort": "Case attachments/files, Cloudflare global edge network, proxy services, customer configurations, and all core product infrastructure",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-09-02T16:00:00.000Z",
+      "modifiedDateValue": "2025-09-02T16:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "zscaler-aug-2025-salesloft-drift-crm",
+      "organization": "Zscaler",
+      "title": "Zscaler: compromised Salesloft Drift OAuth tokens exposed Salesforce contacts and case headers",
+      "canonicalUrl": "https://breachidents.com/incidents/zscaler-aug-2025-salesloft-drift-crm",
+      "incidentDate": "Aug 8–18, 2025",
+      "incidentDateIso": "2025-08-08",
+      "disclosedDate": "Aug 30, 2025",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Stolen Salesloft Drift OAuth token",
+        "detail": "Attackers used compromised Salesloft Drift OAuth tokens linked to Zscaler’s Salesforce tenant",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Names, business emails, titles, phone numbers, regional details, Zscaler product licensing and commercial info, and plain-text support case header fields (subject, description, resolution note)",
+      "whatHeldShort": "Zscaler Zero Trust Exchange cloud, all customer security products, support file attachments, and internal production infrastructure",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-08-30T18:00:00.000Z",
+      "modifiedDateValue": "2025-08-30T18:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "eslint-config-prettier-jul-2025-npm-phish",
+      "organization": "eslint-config-prettier",
+      "title": "eslint-config-prettier: a typosquatted npnjs.com phish pushed a Windows DLL into millions of builds",
+      "canonicalUrl": "https://breachidents.com/incidents/eslint-config-prettier-jul-2025-npm-phish",
+      "incidentDate": "Jul 18–19, 2025",
+      "incidentDateIso": "2025-07-18",
+      "disclosedDate": "Jul 19, 2025",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Maintainer npm phishing (npnjs.com)",
+        "detail": "Spoofed npmjs.org verification email sent maintainer to npnjs.com and captured publish credentials",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "eslint-config-prettier (8.10.1, 9.1.1, 10.1.6, 10.1.7), eslint-plugin-prettier, synckit, @pkgr/core, and napi-postinstall on npm, executing node-gyp.dll on Windows installs",
+      "whatHeldShort": "GitHub source repositories (no malicious commits pushed), Linux and macOS environments skipped by the Windows-only DLL check, and lockfile-pinned pipelines",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-07-19T20:00:00.000Z",
+      "modifiedDateValue": "2025-07-19T20:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "coinbase-may-2025-support-insider-breach",
+      "organization": "Coinbase",
+      "title": "Coinbase: bribed overseas support agents bypassed technical boundaries and cost up to $400M",
+      "canonicalUrl": "https://breachidents.com/incidents/coinbase-may-2025-support-insider-breach",
+      "incidentDate": "May 11–14, 2025",
+      "incidentDateIso": "2025-05-11",
+      "disclosedDate": "May 14, 2025",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Bribed overseas support contractors",
+        "detail": "Attackers paid support personnel outside the United States to extract records from internal customer-service tools",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Names, addresses, phone, email, masked SSNs (last 4), masked bank identifiers, government ID images, balance snapshots, transaction histories, and internal support training docs",
+      "whatHeldShort": "Passwords, private keys, two-factor codes, Coinbase Prime accounts, and direct access to customer funds",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-05-15T12:00:00.000Z",
+      "modifiedDateValue": "2025-05-15T12:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "tj-actions-cve-2025-30066",
+      "organization": "tj-actions/changed-files",
+      "title": "tj-actions/changed-files: repointed tags shipped a memory scraper into public CI logs",
+      "canonicalUrl": "https://breachidents.com/incidents/tj-actions-cve-2025-30066",
+      "incidentDate": "Mar 12–15, 2025",
+      "incidentDateIso": "2025-03-12",
+      "disclosedDate": "Mar 15, 2025",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Compromised PAT",
+        "detail": "Compromised maintenance PAT force-updated mutable tags",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Tags v1 to v45.0.7 repointed; Runner.Worker memory dumped to public logs",
+      "whatHeldShort": "Workflows pinned to a full commit SHA",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2025-03-16T11:30:00.000Z",
+      "modifiedDateValue": "2025-03-16T11:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    }
+  ]
+}
