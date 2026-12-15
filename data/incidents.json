@@ -3,8 +3,309 @@
   "asOfUtcDay": "2026-12-15",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 97,
+  "count": 103,
   "incidents": [
+    {
+      "slug": "redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
+      "organization": "Redsys",
+      "title": "Redsys: Black Friday e-commerce gateway breach exposes ~500,000 cards including CVV codes",
+      "canonicalUrl": "https://breachidents.com/incidents/redsys-nov-2026-ecommerce-gateway-500k-cards-cvv",
+      "incidentDate": "Nov 30, 2026",
+      "incidentDateIso": "2026-11-30",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized extraction on manual-entry e-commerce gateway; entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Cardholder data, card numbers, and CVV codes for ~500,000 manually entered e-commerce cards",
+      "whatHeldShort": "Physical terminals, Bizum transfers, stored-card checkouts, and payment uptime stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:18:00.000Z",
+      "modifiedDateValue": "2026-12-15T09:18:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "lumene-dec-2026-yotpo-reviews-loyalty-breach",
+      "organization": "Lumene",
+      "title": "Lumene: Yotpo internal-system breach exposes webshop customer contact data; access keys rotated",
+      "canonicalUrl": "https://breachidents.com/incidents/lumene-dec-2026-yotpo-reviews-loyalty-breach",
+      "incidentDate": "Dec 13–14, 2026",
+      "incidentDateIso": "2026-12-13",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Third-party SaaS breach",
+        "detail": "Unauthorized third-party download from an internal system at reviews/loyalty vendor Yotpo",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Names, email addresses, and some phone numbers of Lumene webshop customers held in Yotpo",
+      "whatHeldShort": "Lumene webshop, passwords, payment cards, and purchase history stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:16:00.000Z",
+      "modifiedDateValue": "2026-12-15T09:16:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "lm-notice",
+          "label": "Lumene Group",
+          "url": "https://lumene.com/pages/security-incident-at-our-service-provider-yotpo",
+          "permalink": "https://breachidents.com/incidents/lumene-dec-2026-yotpo-reviews-loyalty-breach#receipt-lm-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:07Z",
+          "sha256": "9e634c917386f194e1df318b355ed0c98aa5c17e046369b72a190540176ad881"
+        },
+        {
+          "id": "lm-yotpo-notice",
+          "label": "Yotpo Official Blog",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/lumene-dec-2026-yotpo-reviews-loyalty-breach#receipt-lm-yotpo-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        }
+      ]
+    },
+    {
+      "slug": "filter-by-molly-mae-dec-2026-yotpo-loyalty-breach",
+      "organization": "Filter by Molly-Mae",
+      "title": "Filter by Molly-Mae: Yotpo loyalty breach exposes customer data, triggers ICO filing and disconnect",
+      "canonicalUrl": "https://breachidents.com/incidents/filter-by-molly-mae-dec-2026-yotpo-loyalty-breach",
+      "incidentDate": "Dec 12–14, 2026",
+      "incidentDateIso": "2026-12-12",
+      "disclosedDate": "Dec 13, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Third-party SaaS breach",
+        "detail": "Unauthorized access inside third-party loyalty provider Yotpo; own storefront untouched",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Customer names, email addresses, and phone numbers in Yotpo loyalty data (wider scope under check)",
+      "whatHeldShort": "Storefront, customer passwords, payment cards, and bank details stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:14:00.000Z",
+      "modifiedDateValue": "2026-12-15T09:14:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "mm-notice",
+          "label": "Filter by Molly-Mae (MMH International Ltd)",
+          "url": "https://www.filterbymollymae.com/en-us/pages/customer-data-security-notice",
+          "permalink": "https://breachidents.com/incidents/filter-by-molly-mae-dec-2026-yotpo-loyalty-breach#receipt-mm-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:06Z",
+          "sha256": "df778264ea2808ac81eb0a1fe41d785e5680108da12d94ec708f229d68c1c2de"
+        },
+        {
+          "id": "mm-yotpo-notice",
+          "label": "Yotpo Official Blog",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/filter-by-molly-mae-dec-2026-yotpo-loyalty-breach#receipt-mm-yotpo-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        }
+      ]
+    },
+    {
+      "slug": "barnes-and-noble-dec-2026-yotpo-customer-order-breach",
+      "organization": "Barnes & Noble",
+      "title": "Barnes & Noble & Paper Source: Yotpo breach exposes shopper names, contact info, and order details",
+      "canonicalUrl": "https://breachidents.com/incidents/barnes-and-noble-dec-2026-yotpo-customer-order-breach",
+      "incidentDate": "Dec 10–14, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Third-party SaaS breach",
+        "detail": "Unauthorized access to Yotpo internal system synced with bn.com and papersource.com reviews",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "First and last names, email addresses, some phone numbers, and order details held by Yotpo",
+      "whatHeldShort": "Customer payment data and Barnes & Noble core storefronts stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:12:00.000Z",
+      "modifiedDateValue": "2026-12-15T09:12:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "bn-notice",
+          "label": "Barnes & Noble and Paper Source",
+          "url": "https://x.e.barnesandnoble.com/ats/msg.aspx?pi=7lvaYnAWbeEhtInj_xYRNk3suZa6uY6zJ-C8Mz8bxFA&sg1=5712245fc9d36622e5fae1be5664d72313867fd4f26e306385be247358d6ed4b",
+          "permalink": "https://breachidents.com/incidents/barnes-and-noble-dec-2026-yotpo-customer-order-breach#receipt-bn-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:07Z",
+          "sha256": "1f43fbf03ea7de91a99291b91912782d9034e6e329a0de363914cd1c8b220ea1"
+        },
+        {
+          "id": "bn-yotpo-notice",
+          "label": "Yotpo Official Blog",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/barnes-and-noble-dec-2026-yotpo-customer-order-breach#receipt-bn-yotpo-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        }
+      ]
+    },
+    {
+      "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "organization": "Yotpo",
+      "title": "Yotpo: Internal-system breach exposes shopper order data across Barnes & Noble, Filter by Molly-Mae, and Lumene",
+      "canonicalUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "incidentDate": "Dec 10–14, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized access to an undisclosed Yotpo internal system; entry path still withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
+      "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:10:00.000Z",
+      "modifiedDateValue": "2026-12-15T09:10:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "yt-ceo-notice",
+          "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        },
+        {
+          "id": "yt-rotate-guide",
+          "label": "Yotpo Official Blog",
+          "url": "https://www.yotpo.com/blog/rotate-yotpo-api-keys",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-rotate-guide",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:54Z",
+          "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
+        }
+      ]
+    },
+    {
+      "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "title": "NemesIIS (CVE-2026-142748): Two open attacker servers expose mass IIS RCE across 613 hosts",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "incidentDate": "Dec 9–12, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Pre-auth IIS RCE",
+        "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
+      "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-13T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-15T09:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "nm-cisa-kev",
+          "label": "CISA KEV Feed (JSON)",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+          "published": "Dec 13, 2026",
+          "savedAt": "2026-12-13T07:32:26Z",
+          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
+        },
+        {
+          "id": "nm-etherscan-dec14",
+          "label": "Etherscan Statuspage (Incident q6ybsk24b2rw)",
+          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-etherscan-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
+        },
+        {
+          "id": "nm-lupovis-ai-dec14",
+          "label": "Lupovis Threat Research",
+          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "slug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "organization": "Vite (LILITH_VITE_V3)",
+      "title": "Vite (CVE-2026-140097): LILITH_VITE_V3 dev-server backdoor steals Claude, Codex, and cloud keys",
+      "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "incidentDate": "Nov 15–Dec 14, 2026",
+      "incidentDateIso": "2026-11-15",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Vite virtual-module RCE",
+        "detail": "CVE-2026-140097 (CWE-116) unescaped module ID injection on exposed --host dev servers",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Claude Code, Codex, Cursor, Gemini, GitHub CLI, MCP configs, process env vars, and in-memory Node HTTP server hooks",
+      "whatHeldShort": "Loopback-only dev servers and patched Vite 6.4.6, 7.3.8, and 8.x builds stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:00:00.000Z",
+      "modifiedDateValue": "2026-12-15T09:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "vt-ghsa",
+          "label": "Vite GitHub Security Advisory",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "published": "Nov 10, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8"
+        },
+        {
+          "id": "vt-lupovis",
+          "label": "Lupovis Threat Research",
+          "url": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        },
+        {
+          "id": "vt-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-cisa-kev",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-140097",
+        "GHSA-p4f5-76q4-ffq7"
+      ]
+    },
     {
       "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
       "organization": "HashiCorp",
@@ -377,52 +678,6 @@
           "published": "Dec 14, 2026",
           "savedAt": "2026-12-14T11:17:22Z",
           "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf"
-        }
-      ],
-      "advisoryIds": [
-        "CVE-2026-142748",
-        "CVE-2026-145705"
-      ]
-    },
-    {
-      "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
-      "organization": "Microsoft IIS (NemesIIS)",
-      "title": "NemesIIS (CVE-2026-142748): Two open attacker servers expose mass IIS RCE across 613 hosts",
-      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
-      "incidentDate": "Dec 9–12, 2026",
-      "incidentDateIso": "2026-12-09",
-      "disclosedDate": "Dec 11, 2026",
-      "vectorFilter": "API and secrets",
-      "initialAccess": {
-        "label": "Pre-auth IIS RCE",
-        "detail": "CVE-2026-142748 (CWE-94) ASP.NET dynamic compilation code injection on unpatched IIS",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
-      "whatHeldShort": "Patched IIS hosts and military servers stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-13T07:46:00.000Z",
-      "modifiedDateValue": "2026-12-14T11:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "nm-cisa-kev",
-          "label": "CISA KEV Feed (JSON)",
-          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
-          "published": "Dec 13, 2026",
-          "savedAt": "2026-12-13T07:32:26Z",
-          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e"
-        },
-        {
-          "id": "nm-etherscan-dec14",
-          "label": "Etherscan Statuspage (Incident q6ybsk24b2rw)",
-          "url": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-etherscan-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-14T11:17:11Z",
-          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
         }
       ],
       "advisoryIds": [
