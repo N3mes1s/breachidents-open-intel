@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 10,
+  "count": 14,
   "references": [
     {
       "id": "bex-branch-protection-ruleset",
@@ -217,6 +217,94 @@
           "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-wiz-6000-dec15",
           "sourceUrl": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation",
           "sha256": "1d21a55630bada078007424e410cfd71c749afad1a95d666456545c84e6d5de8"
+        }
+      ]
+    },
+    {
+      "id": "parkingsg-disposable-domain-euploading",
+      "kind": "indicator",
+      "value": "euploading.com",
+      "indicatorType": "domain",
+      "storySlug": "parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "organization": "Parking.sg (GovTech OGP)",
+      "canonicalUrl": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Disposable email domain confirmed in OGP Annex A for Auth0 account self-registration; also observed independently in HashiCorp HCSEC-2026-64 IOCs (public throwaway service, not proof of shared attribution).",
+      "limitations": "Publicly accessible disposable email service usable by any operator; high-signal in workforce IdP signup logs but insufficient on its own to attribute incidents to one actor.",
+      "sources": [
+        {
+          "id": "pg-ogp-pm",
+          "title": "Open Government Products technical post-mortem (Dec 15)",
+          "permalink": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex#receipt-pg-ogp-pm",
+          "sourceUrl": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+          "sha256": "44c9287235ccb20e4900078a31a8056e3f6e3914e4705ce19ae88184d42713be"
+        }
+      ]
+    },
+    {
+      "id": "parkingsg-read-ip-202-79-166-96",
+      "kind": "indicator",
+      "value": "202.79.166.96",
+      "indicatorType": "ip",
+      "storySlug": "parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "organization": "Parking.sg (GovTech OGP)",
+      "canonicalUrl": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Primary attacker IP from OGP Annex A used for the 12:11 SGT API scan and 19:47 to 20:06 SGT bulk parking session reads (RDAP CTG79-164-JP).",
+      "limitations": "Shared cloud or transit IP block; correlate with unexpected Auth0 signups, curl/7.88.1 or curl/8.5 user agents, and 401/404 scan bursts rather than blocking globally without log verification.",
+      "sources": [
+        {
+          "id": "pg-ogp-pm",
+          "title": "Open Government Products technical post-mortem (Dec 15)",
+          "permalink": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex#receipt-pg-ogp-pm",
+          "sourceUrl": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+          "sha256": "44c9287235ccb20e4900078a31a8056e3f6e3914e4705ce19ae88184d42713be"
+        }
+      ]
+    },
+    {
+      "id": "parkingsg-return-ip-210-176-45-229",
+      "kind": "indicator",
+      "value": "210.176.45.229",
+      "indicatorType": "ip",
+      "storySlug": "parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "organization": "Parking.sg (GovTech OGP)",
+      "canonicalUrl": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Return-attempt IP from OGP Annex A observed between 20:51 and 21:53 SGT attempting to reuse the minted JWT after the initial Cloudflare IP block (RDAP TELSTRAGLOBAL-AP, Taiwan).",
+      "limitations": "Commercial transit or proxy range; hunt in WAF and identity logs around December 12, 2026 rather than treating as permanent attacker-dedicated infrastructure.",
+      "sources": [
+        {
+          "id": "pg-ogp-pm",
+          "title": "Open Government Products technical post-mortem (Dec 15)",
+          "permalink": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex#receipt-pg-ogp-pm",
+          "sourceUrl": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+          "sha256": "44c9287235ccb20e4900078a31a8056e3f6e3914e4705ce19ae88184d42713be"
+        }
+      ]
+    },
+    {
+      "id": "parkingsg-return-ip-37-187-109-70",
+      "kind": "indicator",
+      "value": "37.187.109.70",
+      "indicatorType": "ip",
+      "storySlug": "parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "organization": "Parking.sg (GovTech OGP)",
+      "canonicalUrl": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Return-attempt OVH France IPv4 address from OGP Annex A (paired with OVH IPv6 2001:41d0:a:6246::1) observed after the initial Cloudflare block.",
+      "limitations": "Public VPS provider (OVH); infrastructure can be reassigned after short rental windows and should be scoped to December 2026 log hunts.",
+      "sources": [
+        {
+          "id": "pg-ogp-pm",
+          "title": "Open Government Products technical post-mortem (Dec 15)",
+          "permalink": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex#receipt-pg-ogp-pm",
+          "sourceUrl": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+          "sha256": "44c9287235ccb20e4900078a31a8056e3f6e3914e4705ce19ae88184d42713be"
         }
       ]
     },

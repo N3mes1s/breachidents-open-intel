@@ -3,8 +3,116 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 106,
+  "count": 109,
   "incidents": [
+    {
+      "slug": "parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "organization": "Parking.sg (GovTech OGP)",
+      "title": "Parking.sg: ARTEX abused a hidden Auth0 signup and six unchecked API routes",
+      "canonicalUrl": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex",
+      "incidentDate": "Dec 12, 2026",
+      "incidentDateIso": "2026-12-12",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Hidden Auth0 signup + BOLA",
+        "detail": "Unused Auth0 email-OTP signup issued a 2-hour JWT accepted by six unchecked admin read routes",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "47,820 parking sessions (38,679 vehicle numbers), one vehicle history, three Stripe charge refs, and one year of car park schedules",
+      "whatHeldShort": "Motorist PII, payment cards, and admin accounts untouched; payout and edit routes stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T07:50:00.000Z",
+      "modifiedDateValue": "2026-12-16T07:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "pg-ogp-pm",
+          "label": "Open Government Products (Substack)",
+          "url": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
+          "permalink": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex#receipt-pg-ogp-pm",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-16T07:33:05Z",
+          "sha256": "44c9287235ccb20e4900078a31a8056e3f6e3914e4705ce19ae88184d42713be"
+        },
+        {
+          "id": "pg-askgov",
+          "label": "ask.gov.sg (Parking.sg Official)",
+          "url": "https://ask.gov.sg/parkingsg/questions/f5xntzbeejaqqt7oajqgqltm",
+          "permalink": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex#receipt-pg-askgov",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T07:33:06Z",
+          "sha256": "3546dc638521e80b611edd9c9957d192e593cba97c0fedcc3a94ddab6cdfc220"
+        }
+      ]
+    },
+    {
+      "slug": "streamamg-dec-2026-legacy-site-hosting-breach",
+      "organization": "StreamAMG",
+      "title": "StreamAMG: Vulnerable legacy site leaked keys into wider sports OTT hosting",
+      "canonicalUrl": "https://breachidents.com/incidents/streamamg-dec-2026-legacy-site-hosting-breach",
+      "incidentDate": "Dec 4–15, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Legacy site to credentials",
+        "detail": "Vulnerable legacy website hosted by StreamAMG leaked credentials into wider hosting",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Part of StreamAMG's wider hosting environment and historical customer databases (including Wolves TV account contact, billing address, email, and card metadata)",
+      "whatHeldShort": "Full payment card numbers, CVV codes, and bank details not accessed; Stripe and PayPal untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T07:50:00.000Z",
+      "modifiedDateValue": "2026-12-16T07:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sa-wolves-notice",
+          "label": "Wolverhampton Wanderers FC (wolves.co.uk)",
+          "url": "https://www.wolves.co.uk/news/club/20261215-wolves-tv-cyber-security-incident-update",
+          "permalink": "https://breachidents.com/incidents/streamamg-dec-2026-legacy-site-hosting-breach#receipt-sa-wolves-notice",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-16T07:33:07Z",
+          "sha256": "21b5feca9d687676091a0a94763592dce0501af495377f8b74794ea3ca4e4751"
+        }
+      ]
+    },
+    {
+      "slug": "wolves-tv-dec-2026-streamamg-supporter-data",
+      "organization": "Wolverhampton Wanderers (Wolves TV)",
+      "title": "Wolverhampton Wanderers (Wolves TV): Historical supporter databases exposed in StreamAMG hosting breach",
+      "canonicalUrl": "https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data",
+      "incidentDate": "Dec 4–15, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Vendor legacy-site pivot",
+        "detail": "Attacker breached a legacy StreamAMG site and stole credentials into Wolves TV hosting",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Historical Wolves TV subscriber databases (contact details, billing addresses, subscription history, service emails, card-add IP, and card metadata)",
+      "whatHeldShort": "Full card numbers, CVV, bank details, and core club systems not accessed; Stripe and PayPal safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T07:50:00.000Z",
+      "modifiedDateValue": "2026-12-16T07:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "wv-notice",
+          "label": "Wolverhampton Wanderers FC (wolves.co.uk)",
+          "url": "https://www.wolves.co.uk/news/club/20261215-wolves-tv-cyber-security-incident-update",
+          "permalink": "https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data#receipt-wv-notice",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-16T07:33:07Z",
+          "sha256": "21b5feca9d687676091a0a94763592dce0501af495377f8b74794ea3ca4e4751"
+        }
+      ]
+    },
     {
       "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
       "organization": "Microsoft IIS (NemesIIS)",
