@@ -3,8 +3,77 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 109,
+  "count": 110,
   "incidents": [
+    {
+      "slug": "julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "organization": "Julia Programming Language (JuliaLang)",
+      "title": "JuliaLang CI: Reused sealing key leaks AWS, PyPI, R2, and deploy keys across 21 GitHub Actions runs",
+      "canonicalUrl": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "incidentDate": "Dec 7–16, 2026",
+      "incidentDateIso": "2026-12-07",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Reused CI sealing key leak",
+        "detail": "Reused May base CI cryptic key leaked in SciML benchmarks output plus checked-in test-repo key",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "4 AWS keys, 2 PyPI tokens, Cloudflare R2 key, SciML SSH deploy key (21 Actions runs, Codecov token), HLL key; legacy GPG & Apple signing certs revoked",
+      "whatHeldShort": "AWS Bedrock calls blocked; PyPI packages, Julia binaries, and R2 artifacts stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T17:28:00.000Z",
+      "modifiedDateValue": "2026-12-16T17:28:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 5,
+      "primarySources": [
+        {
+          "id": "jl-advisory-143871",
+          "label": "JuliaLang Discourse (Keno Fischer & Mosè Giordano, Topic 143871)",
+          "url": "https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-advisory-143871",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T17:20:08Z",
+          "sha256": "6aff125947fdccfe14fa6ec27a718c8f2f3124acd7d243eb5f800b7aa0be217d"
+        },
+        {
+          "id": "jl-june-psa",
+          "label": "JuliaLang Discourse (Keno Fischer, Topic 137559)",
+          "url": "https://discourse.julialang.org/t/psa-all-ci-services-temporarily-halted/137559",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-june-psa",
+          "published": "Jun 11 – Jul 3, 2026",
+          "savedAt": "2026-12-16T17:20:09Z",
+          "sha256": "ad7ddc3158c5d52c7579f30cc85dbc3a0b6293f9b9a2e8fc76f79cd2cd4cf969"
+        },
+        {
+          "id": "jl-sciml-probe1",
+          "label": "GitHub API (SciML/SciMLBenchmarksOutput commit 08d7bc543f)",
+          "url": "https://github.com/SciML/SciMLBenchmarksOutput/commit/08d7bc543f90eb0f3e7de40cb0c761fc883d4497",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-sciml-probe1",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-16T17:22:11Z",
+          "sha256": "0c3ece3db9e41721d9784412d4c7cf258286dbc7d33ad0d0ec7ed4dd72c400d9"
+        },
+        {
+          "id": "jl-sciml-oidc",
+          "label": "GitHub API (SciML/SciMLBenchmarksOutput commit 4569d863d8)",
+          "url": "https://github.com/SciML/SciMLBenchmarksOutput/commit/4569d863d88b1ebb6b8b0ed049f60b813a7da2c3",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-sciml-oidc",
+          "published": "Dec 7, 2026",
+          "savedAt": "2026-12-16T17:22:12Z",
+          "sha256": "c4e0f7579b631185525dbd91e8eb70c02ea8e884e8aff1ff1e5f64b02b16df6b"
+        },
+        {
+          "id": "jl-enzyme-pr",
+          "label": "GitHub API (EnzymeAD/Enzyme-JAX Pull Request 2516)",
+          "url": "https://github.com/EnzymeAD/Enzyme-JAX/pull/2516",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-enzyme-pr",
+          "published": "Jun 1, 2026",
+          "savedAt": "2026-12-16T17:20:09Z",
+          "sha256": "03b9097167b8b758d8f95f3d98638cd1f93e343a54a8f508abd57371d5e71806"
+        }
+      ]
+    },
     {
       "slug": "internetx-dec-2026-autodns-registrar-dns-manipulation",
       "organization": "InterNetX (AutoDNS)",

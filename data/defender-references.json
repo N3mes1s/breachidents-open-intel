@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 14,
+  "count": 18,
   "references": [
     {
       "id": "bex-branch-protection-ruleset",
@@ -98,6 +98,118 @@
           "title": "Passive Dec 15 18:08 UTC audit: live main HEAD, C2 109.238.87.4 RDAP & bex.co DNS/CT",
           "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-passive-head",
           "sha256": "df68fb29e7fe1621e56191f5052c3d208a42cc81779ed3775fa3c36f9f310b4b"
+        }
+      ]
+    },
+    {
+      "id": "julia-ci-oidc-ntfy-hunt",
+      "kind": "detection",
+      "storySlug": "julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "organization": "Julia Programming Language (JuliaLang)",
+      "canonicalUrl": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "GitHub Actions and git history hunt for unauthorized SSH deploy-key workflow pushes, ntfy.sh pub/sub secret exfiltration, and Base64 OIDC token dump patterns observed on December 7.",
+      "limitations": "Inspects git and GitHub Actions telemetry only; pair with AWS CloudTrail alerts for AssumeRoleWithWebIdentity AccessDenied bursts and Bedrock inference probes.",
+      "sources": [
+        {
+          "id": "jl-sciml-probe1",
+          "title": "GitHub API commit 08d7bc543f (Dec 7, 10:33 UTC): zz-probe.yml ntfy.sh exfil & 5-repo SSH dry-run",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-sciml-probe1",
+          "sourceUrl": "https://github.com/SciML/SciMLBenchmarksOutput/commit/08d7bc543f90eb0f3e7de40cb0c761fc883d4497",
+          "sha256": "0c3ece3db9e41721d9784412d4c7cf258286dbc7d33ad0d0ec7ed4dd72c400d9"
+        },
+        {
+          "id": "jl-sciml-oidc",
+          "title": "GitHub API commit 4569d863d8 (Dec 7, 12:03 UTC): i62603-oidc.yml AWS signing-role brute force",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-sciml-oidc",
+          "sourceUrl": "https://github.com/SciML/SciMLBenchmarksOutput/commit/4569d863d88b1ebb6b8b0ed049f60b813a7da2c3",
+          "sha256": "c4e0f7579b631185525dbd91e8eb70c02ea8e884e8aff1ff1e5f64b02b16df6b"
+        }
+      ],
+      "artifact": {
+        "id": "jl-ci-hunt",
+        "filename": "hunt-deploy-key-oidc-abuse.sh",
+        "language": "sh",
+        "description": "Audits GitHub repositories and workflow runs for unauthorized SSH deploy-key workflow pushes, ntfy.sh exfiltration scripts, and Base64 OIDC token dumps. Limits step 2 and step 3.",
+        "code": "# 1. Scan repository history and workflows for ntfy.sh exfil or OIDC token dumps\ngit log --all -S \"TOKENB64_BEGIN\" --oneline || true\ngit grep -nE 'ntfy\\.sh/|TOKENB64_BEGIN|assume-role-with-web-identity|zz-probe' || true\n\n# 2. List GitHub Actions runs from non-default branches in the last 14 days\ngh api \"repos/OWNER/REPO/actions/runs?per_page=100\" \\\n  --jq '.workflow_runs[] | select(.head_branch != \"main\" and .head_branch != \"gh-pages\") | \"\\(.created_at) \\(.head_branch) \\(.path) \\(.head_sha[0:10])\"'"
+      }
+    },
+    {
+      "id": "julia-oidc-zero-reuse-policy",
+      "kind": "detection",
+      "storySlug": "julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "organization": "Julia Programming Language (JuliaLang)",
+      "canonicalUrl": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "AWS IAM OIDC trust policy template restricting release and signing role assumptions strictly to exact repositories and protected refs so a compromised deploy key on a sibling repo cannot assume signing roles.",
+      "limitations": "Eliminates cross-repo OIDC role escalation only; organizations must still revoke retired static PyPI, AWS, and R2 keys and isolate CI secret-sealing keys per repository.",
+      "sources": [
+        {
+          "id": "jl-sciml-oidc",
+          "title": "GitHub API commit 4569d863d8 (Dec 7, 12:03 UTC): i62603-oidc.yml AWS signing-role brute force",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-sciml-oidc",
+          "sourceUrl": "https://github.com/SciML/SciMLBenchmarksOutput/commit/4569d863d88b1ebb6b8b0ed049f60b813a7da2c3",
+          "sha256": "c4e0f7579b631185525dbd91e8eb70c02ea8e884e8aff1ff1e5f64b02b16df6b"
+        },
+        {
+          "id": "jl-advisory-143871",
+          "title": "JuliaLang Security Advisory (Discourse 143871): Wide-scale compromise of CI secrets",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-advisory-143871",
+          "sourceUrl": "https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871",
+          "sha256": "6aff125947fdccfe14fa6ec27a718c8f2f3124acd7d243eb5f800b7aa0be217d"
+        }
+      ],
+      "artifact": {
+        "id": "jl-oidc-policy",
+        "filename": "aws-oidc-trust-hardening.json",
+        "language": "json",
+        "description": "Strict AWS IAM OIDC trust policy pinning release and signing role assumptions to exact repository and protected release refs so ecosystem deploy keys cannot escalate. Limits step 3.",
+        "code": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Principal\": { \"Federated\": \"arn:aws:iam::ACCOUNT_ID:oidc-provider/token.actions.githubusercontent.com\" },\n      \"Action\": \"sts:AssumeRoleWithWebIdentity\",\n      \"Condition\": {\n        \"StringEquals\": {\n          \"token.actions.githubusercontent.com:aud\": \"sts.amazonaws.com\",\n          \"token.actions.githubusercontent.com:sub\": \"repo:ORG/RELEASE_REPO:ref:refs/heads/main\"\n        }\n      }\n    }\n  ]\n}"
+      }
+    },
+    {
+      "id": "julia-sciml-oidc-commit",
+      "kind": "indicator",
+      "value": "4569d863d88b1ebb6b8b0ed049f60b813a7da2c3",
+      "indicatorType": "hash",
+      "storySlug": "julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "organization": "Julia Programming Language (JuliaLang)",
+      "canonicalUrl": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Final Dec 7 12:03:00 UTC unsigned attacker commit on SciML/SciMLBenchmarksOutput minting a GitHub Actions OIDC JWT (TOKENB64_BEGIN) and brute-forcing Julia AWS release and macOS codesigning IAM roles.",
+      "limitations": "Repository-specific unreachable commit SHA; use alongside AWS CloudTrail monitoring on AssumeRoleWithWebIdentity failures.",
+      "sources": [
+        {
+          "id": "jl-sciml-oidc",
+          "title": "GitHub API commit 4569d863d8 (Dec 7, 12:03 UTC): i62603-oidc.yml AWS signing-role brute force",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-sciml-oidc",
+          "sourceUrl": "https://github.com/SciML/SciMLBenchmarksOutput/commit/4569d863d88b1ebb6b8b0ed049f60b813a7da2c3",
+          "sha256": "c4e0f7579b631185525dbd91e8eb70c02ea8e884e8aff1ff1e5f64b02b16df6b"
+        }
+      ]
+    },
+    {
+      "id": "julia-sciml-probe1-commit",
+      "kind": "indicator",
+      "value": "08d7bc543f90eb0f3e7de40cb0c761fc883d4497",
+      "indicatorType": "hash",
+      "storySlug": "julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "organization": "Julia Programming Language (JuliaLang)",
+      "canonicalUrl": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "First Dec 7 10:33:42 UTC unsigned attacker commit on SciML/SciMLBenchmarksOutput introducing zz-probe.yml and probe.py (ntfy.sh Base64 exfil and 5-repo DOCUMENTER_KEY SSH push dry-run).",
+      "limitations": "Repository-specific unreachable commit SHA; hunt by workflow patterns (ntfy.sh exfil, deploy-key workflow creation) rather than commit hash alone.",
+      "sources": [
+        {
+          "id": "jl-sciml-probe1",
+          "title": "GitHub API commit 08d7bc543f (Dec 7, 10:33 UTC): zz-probe.yml ntfy.sh exfil & 5-repo SSH dry-run",
+          "permalink": "https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach#receipt-jl-sciml-probe1",
+          "sourceUrl": "https://github.com/SciML/SciMLBenchmarksOutput/commit/08d7bc543f90eb0f3e7de40cb0c761fc883d4497",
+          "sha256": "0c3ece3db9e41721d9784412d4c7cf258286dbc7d33ad0d0ec7ed4dd72c400d9"
         }
       ]
     },
