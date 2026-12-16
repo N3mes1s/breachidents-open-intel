@@ -6,6 +6,57 @@
   "count": 109,
   "incidents": [
     {
+      "slug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "organization": "Bex",
+      "title": "Bex: Attackers patch CI log redactor to dump Kubernetes and cloud secrets into public GitHub logs",
+      "canonicalUrl": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "incidentDate": "Dec 15–16, 2026",
+      "incidentDateIso": "2026-12-15",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Stolen OAuth token & app creds",
+        "detail": "Revert 720b1be740 confirms stolen puncsky OAuth token; how OAuth and app creds were stolen stays undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~264,000 chars of cloud tokens, kubeconfigs, OpenBao root/unseal keys, and Kubernetes Secrets in public Actions logs; Stage 2 hooks stayed live 23h 54m",
+      "whatHeldShort": "Branch-restricted prod environments isolated bot branch runs; 30 deploy push runs had zero dumps",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-15T18:16:00.000Z",
+      "modifiedDateValue": "2026-12-16T12:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "bx-commit-64453c17",
+          "label": "GitHub API (bex-co/bex commit 64453c172c)",
+          "url": "https://github.com/bex-co/bex/commit/64453c172c5a03a418ec1b38527be004fcfadca4",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-commit-64453c17",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T18:08:27Z",
+          "sha256": "b5116f8b007f99f6780b4cdcc92da4c19c8f7a1913c304adafc3019170760e38"
+        },
+        {
+          "id": "bx-revert-720b1be",
+          "label": "GitHub API (bex-co/bex commit 720b1be740)",
+          "url": "https://github.com/bex-co/bex/commit/720b1be740adcd3cb5fb97c9cd1458f58b8ceb56",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-revert-720b1be",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T12:07:23Z",
+          "sha256": "cc3ea47b27f119506956a18edc385506ba9fab66348a4c522aefa99f4021407a"
+        },
+        {
+          "id": "bx-issue-516",
+          "label": "GitHub Issues (bex-co/bex Issue 516)",
+          "url": "https://github.com/bex-co/bex/issues/516",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-issue-516",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T18:07:37Z",
+          "sha256": "4b85ac4cd345e15470a95654d28eeff08deac35f2c9eb349dc4d85dc5dff2b2c"
+        }
+      ]
+    },
+    {
       "slug": "parking-sg-dec-2026-auth0-passwordless-bola-artex",
       "organization": "Parking.sg (GovTech OGP)",
       "title": "Parking.sg: ARTEX abused a hidden Auth0 signup and six unchecked API routes",
@@ -203,48 +254,6 @@
         "CVE-2026-142748",
         "CVE-2026-145705",
         "CVE-2026-105519"
-      ]
-    },
-    {
-      "slug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
-      "organization": "Bex",
-      "title": "Bex: Attackers patch CI log redactor to dump Kubernetes and cloud secrets into public GitHub logs",
-      "canonicalUrl": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak",
-      "incidentDate": "Dec 15, 2026",
-      "incidentDateIso": "2026-12-15",
-      "disclosedDate": "Dec 15, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Maintainer & bot push creds",
-        "detail": "Unsigned direct pushes under puncsky and API commits under bex-co[bot]; initial credential theft path undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "~264,000 chars of cloud tokens, kubeconfigs, OpenBao root/unseal keys, and Kubernetes Secrets in public Actions logs; Stage 2 hooks still live on main at 18:08 UTC",
-      "whatHeldShort": "Branch-restricted prod environments isolated bot branch runs; 30 deploy push runs had zero dumps",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-15T18:16:00.000Z",
-      "modifiedDateValue": "2026-12-15T18:16:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "bx-commit-64453c17",
-          "label": "GitHub API (bex-co/bex commit 64453c172c)",
-          "url": "https://github.com/bex-co/bex/commit/64453c172c5a03a418ec1b38527be004fcfadca4",
-          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-commit-64453c17",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-15T18:08:27Z",
-          "sha256": "b5116f8b007f99f6780b4cdcc92da4c19c8f7a1913c304adafc3019170760e38"
-        },
-        {
-          "id": "bx-issue-516",
-          "label": "GitHub Issues (bex-co/bex Issue 516)",
-          "url": "https://github.com/bex-co/bex/issues/516",
-          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-issue-516",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-15T18:07:37Z",
-          "sha256": "4b85ac4cd345e15470a95654d28eeff08deac35f2c9eb349dc4d85dc5dff2b2c"
-        }
       ]
     },
     {
