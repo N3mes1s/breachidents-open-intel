@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 24,
+  "count": 28,
   "references": [
     {
       "id": "bex-branch-protection-ruleset",
@@ -167,6 +167,130 @@
         "language": "text",
         "description": "Read-only Cisco ASA/FTD CLI inspection commands checking exposed SSL VPN / IKEv2 client-services listeners, running version, crash dumps, and firmware integrity. Limits step 2 and step 3.",
         "code": "! 1. Check software version and platform against Cisco Dec 16 combined fixed builds\nshow version\n\n! 2. Confirm whether vulnerable SSL VPN or IKEv2 remote-access client-services listeners are enabled\nshow running-config webvpn\nshow running-config crypto ikev2 | include client-services\n\n! 3. Triage indicators of prior crash/exploitation since Nov 2026 (BOD 26-04 forensic triage)\ndir disk0:/crashinfo*\nshow crashinfo\nverify /sha-512 disk0:/<running-image-filename>"
+      }
+    },
+    {
+      "id": "fortiweb-admin-pool-audit",
+      "kind": "detection",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Read-only FortiWeb CLI commands checking running firmware version, unexpected local administrators that survive upgrades, management interface exposure, and server-pool backend edits abused to proxy into internal networks.",
+      "limitations": "Reviews current running state only; correlate with external syslog archives for deleted temporary accounts or reverted server-pool edits made between December 9 and December 16.",
+      "sources": [
+        {
+          "id": "fw-psirt",
+          "title": "Fortinet PSIRT FG-IR-26-280: FortiWeb GUI path confusion (CVE-2026-142383, CVSS 9.8)",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt",
+          "sourceUrl": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "sha256": "318358a29d7e3c3f3de819c95d2d8b89416a262ed64f37feadeb9ccbcb556554"
+        },
+        {
+          "id": "fw-lava-wild",
+          "title": "Lava Security Wild Exploitation Report (Dec 16): Rogue admins, config theft, and WAF pool proxy pivot",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-lava-wild",
+          "sourceUrl": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
+          "sha256": "417d24e8929f17c901e542046f92dd8ba7adefa96f5932cdac39d92c0df13b59"
+        }
+      ],
+      "artifact": {
+        "id": "fw-admin-audit",
+        "filename": "audit-fortiweb-cve-2026-142383.txt",
+        "language": "text",
+        "description": "Read-only FortiWeb CLI inspection commands checking running version, local administrators, trusted host rules, and backend server-pool targets for unauthorized changes. Limits step 2 and step 3.",
+        "code": "# 1. Verify running FortiWeb build against fixed releases (8.0.6, 7.6.10, 7.4.14, 7.2.13)\nget system status\n\n# 2. Audit ALL local administrator accounts and verify trusthost restrictions\n# Flag unknown names (e.g., e74392a7, 2254f1f9, wafadmin, sys_admin, test_admin, atlas_poc_*)\nshow system admin\n\n# 3. Inspect management interface exposure and backend server-pool members for unauthorized IP edits\nshow system interface\nshow server-policy server-pool"
+      }
+    },
+    {
+      "id": "fortiweb-stage1-ip-159-26-119-4",
+      "kind": "indicator",
+      "value": "159.26.119.4",
+      "indicatorType": "ip",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-16",
+      "context": "Stage 1 exploitation IP (RDAP PV-SL-HOSTED-Akasaka, Japan, protonmail-mnt) observed by Lava Security exploiting CVE-2026-142383 on December 15 to plant backdoor administrator accounts e74392a7 and 2254f1f9 later reused in Stage 2 pivoting.",
+      "limitations": "Shared commercial VPN exit node; correlate strictly with FortiWeb management GUI requests targeting fwbcgi or unexpected admin creation rather than applying blanket permanent blocks.",
+      "sources": [
+        {
+          "id": "fw-lava-wild",
+          "title": "Lava Security Wild Exploitation Report (Dec 16): Rogue admins, config theft, and WAF pool proxy pivot",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-lava-wild",
+          "sourceUrl": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
+          "sha256": "417d24e8929f17c901e542046f92dd8ba7adefa96f5932cdac39d92c0df13b59"
+        },
+        {
+          "id": "fw-passive-rdap",
+          "title": "Passive DNS & RDAP (Dec 16 23:21–23:23 UTC): Stage 1 vs Stage 2 attacker hosting networks and Fortinet posture",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-passive-rdap",
+          "sha256": "28aba932400709783f3511ca8337a2f16ad06aeb1226006cc6aaf595c5949d3d"
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-stage2-ip-194-127-166-240",
+      "kind": "indicator",
+      "value": "194.127.166.240",
+      "indicatorType": "ip",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-16",
+      "context": "Stage 2 post-exploitation operator IP (RDAP OWL-IPV4-JP-01, Owl Limited NOC, Japan) observed by Lava Security on December 16 signing in over SSH with planted admin e74392a7 to dump full configs, steal TLS keys, and rewrite WAF server pools into internal proxies.",
+      "limitations": "Commercial hosting IP address; hunt in FortiWeb SSH, REST API, and perimeter firewall logs from December 9 onward rather than assuming permanent single-actor attribution.",
+      "sources": [
+        {
+          "id": "fw-lava-wild",
+          "title": "Lava Security Wild Exploitation Report (Dec 16): Rogue admins, config theft, and WAF pool proxy pivot",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-lava-wild",
+          "sourceUrl": "https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild",
+          "sha256": "417d24e8929f17c901e542046f92dd8ba7adefa96f5932cdac39d92c0df13b59"
+        },
+        {
+          "id": "fw-passive-rdap",
+          "title": "Passive DNS & RDAP (Dec 16 23:21–23:23 UTC): Stage 1 vs Stage 2 attacker hosting networks and Fortinet posture",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-passive-rdap",
+          "sha256": "28aba932400709783f3511ca8337a2f16ad06aeb1226006cc6aaf595c5949d3d"
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-upgrade-baseline",
+      "kind": "detection",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Minimum FortiWeb fixed-release matrix (8.0.6, 7.6.10, 7.4.14, 7.2.13) paired with mandatory BOD 26-04 post-patch admin auditing and credential/TLS-certificate rotation steps.",
+      "limitations": "Upgrading firmware closes CVE-2026-142383 without removing already-planted local admins or invalidating stolen configuration backups and TLS private keys.",
+      "sources": [
+        {
+          "id": "fw-psirt",
+          "title": "Fortinet PSIRT FG-IR-26-280: FortiWeb GUI path confusion (CVE-2026-142383, CVSS 9.8)",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt",
+          "sourceUrl": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "sha256": "318358a29d7e3c3f3de819c95d2d8b89416a262ed64f37feadeb9ccbcb556554"
+        },
+        {
+          "id": "fw-cisa-kev",
+          "title": "CISA KEV Catalog 2026.12.16 (CVE-2026-142383): Dec 19 due date and mandatory BOD 26-04 forensic triage",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a"
+        }
+      ],
+      "artifact": {
+        "id": "fw-upgrade-matrix",
+        "filename": "fortiweb-cve-2026-142383-remediation.yaml",
+        "language": "yaml",
+        "description": "FortiWeb fixed-release baseline and mandatory post-patch forensic triage checklist for CVE-2026-142383 (CISA KEV due December 19, 2026). Limits step 1, step 2, and step 3.",
+        "code": "fortiweb_fixed_builds:\n  \"8.0\": \"8.0.6_or_above (affected: 8.0.2-8.0.5)\"\n  \"7.6\": \"7.6.10_or_above (affected: 7.6.5-7.6.9)\"\n  \"7.4\": \"7.4.14_or_above (affected: 7.4.10-7.4.13)\"\n  \"7.2\": \"7.2.13_or_above (affected: 7.2.12)\"\npost_patch_mandatory_checks:\n  - \"Remove management GUI/SSH from public internet and enforce trusthost on every admin\"\n  - \"Audit and delete unknown local administrators (accounts survive firmware upgrades)\"\n  - \"Check logs for %3f + cgi-bin/fwbcgi, backupconfiguration exports, and pserver-list PUTs\"\n  - \"If compromised: rotate admin, LDAP/AD, RADIUS, SNMP, backup, and internal app passwords + reissue WAF TLS certs\""
       }
     },
     {

@@ -3,8 +3,53 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 10,
+  "count": 11,
   "advisories": [
+    {
+      "id": "CVE-2026-142383",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-142383",
+      "relation": "cve",
+      "latestDateValue": "2026-12-16T23:28:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+          "organization": "Fortinet (FortiWeb)",
+          "companyUrl": "https://breachidents.com/companies/fortinet-fortiweb",
+          "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+          "title": "FortiWeb CVE-2026-142383: Exploited auth bypass plants rogue admins and internal proxies",
+          "incidentDate": "Dec 9–16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a",
+          "receiptId": "fw-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "aa7739b09c0fc6a2a6b2bdfb3b74f5fc0a0bb421e58068c4f7c1dda54434579c",
+          "receiptId": "fw-mitre-cve",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-mitre-cve",
+          "sourceName": "CVE Program (Fortinet CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-142383",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "318358a29d7e3c3f3de819c95d2d8b89416a262ed64f37feadeb9ccbcb556554",
+          "receiptId": "fw-psirt",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt",
+          "sourceName": "Fortinet FortiGuard PSIRT (FG-IR-26-280)",
+          "sourceUrl": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-131524",
       "eligibleStandalone": false,

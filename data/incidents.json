@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 112,
+  "count": 113,
   "incidents": [
+    {
+      "slug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "title": "FortiWeb CVE-2026-142383: Exploited auth bypass plants rogue admins and internal proxies",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "incidentDate": "Dec 9–16, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "GUI path confusion to fwbcgi",
+        "detail": "Unauthenticated %3f traversal bypasses login and forges Cgiinfo admin",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Persistent rogue admins, full config and TLS key theft, decrypted internal app passwords, and WAF server-pool proxy pivoting",
+      "whatHeldShort": "Patched FortiWeb releases (8.0.6+ and 7.x fixes) and internal-only admin GUIs stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T23:28:00.000Z",
+      "modifiedDateValue": "2026-12-16T23:28:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "fw-psirt",
+          "label": "Fortinet FortiGuard PSIRT (FG-IR-26-280)",
+          "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T23:21:31Z",
+          "sha256": "318358a29d7e3c3f3de819c95d2d8b89416a262ed64f37feadeb9ccbcb556554"
+        },
+        {
+          "id": "fw-mitre-cve",
+          "label": "CVE Program (Fortinet CNA & CISA ADP Vulnrichment)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-142383",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-mitre-cve",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T23:21:32Z",
+          "sha256": "aa7739b09c0fc6a2a6b2bdfb3b74f5fc0a0bb421e58068c4f7c1dda54434579c"
+        },
+        {
+          "id": "fw-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T23:21:33Z",
+          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-142383"
+      ]
+    },
     {
       "slug": "redis-dec-2026-ci-github-actions-signing-key-breach",
       "organization": "Redis",
