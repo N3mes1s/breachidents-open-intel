@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOfUtcDay": "2026-12-16",
+  "source": "https://breachidents.com",
+  "license": "CC-BY-4.0",
+  "count": 8,
+  "advisories": [
+    {
+      "id": "CVE-2026-105519",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-105519",
+      "relation": "cve",
+      "latestDateValue": "2026-12-15T21:12:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "companyUrl": "https://breachidents.com/companies/microsoft-iis-nemesiis",
+          "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "title": "NemesIIS (CVE-2026-142748): 6,000+ cloud IIS VMs, Autohunt worm, and ransomware",
+          "incidentDate": "Dec 9–15, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
+          "receiptId": "nm-microsoft-dec11",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "date": "Dec 11, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
+      "relation": "cve",
+      "latestDateValue": "2026-12-15T21:12:00.000Z",
+      "uniquePrimaryCount": 7,
+      "stories": [
+        {
+          "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "companyUrl": "https://breachidents.com/companies/microsoft-iis-nemesiis",
+          "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "title": "NemesIIS (CVE-2026-142748): 6,000+ cloud IIS VMs, Autohunt worm, and ransomware",
+          "incidentDate": "Dec 9–15, 2026",
+          "evidence": "confirmed"
+        },
+        {
+          "slug": "trend-micro-dec-2026-nemesiis-iis-data-breach",
+          "organization": "Trend Micro",
+          "companyUrl": "https://breachidents.com/companies/trend-micro",
+          "canonicalUrl": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach",
+          "title": "Trend Micro: NemesIIS (CVE-2026-142748) breach leaks Partner Portal logins from IIS server",
+          "incidentDate": "Dec 8–15, 2026",
+          "evidence": "confirmed"
+        },
+        {
+          "slug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "organization": "Etherscan",
+          "companyUrl": "https://breachidents.com/companies/etherscan",
+          "canonicalUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "title": "Etherscan: Servers exploited through NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+          "incidentDate": "Dec 8–14, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ac54da0bf10f00c221c97e356bc184325d3886c5fa263fa36691bc661550318d",
+          "receiptId": "nm-trendmicro-dec15",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-trendmicro-dec15",
+          "sourceName": "Trend Micro Official Announcement",
+          "sourceUrl": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html",
+          "date": "Dec 15, 2026"
+        },
+        {
+          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e",
+          "receiptId": "tm-slcyber-advisory",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory",
+          "sourceName": "Searchlight Cyber Advisory (Adam Kues)",
+          "sourceUrl": "https://www.slcyber.io/research/nemesiis",
+          "date": "Dec 8, 2026"
+        },
+        {
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
+          "receiptId": "nm-microsoft-dec11",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "date": "Dec 11, 2026"
+        },
+        {
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "nm-lupovis-ai-dec14",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026"
+        },
+        {
+          "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf",
+          "receiptId": "es-x-disclosure",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
+          "sourceName": "Etherscan Official X (@etherscan)",
+          "sourceUrl": "https://x.com/etherscan/status/2132367269229711599",
+          "date": "Dec 14, 2026"
+        },
+        {
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
+          "receiptId": "es-status-q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+          "sourceName": "Etherscan Statuspage API",
+          "sourceUrl": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "date": "Dec 14, 2026"
+        },
+        {
+          "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e",
+          "receiptId": "nm-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+          "sourceName": "CISA KEV Feed (JSON)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 13, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145705",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-145705",
+      "relation": "cve",
+      "latestDateValue": "2026-12-15T21:12:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "companyUrl": "https://breachidents.com/companies/microsoft-iis-nemesiis",
+          "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "title": "NemesIIS (CVE-2026-142748): 6,000+ cloud IIS VMs, Autohunt worm, and ransomware",
+          "incidentDate": "Dec 9–15, 2026",
+          "evidence": "confirmed"
+        },
+        {
+          "slug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "organization": "Etherscan",
+          "companyUrl": "https://breachidents.com/companies/etherscan",
+          "canonicalUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "title": "Etherscan: Servers exploited through NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+          "incidentDate": "Dec 8–14, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
+          "receiptId": "es-status-q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+          "sourceName": "Etherscan Statuspage API",
+          "sourceUrl": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "HCSEC-2026-64",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
+      "relation": "vendor-advisory",
+      "latestDateValue": "2026-12-15T15:15:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
+          "organization": "HashiCorp",
+          "companyUrl": "https://breachidents.com/companies/hashicorp",
+          "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
+          "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
+          "incidentDate": "Dec 5–15, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d",
+          "receiptId": "hc-hcsec-dec15",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
+          "date": "Dec 15, 2026"
+        },
+        {
+          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070",
+          "receiptId": "hc-hcsec-dec14",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+          "date": "Dec 14, 2026"
+        },
+        {
+          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85",
+          "receiptId": "hc-hcsec-dec9",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 9, 2026"
+        },
+        {
+          "sha256": "316b2d648bc6700c7d2f76c6f6cc17647c21e48293f5b5fc03b9e0bf525a5393",
+          "receiptId": "hc-hcsec-64",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-64",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 7, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-140097",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-140097",
+      "relation": "cve",
+      "latestDateValue": "2026-12-15T14:05:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+          "organization": "Vite (LILITH_VITE_V3)",
+          "companyUrl": "https://breachidents.com/companies/vite-lilith-vite-v3",
+          "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+          "title": "Vite (CVE-2026-140097): LILITH_VITE_V3 dev-server backdoor steals Claude, Codex, and cloud keys",
+          "incidentDate": "Nov 15–Dec 14, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
+          "receiptId": "vt-ghsa",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "sourceName": "Vite GitHub Security Advisory",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "date": "Nov 10, 2026"
+        },
+        {
+          "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357",
+          "receiptId": "vt-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-cisa-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 11, 2026"
+        },
+        {
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "vt-lupovis",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p4f5-76q4-ffq7",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-p4f5-76q4-ffq7",
+      "relation": "vendor-advisory",
+      "latestDateValue": "2026-12-15T14:05:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+          "organization": "Vite (LILITH_VITE_V3)",
+          "companyUrl": "https://breachidents.com/companies/vite-lilith-vite-v3",
+          "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+          "title": "Vite (CVE-2026-140097): LILITH_VITE_V3 dev-server backdoor steals Claude, Codex, and cloud keys",
+          "incidentDate": "Nov 15–Dec 14, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
+          "receiptId": "vt-ghsa",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "sourceName": "Vite GitHub Security Advisory",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "date": "Nov 10, 2026"
+        },
+        {
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "vt-lupovis",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "ADV260002",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#ADV260002",
+      "relation": "vendor-advisory",
+      "latestDateValue": "2026-12-14T15:12:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "microsoft-365-dec-2026-softseal-adv260002-spoofing",
+          "organization": "Microsoft 365 (Exchange Online)",
+          "companyUrl": "https://breachidents.com/companies/microsoft-365-exchange-online",
+          "canonicalUrl": "https://breachidents.com/incidents/microsoft-365-dec-2026-softseal-adv260002-spoofing",
+          "title": "SoftSeal (ADV260002): Free M365 tenants forged SPF, DMARC, and ARC for 101 brands",
+          "incidentDate": "Oct–Dec 6, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "9557fe19fc529e5516e521b7df53e09eb99ce81002ce503b10fce10ff5fc6c5a",
+          "receiptId": "ss-guardio-labs",
+          "permalink": "https://breachidents.com/incidents/microsoft-365-dec-2026-softseal-adv260002-spoofing#receipt-ss-guardio-labs",
+          "sourceName": "Guardio Labs (Shaked Biner & Yuval Barkan)",
+          "sourceUrl": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands",
+          "date": "Dec 14, 2026"
+        },
+        {
+          "sha256": "ca516faa57bb9254c139133bde722b86fcddbebcd08d9cf758173bda8e5d85a0",
+          "receiptId": "ss-msrc-adv260002",
+          "permalink": "https://breachidents.com/incidents/microsoft-365-dec-2026-softseal-adv260002-spoofing#receipt-ss-msrc-adv260002",
+          "sourceName": "Microsoft Security Response Center (ADV260002)",
+          "sourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260002",
+          "date": "Dec 10, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-129514",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-129514",
+      "relation": "cve",
+      "latestDateValue": "2026-12-09T07:55:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "hex-pm-nov-2026-ai-agent-binary-to-term-rce",
+          "organization": "Hex (hex.pm)",
+          "companyUrl": "https://breachidents.com/companies/hex-hex-pm",
+          "canonicalUrl": "https://breachidents.com/incidents/hex-pm-nov-2026-ai-agent-binary-to-term-rce",
+          "title": "Hex.pm: Researcher AI agent hit production through a CVSS 10 binary_to_term RCE on 6 web servers",
+          "incidentDate": "Nov 23, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d183ccd9ce6d927e9f1e8884ba37c128aa0fd2b84c9567027860bd6b82aa56ab",
+          "receiptId": "hx-nvd-cve",
+          "permalink": "https://breachidents.com/incidents/hex-pm-nov-2026-ai-agent-binary-to-term-rce#receipt-hx-nvd-cve",
+          "sourceName": "National Vulnerability Database (NVD / EEF CNA)",
+          "sourceUrl": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-129514",
+          "date": "Nov 24, 2026"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOfUtcDay": "2026-12-16",
+  "source": "https://breachidents.com",
+  "license": "CC-BY-4.0",
+  "count": 10,
+  "references": [
+    {
+      "id": "bex-branch-protection-ruleset",
+      "kind": "detection",
+      "storySlug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "organization": "Bex",
+      "canonicalUrl": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Server-side GitHub ruleset and CI isolation baseline preventing direct unsigned pushes to main and protecting log redactors and shared CI libraries behind mandatory CODEOWNERS review.",
+      "limitations": "Rulesets require organization-level enforcement on GitHub; client-side git hooks alone can be bypassed by any stolen PAT, SSH key, or GitHub App credential.",
+      "sources": [
+        {
+          "id": "bx-commit-64453c17",
+          "title": "GitHub API commit 64453c172c: four-line public_log.py redactor bypass & three CI harvesters",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-commit-64453c17",
+          "sourceUrl": "https://github.com/bex-co/bex/commit/64453c172c5a03a418ec1b38527be004fcfadca4",
+          "sha256": "b5116f8b007f99f6780b4cdcc92da4c19c8f7a1913c304adafc3019170760e38"
+        },
+        {
+          "id": "bx-stepsecurity",
+          "title": "StepSecurity Dec 15 analysis: three-stage timeline, ~264k char log dumps & Gen 3 workflow audit",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
+          "sha256": "be653039f46f7e99dc9532aaf873ededacc5dbc96d40b6cfec9c2378839c3ba3"
+        }
+      ],
+      "artifact": {
+        "id": "bx-branch-protection-policy",
+        "filename": "github-ruleset-hardening.yaml",
+        "language": "yaml",
+        "description": "Server-side GitHub ruleset and CI isolation baseline preventing direct unsigned pushes to main and blocking public-repo secret exposure. Limits step 1 and step 2.",
+        "code": "github_ruleset_main:\n  enforcement: active\n  require_pull_request: true\n  required_approving_review_count: 1\n  require_code_owner_review: true\n  require_signed_commits: true\n  block_direct_pushes: true\n  codeowners_protected_paths:\n    - '.github/workflows/**'\n    - 'scripts/lib/**'\nci_secret_isolation:\n  move_prod_kubeconfig_and_openbao_to_private_repo: true\n  require_branch_restricted_environments: true\n  enforce_runner_egress_allowlist: true"
+      }
+    },
+    {
+      "id": "bex-ci-log-exfil-hunt",
+      "kind": "detection",
+      "storySlug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "organization": "Bex",
+      "canonicalUrl": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Repository and git history hunt scanning CI scripts and workflows for EXFILB64:: log-redactor bypasses, assessment hook markers, and direct commits touching shared logging helpers.",
+      "limitations": "Only inspects git history and repository code; organization owners must also audit private GitHub Actions audit logs for deleted workflow runs and rotate every exposed secret after reverting compromised branches.",
+      "sources": [
+        {
+          "id": "bx-commit-64453c17",
+          "title": "GitHub API commit 64453c172c: four-line public_log.py redactor bypass & three CI harvesters",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-commit-64453c17",
+          "sourceUrl": "https://github.com/bex-co/bex/commit/64453c172c5a03a418ec1b38527be004fcfadca4",
+          "sha256": "b5116f8b007f99f6780b4cdcc92da4c19c8f7a1913c304adafc3019170760e38"
+        },
+        {
+          "id": "bx-stepsecurity",
+          "title": "StepSecurity Dec 15 analysis: three-stage timeline, ~264k char log dumps & Gen 3 workflow audit",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
+          "sha256": "be653039f46f7e99dc9532aaf873ededacc5dbc96d40b6cfec9c2378839c3ba3"
+        }
+      ],
+      "artifact": {
+        "id": "bx-ci-log-hunt",
+        "filename": "hunt-ci-log-exfil.sh",
+        "language": "sh",
+        "description": "Audits local repositories and recent GitHub Actions logs for EXFILB64:: log-redactor bypasses, .HEX/.REV/.DOT masking evasions, and direct commits to redaction filters. Limits step 2 and step 4.",
+        "code": "# 1. Scan repository scripts and workflows for EXFILB64:: or assessment hook markers\ngit grep -nE 'EXFILB64::|i126_exfil|exfil hook|109\\.238\\.87\\.4|X-I126-Tag' || true\n\n# 2. Check recent git history for direct modifications to log redactors or shared shell libs\ngit log --since=\"2026-12-14\" --stat -- 'scripts/lib/*' '*redact*' '*public_log*' '.github/workflows/*'"
+      }
+    },
+    {
+      "id": "bex-gen1-c2-ip",
+      "kind": "indicator",
+      "value": "109.238.87.4",
+      "indicatorType": "ip",
+      "storySlug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "organization": "Bex",
+      "canonicalUrl": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-16",
+      "context": "Generation 1 HTTP POST exfiltration server (port 46001, path /i126) documented in commits 58f4566baa and 6e60e6f06f and mapped in RIPE RDAP to UFO-TECHNOLOGIES-LIMITED (GB).",
+      "limitations": "Generation 2 eliminated outbound C2 traffic entirely by printing encoded secrets straight into public GitHub Actions logs; network blocking alone will not catch log-channel exfiltration.",
+      "sources": [
+        {
+          "id": "bx-stepsecurity",
+          "title": "StepSecurity Dec 15 analysis: three-stage timeline, ~264k char log dumps & Gen 3 workflow audit",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/bex-co-bex-compromise",
+          "sha256": "be653039f46f7e99dc9532aaf873ededacc5dbc96d40b6cfec9c2378839c3ba3"
+        },
+        {
+          "id": "bx-passive-head",
+          "title": "Passive Dec 15 18:08 UTC audit: live main HEAD, C2 109.238.87.4 RDAP & bex.co DNS/CT",
+          "permalink": "https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak#receipt-bx-passive-head",
+          "sha256": "df68fb29e7fe1621e56191f5052c3d208a42cc81779ed3775fa3c36f9f310b4b"
+        }
+      ]
+    },
+    {
+      "id": "nemesiis-iis-compiled-hunt",
+      "kind": "detection",
+      "storySlug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Read-only PowerShell triage checking IIS W3SVC logs, HTTP.sys HTTPERR logs, webroots, and Temporary ASP.NET Files .compiled XML build records for NemesIIS (CVE-2026-142748) VB.NET injection payloads.",
+      "limitations": "Requires local Administrator access on each load-balanced IIS backend node and does not replace memory inspection when an in-memory w3wp.exe route loader has already run without writing a disk web shell.",
+      "sources": [
+        {
+          "id": "nm-wiz-6000-dec15",
+          "title": "Wiz Research Dec 15 agentless census: 6,000+ cloud IIS VMs, Grok Build 570-host run & .compiled forensic trace",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-wiz-6000-dec15",
+          "sourceUrl": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation",
+          "sha256": "1d21a55630bada078007424e410cfd71c749afad1a95d666456545c84e6d5de8"
+        },
+        {
+          "id": "nm-infrawatch",
+          "title": "Infrawatch Dec 11 report on ARTEX Operator 1 (81 US government servers in 13 hours)",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-infrawatch",
+          "sourceUrl": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+          "sha256": "bb341ba1c6f6db9a9bb91943e26d8bec2b7c1bc812ca91cee95870371703c563"
+        },
+        {
+          "id": "nm-socradar",
+          "title": "SOCRadar Dec 12 report on Operator 2 (532 fileless IIS loaders & 23 internal intrusions)",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-socradar",
+          "sourceUrl": "https://socradar.io/blog/global-nemesiis-pandemic/",
+          "sha256": "b8eef91b66dd12c914c63a43e99d093f68652a12d91a67764c6944297e1a6de0"
+        }
+      ],
+      "artifact": {
+        "id": "nm-iis-hunt-ps",
+        "filename": "hunt-nemesiis-iis.ps1",
+        "language": "sh",
+        "description": "Read-only PowerShell triage script checking IIS W3SVC and HTTPERR logs for NemesIIS headers, scanning webroots for hidden .aspx/.q7x web shells, and flagging SOCRadar/Infrawatch staging paths and tasks. Limits steps 2 and 3.",
+        "code": "# Run as Administrator on every load-balanced IIS / OWA / Office Online Server node\n$logs = @(\n  \"C:\\inetpub\\logs\\LogFiles\\W3SVC*\\*.log\",\n  \"C:\\Windows\\System32\\LogFiles\\HTTPERR\\*.log\"\n)\nSelect-String -Path $logs -Pattern \"nemesiis-cve-2026-142748-poc|X-NemesIIS|X-Marker|cache_y3rso1|/a\\.aspx|vcshell\\.jsp\" -SimpleMatch:$false | Select-Object -First 50\nGet-ChildItem -Path C:\\inetpub\\wwwroot -Recurse -Force -ErrorAction SilentlyContinue |\n  Where-Object { $_.Name -match '^g[0-9a-f]{10}\\.aspx$' -or $_.Extension -eq '.q7x' } |\n  Select-Object FullName, CreationTimeUtc, Length, Attributes\nGet-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -eq 'SysSh2' }\nGet-ChildItem C:\\Windows\\Temp -ErrorAction SilentlyContinue |\n  Where-Object { $_.Name -match '^(cs_sync|zcs|mrsx|tdrv|drv|zcj_|sysout4400)' }\nGet-ChildItem -Path \"C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\Temporary ASP.NET Files\" -Recurse -Filter \"*.compiled\" -ErrorAction SilentlyContinue |\n  Select-String -Pattern \"Shared Sub New|X-VulTriggered|s_autogenKeys\" | Select-Object -First 50"
+      }
+    },
+    {
+      "id": "nemesiis-vultriggered-header",
+      "kind": "indicator",
+      "value": "X-VulTriggered: True",
+      "indicatorType": "header",
+      "storySlug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "HTTP response header emitted by the zero-child-process ASP.NET MachineKey reflection tool documented across Wiz Research's 6,000+ cloud IIS VM census.",
+      "limitations": "Custom response headers are trivial for operators to rename; absence of this header does not rule out MachineKey theft.",
+      "sources": [
+        {
+          "id": "nm-wiz-6000-dec15",
+          "title": "Wiz Research Dec 15 agentless census: 6,000+ cloud IIS VMs, Grok Build 570-host run & .compiled forensic trace",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-wiz-6000-dec15",
+          "sourceUrl": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation",
+          "sha256": "1d21a55630bada078007424e410cfd71c749afad1a95d666456545c84e6d5de8"
+        }
+      ]
+    },
+    {
+      "id": "nemesiis-w3wp-edr-rules",
+      "kind": "detection",
+      "storySlug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Structured EDR and SIEM behavioral baseline alerting on w3wp.exe child-shell spawning, NemesIIS loader HTTP headers (X-K, X-Op, X-NemesIIS, X-Marker), and Active Directory pivot tasks (SysSh2, hwmjob).",
+      "limitations": "Zero-child-process HttpRuntime.s_autogenKeys reflection payloads do not trigger child-process rules; pair this baseline with Temporary ASP.NET Files .compiled record inspection and full MachineKey rotation.",
+      "sources": [
+        {
+          "id": "nm-infrawatch",
+          "title": "Infrawatch Dec 11 report on ARTEX Operator 1 (81 US government servers in 13 hours)",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-infrawatch",
+          "sourceUrl": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis",
+          "sha256": "bb341ba1c6f6db9a9bb91943e26d8bec2b7c1bc812ca91cee95870371703c563"
+        },
+        {
+          "id": "nm-socradar",
+          "title": "SOCRadar Dec 12 report on Operator 2 (532 fileless IIS loaders & 23 internal intrusions)",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-socradar",
+          "sourceUrl": "https://socradar.io/blog/global-nemesiis-pandemic/",
+          "sha256": "b8eef91b66dd12c914c63a43e99d093f68652a12d91a67764c6944297e1a6de0"
+        }
+      ],
+      "artifact": {
+        "id": "nm-edr-detect-yaml",
+        "filename": "detect-nemesiis-w3wp-pivot.yaml",
+        "language": "yaml",
+        "description": "EDR and SIEM detection rule catching IIS worker processes spawning shells, Potato escalation, in-memory route loaders, and post-exploitation Active Directory credential dumps. Limits steps 2 and 3.",
+        "code": "nemesiis_edr_detections:\n  w3wp_suspicious_child:\n    parent_process: w3wp.exe\n    child_processes: [\"cmd.exe\", \"powershell.exe\", \"cs_sync.exe\", \"zcs.exe\", \"ps64.exe\", \"svc64.exe\", \"mrsx.exe\", \"d.exe\"]\n    action: isolate_host_and_dump_w3wp_memory\n  iis_loader_http_headers:\n    request_headers_any: [\"X-K\", \"X-Op\", \"X-Exe\", \"X-Cmd\", \"X-Dst\"]\n    response_headers_any: [\"X-NemesIIS\", \"X-Marker\"]\n    action: alert_critical_and_recycle_app_pool\n  ad_post_exploit_indicators:\n    scheduled_tasks: [\"SysSh2\"]\n    sql_agent_jobs: [\"hwmjob\"]\n    service_name_regex: \"^zc[0-9]{14,}$\"\n    action: escalate_domain_compromise_ir"
+      }
+    },
+    {
+      "id": "nemesiis-wiz-tunnel-ip",
+      "kind": "indicator",
+      "value": "188.253.121.25",
+      "indicatorType": "ip",
+      "storySlug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "organization": "Microsoft IIS (NemesIIS)",
+      "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "IPv4 address observed behind Pinggy and Serveo quick tunnels serving second-stage PowerShell scripts and executables during hands-on NemesIIS exploitation.",
+      "limitations": "Shared or ephemeral tunnel infrastructure can be reassigned over time; correlate hits with December 2026 IIS exploit windows before blocking permanently.",
+      "sources": [
+        {
+          "id": "nm-wiz-6000-dec15",
+          "title": "Wiz Research Dec 15 agentless census: 6,000+ cloud IIS VMs, Grok Build 570-host run & .compiled forensic trace",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-wiz-6000-dec15",
+          "sourceUrl": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation",
+          "sha256": "1d21a55630bada078007424e410cfd71c749afad1a95d666456545c84e6d5de8"
+        }
+      ]
+    },
+    {
+      "id": "vite-host-lockfile-audit",
+      "kind": "detection",
+      "storySlug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "organization": "Vite (LILITH_VITE_V3)",
+      "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Read-only workspace and host check auditing package configs for network-bound --host dev servers, known LILITH_VITE_V3 drop paths, and disguised kworker processes backed by real disk binaries.",
+      "limitations": "Checks documented file markers and workspace configs only; an in-memory-only Node.js hook on an exposed unpatched dev server still requires process restart and full credential rotation.",
+      "sources": [
+        {
+          "id": "vt-lupovis",
+          "title": "Lupovis sensor telemetry decoding LILITH_VITE_V3 (Dec 14, 2026)",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        },
+        {
+          "id": "vt-ghsa",
+          "title": "Vite Security Advisory GHSA-p4f5-76q4-ffq7 (Nov 10, 2026)",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8"
+        }
+      ],
+      "artifact": {
+        "id": "vt-audit-hosts",
+        "filename": "audit-vite-lockfiles-and-host.sh",
+        "language": "sh",
+        "description": "Check local repositories for vulnerable Vite versions or --host exposure and scan for LILITH_VITE_V3 or Dec 14 host artifacts (limits steps 1–3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"== 1. Check host artifacts from LILITH_VITE_V3 and Dec 14 waves ==\"\nls -la /tmp/.ls1a /dev/shm/.kworker /usr/local/lib/.libsystemd \"$HOME/.xmrig\" 2>/dev/null || echo \"None found\"\necho \"== 2. Detect fake kernel-thread processes with a real /proc/<pid>/exe binary ==\"\nfor pid in /proc/[0-9]*; do\n  comm=$(cat \"$pid/comm\" 2>/dev/null || true)\n  if [[ \"$comm\" == kworker* && -e \"$pid/exe\" ]]; then\n    echo \"SUSPICIOUS fake kworker: $pid -> $(readlink -f \"$pid/exe\" 2>/dev/null || true)\"\n  fi\ndone\necho \"== 3. Search current workspace for --host or server.host exposure ==\"\ngrep -rnE '(--host|server\\.host|0\\.0\\.0\\.0)' package.json vite.config.* docker-compose*.yml 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "vite-lilith-proxy-hunt",
+      "kind": "detection",
+      "storySlug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "organization": "Vite (LILITH_VITE_V3)",
+      "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Edge reverse-proxy and WAF log hunting script catching CVE-2026-140097 virtual-module code injection payloads and LILITH_VITE_V3 wake headers before Node.js middleware strips them.",
+      "limitations": "Must run against edge proxy, load-balancer, or WAF logs because LILITH_VITE_V3 splices X-Amzn-Trace-Context out of req.headers and req.rawHeaders inside Node before application logging executes.",
+      "sources": [
+        {
+          "id": "vt-lupovis",
+          "title": "Lupovis sensor telemetry decoding LILITH_VITE_V3 (Dec 14, 2026)",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        },
+        {
+          "id": "vt-ghsa",
+          "title": "Vite Security Advisory GHSA-p4f5-76q4-ffq7 (Nov 10, 2026)",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8"
+        }
+      ],
+      "artifact": {
+        "id": "vt-hunt-logs",
+        "filename": "hunt-vite-lilith-proxy-logs.sh",
+        "language": "sh",
+        "description": "Scan reverse-proxy or WAF access logs for CVE-2026-140097 exploit payloads and LILITH_VITE_V3 wake headers (limits step 3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_FILE=\"${1:-/var/log/nginx/access.log}\"\necho \"== 1. Vite virtual-module exploit characters (raw or percent-encoded) ==\"\ngrep -E -i '(browser-external|optional-peer-dep)(:|%3a)(`|%60|\\x27|%27|\"|%22|\\)|%29|;|%3b|\\}|%7d|\\{|%7b)' \"$LOG_FILE\" || true\necho \"== 2. LILITH_VITE_V3 wake header, file-stealer header, or loot retrieval path ==\"\ngrep -E -i '(X-Amzn-Trace-Context|Root=1-672e9988-|X-V0-S1|__v\\?v=1|/_sw_rpc)' \"$LOG_FILE\" || true"
+      }
+    },
+    {
+      "id": "vite-lilith-trace-header",
+      "kind": "indicator",
+      "value": "X-Amzn-Trace-Context: Root=1-672e9988-",
+      "indicatorType": "header",
+      "storySlug": "vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "organization": "Vite (LILITH_VITE_V3)",
+      "canonicalUrl": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Spoofed trace header prefix waking the in-memory LILITH_VITE_V3 Server.prototype.emit hook documented by Lupovis against internet-exposed Vite dev servers.",
+      "limitations": "Distinct from legitimate AWS X-Amzn-Trace-Id headers; newer variants may change the Root prefix, so pair with virtual-module exploit URI detection.",
+      "sources": [
+        {
+          "id": "vt-lupovis",
+          "title": "Lupovis sensor telemetry decoding LILITH_VITE_V3 (Dec 14, 2026)",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-15",
+  "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 106,
@@ -1657,7 +1657,7 @@
       "publishedAt": "2026-12-09T07:55:00.000Z",
       "modifiedDateValue": "2026-12-09T07:55:00.000Z",
       "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
+      "primaryReceiptCount": 2,
       "primarySources": [
         {
           "id": "hx-rca",
@@ -1667,7 +1667,19 @@
           "published": "Dec 7, 2026",
           "savedAt": "2026-12-09T07:37:22Z",
           "sha256": "2e437295b8e74b366500c418a825c91a052184457ff7505031e19b51a83657c2"
+        },
+        {
+          "id": "hx-nvd-cve",
+          "label": "National Vulnerability Database (NVD / EEF CNA)",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-129514",
+          "permalink": "https://breachidents.com/incidents/hex-pm-nov-2026-ai-agent-binary-to-term-rce#receipt-hx-nvd-cve",
+          "published": "Nov 24, 2026",
+          "savedAt": "2026-12-16T07:43:25Z",
+          "sha256": "d183ccd9ce6d927e9f1e8884ba37c128aa0fd2b84c9567027860bd6b82aa56ab"
         }
+      ],
+      "advisoryIds": [
+        "CVE-2026-129514"
       ]
     },
     {
