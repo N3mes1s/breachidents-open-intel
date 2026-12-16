@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 18,
+  "count": 20,
   "references": [
     {
       "id": "bex-branch-protection-ruleset",
@@ -100,6 +100,74 @@
           "sha256": "df68fb29e7fe1621e56191f5052c3d208a42cc81779ed3775fa3c36f9f310b4b"
         }
       ]
+    },
+    {
+      "id": "cisco-asa-ftd-upgrade-baseline",
+      "kind": "detection",
+      "storySlug": "cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+      "organization": "Cisco (Secure Firewall ASA & FTD)",
+      "canonicalUrl": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Combined December 16 fixed-release matrix covering both actively exploited CVE-2026-131524 (CVSS 10.0) and the four companion SSL VPN flaws (CVE-2026-131525..131529) omitted from September hardening releases.",
+      "limitations": "Confirm hardware-specific image filenames with the Cisco Software Checker before upgrading, and complete forensic triage before assuming an upgraded edge appliance is clean.",
+      "sources": [
+        {
+          "id": "cs-psirt-rce",
+          "title": "Cisco PSIRT CSAF (cisco-sa-asaftd-vpn-rce-r4rHZ4QV): CVE-2026-131524 CVSS 10.0 ASA/FTD RCE",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-rce",
+          "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "sha256": "7a8f607528bc2d868e7377c4e3afd6de90e75d392034a754cedb9ea8c971200b"
+        },
+        {
+          "id": "cs-psirt-authbypass",
+          "title": "Cisco PSIRT Companion SSL VPN CSAF (cisco-sa-asaftd-authbypass-h79qD82x): 4 extra flaws need Dec builds",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-authbypass",
+          "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+          "sha256": "55c899aa4fba7df87f69d9ca0cc97178c64574b07f4162ca369ee3f05b6dfc35"
+        }
+      ],
+      "artifact": {
+        "id": "cs-upgrade-matrix",
+        "filename": "cisco-dec16-combined-fixed-builds.yaml",
+        "language": "yaml",
+        "description": "Minimum December 16 combined fixed builds remediating BOTH actively exploited CVE-2026-131524 (CVSS 10.0) and companion SSL VPN flaws CVE-2026-131525..131529. Limits step 1 and step 3.",
+        "code": "cisco_secure_firewall_asa:\n  \"9.18_and_earlier\": \"MIGRATE_TO_FIXED_RELEASE\"\n  \"9.20\": \"9.20.4.54\"\n  \"9.22\": \"9.22.3.50\"\n  \"9.23\": \"MIGRATE_TO_FIXED_RELEASE\"\n  \"9.24\": \"9.24.10.3\"\ncisco_secure_firewall_ftd:\n  \"7.2_and_earlier\": \"MIGRATE_TO_FIXED_RELEASE\"\n  \"7.4\": \"7.4.12-HZ-3 (hotfix; 7.4.13 planned Jan 2027)\"\n  \"7.6\": \"7.6.10-ES-1 (hotfix; 7.6.11 planned Jan 2027)\"\n  \"7.7\": \"MIGRATE_TO_FIXED_RELEASE\"\n  \"10.0\": \"MIGRATE_TO_FIXED_RELEASE\"\n  \"10.1\": \"10.1.1-F-2 (200 Series) / 10.1.1-E-1 (other platforms)\""
+      }
+    },
+    {
+      "id": "cisco-asa-ftd-vpn-exposure-audit",
+      "kind": "detection",
+      "storySlug": "cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+      "organization": "Cisco (Secure Firewall ASA & FTD)",
+      "canonicalUrl": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Read-only Cisco ASA and FTD CLI audit commands checking exposed webvpn and IKEv2 client-services listeners, running software version, crashinfo artifacts, and SHA-512 image integrity for BOD 26-04 forensic triage.",
+      "limitations": "Verifies local exposure and basic crash/integrity signs only; root-level firewall compromise can tamper with local logs, so correlate against out-of-band syslog, NetFlow, and CISA BOD 26-04 triage guidance.",
+      "sources": [
+        {
+          "id": "cs-psirt-rce",
+          "title": "Cisco PSIRT CSAF (cisco-sa-asaftd-vpn-rce-r4rHZ4QV): CVE-2026-131524 CVSS 10.0 ASA/FTD RCE",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-rce",
+          "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "sha256": "7a8f607528bc2d868e7377c4e3afd6de90e75d392034a754cedb9ea8c971200b"
+        },
+        {
+          "id": "cs-cisa-kev",
+          "title": "CISA KEV Catalog 2026.12.16 (CVE-2026-131524): 3-day Dec 19 deadline & mandatory forensic triage",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cisa-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "sha256": "4d56da80bd5cbff30363a3de76a3b05b90c98e3eeb7c3c806f3645bafa8b9642"
+        }
+      ],
+      "artifact": {
+        "id": "cs-vpn-exposure-audit",
+        "filename": "audit-cisco-asa-ftd-vpn-rce.txt",
+        "language": "text",
+        "description": "Read-only Cisco ASA/FTD CLI inspection commands checking exposed SSL VPN / IKEv2 client-services listeners, running version, crash dumps, and firmware integrity. Limits step 2 and step 3.",
+        "code": "! 1. Check software version and platform against Cisco Dec 16 combined fixed builds\nshow version\n\n! 2. Confirm whether vulnerable SSL VPN or IKEv2 remote-access client-services listeners are enabled\nshow running-config webvpn\nshow running-config crypto ikev2 | include client-services\n\n! 3. Triage indicators of prior crash/exploitation since Nov 2026 (BOD 26-04 forensic triage)\ndir disk0:/crashinfo*\nshow crashinfo\nverify /sha-512 disk0:/<running-image-filename>"
+      }
     },
     {
       "id": "julia-ci-oidc-ntfy-hunt",

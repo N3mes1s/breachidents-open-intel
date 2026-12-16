@@ -3,8 +3,72 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 110,
+  "count": 111,
   "incidents": [
+    {
+      "slug": "cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+      "organization": "Cisco (Secure Firewall ASA & FTD)",
+      "title": "Cisco ASA & FTD: Exploited CVSS 10.0 VPN RCE CVE-2026-131524 forces 3-day CISA forensic triage",
+      "canonicalUrl": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+      "incidentDate": "Nov–Dec 2026",
+      "incidentDateIso": "2026-11-01",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "VPN web server heap overflow",
+        "detail": "Unauthenticated HTTP request overflows internal buffer in ASA/FTD VPN web server (CWE-122)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Unauthenticated remote root RCE or DoS on exposed ASA (133 builds) and FTD (60 builds) VPN web servers; active November exploitation, zero workarounds",
+      "whatHeldShort": "Cisco Secure FMC unaffected; appliances with SSL VPN and IKEv2 client services disabled stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T20:28:00.000Z",
+      "modifiedDateValue": "2026-12-16T20:28:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "cs-psirt-rce",
+          "label": "Cisco PSIRT Security Advisory (cisco-sa-asaftd-vpn-rce-r4rHZ4QV)",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-rce",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T20:20:02Z",
+          "sha256": "7a8f607528bc2d868e7377c4e3afd6de90e75d392034a754cedb9ea8c971200b"
+        },
+        {
+          "id": "cs-cve-nvd",
+          "label": "MITRE CVE.org CNA Record (Cisco CNA, CVE-2026-131524)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-131524",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cve-nvd",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T20:20:06Z",
+          "sha256": "45798f2c1efdf6c949710694d39f5f8d9507d54ecd3a8b39b3867596c2961d91"
+        },
+        {
+          "id": "cs-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cisa-kev",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T20:20:09Z",
+          "sha256": "4d56da80bd5cbff30363a3de76a3b05b90c98e3eeb7c3c806f3645bafa8b9642"
+        },
+        {
+          "id": "cs-psirt-authbypass",
+          "label": "Cisco PSIRT Security Advisory (cisco-sa-asaftd-authbypass-h79qD82x)",
+          "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-authbypass",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T20:20:04Z",
+          "sha256": "55c899aa4fba7df87f69d9ca0cc97178c64574b07f4162ca369ee3f05b6dfc35"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-131524",
+        "CVE-2026-131525"
+      ]
+    },
     {
       "slug": "julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach",
       "organization": "Julia Programming Language (JuliaLang)",

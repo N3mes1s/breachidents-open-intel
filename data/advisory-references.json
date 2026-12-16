@@ -3,8 +3,82 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 8,
+  "count": 10,
   "advisories": [
+    {
+      "id": "CVE-2026-131524",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-131524",
+      "relation": "cve",
+      "latestDateValue": "2026-12-16T20:28:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+          "organization": "Cisco (Secure Firewall ASA & FTD)",
+          "companyUrl": "https://breachidents.com/companies/cisco-secure-firewall-asa-ftd",
+          "canonicalUrl": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+          "title": "Cisco ASA & FTD: Exploited CVSS 10.0 VPN RCE CVE-2026-131524 forces 3-day CISA forensic triage",
+          "incidentDate": "Nov–Dec 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "4d56da80bd5cbff30363a3de76a3b05b90c98e3eeb7c3c806f3645bafa8b9642",
+          "receiptId": "cs-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cisa-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "45798f2c1efdf6c949710694d39f5f8d9507d54ecd3a8b39b3867596c2961d91",
+          "receiptId": "cs-cve-nvd",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cve-nvd",
+          "sourceName": "MITRE CVE.org CNA Record (Cisco CNA, CVE-2026-131524)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-131524",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "7a8f607528bc2d868e7377c4e3afd6de90e75d392034a754cedb9ea8c971200b",
+          "receiptId": "cs-psirt-rce",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-rce",
+          "sourceName": "Cisco PSIRT Security Advisory (cisco-sa-asaftd-vpn-rce-r4rHZ4QV)",
+          "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "date": "Dec 16, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-131525",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-131525",
+      "relation": "cve",
+      "latestDateValue": "2026-12-16T20:28:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+          "organization": "Cisco (Secure Firewall ASA & FTD)",
+          "companyUrl": "https://breachidents.com/companies/cisco-secure-firewall-asa-ftd",
+          "canonicalUrl": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+          "title": "Cisco ASA & FTD: Exploited CVSS 10.0 VPN RCE CVE-2026-131524 forces 3-day CISA forensic triage",
+          "incidentDate": "Nov–Dec 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "55c899aa4fba7df87f69d9ca0cc97178c64574b07f4162ca369ee3f05b6dfc35",
+          "receiptId": "cs-psirt-authbypass",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-authbypass",
+          "sourceName": "Cisco PSIRT Security Advisory (cisco-sa-asaftd-authbypass-h79qD82x)",
+          "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
+          "date": "Dec 16, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-105519",
       "eligibleStandalone": false,
