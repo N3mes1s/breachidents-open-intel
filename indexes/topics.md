@@ -6,7 +6,7 @@ Snapshot date (UTC): `2026-12-16` | Full directory: [breachidents.com/topics](ht
 | --- | ---: | ---: | ---: | --- |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 27 | 23 | 4 | [StreamAMG](https://breachidents.com/incidents/streamamg-dec-2026-legacy-site-hosting-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 25 | 17 | 7 | [Bex](https://breachidents.com/incidents/bex-dec-2026-github-actions-log-redactor-secret-leak) |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 25 | 0 | 25 | [Intersolve](https://breachidents.com/incidents/intersolve-dec-2026-partner-incident-platform-outage) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 25 | 0 | 25 | [InterNetX (AutoDNS)](https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 10 | 8 | 2 | [Parking.sg (GovTech OGP)](https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 8 | 7 | 1 | [Microsoft IIS (NemesIIS)](https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 8 | 8 | 0 | [Wolverhampton Wanderers (Wolves TV)](https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data) |

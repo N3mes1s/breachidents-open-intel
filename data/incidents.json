@@ -6,6 +6,39 @@
   "count": 109,
   "incidents": [
     {
+      "slug": "internetx-dec-2026-autodns-registrar-dns-manipulation",
+      "organization": "InterNetX (AutoDNS)",
+      "title": "InterNetX AutoDNS: Registrar breach leads to manipulated customer DNS records and global auth-code reset",
+      "canonicalUrl": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation",
+      "incidentDate": "Dec 7–16, 2026",
+      "incidentDateIso": "2026-12-07",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Registrar access withheld",
+        "detail": "Unauthorized access to InterNetX systems; account vs platform flaw undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "InterNetX / AutoDNS systems and DNS records of individual customers, prompting ongoing global auth-code replacement, a transfer freeze, and 23 disrupted Statuspage components",
+      "whatHeldShort": "Brief DNS change reversed, further attempts blocked, and domain transfers frozen",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-08T08:05:00.000Z",
+      "modifiedDateValue": "2026-12-16T14:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ix-status-pkfjn56191q3",
+          "label": "InterNetX Statuspage (pkfjn56191q3)",
+          "url": "https://status.internetx.com/incidents/pkfjn56191q3",
+          "permalink": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation#receipt-ix-status-pkfjn56191q3",
+          "published": "Dec 8–11, 2026",
+          "savedAt": "2026-12-14T06:52:10Z",
+          "sha256": "0c63892666cea747ab052e2eee789d25096dfaeb3bee1cc882cacc1ed64b0c33"
+        }
+      ]
+    },
+    {
       "slug": "bex-dec-2026-github-actions-log-redactor-secret-leak",
       "organization": "Bex",
       "title": "Bex: Attackers patch CI log redactor to dump Kubernetes and cloud secrets into public GitHub logs",
@@ -1087,39 +1120,6 @@
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 0,
       "primarySources": []
-    },
-    {
-      "slug": "internetx-dec-2026-autodns-registrar-dns-manipulation",
-      "organization": "InterNetX (AutoDNS)",
-      "title": "InterNetX AutoDNS: Registrar breach leads to manipulated customer DNS records and global auth-code reset",
-      "canonicalUrl": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation",
-      "incidentDate": "Dec 7, 2026",
-      "incidentDateIso": "2026-12-07",
-      "disclosedDate": "Dec 7, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Registrar access withheld",
-        "detail": "Unauthorized access to InterNetX systems; account vs platform flaw undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "InterNetX / AutoDNS systems and DNS records of individual customers, prompting ongoing global auth-code replacement, a transfer freeze, and 23 disrupted Statuspage components",
-      "whatHeldShort": "Brief DNS change reversed, further attempts blocked, and domain transfers frozen",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-08T08:05:00.000Z",
-      "modifiedDateValue": "2026-12-14T07:05:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "ix-status-pkfjn56191q3",
-          "label": "InterNetX Statuspage (pkfjn56191q3)",
-          "url": "https://status.internetx.com/incidents/pkfjn56191q3",
-          "permalink": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation#receipt-ix-status-pkfjn56191q3",
-          "published": "Dec 8–11, 2026",
-          "savedAt": "2026-12-14T06:52:10Z",
-          "sha256": "0c63892666cea747ab052e2eee789d25096dfaeb3bee1cc882cacc1ed64b0c33"
-        }
-      ]
     },
     {
       "slug": "apexx-dec-2026-payment-orchestration-database-breach",
