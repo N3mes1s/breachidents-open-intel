@@ -3,8 +3,77 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 111,
+  "count": 112,
   "incidents": [
+    {
+      "slug": "redis-dec-2026-ci-github-actions-signing-key-breach",
+      "organization": "Redis",
+      "title": "Redis: Compromised CI tokens dump Actions secrets, steal 26 DB backups, and force KMS key rotation",
+      "canonicalUrl": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach",
+      "incidentDate": "Dec 13–16, 2026",
+      "incidentDateIso": "2026-12-13",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Unnamed test-results service",
+        "detail": "Attacker entered a Redis test-results service Dec 13 to steal keys; entry method undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "208 repos had Actions disabled; legacy packages.redis.io signing key compromised; 8.4 MB from 26 entry-level DB backups; internal CI secrets & 3 GitHub App keys",
+      "whatHeldShort": "Official Redis client libraries unaffected; higher Redis Cloud tiers stayed untouched and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T21:30:00.000Z",
+      "modifiedDateValue": "2026-12-16T21:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 5,
+      "primarySources": [
+        {
+          "id": "rd-blog-dec16",
+          "label": "Redis Security Blog (Riaz Lakhani)",
+          "url": "https://redis.io/blog/security-incident-redis-development-systems-122026",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-blog-dec16",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T21:25:46Z",
+          "sha256": "ff186043410d29a6fb30df9c669651683325b663c6ea7a18a73c3fe1ee1eede3"
+        },
+        {
+          "id": "rd-memtier-stage1",
+          "label": "GitHub API (RedisLabs/memtier_benchmark commit d3633746e9)",
+          "url": "https://github.com/RedisLabs/memtier_benchmark/commit/d3633746e950be9823c3ef01c3769fdecceb67a9",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage1",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T21:27:06Z",
+          "sha256": "45af2e1c094144381095aaaf4a9926c0d8e93c395e95802ea566c595bd000017"
+        },
+        {
+          "id": "rd-memtier-stage2",
+          "label": "GitHub API (RedisLabs/memtier_benchmark commit af5efd5b79)",
+          "url": "https://github.com/RedisLabs/memtier_benchmark/commit/af5efd5b7968078d68f8128ae31e5b650188c86a",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage2",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T21:27:07Z",
+          "sha256": "5d4f349e97cdba0fa8868c90b460a93f34a1305666d62a82c31257b2177e1541"
+        },
+        {
+          "id": "rd-apt-rpm-keys",
+          "label": "Redis Documentation (APT & RPM Install Guides)",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-apt-rpm-keys",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T21:25:47Z",
+          "sha256": "785a02108525c82edcd026f0218f0ceedb353a1b361a36cacf9a680a8f82f84f"
+        },
+        {
+          "id": "rd-redisjson-stage2",
+          "label": "GitHub API (RedisJSON/RedisJSON commit 14ff20b2be)",
+          "url": "https://github.com/RedisJSON/RedisJSON/commit/14ff20b2beb7e1721d3bc7285988cf175db96820",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-redisjson-stage2",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T21:27:06Z",
+          "sha256": "9a5af2d4ab71851a6157930084d279980ce336dbf13f79ec6523319d2949b1b3"
+        }
+      ]
+    },
     {
       "slug": "cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
       "organization": "Cisco (Secure Firewall ASA & FTD)",

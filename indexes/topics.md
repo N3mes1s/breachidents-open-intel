@@ -4,8 +4,8 @@ Snapshot date (UTC): `2026-12-16` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Redis](https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 27 | 23 | 4 | [StreamAMG](https://breachidents.com/incidents/streamamg-dec-2026-legacy-site-hosting-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 26 | 18 | 7 | [Julia Programming Language (JuliaLang)](https://breachidents.com/incidents/julialang-dec-2026-cryptic-ci-sealing-key-secrets-breach) |
 | [Vector withheld](https://breachidents.com/topics/vector-withheld) | 25 | 0 | 25 | [InterNetX (AutoDNS)](https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 10 | 8 | 2 | [Parking.sg (GovTech OGP)](https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 9 | 8 | 1 | [Cisco (Secure Firewall ASA & FTD)](https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524) |

@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-16",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 20,
+  "count": 24,
   "references": [
     {
       "id": "bex-branch-protection-ruleset",
@@ -485,6 +485,117 @@
           "permalink": "https://breachidents.com/incidents/parking-sg-dec-2026-auth0-passwordless-bola-artex#receipt-pg-ogp-pm",
           "sourceUrl": "https://opengovsg.substack.com/p/parkingsg-security-incident-how-did",
           "sha256": "44c9287235ccb20e4900078a31a8056e3f6e3914e4705ce19ae88184d42713be"
+        }
+      ]
+    },
+    {
+      "id": "redis-apt-rpm-key-rotation",
+      "kind": "detection",
+      "storySlug": "redis-dec-2026-ci-github-actions-signing-key-breach",
+      "organization": "Redis",
+      "canonicalUrl": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-16",
+      "context": "Audit and key-rotation script locating compromised legacy Redis signing key 5F4349D6BF53AA0C across APT and RPM keyrings and verifying both new Dec 16 AWS KMS RSA-4096 fingerprints.",
+      "limitations": "Checks host keyrings only; also inspect Dockerfiles, Packer images, and Ansible/Terraform templates that still reference packages.redis.io/gpg.",
+      "sources": [
+        {
+          "id": "rd-apt-rpm-keys",
+          "title": "Redis APT & RPM Key Rotation Docs (Dec 16): Explicit compromise & revocation of 5F4349D6BF53AA0C",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-apt-rpm-keys",
+          "sourceUrl": "https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/",
+          "sha256": "785a02108525c82edcd026f0218f0ceedb353a1b361a36cacf9a680a8f82f84f"
+        },
+        {
+          "id": "rd-passive-audit",
+          "title": "Passive Dec 16 audit: live KMS GPG keys, 403 legacy key, cross-repo GitHub activity & DNS",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-passive-audit",
+          "sha256": "07b068beee1e303c7350bce9e79d9029c850ff2e11e017ede2cce3f233c3969f"
+        }
+      ],
+      "artifact": {
+        "id": "rd-key-rotation",
+        "filename": "rotate-redis-packages-kms-keys.sh",
+        "language": "sh",
+        "description": "Finds and removes compromised legacy Redis package signing key 5F4349D6BF53AA0C on Debian, Ubuntu, Rocky Linux, and AlmaLinux, then verifies the new Dec 16 AWS KMS key fingerprints. Limits step 3 and step 4.",
+        "code": "# --- Debian / Ubuntu (APT) ---\n# 1. Locate and remove every keyring containing compromised key 5F4349D6BF53AA0C\nfor f in /usr/share/keyrings/* /etc/apt/keyrings/* /etc/apt/trusted.gpg /etc/apt/trusted.gpg.d/*; do\n  gpg --show-keys \"$f\" 2>/dev/null | grep -q 54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C && echo \"REMOVE: $f\"\ndone\n# 2. Fetch and verify new Dec 16 AWS KMS DEB key (7D18B3118601AE8E7164060C1DAFBC586C45B649)\ncurl -fsSL https://packages.redis.io/keys/deb | gpg --show-keys --with-fingerprint\n\n# --- Rocky Linux / AlmaLinux (RPM) ---\n# sudo rpm -e gpg-pubkey-bf53aa0c\n# Verify new Dec 16 AWS KMS RPM key (5DAA5A7FCE7450B903D32E3729433865E9392AB4):\ncurl -fsSL https://packages.redis.io/keys/rpm | gpg --show-keys --with-fingerprint"
+      }
+    },
+    {
+      "id": "redis-ci-tojson-exfil-hunt",
+      "kind": "detection",
+      "storySlug": "redis-dec-2026-ci-github-actions-signing-key-breach",
+      "organization": "Redis",
+      "canonicalUrl": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Repository and GitHub Activity API hunt detecting toJSON(secrets) hex-dump workflows, contents:write branch-commit exfiltration, and short-lived temporary branch bursts.",
+      "limitations": "Public activity endpoints cover visible pushes only; organization admins should correlate against private GitHub Enterprise audit logs for deleted workflow runs and token IDs.",
+      "sources": [
+        {
+          "id": "rd-memtier-stage1",
+          "title": "GitHub API commit d3633746e9 (Dec 14, 18:50 UTC): Stage 1 hex-encoded toJSON(secrets) & Build env dump",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage1",
+          "sourceUrl": "https://github.com/RedisLabs/memtier_benchmark/commit/d3633746e950be9823c3ef01c3769fdecceb67a9",
+          "sha256": "45af2e1c094144381095aaaf4a9926c0d8e93c395e95802ea566c595bd000017"
+        },
+        {
+          "id": "rd-memtier-stage2",
+          "title": "GitHub API commit af5efd5b79 (Dec 14, 18:59 UTC): Stage 2 contents:write self-committing API exfil",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage2",
+          "sourceUrl": "https://github.com/RedisLabs/memtier_benchmark/commit/af5efd5b7968078d68f8128ae31e5b650188c86a",
+          "sha256": "5d4f349e97cdba0fa8868c90b460a93f34a1305666d62a82c31257b2177e1541"
+        }
+      ],
+      "artifact": {
+        "id": "rd-ci-hunt",
+        "filename": "hunt-tojson-branch-exfil.sh",
+        "language": "sh",
+        "description": "Hunts GitHub repositories and activity feeds for short-lived secret-dumping branches using toJSON(secrets), od hex encoding, or contents:write REST API commits. Limits step 2 and step 3.",
+        "code": "# 1. Search repository history and workflows for hex-encoded or self-committing secret dumpers\ngit grep -nE 'toJSON\\(secrets\\)|od -An -v -tx1|i27620-secret|I27620B_' || true\n\n# 2. Inspect GitHub Repository Activity API for rapid branch create/delete bursts (< 180s)\ngh api \"repos/OWNER/REPO/activity?per_page=100\" \\\n  --jq '.[] | select(.activity_type == \"branch_creation\" or .activity_type == \"branch_deletion\") | \"\\(.timestamp) \\(.activity_type) \\(.ref) \\(.actor.login) \\(.after[0:10])\"'"
+      }
+    },
+    {
+      "id": "redis-compromised-gpg-key",
+      "kind": "indicator",
+      "value": "54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C",
+      "indicatorType": "hash",
+      "storySlug": "redis-dec-2026-ci-github-actions-signing-key-breach",
+      "organization": "Redis",
+      "canonicalUrl": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Full PGP fingerprint of the legacy packages.redis.io signing key (Key ID 5F4349D6BF53AA0C) explicitly confirmed compromised and revoked by Redis on December 16, 2026.",
+      "limitations": "Presence in a keyring indicates an unrotated legacy trust anchor rather than active malware; remove it and replace with the Dec 16 AWS KMS DEB or RPM key.",
+      "sources": [
+        {
+          "id": "rd-apt-rpm-keys",
+          "title": "Redis APT & RPM Key Rotation Docs (Dec 16): Explicit compromise & revocation of 5F4349D6BF53AA0C",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-apt-rpm-keys",
+          "sourceUrl": "https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/",
+          "sha256": "785a02108525c82edcd026f0218f0ceedb353a1b361a36cacf9a680a8f82f84f"
+        }
+      ]
+    },
+    {
+      "id": "redis-memtier-exfil-commit",
+      "kind": "indicator",
+      "value": "af5efd5b7968078d68f8128ae31e5b650188c86a",
+      "indicatorType": "hash",
+      "storySlug": "redis-dec-2026-ci-github-actions-signing-key-breach",
+      "organization": "Redis",
+      "canonicalUrl": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-16",
+      "context": "Stage 2 unreachable Dec 14 18:59:36 UTC commit on RedisLabs/memtier_benchmark requesting contents:write to Base64-encode and PUT toJSON(secrets) back into branch i27620-secret-audit-20261215 across both repo and Build environments.",
+      "limitations": "Repository-specific unreachable commit SHA; detect broadly using workflow patterns (toJSON(secrets), od hex encoding, contents:write PUT loops).",
+      "sources": [
+        {
+          "id": "rd-memtier-stage2",
+          "title": "GitHub API commit af5efd5b79 (Dec 14, 18:59 UTC): Stage 2 contents:write self-committing API exfil",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage2",
+          "sourceUrl": "https://github.com/RedisLabs/memtier_benchmark/commit/af5efd5b7968078d68f8128ae31e5b650188c86a",
+          "sha256": "5d4f349e97cdba0fa8868c90b460a93f34a1305666d62a82c31257b2177e1541"
         }
       ]
     },
