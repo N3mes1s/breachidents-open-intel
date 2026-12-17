@@ -3,8 +3,45 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 13,
+  "count": 14,
   "advisories": [
+    {
+      "id": "CVE-2026-151754",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-151754",
+      "relation": "cve",
+      "latestDateValue": "2026-12-17T11:25:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+          "organization": "Barracuda Networks (Email Security Gateway)",
+          "companyUrl": "https://breachidents.com/companies/barracuda-networks-email-security-gateway",
+          "canonicalUrl": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+          "title": "Barracuda ESG: Exploited log-injection RCE CVE-2026-151754 gives attackers root and wipes logs",
+          "incidentDate": "Dec 11–16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "3c70e8482af3c164b4503443610e00a574f1d7688b3d16493ab46f394a902248",
+          "receiptId": "bc-advisory",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-advisory",
+          "sourceName": "Barracuda Networks Security Advisory",
+          "sourceUrl": "https://trust.barracuda.com/security/cve-2026-151754",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "99cbf122a13795ff8ffa78adbc035fcd1b6d52ae9210cd6754ad15d622954801",
+          "receiptId": "bc-mitre",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-mitre",
+          "sourceName": "CVE Program (Mandiant CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-151754",
+          "date": "Dec 16, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-154269",
       "eligibleStandalone": false,

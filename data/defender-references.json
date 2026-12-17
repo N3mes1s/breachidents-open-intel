@@ -3,8 +3,75 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 36,
+  "count": 38,
   "references": [
+    {
+      "id": "barracuda-esg-bnsf-40690-patch-matrix",
+      "kind": "detection",
+      "storySlug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+      "organization": "Barracuda Networks (Email Security Gateway)",
+      "canonicalUrl": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Complete CVE-2026-151754 patch and upgrade matrix covering BNSF-40690 (9.2.x–9.4.x), forced 9.4.0.033 upgrades for <=9.1.x (including Bayesian and DKIM breaking changes), and post-patch persistence triage.",
+      "limitations": "Confirming firmware 9.4.0.033 or hotfix BNSF-40690 prevents future exploitation only; exposed appliances still require full compromise triage.",
+      "sources": [
+        {
+          "id": "bc-advisory",
+          "title": "Barracuda Security Advisory (Dec 16): Confirmed wild root access, implants & log erasure",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-advisory",
+          "sourceUrl": "https://trust.barracuda.com/security/cve-2026-151754",
+          "sha256": "3c70e8482af3c164b4503443610e00a574f1d7688b3d16493ab46f394a902248"
+        },
+        {
+          "id": "bc-release-kev",
+          "title": "Barracuda Campus 9.4.0.033 Notes, Live KEV & DNS Audit (Dec 17 11:21 UTC)",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-release-kev",
+          "sha256": "359545ba0c1c3bbcb0df7bac54edc38006df3c889ca449aa9c815696615911eb"
+        }
+      ],
+      "artifact": {
+        "id": "bc-patch-matrix",
+        "filename": "barracuda-esg-cve-2026-151754-matrix.yaml",
+        "language": "yaml",
+        "description": "Exact Barracuda ESG CVE-2026-151754 remediation matrix, 9.4.0.033 upgrade caveats, and mandatory post-patch compromise triage checklist derived from Barracuda's December 16 advisory. Stops step 1 and limits step 2.",
+        "code": "barracuda_esg_cve_2026_151754:\n  severity: \"CVSS 4.0 9.2 Critical (CWE-78 + CWE-306; active wild root exploitation)\"\n  patch_matrix:\n    esg_9_4_x: \"Verify hotfix BNSF-40690 installed (auto-pushed only if auto-patching enabled)\"\n    esg_9_3_x: \"Verify hotfix BNSF-40690 installed\"\n    esg_9_2_x: \"Verify hotfix BNSF-40690 installed\"\n    esg_9_1_x_and_earlier: \"NO HOTFIX -- upgrade to firmware 9.4.0.033 immediately\"\n  separate_from_nov_2_cves: [\"CVE-2026-116606\", \"CVE-2026-111560\"]\n  upgrade_to_9_4_caveats:\n    - \"Pre-9.4 Bayesian spam databases are incompatible and must be retrained\"\n    - \"rsa-sha1 DKIM signatures and partial RFC 6376 l= body tags now fail verification\"\n  post_patch_compromise_triage:\n    - \"Patch BNSF-40690 does NOT remove existing attacker files or config changes\"\n    - \"Hunt for unexpected files, unexpected scheduled tasks, and unexplained log gaps\"\n    - \"Restrict ESG web interface strictly to trusted internal networks\"\n    - \"Contact Barracuda Support immediately if compromise indicators appear\""
+      }
+    },
+    {
+      "id": "barracuda-esg-exposure-and-log-gap-audit",
+      "kind": "detection",
+      "storySlug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+      "organization": "Barracuda Networks (Email Security Gateway)",
+      "canonicalUrl": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Read-only exposure check for internet-facing ESG web ports plus external SIEM/syslog hourly continuity scan to catch the on-appliance log deletion confirmed in Barracuda's advisory.",
+      "limitations": "Local appliance file and scheduled-task forensics require direct administrative review or Barracuda Support engagement because on-box logs can be deleted by root-level intruders.",
+      "sources": [
+        {
+          "id": "bc-advisory",
+          "title": "Barracuda Security Advisory (Dec 16): Confirmed wild root access, implants & log erasure",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-advisory",
+          "sourceUrl": "https://trust.barracuda.com/security/cve-2026-151754",
+          "sha256": "3c70e8482af3c164b4503443610e00a574f1d7688b3d16493ab46f394a902248"
+        },
+        {
+          "id": "bc-mitre",
+          "title": "MITRE CVE.org CNA + CISA ADP (Dec 16–17): CVSS 9.2 & stale CISA \"Exploitation: none\"",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-mitre",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-151754",
+          "sha256": "99cbf122a13795ff8ffa78adbc035fcd1b6d52ae9210cd6754ad15d622954801"
+        }
+      ],
+      "artifact": {
+        "id": "bc-esg-triage",
+        "filename": "audit-barracuda-esg-cve-2026-151754.sh",
+        "language": "sh",
+        "description": "Read-only perimeter exposure check and external SIEM/syslog triage helper for Barracuda ESG appliances covering web-interface reachability and log-erasure gap detection. Limits step 2 and step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Verify ESG web management ports are NOT reachable from external untrusted networks\nESG_HOST=\"${1:?Usage: $0 <esg-public-ip-or-host> [siem-syslog-file]}\"\nfor port in 80 443 8000; do\n  timeout 3 bash -c \"</dev/tcp/$ESG_HOST/$port\" 2>/dev/null \\\n    && echo \"ALERT: ESG web port $port reachable from this vantage on $ESG_HOST\" \\\n    || echo \"OK: port $port unreachable from this vantage on $ESG_HOST\"\ndone\n\n# 2. Check external SIEM/syslog archive for unexplained hourly gaps from ESG host (Dec 2026)\nSYSLOG=\"${2:-}\"\nif [ -n \"$SYSLOG\" ] && [ -f \"$SYSLOG\" ]; then\n  grep -F \"$ESG_HOST\" \"$SYSLOG\" | awk '{print $1, $2, substr($3,1,2)\":00\"}' | uniq -c | tail -n 72\nfi"
+      }
+    },
     {
       "id": "drupal-jsonapi-exploit-log-hunt",
       "kind": "detection",
