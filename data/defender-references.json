@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 44,
+  "count": 46,
   "references": [
     {
       "id": "barracuda-esg-bnsf-40690-patch-matrix",
@@ -487,6 +487,73 @@
         "language": "sh",
         "description": "Read-only scan for CVE-2026-63278 package-URL payloads inside uploaded Office archives and egress/API log indicators from MikeOSS's December 13 intrusion. Limits step 2 and step 3.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Inspect stored .docx/.pptx/.odt uploads for CVE-2026-63278 / proc-environ strings\nUPLOAD_DIR=\"${1:-./uploads}\"\nfind \"$UPLOAD_DIR\" -type f \\( -name '*.docx' -o -name '*.pptx' -o -name '*.odt' \\) -print0 \\\n  | while IFS= read -r -d '' f; do\n      if unzip -p \"$f\" 2>/dev/null | grep -Eiq 'vnd\\.sun\\.star\\.expand|proc/self/environ|requestcatcher\\.com'; then\n        echo \"MATCH: $f\"\n      fi\n    done\n\n# 2. Check reverse-proxy / Supabase audit logs for MikeOSS IOCs (scope to Dec 2026+)\n# grep -E '85\\.137\\.57\\.199|requestcatcher\\.com' /var/log/nginx/access.log"
+      }
+    },
+    {
+      "id": "sap-netweaver-cve-2026-120017-triage-matrix",
+      "kind": "detection",
+      "storySlug": "sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass",
+      "organization": "SAP (NetWeaver AS ABAP)",
+      "canonicalUrl": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Reconciles SAP Note 3849308 and FAQ 3849602 against the NVD/MITRE SAP_BASIS version gap (explicitly adding 804 and 918) and codifies CISA's mandatory December 19 BOD 26-04 forensic triage checklist.",
+      "limitations": "Exact support-package patch levels reside inside SAP Note 3849308 behind SAP's support login wall and must be verified inside SNOTE or SAP for Me.",
+      "sources": [
+        {
+          "id": "sap-patchday",
+          "title": "SAP Security Patch Day (Nov 10, 2026): Note 3849308 CVSS 10.0 among four 10.0 fixes",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-patchday",
+          "sourceUrl": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html",
+          "sha256": "0087c0c0b092e5370c1ce20e3421f33839b0880ca3ea87e50904d82e17489a39"
+        },
+        {
+          "id": "sap-onapsis",
+          "title": "Onapsis Research Labs (Dec 15–16): Automated wild exploitation targeting DDIC and SAP*",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-onapsis",
+          "sourceUrl": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/",
+          "sha256": "8f07aec0bc78ef7362d12deeda69c006d45638f65fe26fde96f7858bccb59e85"
+        },
+        {
+          "id": "sap-kev-nvd",
+          "title": "CISA KEV 2026.12.16, NVD CPE Audit, SAP Dec Patch Day & DNS (Dec 17 17:24 UTC)",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-kev-nvd",
+          "sha256": "cbd130c981e080a16ef3f944d5cdf61cbbf101526e2efcdc836cd97c06ce05eb"
+        }
+      ],
+      "artifact": {
+        "id": "sap-patch-triage-matrix",
+        "filename": "sap-netweaver-cve-2026-120017-triage.yaml",
+        "language": "yaml",
+        "description": "CVE-2026-120017 remediation, SAP_BASIS version-gap reconciliation (including 804 and 918), and mandatory BOD 26-04 post-patch compromise triage checklist. Stops step 1 and step 2; limits step 3.",
+        "code": "sap_netweaver_cve_2026_120017:\n  severity: \"CVSS 3.1 10.0 Critical Scope Changed (CWE-347; active automated exploitation)\"\n  sap_notes:\n    fix_note: \"SAP Security Note 3849308 (released 2026-11-10; no workaround)\"\n    faq_note: \"SAP Note 3849602\"\n  cisa_kev:\n    date_added: \"2026-12-16\"\n    due_date: \"2026-12-19\"\n    forensic_triage: \"Yes (BOD 26-04 mandatory triage)\"\n  affected_sap_basis_reconciliation:\n    mitre_and_nvd_cpe_16: [702, 731, 740, 750, 751, 752, 753, 754, 755, 756, 757, 758, 816, 920, 921, 922]\n    additional_in_onapsis_overview: [804, 918]\n    action: \"Verify applicability directly in SNOTE / SAP Note 3849308, not NVD CPE scanners alone\"\n  mandatory_compromise_triage_since_nov_10:\n    - \"Check ICM / Web Dispatcher / proxy logs for GET /sap/saml2/sp/metadata -> POST /sap/saml2/sp/acs/<client> without IdP Referer\"\n    - \"Check all SAML-enabled ICF services in SICF for unexpected SAMLResponse POST bursts\"\n    - \"Audit SM20 / RSAU_READ_LOG for DDIC, SAP*, or privileged SAML logons absent from Entra ID / Okta logs\"\n    - \"Inspect SU01/SUIM for new users, SAP_ALL or role edits, and unexpected RFC / web-service activity\""
+      }
+    },
+    {
+      "id": "sap-netweaver-saml-http-log-hunt",
+      "kind": "detection",
+      "storySlug": "sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass",
+      "organization": "SAP (NetWeaver AS ABAP)",
+      "canonicalUrl": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Read-only SAP ICM, Web Dispatcher, and reverse-proxy access log hunt correlating unauthenticated /sap/saml2/sp/metadata fetches with rapid unsigned SAMLResponse POSTs from the same client IP.",
+      "limitations": "Detects HTTP-layer exploitation indicators on edge or ICM logs only; pair with ABAP Security Audit Log (SM20 / RSAU_READ_LOG) and user/role change audits to confirm whether forged logons succeeded.",
+      "sources": [
+        {
+          "id": "sap-onapsis",
+          "title": "Onapsis Research Labs (Dec 15–16): Automated wild exploitation targeting DDIC and SAP*",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-onapsis",
+          "sourceUrl": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/",
+          "sha256": "8f07aec0bc78ef7362d12deeda69c006d45638f65fe26fde96f7858bccb59e85"
+        }
+      ],
+      "artifact": {
+        "id": "sap-saml-http-hunt",
+        "filename": "hunt-sap-cve-2026-120017-http.sh",
+        "language": "sh",
+        "description": "Read-only SAP ICM, Web Dispatcher, and reverse-proxy HTTP log hunt detecting Onapsis's observed CVE-2026-120017 reconnaissance and unsigned SAMLResponse POST burst sequence. Limits step 2 and step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG=\"${1:?Usage: $0 <icm-or-webdispatcher-access-log>}\"\n\necho \"=== 1. Unauthenticated SAML2 SP metadata fetches (/sap/saml2/sp/metadata) ===\"\ngrep -Ei 'GET\\s+/sap/saml2/sp/metadata' \"$LOG\" | tail -n 50 || true\n\necho \"=== 2. SAMLResponse POST bursts to ACS (/sap/saml2/sp/acs) or ICF services ===\"\ngrep -Ei 'POST\\s+/sap/(saml2/sp/acs|bc/|opu/)' \"$LOG\" | awk '{print $1}' | sort | uniq -c | sort -rn | head -n 25 || true\n\necho \"=== 3. Source IPs that fetched SP metadata AND sent SAML ACS POSTs ===\"\ncomm -12 \\\n  <(grep -Ei 'GET\\s+/sap/saml2/sp/metadata' \"$LOG\" | awk '{print $1}' | sort -u) \\\n  <(grep -Ei 'POST\\s+/sap/saml2/sp/acs' \"$LOG\" | awk '{print $1}' | sort -u) \\\n  | while read -r ip; do\n      echo \"HIGH-SIGNAL IP: $ip\"\n      grep -F \"$ip\" \"$LOG\" | grep -Ei '/sap/saml2/|/sap/bc/ui2/flp' | head -n 20\n    done"
       }
     },
     {

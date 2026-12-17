@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 118,
+  "count": 119,
   "incidents": [
+    {
+      "slug": "sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass",
+      "organization": "SAP (NetWeaver AS ABAP)",
+      "title": "SAP NetWeaver: Exploited CVSS 10.0 SAML bypass CVE-2026-120017 lets attackers forge SAP* logins",
+      "canonicalUrl": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass",
+      "incidentDate": "Nov 10–Dec 16, 2026",
+      "incidentDateIso": "2026-11-10",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "SAML2 bypass CVE-2026-120017",
+        "detail": "Unsigned SAMLResponse forged to ABAP ACS or ICF endpoint",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Forged DDIC and SAP* sessions on unpatched SAML-enabled NetWeaver ABAP systems",
+      "whatHeldShort": "Patched ABAP systems and off-internet SAML hosts stayed unaffected and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-17T17:35:00.000Z",
+      "modifiedDateValue": "2026-12-17T17:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "sap-patchday",
+          "label": "SAP Support Portal Security Patch Day",
+          "url": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-patchday",
+          "published": "Nov 10, 2026",
+          "savedAt": "2026-12-17T17:23:12Z",
+          "sha256": "0087c0c0b092e5370c1ce20e3421f33839b0880ca3ea87e50904d82e17489a39"
+        },
+        {
+          "id": "sap-onapsis",
+          "label": "Onapsis Research Labs (Cited by CISA ADP)",
+          "url": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-onapsis",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T17:24:19Z",
+          "sha256": "8f07aec0bc78ef7362d12deeda69c006d45638f65fe26fde96f7858bccb59e85"
+        },
+        {
+          "id": "sap-mitre",
+          "label": "CVE Program (SAP CNA & CISA ADP)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-120017",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-mitre",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T17:23:12Z",
+          "sha256": "ce8f1a9204253fab4e16c823272f25dfd29547df4a6a004cdc2659d84a7bc13f"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-120017"
+      ]
+    },
     {
       "slug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
       "organization": "Lowe's (lowes.com)",
