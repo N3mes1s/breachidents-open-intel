@@ -3,8 +3,53 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 11,
+  "count": 12,
   "advisories": [
+    {
+      "id": "CVE-2026-63278",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-63278",
+      "relation": "cve",
+      "latestDateValue": "2026-12-17T07:45:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+          "organization": "MikeOSS (Open Legal Products)",
+          "companyUrl": "https://breachidents.com/companies/mikeoss-open-legal-products",
+          "canonicalUrl": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+          "title": "MikeOSS: Crafted .docx abuses LibreOffice CVE-2026-63278 to steal every saved AI API key",
+          "incidentDate": "Dec 13, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "50d1358f49fc84b0ea2046e4768fba76ae437be1cd84671212a1d8e9bea35129",
+          "receiptId": "mk-fix-commit",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-fix-commit",
+          "sourceName": "GitHub (open-legal-products/mike)",
+          "sourceUrl": "https://github.com/open-legal-products/mike/commit/25698235f4fd3159e7d1b856f39f2d42b5eeff83",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "405be46c347f266e1b2e7d685d85f39254b5ff3135aeea22d15c30e371871e0a",
+          "receiptId": "mk-incident-report",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-incident-report",
+          "sourceName": "Open Legal Products Security Blog (MikeOSS)",
+          "sourceUrl": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "827dc5eedff64365189e146d4f37ed53f3881dc7ab6d60e070ddcda6d3939e25",
+          "receiptId": "mk-mitre-cve",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-mitre-cve",
+          "sourceName": "CVE Program (The Document Foundation CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-63278",
+          "date": "Sep 22, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-105519",
       "eligibleStandalone": false,

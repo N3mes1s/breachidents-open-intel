@@ -3,8 +3,155 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 113,
+  "count": 115,
   "incidents": [
+    {
+      "slug": "woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
+      "organization": "Woolworths Group",
+      "title": "Woolworths Group: 14M customer breach escalates into A$180M trans-Tasman shutdown",
+      "canonicalUrl": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
+      "incidentDate": "Dec 4–14, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 4, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized criminal access to customer database (Dec 4) and additional systems (Dec 8); entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~14M Australian customer records (names, DOBs, contacts, loyalty numbers) plus a trans-Tasman e-commerce shutdown costing ~A$180M in six days",
+      "whatHeldShort": "Physical stores, distribution centers, and Dec 4 payment cards, bank details, and passwords stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T12:18:00.000Z",
+      "modifiedDateValue": "2026-12-17T07:47:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ww-asx-dec04",
+          "label": "Woolworths Group Limited (ASX: WOW, 4 December 2026)",
+          "url": "https://announcements.asx.com.au/asxpdf/20261204/pdf/077gx3xp5414tp.pdf",
+          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec04",
+          "published": "Dec 4, 2026",
+          "savedAt": "2026-12-15T12:09:11Z",
+          "sha256": "376680a4d7fc5764b3fe2621234207b1ecb884562b03c8011fb74252b758c9c4"
+        },
+        {
+          "id": "ww-asx-dec08",
+          "label": "Woolworths Group Limited (ASX: WOW, 8 December 2026)",
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03172292-2A1715955",
+          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec08",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-15T12:08:20Z",
+          "sha256": "41dbc5adf280fe49f00dce651364aae042b9d64c0d82b5e3504d1fa00817ab9b"
+        },
+        {
+          "id": "ww-asx-dec14",
+          "label": "Woolworths Group Limited (ASX: WOW, 14 December 2026)",
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03174199-2A1716747",
+          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T12:08:20Z",
+          "sha256": "a33af4e79effe3fe96162b73706029013ec9dea02aee3fadcc217d3a570f4b4a"
+        }
+      ]
+    },
+    {
+      "slug": "gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "organization": "GMO Internet (Onamae.com & ConoHa WING)",
+      "title": "GMO Internet: Shared-hosting intrusion forces 5-day outage and full server rebuild",
+      "canonicalUrl": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "incidentDate": "Dec 12–17, 2026",
+      "incidentDateIso": "2026-12-12",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Vector withheld",
+        "detail": "Unauthorized third-party access to shared web servers; entry undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Shared Onamae.com and ConoHa WING web servers shut down 4+ days for full clean rebuild and Dec 12 backup rollback",
+      "whatHeldShort": "Mail servers showed no unauthorized traces; credit cards not held; member PII leak not confirmed",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-17T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-17T07:46:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "gmo-news6-dec17",
+          "label": "GMO Internet, Inc. Corporate Incident Log",
+          "url": "https://internet.gmo/info/news/6",
+          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-news6-dec17",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T07:32:10Z",
+          "sha256": "5d70325b6715c837aafda5d8751d27ec91a768511ccf82af1b641cdace4e484b"
+        },
+        {
+          "id": "gmo-onamae-11718",
+          "label": "GMO Internet Onamae.com Rental Server Notice",
+          "url": "https://www.onamae.com/news/article/11718",
+          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-onamae-11718",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T07:32:12Z",
+          "sha256": "9a5436300d36397d11871acd583061e908c51d2a8e70a95cc053f679f8ac627d"
+        }
+      ]
+    },
+    {
+      "slug": "mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "organization": "MikeOSS (Open Legal Products)",
+      "title": "MikeOSS: Crafted .docx abuses LibreOffice CVE-2026-63278 to steal every saved AI API key",
+      "canonicalUrl": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "incidentDate": "Dec 13, 2026",
+      "incidentDateIso": "2026-12-13",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "LibreOffice CVE-2026-63278",
+        "detail": "Uploaded envpath.docx expanded backend env vars to requestcatcher",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "All saved AI API keys (Anthropic, OpenAI, Google, OpenRouter), 6 backend secrets, and one user profile",
+      "whatHeldShort": "User documents, chats, messages, passwords, and self-hosted deployments stayed untouched and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-17T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-17T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "mk-incident-report",
+          "label": "Open Legal Products Security Blog (MikeOSS)",
+          "url": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-incident-report",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T07:32:07Z",
+          "sha256": "405be46c347f266e1b2e7d685d85f39254b5ff3135aeea22d15c30e371871e0a"
+        },
+        {
+          "id": "mk-mitre-cve",
+          "label": "CVE Program (The Document Foundation CNA & CISA ADP)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-63278",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-mitre-cve",
+          "published": "Sep 22, 2026",
+          "savedAt": "2026-12-17T07:32:07Z",
+          "sha256": "827dc5eedff64365189e146d4f37ed53f3881dc7ab6d60e070ddcda6d3939e25"
+        },
+        {
+          "id": "mk-fix-commit",
+          "label": "GitHub (open-legal-products/mike)",
+          "url": "https://github.com/open-legal-products/mike/commit/25698235f4fd3159e7d1b856f39f2d42b5eeff83",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-fix-commit",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T07:32:08Z",
+          "sha256": "50d1358f49fc84b0ea2046e4768fba76ae437be1cd84671212a1d8e9bea35129"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-63278"
+      ]
+    },
     {
       "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
       "organization": "Microsoft IIS (NemesIIS)",
@@ -812,57 +959,6 @@
           "published": "Dec 14, 2026",
           "savedAt": "2026-12-15T08:39:54Z",
           "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
-        }
-      ]
-    },
-    {
-      "slug": "woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
-      "organization": "Woolworths Group",
-      "title": "Woolworths Group: 14M customer breach escalates into A$180M trans-Tasman shutdown",
-      "canonicalUrl": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
-      "incidentDate": "Dec 4–14, 2026",
-      "incidentDateIso": "2026-12-04",
-      "disclosedDate": "Dec 4, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Unauthorized criminal access to customer database (Dec 4) and additional systems (Dec 8); entry vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "~14M Australian customer records (names, DOBs, contacts, loyalty numbers) plus a trans-Tasman e-commerce shutdown costing ~A$180M in six days",
-      "whatHeldShort": "Physical stores, distribution centers, and Dec 4 payment cards, bank details, and passwords stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-15T12:18:00.000Z",
-      "modifiedDateValue": "2026-12-15T14:10:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "ww-asx-dec04",
-          "label": "Woolworths Group Limited (ASX: WOW, 4 December 2026)",
-          "url": "https://announcements.asx.com.au/asxpdf/20261204/pdf/077gx3xp5414tp.pdf",
-          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec04",
-          "published": "Dec 4, 2026",
-          "savedAt": "2026-12-15T12:09:11Z",
-          "sha256": "376680a4d7fc5764b3fe2621234207b1ecb884562b03c8011fb74252b758c9c4"
-        },
-        {
-          "id": "ww-asx-dec08",
-          "label": "Woolworths Group Limited (ASX: WOW, 8 December 2026)",
-          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03172292-2A1715955",
-          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec08",
-          "published": "Dec 8, 2026",
-          "savedAt": "2026-12-15T12:08:20Z",
-          "sha256": "41dbc5adf280fe49f00dce651364aae042b9d64c0d82b5e3504d1fa00817ab9b"
-        },
-        {
-          "id": "ww-asx-dec14",
-          "label": "Woolworths Group Limited (ASX: WOW, 14 December 2026)",
-          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03174199-2A1716747",
-          "permalink": "https://breachidents.com/incidents/woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown#receipt-ww-asx-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T12:08:20Z",
-          "sha256": "a33af4e79effe3fe96162b73706029013ec9dea02aee3fadcc217d3a570f4b4a"
         }
       ]
     },

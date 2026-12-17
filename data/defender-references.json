@@ -3,8 +3,179 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 28,
+  "count": 34,
   "references": [
+    {
+      "id": "gmo-brand-dmarc-monitor",
+      "kind": "detection",
+      "storySlug": "gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "organization": "GMO Internet (Onamae.com & ConoHa WING)",
+      "canonicalUrl": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Passive DNS check comparing corporate internet.gmo DMARC quarantine against monitoring-only p=none on customer-facing onamae.com and conoha.jp during staggered recovery emails.",
+      "limitations": "Measures domain-level email spoofing posture only; cannot inspect GMO's internal hosting cluster recovery or entry vector.",
+      "sources": [
+        {
+          "id": "gmo-passive-dns",
+          "title": "Passive DNS & DMARC Audit (Dec 17 07:32 UTC): p=none on both affected hosting brands",
+          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-passive-dns",
+          "sha256": "b39f4dcc2608a13f7762cf85cf9954c823580164b0809b3665e00184f13372ed"
+        }
+      ],
+      "artifact": {
+        "id": "gmo-dmarc-check",
+        "filename": "verify-gmo-dmarc-posture.sh",
+        "language": "sh",
+        "description": "Passive read-only DNS check monitoring when onamae.com and conoha.jp upgrade off DMARC p=none to reduce recovery-email spoofing risk. Limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in internet.gmo onamae.com conoha.jp; do\n  echo \"=== _dmarc.$d ===\"\n  dig +short TXT \"_dmarc.$d\"\ndone"
+      }
+    },
+    {
+      "id": "gmo-tenant-postrestore-audit",
+      "kind": "detection",
+      "storySlug": "gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "organization": "GMO Internet (Onamae.com & ConoHa WING)",
+      "canonicalUrl": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Read-only post-restoration webroot integrity and SSH authorized_keys check for Onamae.com and ConoHa WING tenants returning from GMO's pre-December 12 19:50 JST backup rollback.",
+      "limitations": "Flags common PHP webshell patterns and recent file changes only; compare against a known-good local git or backup mirror and complete full credential rotation (SSH, FTP, DB, WordPress).",
+      "sources": [
+        {
+          "id": "gmo-onamae-11718",
+          "title": "Onamae.com Service Notice #11718 (Dec 17 14:00 JST): Pre-Dec 12 backup rollback & SSH recreation",
+          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-onamae-11718",
+          "sourceUrl": "https://www.onamae.com/news/article/11718",
+          "sha256": "9a5436300d36397d11871acd583061e908c51d2a8e70a95cc053f679f8ac627d"
+        }
+      ],
+      "artifact": {
+        "id": "gmo-tenant-postrestore",
+        "filename": "gmo-tenant-post-restore-checklist.sh",
+        "language": "sh",
+        "description": "Read-only tenant integrity audit for Onamae.com Rental Server and ConoHa WING websites restored from pre-December 12 19:50 JST backups. Limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# Run inside your restored site webroot after recreating SSH and rotating FTP/DB/CMS passwords\nWEBROOT=\"${1:-./public_html}\"\n\n# 1. List recently modified PHP/script files or unexpected dotfiles in webroot\nfind \"$WEBROOT\" -type f \\( -name '*.php' -o -name '.htaccess' \\) -mtime -30 -ls\n\n# 2. Check for suspicious dynamic-execution patterns in PHP files\ngrep -rnE '(eval\\s*\\(|base64_decode\\s*\\(|gzinflate\\s*\\(|shell_exec\\s*\\()' \"$WEBROOT\" --include='*.php' || true\n\n# 3. Verify ~/.ssh/authorized_keys contains ONLY your freshly recreated keys\nls -la ~/.ssh/authorized_keys 2>/dev/null || echo \"No authorized_keys file present\""
+      }
+    },
+    {
+      "id": "mikeoss-attacker-ip-85-137-57-199",
+      "kind": "indicator",
+      "value": "85.137.57.199",
+      "indicatorType": "ip",
+      "storySlug": "mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "organization": "MikeOSS (Open Legal Products)",
+      "canonicalUrl": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Single source IP published in Open Legal Products' December 16 incident report (RDAP vsys-ua-uc-cheap-vps, Virtual Systems Ukraine) used for all 9 demo signups, 3,000 Supabase anon probes, 50 Office uploads, and the 59-second service-role key dump.",
+      "limitations": "Rented commercial VPS address; hunt in December 2026 web, Supabase, and object-storage logs rather than treating the IP as permanent single-actor infrastructure.",
+      "sources": [
+        {
+          "id": "mk-incident-report",
+          "title": "Open Legal Products Incident Report (Dec 16): 59-second LibreOffice-to-Supabase breach RCA",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-incident-report",
+          "sourceUrl": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "sha256": "405be46c347f266e1b2e7d685d85f39254b5ff3135aeea22d15c30e371871e0a"
+        },
+        {
+          "id": "mk-passive-osint",
+          "title": "Passive DNS, CT & RDAP (Dec 17 07:32–07:33 UTC): VSYS Ukraine VPS & missing mikeoss.com DMARC",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-passive-osint",
+          "sha256": "56616149ca94787d3ba5ac66c40465486ae2dfe43db3284f9aeccd4ae1f6d058"
+        }
+      ]
+    },
+    {
+      "id": "mikeoss-converter-sandbox-baseline",
+      "kind": "detection",
+      "storySlug": "mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "organization": "MikeOSS (Open Legal Products)",
+      "canonicalUrl": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Container and runtime isolation baseline derived directly from MikeOSS v2.2.0 PR #1062 (Debian 13 DSA-6512-1, empty env, chroot, Landlock, libseccomp socket denial, and KMS split).",
+      "limitations": "Requires rebuilding container images and verifying Landlock/seccomp kernel support on your Linux host so conversions fail closed if sandboxing cannot initialize.",
+      "sources": [
+        {
+          "id": "mk-fix-commit",
+          "title": "GitHub Commit 25698235 (PR #1062): Debian 13 DSA-6512-1, Landlock, libseccomp & chroot jail",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-fix-commit",
+          "sourceUrl": "https://github.com/open-legal-products/mike/commit/25698235f4fd3159e7d1b856f39f2d42b5eeff83",
+          "sha256": "50d1358f49fc84b0ea2046e4768fba76ae437be1cd84671212a1d8e9bea35129"
+        },
+        {
+          "id": "mk-incident-report",
+          "title": "Open Legal Products Incident Report (Dec 16): 59-second LibreOffice-to-Supabase breach RCA",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-incident-report",
+          "sourceUrl": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "sha256": "405be46c347f266e1b2e7d685d85f39254b5ff3135aeea22d15c30e371871e0a"
+        }
+      ],
+      "artifact": {
+        "id": "mk-sandbox-policy",
+        "filename": "libreoffice-egress-isolation.yaml",
+        "language": "yaml",
+        "description": "Defense-in-depth checklist and container policy pattern modeled on MikeOSS v2.2.0 (PR #1062) to neutralize document-converter secret exfiltration across any AI/RAG stack. Stops step 2.",
+        "code": "converter_sandbox_requirements:\n  base_image: \"Debian 13 (DSA-6512-1+) or upstream LibreOffice >= 26.2.5\"\n  environment: \"Explicit minimal allowlist only (PATH, HOME, TMPDIR) -- zero DB/KMS/storage secrets\"\n  identity: \"Dedicated unprivileged UID/GID distinct from API backend\"\n  filesystem: \"chroot jail or Landlock restricting reads to system libs and writes to per-job scratch\"\n  network: \"seccomp or --network=none denying AF_INET/AF_INET6 sockets from soffice.bin\"\n  secrets_boundary: \"Store key-encryption keys in KMS; never co-locate with DB service-role key\"\n  detection: \"Alert immediately on service-role DB API use from any non-backend egress IP\""
+      }
+    },
+    {
+      "id": "mikeoss-exfil-domain-requestcatcher",
+      "kind": "indicator",
+      "value": "requestcatcher.com",
+      "indicatorType": "domain",
+      "storySlug": "mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "organization": "MikeOSS (Open Legal Products)",
+      "canonicalUrl": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Public HTTP request-logging service named in Open Legal Products' IOCs where envpath.docx exfiltrated expanded backend environment variables out of LibreOffice 7.4.7.",
+      "limitations": "Legitimate developer webhook-testing service frequently abused as an exfiltration sink; alert strictly on outbound connections initiated by headless server parsers or backend containers.",
+      "sources": [
+        {
+          "id": "mk-incident-report",
+          "title": "Open Legal Products Incident Report (Dec 16): 59-second LibreOffice-to-Supabase breach RCA",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-incident-report",
+          "sourceUrl": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "sha256": "405be46c347f266e1b2e7d685d85f39254b5ff3135aeea22d15c30e371871e0a"
+        }
+      ]
+    },
+    {
+      "id": "mikeoss-office-archive-hunt",
+      "kind": "detection",
+      "storySlug": "mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "organization": "MikeOSS (Open Legal Products)",
+      "canonicalUrl": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Read-only script scanning uploaded Office archives for CVE-2026-63278 vnd.sun.star.expand and /proc/self/environ exfiltration strings alongside MikeOSS's published IOCs.",
+      "limitations": "Detects unencrypted Office XML link tricks matching CVE-2026-63278; combine with kernel-level converter egress blocking and Supabase/DB off-egress IP alerting for full coverage.",
+      "sources": [
+        {
+          "id": "mk-incident-report",
+          "title": "Open Legal Products Incident Report (Dec 16): 59-second LibreOffice-to-Supabase breach RCA",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-incident-report",
+          "sourceUrl": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "sha256": "405be46c347f266e1b2e7d685d85f39254b5ff3135aeea22d15c30e371871e0a"
+        },
+        {
+          "id": "mk-mitre-cve",
+          "title": "MITRE CVE.org CNA Record (CVE-2026-63278): LibreOffice package-URL env-var exfiltration",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-mitre-cve",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-63278",
+          "sha256": "827dc5eedff64365189e146d4f37ed53f3881dc7ab6d60e070ddcda6d3939e25"
+        }
+      ],
+      "artifact": {
+        "id": "mk-office-hunt",
+        "filename": "hunt-libreoffice-cve-2026-63278.sh",
+        "language": "sh",
+        "description": "Read-only scan for CVE-2026-63278 package-URL payloads inside uploaded Office archives and egress/API log indicators from MikeOSS's December 13 intrusion. Limits step 2 and step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Inspect stored .docx/.pptx/.odt uploads for CVE-2026-63278 / proc-environ strings\nUPLOAD_DIR=\"${1:-./uploads}\"\nfind \"$UPLOAD_DIR\" -type f \\( -name '*.docx' -o -name '*.pptx' -o -name '*.odt' \\) -print0 \\\n  | while IFS= read -r -d '' f; do\n      if unzip -p \"$f\" 2>/dev/null | grep -Eiq 'vnd\\.sun\\.star\\.expand|proc/self/environ|requestcatcher\\.com'; then\n        echo \"MATCH: $f\"\n      fi\n    done\n\n# 2. Check reverse-proxy / Supabase audit logs for MikeOSS IOCs (scope to Dec 2026+)\n# grep -E '85\\.137\\.57\\.199|requestcatcher\\.com' /var/log/nginx/access.log"
+      }
+    },
     {
       "id": "bex-branch-protection-ruleset",
       "kind": "detection",
