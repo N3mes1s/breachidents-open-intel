@@ -3,8 +3,76 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 34,
+  "count": 36,
   "references": [
+    {
+      "id": "drupal-jsonapi-exploit-log-hunt",
+      "kind": "detection",
+      "storySlug": "drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+      "organization": "Drupal Core (JSON:API)",
+      "canonicalUrl": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Read-only Composer lockfile check and web access-log hunt covering Drupal core, all six coordinated Dec 16 contrib modules, and the exact FieldResolver, entity:<type>, config endpoint, and sort-oracle patterns patched in commit 9ef2eca7ee5f.",
+      "limitations": "Multi-value reference join oracle queries can resemble normal JSON:API filters and require correlating repeated unauthenticated filter probes against application baselines.",
+      "sources": [
+        {
+          "id": "dr-git-patch",
+          "title": "Pinned Drupal Git Patch (9ef2eca7 & 931bbc89): Five JSON:API PHP access-bypass fixes",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
+          "sourceUrl": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
+          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a"
+        },
+        {
+          "id": "dr-sa-core",
+          "title": "Drupal Security Advisories RSS (Dec 16): SA-CORE-2026-020 & 6 coordinated contrib CVEs",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core",
+          "sourceUrl": "https://www.drupal.org/sa-core-2026-020",
+          "sha256": "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482"
+        }
+      ],
+      "artifact": {
+        "id": "dr-jsonapi-hunt",
+        "filename": "hunt-drupal-jsonapi-cve-2026-154269.sh",
+        "language": "sh",
+        "description": "Read-only Composer version audit across Drupal Core and all six December 16 contrib modules plus HTTP access-log hunt for the exact FieldResolver, config-entity, and sort bypass shapes patched in commit 9ef2eca7ee5f. Stops step 1 and limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Check installed Drupal core & Dec 16 contrib module versions from composer.lock\nLOCK=\"${1:-composer.lock}\"\nif [ -f \"$LOCK\" ]; then\n  jq -r '.packages[] | select(.name | test(\"^drupal/(core|jsonapi_resources|jsonapi_search_api|graphql|graphql_core_schema|key_auth|rest_log)$\")) | \"\\(.name)\\t\\(.version)\"' \"$LOCK\"\nfi\n\n# 2. Hunt reverse-proxy logs for SA-CORE-2026-020 JSON:API bypass indicators\nLOG=\"${2:-/var/log/nginx/access.log}\"\nif [ -f \"$LOG\" ]; then\n  grep -E '/jsonapi/' \"$LOG\" \\\n    | grep -Ei 'target_id\\.entity|entity(%3A|:)|/jsonapi/(block|search_page|view|workflow|user_role)|[?&]sort=' \\\n    | tail -n 100\nfi"
+      }
+    },
+    {
+      "id": "drupal-sa-core-2026-020-patch-baseline",
+      "kind": "detection",
+      "storySlug": "drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+      "organization": "Drupal Core (JSON:API)",
+      "canonicalUrl": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Coordinated upgrade baseline mapping fixed Drupal Core releases (10.6.24, 11.4.15, 11.5.1, 12.0.1), jsonapi.debug production posture, cache rebuild requirement, and all six same-day contrib CVEs (CVE-2026-154271 through CVE-2026-154276).",
+      "limitations": "Drupal 10.6.24 is a final one-off EOL security backport that may return HTTP 500 on deeply nested JSON:API queries; upgrade to Drupal 11.4.15 or later for full support.",
+      "sources": [
+        {
+          "id": "dr-sa-core",
+          "title": "Drupal Security Advisories RSS (Dec 16): SA-CORE-2026-020 & 6 coordinated contrib CVEs",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core",
+          "sourceUrl": "https://www.drupal.org/sa-core-2026-020",
+          "sha256": "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482"
+        },
+        {
+          "id": "dr-release-10624",
+          "title": "Drupal 10.6.24 Release Notes (Dec 16): EOL backport, meta.omitted lock & HTTP 500 caveat",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-release-10624",
+          "sourceUrl": "https://www.drupal.org/project/drupal/releases/10.6.24",
+          "sha256": "31d3eeafdee37dbbfafe059fd778387d393788703db0845f4ccd0fc884846d43"
+        }
+      ],
+      "artifact": {
+        "id": "dr-hardening-baseline",
+        "filename": "drupal-sa-core-2026-020-hardening.yaml",
+        "language": "yaml",
+        "description": "Coordinated December 16 Drupal Core and contrib upgrade targets, interim mitigation, and post-patch verification checks derived from SA-CORE-2026-020 and commit 9ef2eca7ee5f. Stops step 1 and step 3.",
+        "code": "drupal_sa_core_2026_020_remediation:\n  core_fixed_versions:\n    drupal_12: \"12.0.1\"\n    drupal_11_5: \"11.5.1\"\n    drupal_11_4: \"11.4.15\"\n    drupal_10_eol_one_off: \"10.6.24 (migrate to >= 11.4.15 immediately; deeply nested JSON:API may 500)\"\n  interim_mitigation: \"drush pm:uninstall jsonapi (do NOT rely on Drupal Steward alone)\"\n  production_services_yml: \"Keep parameters.jsonapi.debug: false (hides meta.omitted)\"\n  coordinated_contrib_cves_2026_12_16:\n    - \"SA-CONTRIB-2026-0416 / CVE-2026-154271: drupal/graphql\"\n    - \"SA-CONTRIB-2026-0417 / CVE-2026-154272: drupal/jsonapi_resources >= 1.10.0 (Critical)\"\n    - \"SA-CONTRIB-2026-0418 / CVE-2026-154273: drupal/graphql_core_schema\"\n    - \"SA-CONTRIB-2026-0419 / CVE-2026-154274: drupal/key_auth\"\n    - \"SA-CONTRIB-2026-0420 / CVE-2026-154275: drupal/rest_log\"\n    - \"SA-CONTRIB-2026-0421 / CVE-2026-154276: drupal/jsonapi_search_api >= 1.1.0\"\n  post_patch_smoke_check: \"Clear caches (drush cr) so user.permissions cache context applies\""
+      }
+    },
     {
       "id": "gmo-brand-dmarc-monitor",
       "kind": "detection",

@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 115,
+  "count": 116,
   "incidents": [
+    {
+      "slug": "drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+      "organization": "Drupal Core (JSON:API)",
+      "title": "Drupal Core: Exploited JSON:API flaw CVE-2026-154269 forces emergency EOL Drupal 10 patch",
+      "canonicalUrl": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+      "incidentDate": "Dec 16, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "JSON:API CVE-2026-154269",
+        "detail": "Unauthenticated filter, sort & config queries bypassed access checks",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Restricted Drupal entities, fields, and config values exposed on sites with core JSON:API enabled",
+      "whatHeldShort": "Sites outside JSON API, stored content, and server execution stayed untouched and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-17T08:30:00.000Z",
+      "modifiedDateValue": "2026-12-17T08:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "dr-sa-core",
+          "label": "Drupal Security Team (drupal.org/security)",
+          "url": "https://www.drupal.org/sa-core-2026-020",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T08:21:54Z",
+          "sha256": "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482"
+        },
+        {
+          "id": "dr-git-patch",
+          "label": "GitHub (drupal/drupal 10.6.23...10.6.24 & 12.0.0...12.0.1)",
+          "url": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T08:21:54Z",
+          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a"
+        },
+        {
+          "id": "dr-release-10624",
+          "label": "Drupal Core Releases (drupal.org)",
+          "url": "https://www.drupal.org/project/drupal/releases/10.6.24",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-release-10624",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T08:21:51Z",
+          "sha256": "31d3eeafdee37dbbfafe059fd778387d393788703db0845f4ccd0fc884846d43"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-154269"
+      ]
+    },
     {
       "slug": "woolworths-dec-2026-14m-customer-breach-180m-ecommerce-shutdown",
       "organization": "Woolworths Group",

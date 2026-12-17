@@ -3,8 +3,53 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 12,
+  "count": 13,
   "advisories": [
+    {
+      "id": "CVE-2026-154269",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-154269",
+      "relation": "cve",
+      "latestDateValue": "2026-12-17T08:30:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+          "organization": "Drupal Core (JSON:API)",
+          "companyUrl": "https://breachidents.com/companies/drupal-core-json-api",
+          "canonicalUrl": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+          "title": "Drupal Core: Exploited JSON:API flaw CVE-2026-154269 forces emergency EOL Drupal 10 patch",
+          "incidentDate": "Dec 16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482",
+          "receiptId": "dr-sa-core",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core",
+          "sourceName": "Drupal Security Team (drupal.org/security)",
+          "sourceUrl": "https://www.drupal.org/sa-core-2026-020",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a",
+          "receiptId": "dr-git-patch",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
+          "sourceName": "GitHub (drupal/drupal 10.6.23...10.6.24 & 12.0.0...12.0.1)",
+          "sourceUrl": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "31d3eeafdee37dbbfafe059fd778387d393788703db0845f4ccd0fc884846d43",
+          "receiptId": "dr-release-10624",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-release-10624",
+          "sourceName": "Drupal Core Releases (drupal.org)",
+          "sourceUrl": "https://www.drupal.org/project/drupal/releases/10.6.24",
+          "date": "Dec 16, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-63278",
       "eligibleStandalone": false,
