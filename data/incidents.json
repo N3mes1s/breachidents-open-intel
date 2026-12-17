@@ -6,6 +6,48 @@
   "count": 120,
   "incidents": [
     {
+      "slug": "1password-nov-2026-github-ci-injection",
+      "organization": "1Password",
+      "title": "1Password: Fake job coding test led to SSH pivot, GitHub OAuth theft, and a 24-minute prod deploy",
+      "canonicalUrl": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection",
+      "incidentDate": "Nov 14–26, 2026",
+      "incidentDateIso": "2026-11-14",
+      "disclosedDate": "Nov 25, 2026",
+      "vectorFilter": "Source-control account",
+      "initialAccess": {
+        "label": "Fake interview & SSH pivot",
+        "detail": "Personal-device coding malware pivoted over SSH to steal a GitHub CLI OAuth token",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Private repos, CI secrets, and U.S. account metadata from two tables during a 24-minute deploy",
+      "whatHeldShort": "Customer vaults, Secret Keys, apps, and Canadian and European regions stayed untouched and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-11-26T09:00:00.000Z",
+      "modifiedDateValue": "2026-12-17T21:34:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "op-rca-dec17",
+          "label": "1Password Security Blog (RCA)",
+          "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-rca-dec17",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T21:31:00Z",
+          "sha256": "881efa88fc39ccd76217197bf0fb0de7aa3f5d3a464f7106ee1072c6788e755a"
+        },
+        {
+          "id": "op-update-nov25",
+          "label": "1Password Security Blog",
+          "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-update-nov25",
+          "published": "Nov 25, 2026",
+          "savedAt": "2026-12-17T21:31:00Z",
+          "sha256": "b3850ccb46dcaaf5170f4ed277a45aa68db234fde3b7071b740e6984e4cf8d86"
+        }
+      ]
+    },
+    {
       "slug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
       "organization": "Barracuda Networks (Email Security Gateway)",
       "title": "Barracuda ESG: Exploited log-injection RCE CVE-2026-151754 gives attackers root and wipes logs",
@@ -3569,29 +3611,6 @@
       "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-11-27T12:00:00.000Z",
       "modifiedDateValue": "2026-11-27T12:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 0,
-      "primarySources": []
-    },
-    {
-      "slug": "1password-nov-2026-github-ci-injection",
-      "organization": "1Password",
-      "title": "1Password: a compromised GitHub account reached CI, not the vaults",
-      "canonicalUrl": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection",
-      "incidentDate": "Nov 19, 2026",
-      "incidentDateIso": "2026-11-19",
-      "disclosedDate": "Nov 25, 2026",
-      "vectorFilter": "Source-control account",
-      "initialAccess": {
-        "label": "GitHub account",
-        "detail": "Compromised employee corporate GitHub account",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Private source code, CI/CD backend, customer account metadata, SRP data and action tokens",
-      "whatHeldShort": "Local Secret Key kept every vault sealed",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-11-26T09:00:00.000Z",
-      "modifiedDateValue": "2026-11-26T09:00:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 0,
       "primarySources": []

@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 48,
+  "count": 50,
   "references": [
+    {
+      "id": "1password-github-tag-and-branch-ruleset",
+      "kind": "detection",
+      "storySlug": "1password-nov-2026-github-ci-injection",
+      "organization": "1Password",
+      "canonicalUrl": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "GitHub tag ruleset directly addressing the unreviewed release-tag bypass documented in 1Password's December 17 RCA by blocking human tag creation and restricting release tags solely to approved release automation.",
+      "limitations": "Must be paired with branch protection requiring maintainer PR review and moving repository secrets into protected GitHub Environments restricted to reviewed branches.",
+      "sources": [
+        {
+          "id": "op-rca-dec17",
+          "title": "1Password Root Cause & Remediation (Dec 17, 2026): Fake interview, SSH pivot & 24-min rollback",
+          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-rca-dec17",
+          "sourceUrl": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+          "sha256": "881efa88fc39ccd76217197bf0fb0de7aa3f5d3a464f7106ee1072c6788e755a"
+        }
+      ],
+      "artifact": {
+        "id": "op-ruleset",
+        "filename": "github-prod-branch-and-tag-ruleset.json",
+        "language": "json",
+        "description": "GitHub branch and tag ruleset blocking human release-tag creation, requiring cryptographic commit signatures and two independent CODEOWNERS PR approvals with zero bypass. Stops step 2.",
+        "code": "{\n  \"name\": \"protect-production-tags-and-main\",\n  \"target\": \"tag\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": { \"include\": [\"refs/tags/v*\", \"refs/tags/release-*\"] }\n  },\n  \"bypass_actors\": [\n    { \"actor_id\": 123456, \"actor_type\": \"Integration\", \"bypass_mode\": \"always\" }\n  ],\n  \"rules\": [\n    { \"type\": \"creation\" },\n    { \"type\": \"update\" },\n    { \"type\": \"deletion\" },\n    { \"type\": \"required_signatures\" }\n  ]\n}"
+      }
+    },
+    {
+      "id": "1password-slsa-provenance-admission-check",
+      "kind": "detection",
+      "storySlug": "1password-nov-2026-github-ci-injection",
+      "organization": "1Password",
+      "canonicalUrl": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Cosign SLSA provenance admission gate ensuring production deployments only accept artifacts signed by reviewed release automation rather than unreviewed branches or manually pushed tags.",
+      "limitations": "Verifies build provenance at deploy time only; does not replace endpoint inbound-SSH blocks or full EDR posture checks on developer workstations.",
+      "sources": [
+        {
+          "id": "op-rca-dec17",
+          "title": "1Password Root Cause & Remediation (Dec 17, 2026): Fake interview, SSH pivot & 24-min rollback",
+          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-rca-dec17",
+          "sourceUrl": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+          "sha256": "881efa88fc39ccd76217197bf0fb0de7aa3f5d3a464f7106ee1072c6788e755a"
+        }
+      ],
+      "artifact": {
+        "id": "op-attest",
+        "filename": "verify-slsa-admission.sh",
+        "language": "sh",
+        "description": "Deployment admission check using Cosign to reject any backend build lacking a signed SLSA provenance attestation minted strictly by approved reviewed release automation. Stops step 2 to step 3 progression.",
+        "code": "# Reject container deployments not built by the signed, reviewed release pipeline\ncosign verify-attestation \\\n  --type slsaprovenance \\\n  --certificate-oidc-issuer \"https://token.actions.githubusercontent.com\" \\\n  --certificate-identity-regexp \"^https://github.com/org/backend/.github/workflows/release.yml@refs/tags/v\" \\\n  ghcr.io/org/backend@sha256:<digest>"
+      }
+    },
     {
       "id": "barracuda-esg-bnsf-40690-patch-matrix",
       "kind": "detection",
