@@ -6,6 +6,87 @@
   "count": 120,
   "incidents": [
     {
+      "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
+      "organization": "HashiCorp",
+      "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
+      "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
+      "incidentDate": "Dec 5–17, 2026",
+      "incidentDateIso": "2026-12-05",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Three hijacked GitHub bots",
+        "detail": "Bot PATs hit 12 public repos across two orgs plus private vault-enterprise",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "CI/cloud creds across 2 GitHub orgs + private vault-enterprise (Dec 5); HCP Terraform subset hit, restored Dec 15",
+      "whatHeldShort": "Self-managed products untouched; Signore1, releases, CI Vault, and private runs held",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-07T16:25:00.000Z",
+      "modifiedDateValue": "2026-12-17T23:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 6,
+      "primarySources": [
+        {
+          "id": "hc-hcsec-dec15",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T06:05:39Z",
+          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d"
+        },
+        {
+          "id": "hc-status-dec15-resolved",
+          "label": "HashiCorp Status Page API (incident.io)",
+          "url": "https://status.hashicorp.com/incidents/01M9K5WY0RV2QVQ3CG9ZPWTGAY",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec15-resolved",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-15T15:08:48Z",
+          "sha256": "2ded5e2f72bf483846b80298af2135527ba0d2a374e61fef6e1b2a6a6dee40e9"
+        },
+        {
+          "id": "hc-hcsec-dec17",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64) & Statuspage",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec17",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T23:19:32Z",
+          "sha256": "18ef0a8bd06bafbfdf8903d7a82fbeb055fff8efea961e9d0ba03a01e2a8a4d3"
+        },
+        {
+          "id": "hc-hcsec-dec14",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070"
+        },
+        {
+          "id": "hc-status-dec14",
+          "label": "HashiCorp Status Page API (incident.io)",
+          "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec14",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "sha256": "c9b09b74e64a0db549dbdea1e949cc34b53d125b53cd181703fa124c4cf89dff"
+        },
+        {
+          "id": "hc-hcsec-dec9",
+          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
+          "published": "Dec 9, 2026",
+          "savedAt": "2026-12-09T19:26:15Z",
+          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85"
+        }
+      ],
+      "advisoryIds": [
+        "HCSEC-2026-64"
+      ]
+    },
+    {
       "slug": "1password-nov-2026-github-ci-injection",
       "organization": "1Password",
       "title": "1Password: Fake job coding test led to SSH pivot, GitHub OAuth theft, and a 24-minute prod deploy",
@@ -1104,78 +1185,6 @@
           "savedAt": "2026-12-15T15:11:06Z",
           "sha256": "4eebfbb3d4ff543a989afe4829b2138118df94531e0a9c86e6ce7f18c40b69c2"
         }
-      ]
-    },
-    {
-      "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
-      "organization": "HashiCorp",
-      "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
-      "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
-      "incidentDate": "Dec 5–15, 2026",
-      "incidentDateIso": "2026-12-05",
-      "disclosedDate": "Dec 7, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Three hijacked GitHub bots",
-        "detail": "Bot PATs hit 12 public repos across two orgs plus private vault-enterprise",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "CI/cloud creds across 2 GitHub orgs + private vault-enterprise (Dec 5); HCP Terraform subset hit, restored Dec 15",
-      "whatHeldShort": "Self-managed products untouched; Signore1, releases, CI Vault, and private runs held",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-07T16:25:00.000Z",
-      "modifiedDateValue": "2026-12-15T15:15:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 5,
-      "primarySources": [
-        {
-          "id": "hc-hcsec-dec15",
-          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-15T06:05:39Z",
-          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d"
-        },
-        {
-          "id": "hc-status-dec15-resolved",
-          "label": "HashiCorp Status Page API (incident.io)",
-          "url": "https://status.hashicorp.com/incidents/01M9K5WY0RV2QVQ3CG9ZPWTGAY",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec15-resolved",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-15T15:08:48Z",
-          "sha256": "2ded5e2f72bf483846b80298af2135527ba0d2a374e61fef6e1b2a6a6dee40e9"
-        },
-        {
-          "id": "hc-hcsec-dec14",
-          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-14T21:07:34Z",
-          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070"
-        },
-        {
-          "id": "hc-status-dec14",
-          "label": "HashiCorp Status Page API (incident.io)",
-          "url": "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-status-dec14",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-14T21:07:34Z",
-          "sha256": "c9b09b74e64a0db549dbdea1e949cc34b53d125b53cd181703fa124c4cf89dff"
-        },
-        {
-          "id": "hc-hcsec-dec9",
-          "label": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
-          "published": "Dec 9, 2026",
-          "savedAt": "2026-12-09T19:26:15Z",
-          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85"
-        }
-      ],
-      "advisoryIds": [
-        "HCSEC-2026-64"
       ]
     },
     {

@@ -6,6 +6,67 @@
   "count": 16,
   "advisories": [
     {
+      "id": "HCSEC-2026-64",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
+      "relation": "vendor-advisory",
+      "latestDateValue": "2026-12-17T23:25:00.000Z",
+      "uniquePrimaryCount": 5,
+      "stories": [
+        {
+          "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
+          "organization": "HashiCorp",
+          "companyUrl": "https://breachidents.com/companies/hashicorp",
+          "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
+          "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
+          "incidentDate": "Dec 5–17, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "18ef0a8bd06bafbfdf8903d7a82fbeb055fff8efea961e9d0ba03a01e2a8a4d3",
+          "receiptId": "hc-hcsec-dec17",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec17",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64) & Statuspage",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d",
+          "receiptId": "hc-hcsec-dec15",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
+          "date": "Dec 15, 2026"
+        },
+        {
+          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070",
+          "receiptId": "hc-hcsec-dec14",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+          "date": "Dec 14, 2026"
+        },
+        {
+          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85",
+          "receiptId": "hc-hcsec-dec9",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 9, 2026"
+        },
+        {
+          "sha256": "316b2d648bc6700c7d2f76c6f6cc17647c21e48293f5b5fc03b9e0bf525a5393",
+          "receiptId": "hc-hcsec-64",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-64",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 7, 2026"
+        }
+      ]
+    },
+    {
       "id": "CVE-2026-133146",
       "eligibleStandalone": false,
       "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-133146",
@@ -516,59 +577,6 @@
           "sourceName": "Cisco PSIRT Security Advisory (cisco-sa-asaftd-authbypass-h79qD82x)",
           "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x",
           "date": "Dec 16, 2026"
-        }
-      ]
-    },
-    {
-      "id": "HCSEC-2026-64",
-      "eligibleStandalone": true,
-      "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
-      "relation": "vendor-advisory",
-      "latestDateValue": "2026-12-15T15:15:00.000Z",
-      "uniquePrimaryCount": 4,
-      "stories": [
-        {
-          "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
-          "organization": "HashiCorp",
-          "companyUrl": "https://breachidents.com/companies/hashicorp",
-          "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
-          "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
-          "incidentDate": "Dec 5–15, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d",
-          "receiptId": "hc-hcsec-dec15",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
-          "date": "Dec 15, 2026"
-        },
-        {
-          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070",
-          "receiptId": "hc-hcsec-dec14",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
-          "date": "Dec 14, 2026"
-        },
-        {
-          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85",
-          "receiptId": "hc-hcsec-dec9",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-          "date": "Dec 9, 2026"
-        },
-        {
-          "sha256": "316b2d648bc6700c7d2f76c6f6cc17647c21e48293f5b5fc03b9e0bf525a5393",
-          "receiptId": "hc-hcsec-64",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-64",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-          "date": "Dec 7, 2026"
         }
       ]
     },

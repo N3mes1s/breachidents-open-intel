@@ -6,6 +6,100 @@
   "count": 4,
   "advisories": [
     {
+      "id": "HCSEC-2026-64",
+      "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
+      "relation": "vendor-advisory",
+      "headline": "HCSEC-2026-64: HashiCorp security advisory timeline and archived disclosures",
+      "deck": "Chronological reference for HCSEC-2026-64 tracking 5 distinct SHA-256 archived primary disclosures across HashiCorp's multi-day response.",
+      "latestDateValue": "2026-12-17T23:25:00.000Z",
+      "uniquePrimaryCount": 5,
+      "stories": [
+        {
+          "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
+          "organization": "HashiCorp",
+          "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
+          "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
+          "incidentDate": "Dec 5–17, 2026",
+          "relation": "vendor-advisory",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "18ef0a8bd06bafbfdf8903d7a82fbeb055fff8efea961e9d0ba03a01e2a8a4d3",
+          "receiptId": "hc-hcsec-dec17",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec17",
+          "organization": "HashiCorp",
+          "title": "HashiCorp HCSEC-2026-64 & Statuspage (Dec 17 20:22 UTC): HCP Terraform investigation complete",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64) & Statuspage",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-17T23:19:32Z",
+          "shows": "Closes the biggest open question of the 133-hour HCP Terraform suspension: HashiCorp found no evidence of a platform or cryptographic breach across all regions, explaining that the shutdown was a precaution taken when suspected misuse of customer API tokens in a small subset of orgs overlapped with the December 5 CI raid, while confirming customer tokens are never persisted in plaintext (one-way HMAC-SHA512 hashes only).",
+          "leavesOut": "Does not disclose how those customer API tokens were obtained outside HCP Terraform, how many customer organizations were notified, or how the December 5 CI bot credentials were first compromised."
+        },
+        {
+          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d",
+          "receiptId": "hc-hcsec-dec15",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
+          "organization": "HashiCorp",
+          "title": "HashiCorp HCSEC-2026-64 Dec 15 Restoration, Rebuild, Bot Purge & 16-Channel Audit",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
+          "date": "Dec 15, 2026",
+          "savedAt": "2026-12-15T06:05:39Z",
+          "shows": "Confirms full HCP Terraform restoration after 133h 21m offline, global auto-apply disablement, extended audit-trail retention back to November 26 (expiring December 28), full internal credential/key rotation and infrastructure rebuild, removal of all bots from the main HashiCorp GitHub org, and release clearance through December 12 across 16 channels.",
+          "leavesOut": "Does not disclose why extended audit retention starts on November 26 (nine days before the Dec 5 CI raid), how many customers were directly notified, how the attacker entered either GitHub bots or HCP Terraform, or whether sibling org hashicorp-forge bots were also removed."
+        },
+        {
+          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070",
+          "receiptId": "hc-hcsec-dec14",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
+          "organization": "HashiCorp",
+          "title": "Updated HashiCorp Bulletin HCSEC-2026-64 (Dec 11 subset impact & Dec 14 restore plan)",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-14T21:07:34Z",
+          "shows": "Confirms both major post-Dec 9 milestones directly from HashiCorp's official bulletin: a small subset of HCP Terraform customers was impacted and notified directly (Dec 11), and HashiCorp expects return to service by 8pm ET / 5pm PT on Dec 14 with a mandatory customer tenant re-enablement gate.",
+          "leavesOut": "Does not disclose how many customers were notified, what data or credentials were accessed for impacted tenants, whether the Dec 5 CI raid caused the HCP Terraform intrusion, or whether app.terraform.io OIDC signing keys were rotated during hardening."
+        },
+        {
+          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85",
+          "receiptId": "hc-hcsec-dec9",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
+          "organization": "HashiCorp",
+          "title": "Updated HashiCorp Bulletin HCSEC-2026-64 (Dec 8 Signore1 clearance & Dec 9 HCP Terraform)",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 9, 2026",
+          "savedAt": "2026-12-09T19:26:15Z",
+          "shows": "Documents both official HashiCorp inflection points in one bulletin: clearing Signore1 and published releases/providers on Dec 8–9, then disclosing unauthorized access inside HCP Terraform and suspending the SaaS platform at 16:13 UTC on Dec 9.",
+          "leavesOut": "Does not confirm whether the Dec 5 CI breach caused the Dec 9 HCP Terraform access, does not state when HCP Terraform was first accessed, does not clear customer state, variables, VCS tokens, or OIDC keys, and does not mention Terraform Registry modules or HCP Waypoint."
+        },
+        {
+          "sha256": "316b2d648bc6700c7d2f76c6f6cc17647c21e48293f5b5fc03b9e0bf525a5393",
+          "receiptId": "hc-hcsec-64",
+          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-64",
+          "organization": "HashiCorp",
+          "title": "Initial HashiCorp Security Bulletin HCSEC-2026-64 (Dec 7, 2026 18:51 UTC)",
+          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
+          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
+          "date": "Dec 7, 2026",
+          "savedAt": "2026-12-08T07:32:19Z",
+          "shows": "Preserves HashiCorp's initial December 7 confirmation of the CI intrusion, release-freeze restrictions, customer lockfile guidance, and five network indicators of compromise.",
+          "leavesOut": "Predates HashiCorp's December 8 Signore1 clearance and December 9 HCP Terraform unauthorized access disclosure."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Does not disclose how those customer API tokens were obtained outside HCP Terraform, how many customer organizations were notified, or how the December 5 CI bot credentials were first compromised.",
+        "Does not disclose why extended audit retention starts on November 26 (nine days before the Dec 5 CI raid), how many customers were directly notified, how the attacker entered either GitHub bots or HCP Terraform, or whether sibling org hashicorp-forge bots were also removed.",
+        "Does not disclose how many customers were notified, what data or credentials were accessed for impacted tenants, whether the Dec 5 CI raid caused the HCP Terraform intrusion, or whether app.terraform.io OIDC signing keys were rotated during hardening.",
+        "Does not confirm whether the Dec 5 CI breach caused the Dec 9 HCP Terraform access, does not state when HCP Terraform was first accessed, does not clear customer state, variables, VCS tokens, or OIDC keys, and does not mention Terraform Registry modules or HCP Waypoint.",
+        "Predates HashiCorp's December 8 Signore1 clearance and December 9 HCP Terraform unauthorized access disclosure."
+      ]
+    },
+    {
       "id": "CVE-2026-142748",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
       "relation": "cve",
@@ -218,86 +312,6 @@
         "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
         "Named victim counts for HTTP.sys memory-leak exploitation and specific HTTP request payloads.",
         "Which specific attackers chained HTTP.sys heap disclosure ahead of ASP.NET code execution."
-      ]
-    },
-    {
-      "id": "HCSEC-2026-64",
-      "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
-      "relation": "vendor-advisory",
-      "headline": "HCSEC-2026-64: HashiCorp security advisory timeline and archived disclosures",
-      "deck": "Chronological reference for HCSEC-2026-64 tracking 4 distinct SHA-256 archived primary disclosures across HashiCorp's multi-day response.",
-      "latestDateValue": "2026-12-15T15:15:00.000Z",
-      "uniquePrimaryCount": 4,
-      "stories": [
-        {
-          "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
-          "organization": "HashiCorp",
-          "canonicalUrl": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys",
-          "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
-          "incidentDate": "Dec 5–15, 2026",
-          "relation": "vendor-advisory",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "d75446b9c8ad48e70a56f841cb635525ef7da462b24e0eec996b96ef4635b67d",
-          "receiptId": "hc-hcsec-dec15",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec15",
-          "organization": "HashiCorp",
-          "title": "HashiCorp HCSEC-2026-64 Dec 15 Restoration, Rebuild, Bot Purge & 16-Channel Audit",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
-          "date": "Dec 15, 2026",
-          "savedAt": "2026-12-15T06:05:39Z",
-          "shows": "Confirms full HCP Terraform restoration after 133h 21m offline, global auto-apply disablement, extended audit-trail retention back to November 26 (expiring December 28), full internal credential/key rotation and infrastructure rebuild, removal of all bots from the main HashiCorp GitHub org, and release clearance through December 12 across 16 channels.",
-          "leavesOut": "Does not disclose why extended audit retention starts on November 26 (nine days before the Dec 5 CI raid), how many customers were directly notified, how the attacker entered either GitHub bots or HCP Terraform, or whether sibling org hashicorp-forge bots were also removed."
-        },
-        {
-          "sha256": "84855465365a5ee0fdd6dc12645ef1235c734a87eb76ef19dbee32e5d401e070",
-          "receiptId": "hc-hcsec-dec14",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec14",
-          "organization": "HashiCorp",
-          "title": "Updated HashiCorp Bulletin HCSEC-2026-64 (Dec 11 subset impact & Dec 14 restore plan)",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
-          "date": "Dec 14, 2026",
-          "savedAt": "2026-12-14T21:07:34Z",
-          "shows": "Confirms both major post-Dec 9 milestones directly from HashiCorp's official bulletin: a small subset of HCP Terraform customers was impacted and notified directly (Dec 11), and HashiCorp expects return to service by 8pm ET / 5pm PT on Dec 14 with a mandatory customer tenant re-enablement gate.",
-          "leavesOut": "Does not disclose how many customers were notified, what data or credentials were accessed for impacted tenants, whether the Dec 5 CI raid caused the HCP Terraform intrusion, or whether app.terraform.io OIDC signing keys were rotated during hardening."
-        },
-        {
-          "sha256": "9bf4716e132d3bdd947d9ee4b9bc08f9fcc6eae6e97d268abfcff500f2814d85",
-          "receiptId": "hc-hcsec-dec9",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-dec9",
-          "organization": "HashiCorp",
-          "title": "Updated HashiCorp Bulletin HCSEC-2026-64 (Dec 8 Signore1 clearance & Dec 9 HCP Terraform)",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-          "date": "Dec 9, 2026",
-          "savedAt": "2026-12-09T19:26:15Z",
-          "shows": "Documents both official HashiCorp inflection points in one bulletin: clearing Signore1 and published releases/providers on Dec 8–9, then disclosing unauthorized access inside HCP Terraform and suspending the SaaS platform at 16:13 UTC on Dec 9.",
-          "leavesOut": "Does not confirm whether the Dec 5 CI breach caused the Dec 9 HCP Terraform access, does not state when HCP Terraform was first accessed, does not clear customer state, variables, VCS tokens, or OIDC keys, and does not mention Terraform Registry modules or HCP Waypoint."
-        },
-        {
-          "sha256": "316b2d648bc6700c7d2f76c6f6cc17647c21e48293f5b5fc03b9e0bf525a5393",
-          "receiptId": "hc-hcsec-64",
-          "permalink": "https://breachidents.com/incidents/hashicorp-dec-2026-github-bot-ci-release-keys#receipt-hc-hcsec-64",
-          "organization": "HashiCorp",
-          "title": "Initial HashiCorp Security Bulletin HCSEC-2026-64 (Dec 7, 2026 18:51 UTC)",
-          "sourceName": "HashiCorp Security Forum (HCSEC-2026-64)",
-          "sourceUrl": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844",
-          "date": "Dec 7, 2026",
-          "savedAt": "2026-12-08T07:32:19Z",
-          "shows": "Preserves HashiCorp's initial December 7 confirmation of the CI intrusion, release-freeze restrictions, customer lockfile guidance, and five network indicators of compromise.",
-          "leavesOut": "Predates HashiCorp's December 8 Signore1 clearance and December 9 HCP Terraform unauthorized access disclosure."
-        }
-      ],
-      "unresolvedQuestions": [
-        "Does not disclose why extended audit retention starts on November 26 (nine days before the Dec 5 CI raid), how many customers were directly notified, how the attacker entered either GitHub bots or HCP Terraform, or whether sibling org hashicorp-forge bots were also removed.",
-        "Does not disclose how many customers were notified, what data or credentials were accessed for impacted tenants, whether the Dec 5 CI raid caused the HCP Terraform intrusion, or whether app.terraform.io OIDC signing keys were rotated during hardening.",
-        "Does not confirm whether the Dec 5 CI breach caused the Dec 9 HCP Terraform access, does not state when HCP Terraform was first accessed, does not clear customer state, variables, VCS tokens, or OIDC keys, and does not mention Terraform Registry modules or HCP Waypoint.",
-        "Predates HashiCorp's December 8 Signore1 clearance and December 9 HCP Terraform unauthorized access disclosure."
       ]
     },
     {
