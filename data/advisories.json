@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-16",
+  "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 3,
+  "count": 4,
   "advisories": [
     {
       "id": "CVE-2026-142748",
@@ -11,7 +11,7 @@
       "relation": "cve",
       "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Trend Micro, Etherscan)",
       "deck": "Chronological reference for CVE-2026-142748 connecting 3 documented incident investigations and 7 distinct SHA-256 archived primary disclosures.",
-      "latestDateValue": "2026-12-15T21:12:00.000Z",
+      "latestDateValue": "2026-12-17T02:25:00.000Z",
       "uniquePrimaryCount": 7,
       "stories": [
         {
@@ -19,7 +19,7 @@
           "organization": "Microsoft IIS (NemesIIS)",
           "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
           "title": "NemesIIS (CVE-2026-142748): 6,000+ cloud IIS VMs, Autohunt worm, and ransomware",
-          "incidentDate": "Dec 9–15, 2026",
+          "incidentDate": "Dec 9–16, 2026",
           "relation": "cve",
           "evidence": "confirmed"
         },
@@ -142,6 +142,82 @@
         "Total customer compromise counts across Microsoft Defender telemetry.",
         "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
         "Total affected partner count, compromised IIS hostname, password storage format, and which NemesIIS attacker cluster hit the host."
+      ]
+    },
+    {
+      "id": "CVE-2026-145705",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-145705",
+      "relation": "cve",
+      "headline": "CVE-2026-145705: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Etherscan)",
+      "deck": "Chronological reference for CVE-2026-145705 connecting 2 documented incident investigations and 3 distinct SHA-256 archived primary disclosures.",
+      "latestDateValue": "2026-12-17T02:25:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "canonicalUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "title": "NemesIIS (CVE-2026-142748): 6,000+ cloud IIS VMs, Autohunt worm, and ransomware",
+          "incidentDate": "Dec 9–16, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        },
+        {
+          "slug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "organization": "Etherscan",
+          "canonicalUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "title": "Etherscan: Servers exploited through NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705)",
+          "incidentDate": "Dec 8–14, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "b9c34325ed1783a3d084cb9dd8513d5d923aabf6b6f5807463b4e27c7e31b6cc",
+          "receiptId": "nm-msrc-145705",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-msrc-145705",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Microsoft MSRC SUG API v1.1 & MITRE CISA/Siemens ADP (CVE-2026-145705): Active wild exploitation confirmed Dec 16",
+          "sourceName": "Microsoft MSRC Security Update Guide API & MITRE CVE Program",
+          "sourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-17T02:20:23Z",
+          "shows": "Proves Microsoft confirmed reliable evidence of wild CVE-2026-145705 exploitation on December 16 (disclosing privileged server heap memory) even while leaving its machine-readable exploited field set to No, alongside CISA ADP SSVC Active/Automatable and Siemens SADP advisories SSA-774070 and SSA-476645 covering 20 industrial, building, and rail families.",
+          "leavesOut": "Which specific attackers chained HTTP.sys heap disclosure ahead of ASP.NET code execution."
+        },
+        {
+          "sha256": "557e04bd473d3f58b5c53cfa72d481091b37a23295aab34f1e47fa1c09917462",
+          "receiptId": "nm-cisa-kev-145705",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev-145705",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "CISA KEV Catalog 2026.12.16 (CVE-2026-145705 / IIS2Bleed): Dec 19 federal deadline for HTTP.sys memory leak",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-16T23:21:33Z",
+          "shows": "Confirms that companion IIS2Bleed (CVE-2026-145705, CWE-125) graduated from single-victim disclosures into CISA's Known Exploited Vulnerabilities catalog on December 16 with a three-day December 19 remediation deadline under BOD 26-04.",
+          "leavesOut": "Named victim counts for HTTP.sys memory-leak exploitation and specific HTTP request payloads."
+        },
+        {
+          "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
+          "receiptId": "es-status-q6ybsk24b2rw",
+          "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+          "organization": "Etherscan",
+          "title": "Etherscan Statuspage API incident q6ybsk24b2rw (Dec 14, 2026)",
+          "sourceName": "Etherscan Statuspage API",
+          "sourceUrl": "https://status.etherscan.io/incidents/q6ybsk24b2rw",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-14T11:17:11Z",
+          "shows": "Confirms directly from Etherscan's Atlassian Statuspage API that attackers exploited NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) on some Etherscan servers and triggered patching plus security key and credential rotation.",
+          "leavesOut": "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed.",
+        "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
+        "Named victim counts for HTTP.sys memory-leak exploitation and specific HTTP request payloads.",
+        "Which specific attackers chained HTTP.sys heap disclosure ahead of ASP.NET code execution."
       ]
     },
     {
