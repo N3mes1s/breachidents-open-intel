@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 46,
+  "count": 48,
   "references": [
     {
       "id": "barracuda-esg-bnsf-40690-patch-matrix",
@@ -487,6 +487,74 @@
         "language": "sh",
         "description": "Read-only scan for CVE-2026-63278 package-URL payloads inside uploaded Office archives and egress/API log indicators from MikeOSS's December 13 intrusion. Limits step 2 and step 3.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Inspect stored .docx/.pptx/.odt uploads for CVE-2026-63278 / proc-environ strings\nUPLOAD_DIR=\"${1:-./uploads}\"\nfind \"$UPLOAD_DIR\" -type f \\( -name '*.docx' -o -name '*.pptx' -o -name '*.odt' \\) -print0 \\\n  | while IFS= read -r -d '' f; do\n      if unzip -p \"$f\" 2>/dev/null | grep -Eiq 'vnd\\.sun\\.star\\.expand|proc/self/environ|requestcatcher\\.com'; then\n        echo \"MATCH: $f\"\n      fi\n    done\n\n# 2. Check reverse-proxy / Supabase audit logs for MikeOSS IOCs (scope to Dec 2026+)\n# grep -E '85\\.137\\.57\\.199|requestcatcher\\.com' /var/log/nginx/access.log"
+      }
+    },
+    {
+      "id": "pingam-cve-2026-133146-remediation-matrix",
+      "kind": "detection",
+      "storySlug": "ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+      "organization": "Ping Identity (PingAM)",
+      "canonicalUrl": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Complete affected-version inventory across all eight PingAM release branches (7.0.0–8.1.1), top-level realm hardening control, and December 20 BOD 26-04 forensic triage checklist.",
+      "limitations": "Exact patched build numbers and reserved-identity details are gated inside Ping Identity's authenticated SECADV202609 portal article and must be confirmed after customer login.",
+      "sources": [
+        {
+          "id": "pg-mitre",
+          "title": "Ping Identity MITRE CNA + CISA ADP (Dec 17 16:05–19:59 UTC): CVSS 4.0 9.5 E:A vs ADP \"none\"",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-mitre",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+          "sha256": "d4563b4c93082fa6c44613694f87c4c71e65d697c0b128220f3466bfe7c65e69"
+        },
+        {
+          "id": "pg-kev",
+          "title": "CISA KEV Catalog 2026.12.17 (20:04:47 UTC): Dec 20 BOD 26-04 deadline & forensicTriage Yes",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "sha256": "ea17a1f98feb59913a8f2c5b907e3abdf4eed9f5fbcb429a8b6fb93eb20dccb5"
+        }
+      ],
+      "artifact": {
+        "id": "pingam-cve-2026-133146-matrix",
+        "filename": "pingam-cve-2026-133146-triage.yaml",
+        "language": "yaml",
+        "description": "PingAM CVE-2026-133146 affected-train matrix across all eight release branches (7.0.0–8.1.1), immediate top-level realm hardening, and CISA December 20 BOD 26-04 forensic triage steps. Stops step 1 and step 2; limits step 3.",
+        "code": "pingam_cve_2026_133146:\n  advisory: \"SECADV202609\"\n  severity: \"CVSS 4.0 9.5 Critical (E:A ATTACKED; CWE-184 / CAPEC-233)\"\n  cisa_kev:\n    date_added: \"2026-12-17\"\n    due_date: \"2026-12-20\"\n    forensic_triage: \"Yes (BOD 26-04)\"\n  affected_pingam_trains:\n    - \"8.1.0 - 8.1.1\"\n    - \"8.0.0 - 8.0.2\"\n    - \"7.5.0 - 7.5.3\"\n    - \"7.4.0 - 7.4.2\"\n    - \"7.3.0 - 7.3.3\"\n    - \"7.2.0 - 7.2.2\"\n    - \"7.1.0 - 7.1.4\"\n    - \"7.0.0 - 7.0.2\"\n  immediate_actions:\n    - \"Disable or block self-service registration journeys in PingAM top-level (root) realm\"\n    - \"Sign in to Ping Identity Support Portal for SECADV202609 and patched builds\"\n    - \"Audit PingAM authentication/access/config logs and PingIDM managed-user creations\"\n    - \"Check for rogue OAuth2 clients, minted admin tokens, and root-realm policy edits\""
+      }
+    },
+    {
+      "id": "pingam-root-realm-registration-audit",
+      "kind": "detection",
+      "storySlug": "ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+      "organization": "Ping Identity (PingAM)",
+      "canonicalUrl": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-17",
+      "context": "Read-only audit log query targeting PingAM authentication, access, and config JSON logs for top-level (root) realm self-service registration requests and subsequent administrative configuration mutations.",
+      "limitations": "Covers PingAM local JSON audit logs only; pair with PingIDM managed-user creation logs, directory server (PingDS) audit logs, and edge ingress logs to capture full compromise scope.",
+      "sources": [
+        {
+          "id": "pg-mitre",
+          "title": "Ping Identity MITRE CNA + CISA ADP (Dec 17 16:05–19:59 UTC): CVSS 4.0 9.5 E:A vs ADP \"none\"",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-mitre",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+          "sha256": "d4563b4c93082fa6c44613694f87c4c71e65d697c0b128220f3466bfe7c65e69"
+        },
+        {
+          "id": "pg-kev",
+          "title": "CISA KEV Catalog 2026.12.17 (20:04:47 UTC): Dec 20 BOD 26-04 deadline & forensicTriage Yes",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "sha256": "ea17a1f98feb59913a8f2c5b907e3abdf4eed9f5fbcb429a8b6fb93eb20dccb5"
+        }
+      ],
+      "artifact": {
+        "id": "pingam-root-reg-hunt",
+        "filename": "hunt-pingam-cve-2026-133146.sh",
+        "language": "sh",
+        "description": "Read-only PingAM JSON audit log hunt flagging top-level (root) realm self-service registration activity and follow-on administrative config or OAuth2 client mutations. Limits step 2 and step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nAUDIT_DIR=\"${1:?Usage: $0 <pingam-audit-log-dir>}\"\n\necho \"=== 1. Root-realm authentication journeys referencing Registration ===\"\ngrep -Ehi 'realms/root|/json/authenticate|Registration' \"$AUDIT_DIR\"/authentication.audit.json \"$AUDIT_DIR\"/access.audit.json 2>/dev/null \\\n  | grep -Ei 'register|registration|selfservice' | tail -n 50 || true\n\necho \"=== 2. Root-realm config changes (OAuth2 clients, scripts, policies, privileges) ===\"\ngrep -Ehi '\"realm\"\\s*:\\s*\"/\"|realms/root' \"$AUDIT_DIR\"/config.audit.json 2>/dev/null \\\n  | grep -Ehi 'CREATE|UPDATE|DELETE|OAuth2Client|Privileges|AuthenticationTrees' | tail -n 50 || true"
       }
     },
     {

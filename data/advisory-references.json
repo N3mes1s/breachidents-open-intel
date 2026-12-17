@@ -3,8 +3,143 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 15,
+  "count": 16,
   "advisories": [
+    {
+      "id": "CVE-2026-133146",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-133146",
+      "relation": "cve",
+      "latestDateValue": "2026-12-17T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+          "organization": "Ping Identity (PingAM)",
+          "companyUrl": "https://breachidents.com/companies/ping-identity-pingam",
+          "canonicalUrl": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+          "title": "Ping Identity PingAM: Exploited CVSS 9.5 CVE-2026-133146 lets signup collide with reserved admins",
+          "incidentDate": "Nov 19–Dec 17, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d4563b4c93082fa6c44613694f87c4c71e65d697c0b128220f3466bfe7c65e69",
+          "receiptId": "pg-mitre",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-mitre",
+          "sourceName": "CVE Program (Ping Identity CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ea17a1f98feb59913a8f2c5b907e3abdf4eed9f5fbcb429a8b6fb93eb20dccb5",
+          "receiptId": "pg-kev",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 17, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-151754",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-151754",
+      "relation": "cve",
+      "latestDateValue": "2026-12-17T20:28:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+          "organization": "Barracuda Networks (Email Security Gateway)",
+          "companyUrl": "https://breachidents.com/companies/barracuda-networks-email-security-gateway",
+          "canonicalUrl": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+          "title": "Barracuda ESG: Exploited log-injection RCE CVE-2026-151754 gives attackers root and wipes logs",
+          "incidentDate": "Dec 11–17, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "989ca0f8565929f3b5f7b09cd4304d0536ea475ad0cc52c6b9516fd4dc570dba",
+          "receiptId": "bc-kev-dec17",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-kev-dec17",
+          "sourceName": "CISA KEV Catalog & MITRE CISA ADP",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "3c70e8482af3c164b4503443610e00a574f1d7688b3d16493ab46f394a902248",
+          "receiptId": "bc-advisory",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-advisory",
+          "sourceName": "Barracuda Networks Security Advisory",
+          "sourceUrl": "https://trust.barracuda.com/security/cve-2026-151754",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "99cbf122a13795ff8ffa78adbc035fcd1b6d52ae9210cd6754ad15d622954801",
+          "receiptId": "bc-mitre",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-mitre",
+          "sourceName": "CVE Program (Mandiant CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-151754",
+          "date": "Dec 16, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-154269",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-154269",
+      "relation": "cve",
+      "latestDateValue": "2026-12-17T20:28:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+          "organization": "Drupal Core (JSON:API)",
+          "companyUrl": "https://breachidents.com/companies/drupal-core-json-api",
+          "canonicalUrl": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+          "title": "Drupal Core: Exploited JSON:API flaw CVE-2026-154269 forces emergency EOL Drupal 10 patch",
+          "incidentDate": "Dec 16–17, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "e1be3506e94e02c4dd231f01de149418f296038f2f73614515e11575671e7f85",
+          "receiptId": "dr-kev-dec17",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-kev-dec17",
+          "sourceName": "CISA KEV Catalog, MITRE CVE.org & NIST NVD",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482",
+          "receiptId": "dr-sa-core",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core",
+          "sourceName": "Drupal Security Team (drupal.org/security)",
+          "sourceUrl": "https://www.drupal.org/sa-core-2026-020",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a",
+          "receiptId": "dr-git-patch",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
+          "sourceName": "GitHub (drupal/drupal 10.6.23...10.6.24 & 12.0.0...12.0.1)",
+          "sourceUrl": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "31d3eeafdee37dbbfafe059fd778387d393788703db0845f4ccd0fc884846d43",
+          "receiptId": "dr-release-10624",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-release-10624",
+          "sourceName": "Drupal Core Releases (drupal.org)",
+          "sourceUrl": "https://www.drupal.org/project/drupal/releases/10.6.24",
+          "date": "Dec 16, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-120017",
       "eligibleStandalone": false,
@@ -39,88 +174,6 @@
           "sourceName": "CVE Program (SAP CNA & CISA ADP)",
           "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-120017",
           "date": "Dec 17, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-151754",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-151754",
-      "relation": "cve",
-      "latestDateValue": "2026-12-17T11:25:00.000Z",
-      "uniquePrimaryCount": 2,
-      "stories": [
-        {
-          "slug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
-          "organization": "Barracuda Networks (Email Security Gateway)",
-          "companyUrl": "https://breachidents.com/companies/barracuda-networks-email-security-gateway",
-          "canonicalUrl": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
-          "title": "Barracuda ESG: Exploited log-injection RCE CVE-2026-151754 gives attackers root and wipes logs",
-          "incidentDate": "Dec 11–16, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "3c70e8482af3c164b4503443610e00a574f1d7688b3d16493ab46f394a902248",
-          "receiptId": "bc-advisory",
-          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-advisory",
-          "sourceName": "Barracuda Networks Security Advisory",
-          "sourceUrl": "https://trust.barracuda.com/security/cve-2026-151754",
-          "date": "Dec 16, 2026"
-        },
-        {
-          "sha256": "99cbf122a13795ff8ffa78adbc035fcd1b6d52ae9210cd6754ad15d622954801",
-          "receiptId": "bc-mitre",
-          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-mitre",
-          "sourceName": "CVE Program (Mandiant CNA & CISA ADP)",
-          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-151754",
-          "date": "Dec 16, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-154269",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-154269",
-      "relation": "cve",
-      "latestDateValue": "2026-12-17T08:30:00.000Z",
-      "uniquePrimaryCount": 3,
-      "stories": [
-        {
-          "slug": "drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
-          "organization": "Drupal Core (JSON:API)",
-          "companyUrl": "https://breachidents.com/companies/drupal-core-json-api",
-          "canonicalUrl": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
-          "title": "Drupal Core: Exploited JSON:API flaw CVE-2026-154269 forces emergency EOL Drupal 10 patch",
-          "incidentDate": "Dec 16, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482",
-          "receiptId": "dr-sa-core",
-          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core",
-          "sourceName": "Drupal Security Team (drupal.org/security)",
-          "sourceUrl": "https://www.drupal.org/sa-core-2026-020",
-          "date": "Dec 16, 2026"
-        },
-        {
-          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a",
-          "receiptId": "dr-git-patch",
-          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
-          "sourceName": "GitHub (drupal/drupal 10.6.23...10.6.24 & 12.0.0...12.0.1)",
-          "sourceUrl": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
-          "date": "Dec 16, 2026"
-        },
-        {
-          "sha256": "31d3eeafdee37dbbfafe059fd778387d393788703db0845f4ccd0fc884846d43",
-          "receiptId": "dr-release-10624",
-          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-release-10624",
-          "sourceName": "Drupal Core Releases (drupal.org)",
-          "sourceUrl": "https://www.drupal.org/project/drupal/releases/10.6.24",
-          "date": "Dec 16, 2026"
         }
       ]
     },
