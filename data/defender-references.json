@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 38,
+  "count": 44,
   "references": [
     {
       "id": "barracuda-esg-bnsf-40690-patch-matrix",
@@ -191,6 +191,184 @@
         "language": "sh",
         "description": "Read-only tenant integrity audit for Onamae.com Rental Server and ConoHa WING websites restored from pre-December 12 19:50 JST backups. Limits step 3.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\n# Run inside your restored site webroot after recreating SSH and rotating FTP/DB/CMS passwords\nWEBROOT=\"${1:-./public_html}\"\n\n# 1. List recently modified PHP/script files or unexpected dotfiles in webroot\nfind \"$WEBROOT\" -type f \\( -name '*.php' -o -name '.htaccess' \\) -mtime -30 -ls\n\n# 2. Check for suspicious dynamic-execution patterns in PHP files\ngrep -rnE '(eval\\s*\\(|base64_decode\\s*\\(|gzinflate\\s*\\(|shell_exec\\s*\\()' \"$WEBROOT\" --include='*.php' || true\n\n# 3. Verify ~/.ssh/authorized_keys contains ONLY your freshly recreated keys\nls -la ~/.ssh/authorized_keys 2>/dev/null || echo \"No authorized_keys file present\""
+      }
+    },
+    {
+      "id": "lowes-pci-643-sri-and-cache-hardening",
+      "kind": "detection",
+      "storySlug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Checkout hardening baseline addressing all three failure modes in the Lowe's incident: missing SRI on first-party CDN bundles, unsafe-eval WebRTC loading, and 1-year browser cache persistence on mutable /latest/ URLs.",
+      "limitations": "Subresource Integrity blocks CDN-only tampering; if an attacker can also modify checkout HTML templates, pair SRI with server-side template integrity and continuous client-side monitoring.",
+      "sources": [
+        {
+          "id": "lw-report-uri",
+          "title": "Report URI / Scott Helme (Dec 16): Live checkout capture of Lowe's CDN WebRTC skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "sourceUrl": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        },
+        {
+          "id": "lw-live-cdn",
+          "title": "Live Dec 17 CDN SHA-256 & DNS Audit (14:22 UTC): Clean revert on same mutable /latest/ URL",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-live-cdn",
+          "sha256": "907691cd1b3661e3a0d0f7e2102c7894631b649fb92e28d61a3d8fd302ff1237"
+        }
+      ],
+      "artifact": {
+        "id": "lw-pci-controls",
+        "filename": "pci-dss-643-sri-csp-hardening.yaml",
+        "language": "yaml",
+        "description": "Client-side checkout protection and cache-invalidation baseline aligned to PCI DSS v4.0.1 requirements 6.4.3 and 11.6.1 derived from the December 15 Lowe's CDN tamper. Stops step 1 and limits step 3.",
+        "code": "checkout_client_side_hardening:\n  static_asset_urls: \"Content-hashed immutable filenames only (never /latest/ with max-age=31536000)\"\n  subresource_integrity: \"Require integrity='sha384-...' and crossorigin='anonymous' on all first-party CDN scripts\"\n  content_security_policy:\n    script_src: \"Strict origin/nonce allowlist; REMOVE 'unsafe-eval' to block WebRTC chunk eval\"\n    connect_src: \"Explicit payment/API origins only; alert on unknown WebRTC/TURN signaling hosts\"\n    reporting: \"Send CSP & integrity reports continuously to a monitored collector (PCI DSS 11.6.1)\"\n  post_tamper_remediation: \"Purge CDN edge caches AND rotate script URL/filename immediately\""
+      }
+    },
+    {
+      "id": "lowes-skimmer-loader-domain-topadi",
+      "kind": "indicator",
+      "value": "topadi.com",
+      "indicatorType": "domain",
+      "storySlug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "NameSilo loader domain (registered Dec 7 04:23Z; www.topadi.com CNAMEs to hv1jfzuv.sdiuhvisobndv.dingzhi888.com -> 103.240.196.45 HK) serving Referer-gated mh-vendors-1.a9062d7.js to lowes.com shoppers.",
+      "limitations": "One of 80+ throwaway six-letter .com loader domains tracked in this campaign; attacker disabled the Lowe's payload by Dec 16 10:29 UTC.",
+      "sources": [
+        {
+          "id": "lw-report-uri",
+          "title": "Report URI / Scott Helme (Dec 16): Live checkout capture of Lowe's CDN WebRTC skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "sourceUrl": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        },
+        {
+          "id": "lw-attacker-infra",
+          "title": "Exclusive Skimmer Infrastructure OSINT (Dec 17): dingzhi888/999 HK CDN & Cloudflare TURN",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-attacker-infra",
+          "sha256": "364acc9fa0372556242fc5abcbf96800df83675cd538c46d96080406c19a1fb4"
+        }
+      ]
+    },
+    {
+      "id": "lowes-skimmer-signaling-domain-bigbullmarketing",
+      "kind": "indicator",
+      "value": "bigbullmarketing.com",
+      "indicatorType": "domain",
+      "storySlug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "NameSilo WebRTC signaling control domain (registered Dec 5 07:19Z; lowes.bigbullmarketing.com CNAMEs to gihohznx.edrftb.dingzhi999.com -> 45.207.207.184 HK) handling /_cf/ice and /_cf/rel exfiltration handshakes.",
+      "limitations": "Wildcard cert *.bigbullmarketing.com indicates probable multi-victim subdomain staging; block the apex and all subdomains across enterprise egress/DNS.",
+      "sources": [
+        {
+          "id": "lw-report-uri",
+          "title": "Report URI / Scott Helme (Dec 16): Live checkout capture of Lowe's CDN WebRTC skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "sourceUrl": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        },
+        {
+          "id": "lw-attacker-infra",
+          "title": "Exclusive Skimmer Infrastructure OSINT (Dec 17): dingzhi888/999 HK CDN & Cloudflare TURN",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-attacker-infra",
+          "sha256": "364acc9fa0372556242fc5abcbf96800df83675cd538c46d96080406c19a1fb4"
+        }
+      ]
+    },
+    {
+      "id": "lowes-skimmer-turn-relay-libgyjka",
+      "kind": "indicator",
+      "value": "libgyjka.top",
+      "indicatorType": "domain",
+      "storySlug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Second attacker-controlled WebRTC TURN relay domain sharing identical Cloudflare nameservers (howard/tia) with liveghotbfg.top for Lowe's checkout exfiltration.",
+      "limitations": "Part of a rotating relay pool; alert on unexpected WebRTC sessions originating from checkout pages regardless of relay hostname.",
+      "sources": [
+        {
+          "id": "lw-report-uri",
+          "title": "Report URI / Scott Helme (Dec 16): Live checkout capture of Lowe's CDN WebRTC skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "sourceUrl": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        },
+        {
+          "id": "lw-attacker-infra",
+          "title": "Exclusive Skimmer Infrastructure OSINT (Dec 17): dingzhi888/999 HK CDN & Cloudflare TURN",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-attacker-infra",
+          "sha256": "364acc9fa0372556242fc5abcbf96800df83675cd538c46d96080406c19a1fb4"
+        }
+      ]
+    },
+    {
+      "id": "lowes-skimmer-turn-relay-liveghotbfg",
+      "kind": "indicator",
+      "value": "liveghotbfg.top",
+      "indicatorType": "domain",
+      "storySlug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Attacker-controlled WebRTC TURN relay domain (Cloudflare nameservers howard/tia) returned by lowes.bigbullmarketing.com/_cf/ice to relay encrypted stolen checkout card data.",
+      "limitations": "The skimmer also falls back to legitimate turn.cloudflare.com; block attacker .top relays without blanket-blocking Cloudflare's legitimate TURN service.",
+      "sources": [
+        {
+          "id": "lw-report-uri",
+          "title": "Report URI / Scott Helme (Dec 16): Live checkout capture of Lowe's CDN WebRTC skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "sourceUrl": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        },
+        {
+          "id": "lw-attacker-infra",
+          "title": "Exclusive Skimmer Infrastructure OSINT (Dec 17): dingzhi888/999 HK CDN & Cloudflare TURN",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-attacker-infra",
+          "sha256": "364acc9fa0372556242fc5abcbf96800df83675cd538c46d96080406c19a1fb4"
+        }
+      ]
+    },
+    {
+      "id": "lowes-webrtc-skimmer-bundle-and-dns-hunt",
+      "kind": "detection",
+      "storySlug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-17",
+      "context": "Read-only script hunting checkout JavaScript bundles and DNS/proxy logs for Lowe's WebRTC skimmer globals, signaling paths, and unmasked dingzhi888/dingzhi999 Hong Kong CDN backbone.",
+      "limitations": "The same operator rotates across 80+ six-letter .com loader domains; pair IOC hunting with Subresource Integrity, CSP reporting, and WebRTC checkout anomaly alerts.",
+      "sources": [
+        {
+          "id": "lw-report-uri",
+          "title": "Report URI / Scott Helme (Dec 16): Live checkout capture of Lowe's CDN WebRTC skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "sourceUrl": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer/",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        },
+        {
+          "id": "lw-attacker-infra",
+          "title": "Exclusive Skimmer Infrastructure OSINT (Dec 17): dingzhi888/999 HK CDN & Cloudflare TURN",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-attacker-infra",
+          "sha256": "364acc9fa0372556242fc5abcbf96800df83675cd538c46d96080406c19a1fb4"
+        }
+      ],
+      "artifact": {
+        "id": "lw-skimmer-hunt",
+        "filename": "hunt-webrtc-skimmer-lowes-dec2026.sh",
+        "language": "sh",
+        "description": "Read-only scan for the WebRTC Magecart campaign's JS artifacts, signaling paths, and unmasked Hong Kong CDN / Cloudflare TURN domains across frontend bundles and proxy or DNS logs. Stops step 2 and limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Scan deployed static JS assets for Lowe's / 80-domain WebRTC skimmer markers\nASSET_DIR=\"${1:-./public}\"\ngrep -RniE 'mhVendorsSearchInit|window\\.quickfetch|window\\.KghRtc|__azCardMonitor|form-encrypted-sent|topadi\\.com|bigbullmarketing\\.com|/_cf/ice|/_cf/rel' \"$ASSET_DIR\" 2>/dev/null || true\n\n# 2. Hunt DNS / proxy / CSP telemetry for loader, signaling, HK CDN backbone, and TURN relays\nLOG=\"${2:-/var/log/dns/queries.log}\"\nif [ -f \"$LOG\" ]; then\n  grep -Ei 'topadi\\.com|bigbullmarketing\\.com|dingzhi888\\.com|dingzhi999\\.com|liveghotbfg\\.top|libgyjka\\.top|103\\.240\\.196\\.45|45\\.207\\.207\\.184' \"$LOG\" | tail -n 100\nfi"
       }
     },
     {

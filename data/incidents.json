@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-17",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 117,
+  "count": 118,
   "incidents": [
+    {
+      "slug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "title": "Lowe's: Tampered CDN React bundle loads hidden WebRTC card skimmer on checkout",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "incidentDate": "Dec 15–16, 2026",
+      "incidentDateIso": "2026-12-15",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "CDN write path undisclosed",
+        "detail": "Unknown how attacker modified first-party react@18.3.1.js on www.lowescdn.com",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Shopper payment cards, expiry, CVV, names, addresses, phones, and emails on lowes.com checkout",
+      "whatHeldShort": "Masked saved cards ignored, file restored clean Dec 15, and DMARC p=reject enforced",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-17T14:30:00.000Z",
+      "modifiedDateValue": "2026-12-17T14:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "lw-report-uri",
+          "label": "Report URI Security Blog (Scott Helme)",
+          "url": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T14:21:58Z",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        }
+      ]
+    },
     {
       "slug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
       "organization": "Barracuda Networks (Email Security Gateway)",
