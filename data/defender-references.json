@@ -3,8 +3,89 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 54,
+  "count": 56,
   "references": [
+    {
+      "id": "acronis-cpanel-2026-exploited-matrix",
+      "kind": "detection",
+      "storySlug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+      "organization": "Acronis",
+      "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Complete remediation and rotation reference across all four actively exploited 2026 Acronis cPanel plugin CVEs, the C26.11 agent prerequisite, and the mandatory 1.9.4 downgrade path.",
+      "limitations": "Acronis has not published attacker IPs or exploit payloads from the limited targeted attacks; correlate host audit logs with cPanel account activity for root privilege transitions.",
+      "sources": [
+        {
+          "id": "ac-mitre-79",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 14:56 UTC): CVE-2026-152079 OS command injection LPE",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-79",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152079",
+          "sha256": "2587781d7ee533b7a7b4f7f02a0f6b15bc1ccde6ff0bd009ba3a9c53229eaab2"
+        },
+        {
+          "id": "ac-mitre-70",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 14:59 UTC): CVE-2026-152070 system log collection LPE",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-70",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152070",
+          "sha256": "3e5d19d0def1172f5e377c07cabf067c02d7f720cc2aa2b8bdb5260b56fd1b59"
+        },
+        {
+          "id": "ac-thn",
+          "title": "Acronis Bulletin & Canada Cyber Centre Alert (Dec 18, The Hacker News): Wild attacks & 1.9.4 downgrade",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+          "sha256": "58e52e8e47c683257086d82837740dbf2e4351083e40345e3b3352f6f5216031"
+        }
+      ],
+      "artifact": {
+        "id": "ac-semver-watch",
+        "filename": "acronis-cpanel-version-matrix.yaml",
+        "language": "yaml",
+        "description": "Remediation and post-compromise rotation matrix covering all four exploited 2026 Acronis cPanel plugin CVEs plus the unpatched 1.9.4 downgrade trap. Stops step 1 and limits step 2.",
+        "code": "product: Acronis Backup plugin for cPanel & WHM (Linux)\nexploited_2026_cves:\n  - { cve: CVE-2026-87886, cwe: CWE-276, fixed_193: 1.9.3.1021, cisa_kev: 2026-09-16 }\n  - { cve: CVE-2026-87887, cwe: CWE-863, fixed_193: 1.9.3.1031, cisa_kev: 2026-12-03 }\n  - { cve: CVE-2026-152070, cwe: CWE-863, fixed_193: 1.9.3.1039, wild_confirmed: 2026-12-17 }\n  - { cve: CVE-2026-152079, cwe: CWE-78, fixed_193: 1.9.3.1039, wild_confirmed: 2026-12-17 }\nbranch_194_action: Downgrade to 1.9.3.1039 (HF5) until Acronis releases a fixed 1.9.4 build\nprerequisite: Acronis Cyber Cloud + protection agent C26.11\npost_patch_checks: [protection plans, Backup Options pre/post-commands, delete & re-register local API client ID/secret]"
+      }
+    },
+    {
+      "id": "acronis-cpanel-version-and-hook-audit",
+      "kind": "detection",
+      "storySlug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+      "organization": "Acronis",
+      "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Direct Linux host package check catching both < 1.9.3.1039 and unpatched 1.9.4.* Acronis cPanel plugin builds missed by MITRE semver scanners, paired with a read-only pre/post-command hook scan.",
+      "limitations": "Inspects local host packages and standard config paths only; also audit cloud-side Acronis Cyber Protect console protection plans and rotate local API client credentials if compromised.",
+      "sources": [
+        {
+          "id": "ac-mitre-79",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 14:56 UTC): CVE-2026-152079 OS command injection LPE",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-79",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152079",
+          "sha256": "2587781d7ee533b7a7b4f7f02a0f6b15bc1ccde6ff0bd009ba3a9c53229eaab2"
+        },
+        {
+          "id": "ac-thn",
+          "title": "Acronis Bulletin & Canada Cyber Centre Alert (Dec 18, The Hacker News): Wild attacks & 1.9.4 downgrade",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+          "sha256": "58e52e8e47c683257086d82837740dbf2e4351083e40345e3b3352f6f5216031"
+        },
+        {
+          "id": "ac-passive",
+          "title": "Live Dec 18 audit: MITRE 1.9.4 semver omission, CISA ADP/KEV lag, 225B SPA shell & DMARC",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-passive",
+          "sha256": "a8140f55dacd2d4969cca8d8eb7ce47670adad7f30596eb7c6f30711c2321585"
+        }
+      ],
+      "artifact": {
+        "id": "ac-cpanel-audit",
+        "filename": "audit-acronis-cpanel-152079.sh",
+        "language": "sh",
+        "description": "Checks installed Acronis cPanel plugin packages directly (catching vulnerable 1.9.4 hosts missed by MITRE semver scanners) and flags Backup Options pre/post-command hooks. Stops step 1 and limits step 2.",
+        "code": "# 1. Verify exact installed Acronis cPanel plugin version (flag < 1.9.3.1039 OR any 1.9.4.*)\nrpm -qa 'acronis-backup-cpanel*' 2>/dev/null || dpkg -l 'acronis-backup-cpanel*' 2>/dev/null\n\n# 2. Check Acronis plugin configs for unexpected pre- or post-backup commands\ngrep -rnEi 'pre_command|post_command|pre-command|post-command' /etc/acronis /var/lib/Acronis /usr/local/cpanel/base/3rdparty/acronisbackup 2>/dev/null || true"
+      }
+    },
     {
       "id": "servicenow-cve-2026-138442-feed-check",
       "kind": "detection",

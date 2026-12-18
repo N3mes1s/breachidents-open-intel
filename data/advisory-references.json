@@ -3,8 +3,66 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 18,
+  "count": 20,
   "advisories": [
+    {
+      "id": "CVE-2026-152070",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-152070",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T08:25:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "organization": "Acronis",
+          "companyUrl": "https://breachidents.com/companies/acronis",
+          "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "title": "Acronis cPanel plugin: Two new exploited LPE flaws force 1.9.4 downgrade",
+          "incidentDate": "Sep 16–Dec 18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "3e5d19d0def1172f5e377c07cabf067c02d7f720cc2aa2b8bdb5260b56fd1b59",
+          "receiptId": "ac-mitre-70",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-70",
+          "sourceName": "MITRE CVE.org (Acronis CNA / SEC-12765)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152070",
+          "date": "Dec 17, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-152079",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-152079",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T08:25:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "organization": "Acronis",
+          "companyUrl": "https://breachidents.com/companies/acronis",
+          "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "title": "Acronis cPanel plugin: Two new exploited LPE flaws force 1.9.4 downgrade",
+          "incidentDate": "Sep 16–Dec 18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "2587781d7ee533b7a7b4f7f02a0f6b15bc1ccde6ff0bd009ba3a9c53229eaab2",
+          "receiptId": "ac-mitre-79",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-79",
+          "sourceName": "MITRE CVE.org (Acronis CNA / SEC-12778)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152079",
+          "date": "Dec 17, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-152654",
       "eligibleStandalone": false,
