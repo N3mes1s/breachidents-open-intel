@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 58,
+  "count": 63,
   "references": [
     {
       "id": "acronis-cpanel-2026-exploited-matrix",
@@ -138,6 +138,146 @@
         "description": "Defender detection checklist for unscheduled bulk reads or exports of HR payroll, SSN, and bank routing-number archives outside approved payroll run windows. Stops step 1.",
         "code": "title: Unscheduled Bulk Payroll & Direct-Deposit Export Access\nstatus: experimental\nlogsource:\n  category: application_audit\n  product: hr_payroll_and_mft\ndetection:\n  bulk_payroll_access:\n    resource_path|contains:\n      - payroll\n      - direct_deposit\n      - routing\n      - compensation\n      - w2_archive\n    action|in:\n      - FileDownloaded\n      - BulkExport\n      - ReportGenerated\n      - ArchiveRead\n  unusual_context:\n    - outside_scheduled_payroll_window: true\n    - record_count_gte: 1000\n    - new_source_ip_or_service_account: true\n  condition: bulk_payroll_access and unusual_context\nresponse:\n  - Revoke active session tokens and isolate downloading identity immediately\n  - Diff exported file hashes against historical former-employee retention scopes\n  - Alert payroll banking partners to monitor for unauthorized ACH or routing edits"
       }
+    },
+    {
+      "id": "fortiweb-psirt-ip-116-202-171-167",
+      "kind": "indicator",
+      "value": "116.202.171.167",
+      "indicatorType": "ip",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Official Fortinet PSIRT FG-IR-26-280 Dec 18 IOC IP (RDAP Hetzner Online GmbH, DE 116.202.0.0/15) tied to active CVE-2026-142383 FortiWeb exploitation.",
+      "limitations": "Large commercial cloud hoster; hunt specifically for hits against FortiWeb management interfaces, fwbcgi, and SSH logins rather than blanket subnet blocking.",
+      "sources": [
+        {
+          "id": "fw-psirt-dec18",
+          "title": "Fortinet PSIRT FG-IR-26-280 Update (Dec 18, 2026): Known Exploited Yes, workaround & 5 IOC IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt-dec18",
+          "sourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+          "sha256": "90ac8cfcb0d08ac5ce9848ef09f3a2c5441f51db2499e26a900a1c64a10c548d"
+        },
+        {
+          "id": "fw-dec18-rdap",
+          "title": "Live RDAP Audit (Dec 18 17:20 UTC): Zero overlap between Fortinet's 5 IOCs and Lava's 10 wild IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-dec18-rdap",
+          "sha256": "c153adbf402f640c0528636494ccdffbbfc231a8c175125041bca2846a6ff186"
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-psirt-ip-144-124-230-104",
+      "kind": "indicator",
+      "value": "144.124.230.104",
+      "indicatorType": "ip",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Official Fortinet PSIRT FG-IR-26-280 Dec 18 IOC IP (RDAP VDSINA / SERVERS TECH FZCO, NL 144.124.230.0/24) tied to active CVE-2026-142383 FortiWeb exploitation.",
+      "limitations": "Shared VPS hosting range; verify against FortiWeb management and firewall logs from Dec 9 onward rather than relying on permanent IP blocks alone.",
+      "sources": [
+        {
+          "id": "fw-psirt-dec18",
+          "title": "Fortinet PSIRT FG-IR-26-280 Update (Dec 18, 2026): Known Exploited Yes, workaround & 5 IOC IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt-dec18",
+          "sourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+          "sha256": "90ac8cfcb0d08ac5ce9848ef09f3a2c5441f51db2499e26a900a1c64a10c548d"
+        },
+        {
+          "id": "fw-dec18-rdap",
+          "title": "Live RDAP Audit (Dec 18 17:20 UTC): Zero overlap between Fortinet's 5 IOCs and Lava's 10 wild IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-dec18-rdap",
+          "sha256": "c153adbf402f640c0528636494ccdffbbfc231a8c175125041bca2846a6ff186"
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-psirt-ip-179-184-27-8",
+      "kind": "indicator",
+      "value": "179.184.27.8",
+      "indicatorType": "ip",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Official Fortinet PSIRT FG-IR-26-280 Dec 18 IOC IP (RDAP Telefônica Brasil S.A., BR 179.184.0.0/14) tied to active CVE-2026-142383 FortiWeb exploitation, likely a compromised edge device or residential proxy.",
+      "limitations": "Dynamic consumer/ISP IP space that can reassign rapidly; use strictly for retroactive Dec 9–18 forensic hunting rather than long-term firewall blocklists.",
+      "sources": [
+        {
+          "id": "fw-psirt-dec18",
+          "title": "Fortinet PSIRT FG-IR-26-280 Update (Dec 18, 2026): Known Exploited Yes, workaround & 5 IOC IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt-dec18",
+          "sourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+          "sha256": "90ac8cfcb0d08ac5ce9848ef09f3a2c5441f51db2499e26a900a1c64a10c548d"
+        },
+        {
+          "id": "fw-dec18-rdap",
+          "title": "Live RDAP Audit (Dec 18 17:20 UTC): Zero overlap between Fortinet's 5 IOCs and Lava's 10 wild IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-dec18-rdap",
+          "sha256": "c153adbf402f640c0528636494ccdffbbfc231a8c175125041bca2846a6ff186"
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-psirt-ip-23-165-56-137",
+      "kind": "indicator",
+      "value": "23.165.56.137",
+      "indicatorType": "ip",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Official Fortinet PSIRT FG-IR-26-280 Dec 18 IOC IP (RDAP NAT64 / Infocrest Systems LLC, ARIN 23.165.56.0/24) tied to active CVE-2026-142383 FortiWeb exploitation; disjoint from Lava Security's Dec 16 telemetry.",
+      "limitations": "Commercial hosting/NAT64 range; hunt retroactively in FortiWeb GUI, SSH, and perimeter logs from Dec 9 onward rather than assuming permanent single-actor attribution.",
+      "sources": [
+        {
+          "id": "fw-psirt-dec18",
+          "title": "Fortinet PSIRT FG-IR-26-280 Update (Dec 18, 2026): Known Exploited Yes, workaround & 5 IOC IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt-dec18",
+          "sourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+          "sha256": "90ac8cfcb0d08ac5ce9848ef09f3a2c5441f51db2499e26a900a1c64a10c548d"
+        },
+        {
+          "id": "fw-dec18-rdap",
+          "title": "Live RDAP Audit (Dec 18 17:20 UTC): Zero overlap between Fortinet's 5 IOCs and Lava's 10 wild IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-dec18-rdap",
+          "sha256": "c153adbf402f640c0528636494ccdffbbfc231a8c175125041bca2846a6ff186"
+        }
+      ]
+    },
+    {
+      "id": "fortiweb-psirt-ip-45-148-124-127",
+      "kind": "indicator",
+      "value": "45.148.124.127",
+      "indicatorType": "ip",
+      "storySlug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "organization": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Official Fortinet PSIRT FG-IR-26-280 Dec 18 IOC IP (RDAP TrafficTransitSolution LLC, DE 45.148.124.0/24) tied to active CVE-2026-142383 FortiWeb exploitation.",
+      "limitations": "Commercial transit/VPS space; correlate with FortiWeb fwbcgi requests, unexpected admin creation, and config backup downloads.",
+      "sources": [
+        {
+          "id": "fw-psirt-dec18",
+          "title": "Fortinet PSIRT FG-IR-26-280 Update (Dec 18, 2026): Known Exploited Yes, workaround & 5 IOC IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt-dec18",
+          "sourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+          "sha256": "90ac8cfcb0d08ac5ce9848ef09f3a2c5441f51db2499e26a900a1c64a10c548d"
+        },
+        {
+          "id": "fw-dec18-rdap",
+          "title": "Live RDAP Audit (Dec 18 17:20 UTC): Zero overlap between Fortinet's 5 IOCs and Lava's 10 wild IPs",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-dec18-rdap",
+          "sha256": "c153adbf402f640c0528636494ccdffbbfc231a8c175125041bca2846a6ff186"
+        }
+      ]
     },
     {
       "id": "servicenow-cve-2026-138442-feed-check",

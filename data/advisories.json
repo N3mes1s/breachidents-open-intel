@@ -3,8 +3,88 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 4,
+  "count": 5,
   "advisories": [
+    {
+      "id": "CVE-2026-142383",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142383",
+      "relation": "cve",
+      "headline": "CVE-2026-142383: Fortinet (FortiWeb) security advisory timeline and archived disclosures",
+      "deck": "Chronological reference for CVE-2026-142383 tracking 4 distinct SHA-256 archived primary disclosures across Fortinet (FortiWeb)'s multi-day response.",
+      "latestDateValue": "2026-12-18T17:25:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+          "organization": "Fortinet (FortiWeb)",
+          "canonicalUrl": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass",
+          "title": "FortiWeb CVE-2026-142383: Exploited auth bypass plants rogue admins and internal proxies",
+          "incidentDate": "Dec 9–18, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "90ac8cfcb0d08ac5ce9848ef09f3a2c5441f51db2499e26a900a1c64a10c548d",
+          "receiptId": "fw-psirt-dec18",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt-dec18",
+          "organization": "Fortinet (FortiWeb)",
+          "title": "Fortinet PSIRT FG-IR-26-280 Update (Dec 18, 2026): Known Exploited Yes, workaround & 5 IOC IPs",
+          "sourceName": "Fortinet FortiGuard PSIRT (FG-IR-26-280 Dec 18 Revision)",
+          "sourceUrl": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+          "date": "Dec 18, 2026",
+          "savedAt": "2026-12-18T17:20:15Z",
+          "shows": "Documents Fortinet's official December 18 confirmation of active CVE-2026-142383 exploitation (42–45 hours after CISA KEV), five vendor-verified attacker IP addresses, STIX availability, and the official interim workaround to disable HTTP/HTTPS on internet-facing interfaces.",
+          "leavesOut": "Compromised production appliance totals, rogue administrator account names, and whether Fortinet's five IPs correspond to Stage 1 exploitation or Stage 2 post-exploitation."
+        },
+        {
+          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a",
+          "receiptId": "fw-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
+          "organization": "Fortinet (FortiWeb)",
+          "title": "CISA KEV Catalog 2026.12.16 (CVE-2026-142383): Dec 19 due date and mandatory BOD 26-04 forensic triage",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-16T23:21:33Z",
+          "shows": "Confirms CISA added CVE-2026-142383 to KEV on December 16 (catalog 2026.12.16, 20:17 UTC) with a three-day December 19 due date and mandatory BOD 26-04 forensic triage requirements.",
+          "leavesOut": "Specific federal agency victims, ransomware attribution (listed Unknown), and custom IOC signatures beyond vendor remediation references."
+        },
+        {
+          "sha256": "aa7739b09c0fc6a2a6b2bdfb3b74f5fc0a0bb421e58068c4f7c1dda54434579c",
+          "receiptId": "fw-mitre-cve",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-mitre-cve",
+          "organization": "Fortinet (FortiWeb)",
+          "title": "MITRE CVE.org CNA & CISA ADP Record (CVE-2026-142383): 14 affected CPEs and SSVC Total Impact",
+          "sourceName": "CVE Program (Fortinet CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-142383",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-16T23:21:32Z",
+          "shows": "Provides machine-readable verification of all 14 vulnerable FortiWeb CPE builds, Fortinet's CVSS 3.1 9.8 Critical vector, and CISA ADP's December 16 18:37 UTC SSVC rating of active, automatable exploitation with total technical impact.",
+          "leavesOut": "Exact HTTP path-confusion syntax, wild rogue administrator usernames, and post-exploitation internal pivoting telemetry."
+        },
+        {
+          "sha256": "318358a29d7e3c3f3de819c95d2d8b89416a262ed64f37feadeb9ccbcb556554",
+          "receiptId": "fw-psirt",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt",
+          "organization": "Fortinet (FortiWeb)",
+          "title": "Fortinet PSIRT FG-IR-26-280: FortiWeb GUI path confusion (CVE-2026-142383, CVSS 9.8)",
+          "sourceName": "Fortinet FortiGuard PSIRT (FG-IR-26-280)",
+          "sourceUrl": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-16T23:21:31Z",
+          "shows": "Establishes Fortinet's primary CVE-2026-142383 (FG-IR-26-280) scope across four FortiWeb trains, Claude Mythos discovery credit, absence of any virtual patch, and that the live PSIRT page still displayed Known Exploited as No at 23:21 UTC on December 16.",
+          "leavesOut": "Exploit request mechanics, wild attacker IPs, customer compromise counts, and post-patch rogue-administrator cleanup steps."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Exploit request mechanics, wild attacker IPs, customer compromise counts, and post-patch rogue-administrator cleanup steps.",
+        "Compromised production appliance totals, rogue administrator account names, and whether Fortinet's five IPs correspond to Stage 1 exploitation or Stage 2 post-exploitation.",
+        "Exact HTTP path-confusion syntax, wild rogue administrator usernames, and post-exploitation internal pivoting telemetry.",
+        "Specific federal agency victims, ransomware attribution (listed Unknown), and custom IOC signatures beyond vendor remediation references."
+      ]
+    },
     {
       "id": "HCSEC-2026-64",
       "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
