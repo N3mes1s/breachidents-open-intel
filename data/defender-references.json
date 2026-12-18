@@ -3,8 +3,143 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 50,
+  "count": 54,
   "references": [
+    {
+      "id": "servicenow-cve-2026-138442-feed-check",
+      "kind": "detection",
+      "storySlug": "servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+      "organization": "ServiceNow",
+      "canonicalUrl": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Automated check polling canonical MITRE CVE 5.2 affected cutoffs, CISA ADP enrichment, and CISA KEV status for ServiceNow AI Platform CVE-2026-138442 while KB3241765 sits behind a JS and login wall.",
+      "limitations": "Monitors authoritative external feeds only; self-hosted admins must still verify each instance's exact W46/W48 weekly build tag inside ServiceNow or with Now Support.",
+      "sources": [
+        {
+          "id": "sn-mitre",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 19:46 UTC): CVSS 9.3 CWE-470 & limited exploitation confirmed",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-mitre",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
+          "sha256": "e0bbc1c8b5c695ecda672a29722a1a2caffd0a30050bc104f5a8f64e26e1890b"
+        },
+        {
+          "id": "sn-passive",
+          "title": "Live Dec 18 audit: CISA KEV absence, missing CISA ADP, 415B KB shell & servicenow.com DNS",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-passive",
+          "sha256": "9ed03f84503f5763ed5ba08d53de6421c266a2171aedbfc2900627f23224f2f9"
+        }
+      ],
+      "artifact": {
+        "id": "sn-build-audit",
+        "filename": "check-servicenow-cve-2026-138442.sh",
+        "language": "sh",
+        "description": "Checks canonical MITRE CVE 5.2 and CISA KEV feeds for CVE-2026-138442 updates and lists the exact CNA affected cutoffs alongside W46/W48 weekly build checks. Stops step 2.",
+        "code": "# Inspect live MITRE CNA record & check whether CISA ADP enrichment has landed\ncurl -fsSL https://cveawg.mitre.org/api/cve/CVE-2026-138442 \\\n  | jq '{published: .cveMetadata.datePublished, updated: .cveMetadata.dateUpdated, hasAdp: (.containers.adp != null), affected: [.containers.cna.affected[0].versions[].lessThan]}'\n\n# Check CISA KEV catalog for CVE-2026-138442 inclusion\ncurl -fsSL https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json \\\n  | jq '.vulnerabilities[] | select(.cveID == \"CVE-2026-138442\")'"
+      }
+    },
+    {
+      "id": "servicenow-cve-2026-138442-version-matrix",
+      "kind": "detection",
+      "storySlug": "servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+      "organization": "ServiceNow",
+      "canonicalUrl": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Reconciles ServiceNow's diverging MITRE CNA affected ranges against KB3241765 W46/W48 weekly remediated builds and lists priority pre-patch ServiceNow audit tables.",
+      "limitations": "Releases appearing in only one of the two vendor tables (such as Yokohama Patch 13 Hot Fix 5a or Zurich Patch 10 Hot Fix 4b) should be verified directly with Now Support.",
+      "sources": [
+        {
+          "id": "sn-mitre",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 19:46 UTC): CVSS 9.3 CWE-470 & limited exploitation confirmed",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-mitre",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
+          "sha256": "e0bbc1c8b5c695ecda672a29722a1a2caffd0a30050bc104f5a8f64e26e1890b"
+        },
+        {
+          "id": "sn-rescana",
+          "title": "Rescana KB3241765 Comparison (Dec 18, 2026): Exploitation contradiction & version-table mismatch",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-rescana",
+          "sourceUrl": "https://www.rescana.com/post/servicenow-ai-platform-cve-2026-138442-unauthenticated-sandbox-escape-can-let-attackers-run-code-apply-updates-now",
+          "sha256": "f11d9a8200292e369d798210f39f1afc8d62adc32834cbf453aad79072c967fc"
+        }
+      ],
+      "artifact": {
+        "id": "sn-patch-matrix",
+        "filename": "servicenow-138442-matrix.yaml",
+        "language": "yaml",
+        "description": "Dual-table remediation reference reconciling ServiceNow MITRE CNA affected cutoffs against KB3241765 W46/W48 weekly build targets plus pre-patch log-audit priorities. Stops step 2 and limits step 3.",
+        "code": "advisory: CVE-2026-138442\ninternal_defect: PRB2090664\nkb_batch: KB3241765\nmitre_cna_affected_before:\n  yokohama: [Patch 13 Hot Fix 5a]\n  zurich: [Patch 10 Hot Fix 4b, Patch 12, Patch 12a, Patch 13]\n  australia: [Patch 5, Patch 5a, Patch 6, Patch 7, Patch 8]\n  brazil: [Patch 1, Patch 2]\nkb3241765_remediated_releases:\n  november_patching_program: [Zurich Patch 12a W48, Australia Patch 5b W48]\n  zurich: [Patch 12 W46+, Patch 12m W46+, Patch 12a W46+, Patch 13 W46+]\n  australia: [Patch 5a W46+, Patch 5b W46+, Patch 5c, Patch 6 W46+, Patch 6m W46+, Patch 7 W46+, Patch 8 W46+, Patch 9]\n  brazil: [Patch 2 W46+, Patch 2m]\npre_patch_audit_tables: [syslog_transaction, syslog, sys_audit, sys_user_has_role, oauth_credential]"
+      }
+    },
+    {
+      "id": "sonicwall-cve-2026-152654-hunt",
+      "kind": "detection",
+      "storySlug": "sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+      "organization": "SonicWall SMA 1000",
+      "canonicalUrl": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Feed monitor for CISA ADP Exploitation status flips on CVE-2026-152654 plus read-only Linux SSH authorized_keys, auth-log, and persistence review steps matching SNWLID-2026-0024.",
+      "limitations": "SSH host inspection requires direct administrative console access on affected SMA 1000 appliances and must be paired with firewall logs showing non-admin REST API traffic.",
+      "sources": [
+        {
+          "id": "sw-mitre",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 19:25 UTC): CWE-288 REST API bypass & Anthropic credit",
+          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-mitre",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152654",
+          "sha256": "290f8506b7de8c00e9ca989d67f3fd9530b34e037a477a4d136cabba5707a0fb"
+        },
+        {
+          "id": "sw-thn",
+          "title": "SNWLID-2026-0024 advisory details (Dec 18, The Hacker News): Hotfix 12.4.3-04052, IOCs & 12.5.x boundary",
+          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+          "sha256": "199dd3a7c803b3bae71ac8592868f11e9e55640d00ce4ae73f18adf37a1dbfeb"
+        }
+      ],
+      "artifact": {
+        "id": "sw-sma-hunt",
+        "filename": "audit-sonicwall-sma1000-cve-2026-152654.sh",
+        "language": "sh",
+        "description": "Checks live MITRE/CISA ADP and KEV status for CVE-2026-152654 and audits Linux SSH authorized_keys, scheduled tasks, and startup persistence on isolated SMA appliances. Limits step 3.",
+        "code": "# 1. Monitor MITRE CISA ADP & KEV for Exploitation status flips on CVE-2026-152654\ncurl -fsSL https://cveawg.mitre.org/api/cve/CVE-2026-152654 \\\n  | jq '{updated: .cveMetadata.dateUpdated, ssvc: .containers.adp[0].metrics[0].other.content.options}'\n\n# 2. On administrative review of an affected Linux appliance, inspect SSH persistence\n# ls -la /root/.ssh/authorized_keys /etc/cron* /etc/rc.local /etc/init.d/\n# grep -E 'Accepted|Failed|root' /var/log/auth.log /var/log/secure 2>/dev/null | tail -n 50"
+      }
+    },
+    {
+      "id": "sonicwall-snwlid-2026-0024-checklist",
+      "kind": "detection",
+      "storySlug": "sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+      "organization": "SonicWall SMA 1000",
+      "canonicalUrl": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Affected-versus-unaffected firmware matrix and six SNWLID-2026-0024 post-exploitation indicators for SonicWall SMA 1000 12.4.x deployments.",
+      "limitations": "SonicWall has not published source IPs or exact REST URI paths for the suspected wild exploitation attempts; correlate against perimeter firewall logs for non-admin API traffic.",
+      "sources": [
+        {
+          "id": "sw-mitre",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 19:25 UTC): CWE-288 REST API bypass & Anthropic credit",
+          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-mitre",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152654",
+          "sha256": "290f8506b7de8c00e9ca989d67f3fd9530b34e037a477a4d136cabba5707a0fb"
+        },
+        {
+          "id": "sw-thn",
+          "title": "SNWLID-2026-0024 advisory details (Dec 18, The Hacker News): Hotfix 12.4.3-04052, IOCs & 12.5.x boundary",
+          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+          "sha256": "199dd3a7c803b3bae71ac8592868f11e9e55640d00ce4ae73f18adf37a1dbfeb"
+        }
+      ],
+      "artifact": {
+        "id": "sw-ioc-checklist",
+        "filename": "sonicwall-snwlid-2026-0024-checklist.yaml",
+        "language": "yaml",
+        "description": "Structured firmware boundary and six-signal compromise audit checklist derived from SNWLID-2026-0024 for SonicWall SMA 1000 12.4.x administrators. Stops step 2 and limits step 3.",
+        "code": "advisory: SNWLID-2026-0024\ncve: CVE-2026-152654\naffected_models: [SMA 6210, SMA 7210, SMA 8200v]\naffected_firmware: '<= 12.4.3-03670 (platform-hotfix)'\nfixed_firmware: '>= 12.4.3-04052 (platform-hotfix)'\nunaffected: [SMA 1000 12.5.x (incl. 12.5.0-03082), SMA 100 Series]\nsix_compromise_signals:\n  - Management REST API calls from non-admin IPs succeeding without an admin login\n  - Unexpected appliance configuration exports\n  - Unauthorized edits to SSH settings or SSH allowed-host lists\n  - Unknown keys inside SSH authorized_keys files\n  - Unfamiliar SSH logins, especially as root\n  - New or modified accounts, scheduled tasks, or startup scripts"
+      }
+    },
     {
       "id": "1password-github-tag-and-branch-ruleset",
       "kind": "detection",

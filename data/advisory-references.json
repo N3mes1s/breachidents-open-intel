@@ -3,8 +3,66 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 16,
+  "count": 18,
   "advisories": [
+    {
+      "id": "CVE-2026-152654",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-152654",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T07:44:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+          "organization": "SonicWall SMA 1000",
+          "companyUrl": "https://breachidents.com/companies/sonicwall-sma-1000",
+          "canonicalUrl": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+          "title": "SonicWall SMA 1000: Unauthenticated REST API bypass (CVE-2026-152654) enables root SSH takeover",
+          "incidentDate": "Dec 15–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "290f8506b7de8c00e9ca989d67f3fd9530b34e037a477a4d136cabba5707a0fb",
+          "receiptId": "sw-mitre",
+          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-mitre",
+          "sourceName": "MITRE CVE.org (SonicWall CNA)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152654",
+          "date": "Dec 17, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-138442",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-138442",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T07:42:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+          "organization": "ServiceNow",
+          "companyUrl": "https://breachidents.com/companies/servicenow",
+          "canonicalUrl": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+          "title": "ServiceNow AI Platform: Exploited CVSS 9.3 unauthenticated sandbox escape exposes CNA vs KB contradiction",
+          "incidentDate": "Nov 29–Dec 17, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "e0bbc1c8b5c695ecda672a29722a1a2caffd0a30050bc104f5a8f64e26e1890b",
+          "receiptId": "sn-mitre",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-mitre",
+          "sourceName": "MITRE CVE.org (ServiceNow CNA)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
+          "date": "Dec 17, 2026"
+        }
+      ]
+    },
     {
       "id": "HCSEC-2026-64",
       "eligibleStandalone": true,
