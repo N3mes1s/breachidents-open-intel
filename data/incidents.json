@@ -3,8 +3,50 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 124,
+  "count": 125,
   "incidents": [
+    {
+      "slug": "deloitte-dec-2026-us-payroll-records-breach",
+      "organization": "Deloitte",
+      "title": "Deloitte: U.S. payroll records breach exposes SSNs, bank numbers and pay",
+      "canonicalUrl": "https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach",
+      "incidentDate": "Sep 21–Dec 18, 2026",
+      "incidentDateIso": "2026-09-21",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Vector withheld",
+        "detail": "Unauthorized third-party access to internal U.S. payroll records; entry undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal U.S. payroll files containing SSNs, birth dates, bank account and routing numbers, corporate card numbers, and compensation",
+      "whatHeldShort": "Client systems stated unaffected by Deloitte; card expiry dates and CVV codes stayed excluded",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-18T11:30:00.000Z",
+      "modifiedDateValue": "2026-12-18T11:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "dl-ca-notice",
+          "label": "State of California Department of Justice / Deloitte LLP (ENGAGE# Q7377-L01)",
+          "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
+          "permalink": "https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach#receipt-dl-ca-notice",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-18T11:23:18Z",
+          "sha256": "7a711df922b6840a536074a381cb5db33af67ef50fc07262d059eb61c8d32e2d"
+        },
+        {
+          "id": "dl-vt-table",
+          "label": "Vermont Office of the Attorney General (Security Breach Notices)",
+          "url": "https://ago.vermont.gov/categories/security-breach-notices",
+          "permalink": "https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach#receipt-dl-vt-table",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-18T11:25:55Z",
+          "sha256": "99e2af89828f52f85853173eb076875e5c2343013f775fc015ce28d236a2d123"
+        }
+      ]
+    },
     {
       "slug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
       "organization": "Acronis",

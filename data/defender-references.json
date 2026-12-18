@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 56,
+  "count": 58,
   "references": [
     {
       "id": "acronis-cpanel-2026-exploited-matrix",
@@ -84,6 +84,59 @@
         "language": "sh",
         "description": "Checks installed Acronis cPanel plugin packages directly (catching vulnerable 1.9.4 hosts missed by MITRE semver scanners) and flags Backup Options pre/post-command hooks. Stops step 1 and limits step 2.",
         "code": "# 1. Verify exact installed Acronis cPanel plugin version (flag < 1.9.3.1039 OR any 1.9.4.*)\nrpm -qa 'acronis-backup-cpanel*' 2>/dev/null || dpkg -l 'acronis-backup-cpanel*' 2>/dev/null\n\n# 2. Check Acronis plugin configs for unexpected pre- or post-backup commands\ngrep -rnEi 'pre_command|post_command|pre-command|post-command' /etc/acronis /var/lib/Acronis /usr/local/cpanel/base/3rdparty/acronisbackup 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "deloitte-mail-auth-check",
+      "kind": "detection",
+      "storySlug": "deloitte-dec-2026-us-payroll-records-breach",
+      "organization": "Deloitte",
+      "canonicalUrl": "https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Passive DNS verification confirming strict DMARC p=reject on deloitte.com and deloitte.us during employee breach-notification mailings, framing follow-on lookalike phishing defenses.",
+      "limitations": "Confirms exact-domain anti-spoofing only; does not block lookalike domains, SMS smishing, or phone vishing impersonating Experian IdentityWorks or payroll support.",
+      "sources": [
+        {
+          "id": "dl-passive",
+          "title": "Live Dec 18 audit: Deloitte pressroom silence, TX portal JS wall, ARIN /16 & DMARC p=reject",
+          "permalink": "https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach#receipt-dl-passive",
+          "sha256": "63f8d04655d4958f8408fe46adcbfea36740f6bc4fcd7c4c12d94a54dcdf3eca"
+        }
+      ],
+      "artifact": {
+        "id": "deloitte-dmarc-check",
+        "filename": "verify-deloitte-mail.sh",
+        "language": "sh",
+        "description": "Read-only passive DNS check verifying strict DMARC p=reject alignment on Deloitte corporate domains while reminding defenders to watch lookalike Experian and HR domains. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in deloitte.com deloitte.us; do\n  echo \"=== _dmarc.$d ===\"\n  dig +short TXT \"_dmarc.$d\"\ndone\necho \"=== deloitte.us SPF ===\"\ndig +short TXT deloitte.us | grep -i 'v=spf1' || true"
+      }
+    },
+    {
+      "id": "deloitte-payroll-bulk-export-hunt",
+      "kind": "detection",
+      "storySlug": "deloitte-dec-2026-us-payroll-records-breach",
+      "organization": "Deloitte",
+      "canonicalUrl": "https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Vendor-neutral detection pattern for unscheduled bulk reads or exports of payroll, SSN, compensation, and bank routing-number files across enterprise HR, MFT, and file-share logs.",
+      "limitations": "Tune approved biweekly payroll batch service accounts and egress IPs to suppress scheduled run noise; does not detect offline physical theft or unlogged database snapshots.",
+      "sources": [
+        {
+          "id": "dl-ca-notice",
+          "title": "California DOJ / OAG Filing sb24-634281 (Dec 11, 2026): Verbatim Deloitte LLP 6-page notice PDF",
+          "permalink": "https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach#receipt-dl-ca-notice",
+          "sourceUrl": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634281",
+          "sha256": "7a711df922b6840a536074a381cb5db33af67ef50fc07262d059eb61c8d32e2d"
+        }
+      ],
+      "artifact": {
+        "id": "deloitte-payroll-hunt",
+        "filename": "payroll-export-hunt.yaml",
+        "language": "yaml",
+        "description": "Defender detection checklist for unscheduled bulk reads or exports of HR payroll, SSN, and bank routing-number archives outside approved payroll run windows. Stops step 1.",
+        "code": "title: Unscheduled Bulk Payroll & Direct-Deposit Export Access\nstatus: experimental\nlogsource:\n  category: application_audit\n  product: hr_payroll_and_mft\ndetection:\n  bulk_payroll_access:\n    resource_path|contains:\n      - payroll\n      - direct_deposit\n      - routing\n      - compensation\n      - w2_archive\n    action|in:\n      - FileDownloaded\n      - BulkExport\n      - ReportGenerated\n      - ArchiveRead\n  unusual_context:\n    - outside_scheduled_payroll_window: true\n    - record_count_gte: 1000\n    - new_source_ip_or_service_account: true\n  condition: bulk_payroll_access and unusual_context\nresponse:\n  - Revoke active session tokens and isolate downloading identity immediately\n  - Diff exported file hashes against historical former-employee retention scopes\n  - Alert payroll banking partners to monitor for unauthorized ACH or routing edits"
       }
     },
     {
