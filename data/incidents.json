@@ -3,8 +3,63 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 126,
+  "count": 128,
   "incidents": [
+    {
+      "slug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+      "organization": "Acronis",
+      "title": "Acronis cPanel plugin: Two new exploited LPE flaws force 1.9.4 downgrade",
+      "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+      "incidentDate": "Sep 16–Dec 18, 2026",
+      "incidentDateIso": "2026-09-16",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Local cPanel plugin LPE",
+        "detail": "Low-priv Linux hosting accounts abuse CWE-78 command injection or CWE-863 log flaw",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Shared cPanel & WHM Linux hosts escalated from low-priv accounts; backup plans & API creds at risk",
+      "whatHeldShort": "Acronis Backup for Plesk (build 1.8.13.666) and patched cPanel 1.9.3.1039 builds stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-18T08:25:00.000Z",
+      "modifiedDateValue": "2026-12-18T23:34:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ac-mitre-79",
+          "label": "MITRE CVE.org (Acronis CNA / SEC-12778)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152079",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-79",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-18T08:19:05Z",
+          "sha256": "2587781d7ee533b7a7b4f7f02a0f6b15bc1ccde6ff0bd009ba3a9c53229eaab2"
+        },
+        {
+          "id": "ac-mitre-70",
+          "label": "MITRE CVE.org (Acronis CNA / SEC-12765)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152070",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-70",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-18T08:19:05Z",
+          "sha256": "3e5d19d0def1172f5e377c07cabf067c02d7f720cc2aa2b8bdb5260b56fd1b59"
+        },
+        {
+          "id": "ac-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (2026.12.18) & CISA ADP",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-cisa-kev",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:18:26Z",
+          "sha256": "45e86713887097c81f5c1135dabecf804922fd3aa8487a5456034d5a69d81334"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-152079",
+        "CVE-2026-152070"
+      ]
+    },
     {
       "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
       "organization": "Mitel",
@@ -23,9 +78,9 @@
       "whatHeldShort": "Patched MiCollab 10.3 HF1 and MiVB SVI R2.1.0.9-06 builds and internal-only AWV interfaces stayed safe",
       "safetyBoundaryConfirmed": true,
       "publishedAt": "2026-12-18T20:28:00.000Z",
-      "modifiedDateValue": "2026-12-18T20:28:00.000Z",
+      "modifiedDateValue": "2026-12-18T23:33:00.000Z",
       "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
+      "primaryReceiptCount": 3,
       "primarySources": [
         {
           "id": "mt-misa",
@@ -44,6 +99,15 @@
           "published": "Dec 18, 2026",
           "savedAt": "2026-12-18T20:19:41Z",
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8"
+        },
+        {
+          "id": "mt-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog (2026.12.18) & CISA ADP",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-cisa-kev",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:18:26Z",
+          "sha256": "285c63442233471a098dd027a44ee45b2d7b9089e18d1f7f1e1c9a54167ab67a"
         }
       ],
       "advisoryIds": [
@@ -55,6 +119,81 @@
         "CVE-2026-146859",
         "CVE-2026-146857",
         "CVE-2026-146879"
+      ]
+    },
+    {
+      "slug": "quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach",
+      "organization": "Quest Diagnostics",
+      "title": "Quest Diagnostics: Quanum LSM breach exposes 2.45 million patients' lab and SSN data",
+      "canonicalUrl": "https://breachidents.com/incidents/quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach",
+      "incidentDate": "Oct 21–Dec 18, 2026",
+      "incidentDateIso": "2026-10-21",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Vector withheld",
+        "detail": "Unauthorized access to Quanum Lab Services Manager (LSM); entry undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Approximately 2.45 million individuals' demographics, SSNs, lab orders, diagnosis codes, test results, and insurance IDs in Quanum LSM",
+      "whatHeldShort": "Core clinical laboratory operations and patient testing stayed operational and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-18T23:32:00.000Z",
+      "modifiedDateValue": "2026-12-18T23:32:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "qd-sec-8k",
+          "label": "U.S. Securities and Exchange Commission (Quest Diagnostics Incorporated Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+          "permalink": "https://breachidents.com/incidents/quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach#receipt-qd-sec-8k",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:20:28Z",
+          "sha256": "2f4cc792f8768eaacdfd2d49adf8bdba5d51ad12bbeb14ea11e2148fd1755b29"
+        }
+      ]
+    },
+    {
+      "slug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "organization": "FreshBooks",
+      "title": "FreshBooks: Accounting platform pulled offline across all 10 services after security threat",
+      "canonicalUrl": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "incidentDate": "Dec 17–18, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Vector withheld",
+        "detail": "Security threat targeting FreshBooks systems; entry undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "All ten FreshBooks web, mobile, invoicing, payments, payroll, and support services offline 33+ hours",
+      "whatHeldShort": "Customer account data reported unaffected to date; full forensic review ongoing",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-18T23:30:00.000Z",
+      "modifiedDateValue": "2026-12-18T23:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "fb-status-api",
+          "label": "FreshBooks Official Statuspage (Atlassian Statuspage API v2)",
+          "url": "https://status.freshbooks.com/",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-status-api",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:19:46Z",
+          "sha256": "085309614f7e90af5ce921c470de236099a489bd61d3cbdc42938c1a2d37777f"
+        },
+        {
+          "id": "fb-app-down",
+          "label": "FreshBooks Application Login Portal (my.freshbooks.com)",
+          "url": "https://my.freshbooks.com/",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-app-down",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:19:39Z",
+          "sha256": "4b405462fc6b19b3573ec48936a6d6458ebc9b21bbe6a20995112696d6f11d94"
+        }
       ]
     },
     {
@@ -160,52 +299,6 @@
           "savedAt": "2026-12-18T11:25:55Z",
           "sha256": "99e2af89828f52f85853173eb076875e5c2343013f775fc015ce28d236a2d123"
         }
-      ]
-    },
-    {
-      "slug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
-      "organization": "Acronis",
-      "title": "Acronis cPanel plugin: Two new exploited LPE flaws force 1.9.4 downgrade",
-      "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
-      "incidentDate": "Sep 16–Dec 18, 2026",
-      "incidentDateIso": "2026-09-16",
-      "disclosedDate": "Dec 17, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "Local cPanel plugin LPE",
-        "detail": "Low-priv Linux hosting accounts abuse CWE-78 command injection or CWE-863 log flaw",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Shared cPanel & WHM Linux hosts escalated from low-priv accounts; backup plans & API creds at risk",
-      "whatHeldShort": "Acronis Backup for Plesk (build 1.8.13.666) and patched cPanel 1.9.3.1039 builds stayed safe",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-18T08:25:00.000Z",
-      "modifiedDateValue": "2026-12-18T08:25:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "ac-mitre-79",
-          "label": "MITRE CVE.org (Acronis CNA / SEC-12778)",
-          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152079",
-          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-79",
-          "published": "Dec 17, 2026",
-          "savedAt": "2026-12-18T08:19:05Z",
-          "sha256": "2587781d7ee533b7a7b4f7f02a0f6b15bc1ccde6ff0bd009ba3a9c53229eaab2"
-        },
-        {
-          "id": "ac-mitre-70",
-          "label": "MITRE CVE.org (Acronis CNA / SEC-12765)",
-          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-152070",
-          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-70",
-          "published": "Dec 17, 2026",
-          "savedAt": "2026-12-18T08:19:05Z",
-          "sha256": "3e5d19d0def1172f5e377c07cabf067c02d7f720cc2aa2b8bdb5260b56fd1b59"
-        }
-      ],
-      "advisoryIds": [
-        "CVE-2026-152079",
-        "CVE-2026-152070"
       ]
     },
     {

@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 65,
+  "count": 69,
   "references": [
     {
       "id": "acronis-cpanel-2026-exploited-matrix",
@@ -280,6 +280,66 @@
       ]
     },
     {
+      "id": "freshbooks-post-outage-checklist",
+      "kind": "detection",
+      "storySlug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "organization": "FreshBooks",
+      "canonicalUrl": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Post-restoration verification checklist covering payroll ACH reconciliation, payment payout bank checks, OAuth integration audits, and offline accounting backups for FreshBooks users.",
+      "limitations": "Manual customer-side audit checklist; depends on FreshBooks restoring full account login and audit visibility over the December 19–20 weekend.",
+      "sources": [
+        {
+          "id": "fb-status-api",
+          "title": "FreshBooks Statuspage API (Dec 17–18, dt5v35rvyq3f): All 12 updates & 10 major_outage components",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-status-api",
+          "sourceUrl": "https://status.freshbooks.com/",
+          "sha256": "085309614f7e90af5ce921c470de236099a489bd61d3cbdc42938c1a2d37777f"
+        }
+      ],
+      "artifact": {
+        "id": "fb-postrestore-check",
+        "filename": "freshbooks-restore-audit.yaml",
+        "language": "yaml",
+        "description": "Post-outage reconciliation and security audit checklist for FreshBooks customers once weekend restoration finishes. Limits step 2.",
+        "code": "post_restore_checks:\n  - \"Verify login strictly at https://my.freshbooks.com (never from unsolicited emails)\"\n  - \"Confirm FreshBooks Payroll Dec 18 ACH settlement status in your business bank portal\"\n  - \"Audit FreshBooks Payments payout bank account and routing numbers for any change\"\n  - \"Review Settings -> Integrations / OAuth apps and revoke unused API connections\"\n  - \"Export offline CSV backups of open invoices, expenses, and client balances\""
+      }
+    },
+    {
+      "id": "freshbooks-statuspage-monitor",
+      "kind": "detection",
+      "storySlug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "organization": "FreshBooks",
+      "canonicalUrl": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Read-only FreshBooks Statuspage JSON poller and DMARC monitor enabling IT and finance teams to verify genuine restoration across all ten components without trusting email phishing lures.",
+      "limitations": "Reports only what FreshBooks publishes to status.freshbooks.com; does not inspect internal customer account audit logs or payment settlement queues.",
+      "sources": [
+        {
+          "id": "fb-status-api",
+          "title": "FreshBooks Statuspage API (Dec 17–18, dt5v35rvyq3f): All 12 updates & 10 major_outage components",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-status-api",
+          "sourceUrl": "https://status.freshbooks.com/",
+          "sha256": "085309614f7e90af5ce921c470de236099a489bd61d3cbdc42938c1a2d37777f"
+        },
+        {
+          "id": "fb-passive",
+          "title": "Passive DNS, CT & ARIN RDAP (Dec 18, 23:19 UTC): Google Cloud edge & DMARC p=quarantine",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-passive",
+          "sha256": "ed864942785515793bdab8d9cb3e2cb8161a6303d468c034a5aaf5b13a8e4d67"
+        }
+      ],
+      "artifact": {
+        "id": "fb-status-watch",
+        "filename": "check-freshbooks-status.sh",
+        "language": "sh",
+        "description": "Read-only script polling FreshBooks Statuspage JSON and verifying corporate DMARC policy so finance teams track real restoration without clicking email links. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\ncurl -sS https://status.freshbooks.com/api/v2/summary.json \\\n  | jq '{status: .status.description, updated: .page.updated_at, down: [.components[] | select(.status != \"operational\") | .name], latest: .incidents[0].incident_updates[0]}'\ndig +short TXT _dmarc.freshbooks.com"
+      }
+    },
+    {
       "id": "mitel-micollab-slides-webshell-hunt",
       "kind": "detection",
       "storySlug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
@@ -344,6 +404,59 @@
         "language": "yaml",
         "description": "MISA-2026-0015 Revision 3.0 patch baseline covering all 8 actively exploited CVEs and 7 companion flaws (including two CVSS 10.0 NPM RCEs). Stops step 1.",
         "code": "advisory: MISA-2026-0015 Rev 3.0 (2026-12-17)\nfixed_releases:\n  micollab: \"10.3 HF1 (build 105) or later (fixes 10.3 build 18 and earlier)\"\n  mivb_svi: \"R2.1.0.9-06 or later (fixes R2.1.0.9-5 and earlier)\"\nconfirmed_exploited_cves:\n  - CVE-2026-146868 (CVSS 9.9, MiCollab + MiVB SVI file upload RCE)\n  - CVE-2026-146888 (CVSS 9.0, AWV unauth cmd injection)\n  - CVE-2026-155112 (CVSS 8.8, AWV auth cmd injection)\n  - CVE-2026-155111 (CVSS 8.1, AWV unauth pre-staged execution)\n  - CVE-2026-155117 (CVSS 7.8, NuPoint local privilege escalation)\n  - CVE-2026-146859 (CVSS 7.2, AWV admin cmd injection)\n  - CVE-2026-146857 (CVSS 7.2, AWV admin SQLi -> OS cmd)\n  - CVE-2026-146879 (CVSS 6.5, AWV hard-coded service credentials)\nunexploited_critical_companions:\n  - CVE-2026-155121 (CVSS 10.0, NPM unauth cmd injection)\n  - CVE-2026-155120 (CVSS 10.0, NPM unauth cmd injection)\n  - CVE-2026-155119 (CVSS 9.8, NPM unauth directory cmd injection)\n  - CVE-2026-155114 (CVSS 9.1, AWV admin cmd injection)"
+      }
+    },
+    {
+      "id": "quest-clinical-portal-bola-hunt",
+      "kind": "detection",
+      "storySlug": "quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach",
+      "organization": "Quest Diagnostics",
+      "canonicalUrl": "https://breachidents.com/incidents/quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Vendor-neutral SIEM detection pattern catching abnormal bulk patient-result reads and cross-practice tenant traversal on clinician lab-ordering portals like Quanum LSM.",
+      "limitations": "Requires baseline allow-listing for legitimate high-volume hospital EHR batch interfaces and does not detect direct backend database exfiltration bypassing the portal API layer.",
+      "sources": [
+        {
+          "id": "qd-sec-8k",
+          "title": "SEC Form 8-K Item 8.01 (Dec 18, 2026, CIK 0001022079): Quest Diagnostics 2.45M Quanum LSM breach",
+          "permalink": "https://breachidents.com/incidents/quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach#receipt-qd-sec-8k",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+          "sha256": "2f4cc792f8768eaacdfd2d49adf8bdba5d51ad12bbeb14ea11e2148fd1755b29"
+        }
+      ],
+      "artifact": {
+        "id": "quest-portal-phi-hunt",
+        "filename": "clinical-portal-phi-hunt.yaml",
+        "language": "yaml",
+        "description": "Vendor-neutral detection pattern for cross-tenant patient-record scraping or bulk PHI lookup anomalies on clinician lab-ordering and results portals. Stops step 1.",
+        "code": "title: Cross-Tenant Bulk PHI Lookup on Clinician Lab Portal\nstatus: experimental\nlogsource:\n  category: application_audit\n  product: clinical_lab_portal\ndetection:\n  phi_lookup:\n    endpoint|contains:\n      - /results\n      - /orders\n      - /patient\n      - /demographics\n    status_code: 200\n  anomaly:\n    - distinct_patient_ids_15m_gte: 250\n    - distinct_practice_tenants_1h_gte: 3\n    - off_hours_or_new_asn_session: true\n  condition: phi_lookup and anomaly\nresponse:\n  - Revoke portal session and API tokens immediately\n  - Inspect tenant-scoping middleware for BOLA/IDOR bypasses\n  - Preserve exact patient-ID access logs for HIPAA 60-day scoping"
+      }
+    },
+    {
+      "id": "quest-mail-posture-check",
+      "kind": "detection",
+      "storySlug": "quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach",
+      "organization": "Quest Diagnostics",
+      "canonicalUrl": "https://breachidents.com/incidents/quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Passive DNS check confirming strict DMARC p=reject on questdiagnostics.com and documenting separate external hosting for quanum.questdiagnostics.com during patient notifications.",
+      "limitations": "Verifies exact-domain anti-spoofing only; does not stop lookalike Kroll portals or phone vishing exploiting leaked diagnosis codes and health plan IDs.",
+      "sources": [
+        {
+          "id": "qd-passive",
+          "title": "Live Dec 18 23:19 UTC audit: quanum.questdiagnostics.com on Oracle space vs. Azure corporate edge",
+          "permalink": "https://breachidents.com/incidents/quest-diagnostics-dec-2026-quanum-lsm-2-45m-patient-breach#receipt-qd-passive",
+          "sha256": "bcff70854dfeb443fc267b02a50cc2187efef26294e262809d1d76543a65f471"
+        }
+      ],
+      "artifact": {
+        "id": "quest-dmarc-check",
+        "filename": "verify-quest-dmarc.sh",
+        "language": "sh",
+        "description": "Read-only passive DNS verification of Quest Diagnostics's DMARC p=reject record and Quanum portal IP mapping. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\ndig +short A questdiagnostics.com quanum.questdiagnostics.com\ndig +short TXT _dmarc.questdiagnostics.com"
       }
     },
     {
