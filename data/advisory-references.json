@@ -3,8 +3,304 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 20,
+  "count": 28,
   "advisories": [
+    {
+      "id": "CVE-2026-146857",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-146857",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-146859",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-146859",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-146868",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-146868",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-146879",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-146879",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-146888",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-146888",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-155111",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-155111",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-155112",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-155112",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-155117",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-155117",
+      "relation": "cve",
+      "latestDateValue": "2026-12-18T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "companyUrl": "https://breachidents.com/companies/mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-142383",
       "eligibleStandalone": true,

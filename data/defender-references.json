@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-18",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 63,
+  "count": 65,
   "references": [
     {
       "id": "acronis-cpanel-2026-exploited-matrix",
@@ -278,6 +278,73 @@
           "sha256": "c153adbf402f640c0528636494ccdffbbfc231a8c175125041bca2846a6ff186"
         }
       ]
+    },
+    {
+      "id": "mitel-micollab-slides-webshell-hunt",
+      "kind": "detection",
+      "storySlug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+      "organization": "Mitel",
+      "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-18",
+      "context": "Read-only Mitel MiCollab appliance hunt checking /home/e-smith/awc/slides/ for unexpected .php, .sh, .log, and .out webshells, inspecting httpd logs for vcs_conf_schedule filename injection, and confirming external AWV port 80 and 443 exposure.",
+      "limitations": "Inspects default MiCollab AWV slide paths and local web logs only; attackers who escalated privileges with CVE-2026-155117 can modify logs or plant persistence elsewhere on the host.",
+      "sources": [
+        {
+          "id": "mt-lupovis",
+          "title": "Lupovis Wild Telemetry (Dec 18, The Hacker News): vcs_conf_schedule injection & /slides/ webshells",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-lupovis",
+          "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html",
+          "sha256": "82354b1a8ba2d3772d6d42ec03d0fe624454c551089c377e1c81ab0399d41bd8"
+        },
+        {
+          "id": "mt-misa",
+          "title": "Mitel Product Security Advisory MISA-2026-0015 Rev 3.0 (Dec 17, 2026): 8 exploited & 7 companion CVEs",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18"
+        }
+      ],
+      "artifact": {
+        "id": "mitel-slides-hunt",
+        "filename": "mitel-slides-hunt.sh",
+        "language": "sh",
+        "description": "Read-only forensic triage commands for Mitel MiCollab Linux appliances hunting unexpected webshells in /home/e-smith/awc/slides/ and verifying AWV port 80/443 exposure. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Inspect AWV conference slides directory for unexpected webshells or command outputs\nls -la /home/e-smith/awc/slides/ 2>/dev/null || true\nfind /home/e-smith/awc/slides/ -type f \\( -name '*.php' -o -name '*.sh' -o -name '*.log' -o -name '*.out' \\) -ls 2>/dev/null || true\n\n# 2. Check AWV / web server logs for vcs_conf_schedule filename injection or /slides/ traversal\ngrep -rnE 'vcs_conf_schedule|/slides/.*\\.(php|sh|out|log)' /var/log/httpd/ 2>/dev/null | tail -n 50 || true\n\n# 3. Verify whether AWV listens on external ports 80 and 443\nss -tlnp 2>/dev/null | grep -E ':(80|443)\\b' || true"
+      }
+    },
+    {
+      "id": "mitel-misa-2026-0015-patch-matrix",
+      "kind": "detection",
+      "storySlug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+      "organization": "Mitel",
+      "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-18",
+      "context": "Complete MISA-2026-0015 Rev 3.0 upgrade matrix tracking all eight actively exploited CVEs and four critical unexploited companions (including two CVSS 10.0 NPM RCEs) while CISA KEV and CISA ADP remain blind.",
+      "limitations": "Applies only to supported MiCollab and MiVB SVI builds; Mitel explicitly excludes end-of-support products from MISA-2026-0015 patches.",
+      "sources": [
+        {
+          "id": "mt-misa",
+          "title": "Mitel Product Security Advisory MISA-2026-0015 Rev 3.0 (Dec 17, 2026): 8 exploited & 7 companion CVEs",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18"
+        },
+        {
+          "id": "mt-audit",
+          "title": "Live Dec 18 20:19 UTC audit: 0/8 in CISA KEV, 5/5 CISA ADP none & mitel.com DNS posture",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-audit",
+          "sha256": "56eb778e7ec89b3f3edd6d6002eff681f6080266bf82875dc3af1e9f67628e33"
+        }
+      ],
+      "artifact": {
+        "id": "mitel-misa-matrix",
+        "filename": "mitel-misa-matrix.yaml",
+        "language": "yaml",
+        "description": "MISA-2026-0015 Revision 3.0 patch baseline covering all 8 actively exploited CVEs and 7 companion flaws (including two CVSS 10.0 NPM RCEs). Stops step 1.",
+        "code": "advisory: MISA-2026-0015 Rev 3.0 (2026-12-17)\nfixed_releases:\n  micollab: \"10.3 HF1 (build 105) or later (fixes 10.3 build 18 and earlier)\"\n  mivb_svi: \"R2.1.0.9-06 or later (fixes R2.1.0.9-5 and earlier)\"\nconfirmed_exploited_cves:\n  - CVE-2026-146868 (CVSS 9.9, MiCollab + MiVB SVI file upload RCE)\n  - CVE-2026-146888 (CVSS 9.0, AWV unauth cmd injection)\n  - CVE-2026-155112 (CVSS 8.8, AWV auth cmd injection)\n  - CVE-2026-155111 (CVSS 8.1, AWV unauth pre-staged execution)\n  - CVE-2026-155117 (CVSS 7.8, NuPoint local privilege escalation)\n  - CVE-2026-146859 (CVSS 7.2, AWV admin cmd injection)\n  - CVE-2026-146857 (CVSS 7.2, AWV admin SQLi -> OS cmd)\n  - CVE-2026-146879 (CVSS 6.5, AWV hard-coded service credentials)\nunexploited_critical_companions:\n  - CVE-2026-155121 (CVSS 10.0, NPM unauth cmd injection)\n  - CVE-2026-155120 (CVSS 10.0, NPM unauth cmd injection)\n  - CVE-2026-155119 (CVSS 9.8, NPM unauth directory cmd injection)\n  - CVE-2026-155114 (CVSS 9.1, AWV admin cmd injection)"
+      }
     },
     {
       "id": "servicenow-cve-2026-138442-feed-check",

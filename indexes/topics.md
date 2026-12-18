@@ -7,7 +7,7 @@ Snapshot date (UTC): `2026-12-18` | Full directory: [breachidents.com/topics](ht
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 28 | 24 | 4 | [Ledger](https://breachidents.com/incidents/ledger-dec-2026-yotpo-hardware-wallet-order-breach) |
 | [Vector withheld](https://breachidents.com/topics/vector-withheld) | 28 | 0 | 28 | [Deloitte](https://breachidents.com/incidents/deloitte-dec-2026-us-payroll-records-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Redis](https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach) |
-| [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 16 | 15 | 1 | [Fortinet (FortiWeb)](https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass) |
+| [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 17 | 16 | 1 | [Mitel](https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 12 | 10 | 2 | [Drupal Core (JSON:API)](https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 8 | 8 | 0 | [Wolverhampton Wanderers (Wolves TV)](https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data) |
 | [Source-control account](https://breachidents.com/topics/source-control-account) | 4 | 3 | 1 | [1Password](https://breachidents.com/incidents/1password-nov-2026-github-ci-injection) |
