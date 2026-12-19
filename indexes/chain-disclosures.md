@@ -1,22 +1,46 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-19` | Documented multi-company chains: `13` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-19` | Documented multi-company chains: `14` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-19 UTC | Organizations documented: 5 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2026-12-19 UTC | Organizations documented: 6 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
-| [Yotpo](https://breachidents.com/companies/yotpo) (origin) | Dec 10, 2026 | Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details | Initial entry path withheld by vendor | Rev C (Dec 18, 2026) | [Yotpo Official Blog (Tomer Tagrin, CEO)](https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice) (primary receipt) |
+| [Yotpo](https://breachidents.com/companies/yotpo) (origin) | Dec 10, 2026 | Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details | Initial entry path withheld by vendor | Rev D (Dec 19, 2026) | [Yotpo Official Blog (Tomer Tagrin, CEO)](https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice) (primary receipt) |
 | [Filter by Molly-Mae](https://breachidents.com/companies/filter-by-molly-mae) (confirmed link) | Dec 13, 2026 | Customer names, email addresses, and phone numbers in Yotpo loyalty data (wider scope under check) | Total count of affected Filter by Molly-Mae customers and final confirmation of whether postal addresses applied to this specific merchant. | Initial filing | [Filter by Molly-Mae (MMH International Ltd)](https://breachidents.com/incidents/filter-by-molly-mae-dec-2026-yotpo-loyalty-breach#receipt-mm-notice) (primary receipt) |
 | [Barnes & Noble](https://breachidents.com/companies/barnes-noble) (confirmed link) | Dec 14, 2026 | First and last names, email addresses, some phone numbers, and order details held by Yotpo | Total count of affected Barnes & Noble and Paper Source customers, exact date range of affected orders, and whether B&N rotated or | Initial filing | [Barnes & Noble and Paper Source](https://breachidents.com/incidents/barnes-and-noble-dec-2026-yotpo-customer-order-breach#receipt-bn-notice) (primary receipt) |
 | [Lumene](https://breachidents.com/companies/lumene) (confirmed link) | Dec 14, 2026 | Names, email addresses, and some phone numbers of Lumene webshop customers held in Yotpo | Total count of affected Lumene customers and Yotpo's underlying root cause. | Initial filing | [Lumene Group](https://breachidents.com/incidents/lumene-dec-2026-yotpo-reviews-loyalty-breach#receipt-lm-notice) (primary receipt) |
 | [Ledger](https://breachidents.com/companies/ledger) (confirmed link) | Dec 17, 2026 | Customer names, email addresses, and wallet order metadata (date, order ID, product) at Yotpo | The initial entry vector into Yotpo's internal system and the total number of affected merchant brands among Yotpo's 35,000+ client stores. | Initial filing | [Decrypt (Jose Antonio Lanz, quoting Ledger customer email)](https://breachidents.com/incidents/ledger-dec-2026-yotpo-hardware-wallet-order-breach#receipt-ld-decrypt) (archived secondary note) |
+| [Kmart Australia](https://breachidents.com/companies/kmart-australia) (confirmed link) | Dec 19, 2026 | Customer names, email addresses, order numbers, and purchased products held by Yotpo | Initial entry vector into Yotpo's internal system and full affected-merchant count across Yotpo's 35,000+ brands. | Initial filing | [ABC News Australia (Brianna Morris-Grant, quoting Kmart customer email)](https://breachidents.com/incidents/kmart-australia-dec-2026-yotpo-order-data-breach#receipt-km-abc) (archived secondary note) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### AU10TIX, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-au10tix-2026-idv-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [AU10TIX](https://breachidents.com/companies/au10tix) (origin) | Dec 5, 2026 | Identity verification documents and selfies across multiple AU10TIX customer tenants (including Saxo Bank) | The vulnerability class, how the initial verification links were acquired, the access start date, the list of affected customer | Rev B (Dec 19, 2026) | [AU10TIX Blog](https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#receipt-au-dec5-notice) (primary receipt) |
+| [Saxo Bank](https://breachidents.com/companies/saxo-bank) (confirmed link) | Dec 12, 2026 | Onboarding passport/ID scans, selfies, signatures, dates of birth, and Dutch BSN numbers at AU10TIX | Named downstream customers (Saxo Bank confirmed separately to its clients), affected Saxo customer count, and the technical vulnerability | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach) (story only) |
+| [Coinbase](https://breachidents.com/companies/coinbase) (confirmed link) | Dec 18, 2026 | Customer names, dates of birth, government ID numbers, and links to ID images and selfies at AU10TIX | Total count of affected Coinbase customers, the exact date AU10TIX notified Coinbase, and the underlying AU10TIX vulnerability class. | Initial filing | [California Attorney General (Coinbase, Inc.)](https://breachidents.com/incidents/coinbase-dec-2026-au10tix-kyc-identity-breach#receipt-cb-ca-oag) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-au10tix-2026-idv-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### Bazaarvoice AWS integration, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-bazaarvoice-2026-aws-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Bazaarvoice](https://breachidents.com/companies/bazaarvoice) (origin) | Nov 25, 2026 | Single Bazaarvoice AWS environment holding affected client consumer names, emails, IPs, cities, and order metadata | Initial entry path withheld by vendor | Initial filing | [Bazaarvoice Official Press Notice (Lauren Venticinque)](https://breachidents.com/incidents/bazaarvoice-nov-2026-aws-integration-retail-cascade#receipt-bv-notice) (primary receipt) |
+| [Officeworks](https://breachidents.com/companies/officeworks) (confirmed link) | Dec 19, 2026 | Customer email addresses, order IDs, and customer-nominated nicknames held by Bazaarvoice | The compromised third-party integration partner's identity and the full list of impacted retailers. | Initial filing | [ABC News Australia (Brianna Morris-Grant, quoting Officeworks customer email)](https://breachidents.com/incidents/officeworks-dec-2026-bazaarvoice-customer-review-breach#receipt-ow-abc) (archived secondary note) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-bazaarvoice-2026-aws-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### NemesIIS & IIS2Bleed, 2026 Disclosure Timeline
 
@@ -52,17 +76,6 @@ Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https:
 | [LG Energy Solution](https://breachidents.com/companies/lg-energy-solution) (inferred link) | Dec 7, 2026 | Global corporate and plant network cutoff halting all 11 manufacturing subsidiaries | Initial entry path withheld by vendor | Rev C (Dec 7, 2026) | [South Korea FSS DART](https://breachidents.com/incidents/lg-energy-solution-dec-2026-global-plant-shutdown#receipt-lges-dart-20261207800244) (primary receipt) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-lg-cns-2026-cloudpc-cascade) (CC BY 4.0; preserve canonical and receipt links).
-
-### AU10TIX, 2026 Disclosure Timeline
-
-Snapshot: 2026-12-19 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-au10tix-2026-idv-cascade
-
-| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
-| --- | --- | --- | --- | --- | --- |
-| [AU10TIX](https://breachidents.com/companies/au10tix) (origin) | Dec 5, 2026 | Identity verification documents and selfies across multiple AU10TIX customer tenants (including Saxo Bank) | The vulnerability class, how the initial verification links were acquired, the access start date, the list of affected customer | Initial filing | [AU10TIX Blog](https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#receipt-au-dec5-notice) (primary receipt) |
-| [Saxo Bank](https://breachidents.com/companies/saxo-bank) (confirmed link) | Dec 12, 2026 | Onboarding passport/ID scans, selfies, signatures, dates of birth, and Dutch BSN numbers at AU10TIX | Named downstream customers (Saxo Bank confirmed separately to its clients), affected Saxo customer count, and the technical vulnerability | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach) (story only) |
-
-Source: [breachidents.com](https://breachidents.com/chains#chain-au10tix-2026-idv-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### APEXX Global to Ryanair and Jet2, 2026 Disclosure Timeline
 

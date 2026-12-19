@@ -3,15 +3,15 @@
   "asOfUtcDay": "2026-12-19",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 13,
+  "count": 14,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
       "title": "Yotpo e-commerce SaaS, 2026",
       "canonicalUrl": "https://breachidents.com/chains#chain-yotpo-2026-saas-cascade",
-      "summary": "Unauthorized access to an internal Yotpo system exposed shopper contact and order data across e-commerce brands including Barnes & Noble (and Paper Source), Filter by Molly-Mae, Lumene, and Ledger, while merchant storefronts and payment cards stayed untouched.",
-      "organizationCount": 5,
-      "latestUpdateIso": "2026-12-18",
+      "summary": "Unauthorized access to an internal Yotpo system exposed shopper contact and order data across e-commerce brands including Barnes & Noble (and Paper Source), Filter by Molly-Mae, Lumene, Ledger, and Kmart Australia, while merchant storefronts and payment cards stayed untouched.",
+      "organizationCount": 6,
+      "latestUpdateIso": "2026-12-19",
       "disclosures": [
         {
           "organization": "Yotpo",
@@ -28,10 +28,10 @@
           "safetyBoundaryText": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
           "unresolvedQuestion": "Initial entry path withheld by vendor",
           "latestMaterialUpdate": {
-            "revisionId": "Rev C",
-            "date": "Dec 18, 2026",
-            "isoDay": "2026-12-18",
-            "summary": "Expanded the Yotpo SaaS supply-chain cascade with Ledger as the fourth confirmed downstream victim following Ledger's December 17 customer notification confirming exposed names"
+            "revisionId": "Rev D",
+            "date": "Dec 19, 2026",
+            "isoDay": "2026-12-19",
+            "summary": "Expanded the Yotpo SaaS supply-chain cascade with Kmart Australia as the fifth confirmed downstream brand (sixth chain organization) following Kmart's December 19 customer warning"
           },
           "receipt": {
             "id": "yt-ceo-notice",
@@ -141,6 +141,180 @@
             "sourceTier": "secondary-receipt",
             "actionLabel": "Inspect archived note",
             "sha256": "6776582a393c1df51ac3e2d8631ee14ac4eaea9bf670ec65c344751e300f0bb1"
+          }
+        },
+        {
+          "organization": "Kmart Australia",
+          "companySlug": "kmart-australia",
+          "companyUrl": "https://breachidents.com/companies/kmart-australia",
+          "storySlug": "kmart-australia-dec-2026-yotpo-order-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/kmart-australia-dec-2026-yotpo-order-data-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 19, 2026",
+          "disclosureDateIso": "2026-12-19",
+          "confirmedImpact": "Customer names, email addresses, order numbers, and purchased products held by Yotpo",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Customer phone numbers, addresses, passwords, payment details, and Kmart account information stayed untouched",
+          "unresolvedQuestion": "Initial entry vector into Yotpo's internal system and full affected-merchant count across Yotpo's 35,000+ brands.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "km-abc",
+            "label": "ABC News Australia (Brianna Morris-Grant, quoting Kmart customer email)",
+            "permalink": "https://breachidents.com/incidents/kmart-australia-dec-2026-yotpo-order-data-breach#receipt-km-abc",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "cbe398a4cd71666fc0c1c19e218566c6e07460862f74a9e11dfeca293d129be6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "au10tix-2026-idv-cascade",
+      "title": "AU10TIX, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-au10tix-2026-idv-cascade",
+      "summary": "Cross-tenant exploitation of an AU10TIX identity verification platform flaw between October 19 and November 25, 2026 exposed onboarding ID documents and selfies across customer organizations, confirmed downstream at Saxo Bank and Coinbase.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2026-12-19",
+      "disclosures": [
+        {
+          "organization": "AU10TIX",
+          "companySlug": "au10tix",
+          "companyUrl": "https://breachidents.com/companies/au10tix",
+          "storySlug": "au10tix-nov-2026-verification-link-cross-tenant-breach",
+          "storyUrl": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 5, 2026",
+          "disclosureDateIso": "2026-12-05",
+          "confirmedImpact": "Identity verification documents and selfies across multiple AU10TIX customer tenants (including Saxo Bank)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Vulnerability fixed within hours on Nov 25; no ongoing exposure for new verification requests",
+          "unresolvedQuestion": "The vulnerability class, how the initial verification links were acquired, the access start date, the list of affected customer",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev B",
+            "date": "Dec 19, 2026",
+            "isoDay": "2026-12-19",
+            "summary": "Expanded the AU10TIX 2026 IDV cascade with Coinbase as a second confirmed downstream victim after Coinbase's December 18 California Attorney General filing (sb24-634701) confirmed"
+          },
+          "receipt": {
+            "id": "au-dec5-notice",
+            "label": "AU10TIX Blog",
+            "permalink": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#receipt-au-dec5-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "0f2138c853a3ce87aeb66de14fca2b9ac0e56bb427aa0c50f6783ba131fa5ed2"
+          }
+        },
+        {
+          "organization": "Saxo Bank",
+          "companySlug": "saxo-bank",
+          "companyUrl": "https://breachidents.com/companies/saxo-bank",
+          "storySlug": "saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+          "storyUrl": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 12, 2026",
+          "disclosureDateIso": "2026-12-12",
+          "confirmedImpact": "Onboarding passport/ID scans, selfies, signatures, dates of birth, and Dutch BSN numbers at AU10TIX",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Saxo Bank internal systems, bank accounts, balances, and customer logins stayed untouched",
+          "unresolvedQuestion": "Named downstream customers (Saxo Bank confirmed separately to its clients), affected Saxo customer count, and the technical vulnerability",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Coinbase",
+          "companySlug": "coinbase",
+          "companyUrl": "https://breachidents.com/companies/coinbase",
+          "storySlug": "coinbase-dec-2026-au10tix-kyc-identity-breach",
+          "storyUrl": "https://breachidents.com/incidents/coinbase-dec-2026-au10tix-kyc-identity-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 18, 2026",
+          "disclosureDateIso": "2026-12-18",
+          "confirmedImpact": "Customer names, dates of birth, government ID numbers, and links to ID images and selfies at AU10TIX",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Coinbase systems, customer funds, SSNs, credit cards, bank accounts, and passwords stayed untouched",
+          "unresolvedQuestion": "Total count of affected Coinbase customers, the exact date AU10TIX notified Coinbase, and the underlying AU10TIX vulnerability class.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "cb-ca-oag",
+            "label": "California Attorney General (Coinbase, Inc.)",
+            "permalink": "https://breachidents.com/incidents/coinbase-dec-2026-au10tix-kyc-identity-breach#receipt-cb-ca-oag",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "34b9e1b9045aeaf57803b9369a8aa2a087efd42421d2a27ee3dfb952db4c6fc3"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "bazaarvoice-2026-aws-cascade",
+      "title": "Bazaarvoice AWS integration, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-bazaarvoice-2026-aws-cascade",
+      "summary": "Compromised third-party integration access into a single Bazaarvoice AWS environment between October 15 and October 22, 2026 exposed consumer contact, IP, and online order metadata published December 9 by n0n, cascading downstream to retail clients including Officeworks while passwords and payment cards stayed untouched.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-19",
+      "disclosures": [
+        {
+          "organization": "Bazaarvoice",
+          "companySlug": "bazaarvoice",
+          "companyUrl": "https://breachidents.com/companies/bazaarvoice",
+          "storySlug": "bazaarvoice-nov-2026-aws-integration-retail-cascade",
+          "storyUrl": "https://breachidents.com/incidents/bazaarvoice-nov-2026-aws-integration-retail-cascade",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Nov 25, 2026",
+          "disclosureDateIso": "2026-11-25",
+          "confirmedImpact": "Single Bazaarvoice AWS environment holding affected client consumer names, emails, IPs, cities, and order metadata",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Bazaarvoice services stayed up; other cloud envs, passwords, IDs, and cards untouched",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "bv-notice",
+            "label": "Bazaarvoice Official Press Notice (Lauren Venticinque)",
+            "permalink": "https://breachidents.com/incidents/bazaarvoice-nov-2026-aws-integration-retail-cascade#receipt-bv-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "f8e9e570fb7b8fb11f47bcda7c0da0cd8a27eae59df2b0032b821d9a9ad2a6fb"
+          }
+        },
+        {
+          "organization": "Officeworks",
+          "companySlug": "officeworks",
+          "companyUrl": "https://breachidents.com/companies/officeworks",
+          "storySlug": "officeworks-dec-2026-bazaarvoice-customer-review-breach",
+          "storyUrl": "https://breachidents.com/incidents/officeworks-dec-2026-bazaarvoice-customer-review-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 19, 2026",
+          "disclosureDateIso": "2026-12-19",
+          "confirmedImpact": "Customer email addresses, order IDs, and customer-nominated nicknames held by Bazaarvoice",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Customer passwords, credit card details, payment information, and Officeworks core systems stayed untouched",
+          "unresolvedQuestion": "The compromised third-party integration partner's identity and the full list of impacted retailers.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "ow-abc",
+            "label": "ABC News Australia (Brianna Morris-Grant, quoting Officeworks customer email)",
+            "permalink": "https://breachidents.com/incidents/officeworks-dec-2026-bazaarvoice-customer-review-breach#receipt-ow-abc",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "cbe398a4cd71666fc0c1c19e218566c6e07460862f74a9e11dfeca293d129be6"
           }
         }
       ]
@@ -386,65 +560,6 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "80ad538b46c3cfaca6ee3cd7d565576a5371ccad50710734cfde53ae4f5569e8"
-          }
-        }
-      ]
-    },
-    {
-      "chainId": "au10tix-2026-idv-cascade",
-      "title": "AU10TIX, 2026",
-      "canonicalUrl": "https://breachidents.com/chains#chain-au10tix-2026-idv-cascade",
-      "summary": "Cross-tenant exploitation of an AU10TIX identity verification platform flaw starting from legitimate links issued by one customer account exposed onboarding ID documents and selfies across other organizations, confirmed downstream at Saxo Bank.",
-      "organizationCount": 2,
-      "latestUpdateIso": "2026-12-14",
-      "disclosures": [
-        {
-          "organization": "AU10TIX",
-          "companySlug": "au10tix",
-          "companyUrl": "https://breachidents.com/companies/au10tix",
-          "storySlug": "au10tix-nov-2026-verification-link-cross-tenant-breach",
-          "storyUrl": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach",
-          "role": "origin",
-          "relationshipEvidence": "confirmed",
-          "disclosureDate": "Dec 5, 2026",
-          "disclosureDateIso": "2026-12-05",
-          "confirmedImpact": "Identity verification documents and selfies across multiple AU10TIX customer tenants (including Saxo Bank)",
-          "safetyBoundaryConfirmed": false,
-          "safetyBoundaryText": "Vulnerability fixed within hours on Nov 25; no ongoing exposure for new verification requests",
-          "unresolvedQuestion": "The vulnerability class, how the initial verification links were acquired, the access start date, the list of affected customer",
-          "latestMaterialUpdate": null,
-          "receipt": {
-            "id": "au-dec5-notice",
-            "label": "AU10TIX Blog",
-            "permalink": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#receipt-au-dec5-notice",
-            "primaryVerified": true,
-            "sourceTier": "primary-receipt",
-            "actionLabel": "Inspect primary receipt",
-            "sha256": "0f2138c853a3ce87aeb66de14fca2b9ac0e56bb427aa0c50f6783ba131fa5ed2"
-          }
-        },
-        {
-          "organization": "Saxo Bank",
-          "companySlug": "saxo-bank",
-          "companyUrl": "https://breachidents.com/companies/saxo-bank",
-          "storySlug": "saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
-          "storyUrl": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
-          "role": "downstream",
-          "relationshipEvidence": "confirmed",
-          "disclosureDate": "Dec 12, 2026",
-          "disclosureDateIso": "2026-12-12",
-          "confirmedImpact": "Onboarding passport/ID scans, selfies, signatures, dates of birth, and Dutch BSN numbers at AU10TIX",
-          "safetyBoundaryConfirmed": true,
-          "safetyBoundaryText": "Saxo Bank internal systems, bank accounts, balances, and customer logins stayed untouched",
-          "unresolvedQuestion": "Named downstream customers (Saxo Bank confirmed separately to its clients), affected Saxo customer count, and the technical vulnerability",
-          "latestMaterialUpdate": null,
-          "receipt": {
-            "id": null,
-            "label": "Investigation record (no archived receipt)",
-            "permalink": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
-            "primaryVerified": false,
-            "sourceTier": "story-only",
-            "actionLabel": "Read investigation"
           }
         }
       ]

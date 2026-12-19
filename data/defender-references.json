@@ -3,8 +3,93 @@
   "asOfUtcDay": "2026-12-19",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 69,
+  "count": 72,
   "references": [
+    {
+      "id": "sc-def-cloudtrail",
+      "kind": "detection",
+      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-19",
+      "context": "Multi-region AWS CloudTrail hunt implementing ScyllaDB's official 58-hour audit guidance for ScyllaCloud and ScyllaCloudRole activity, security-group ingress edits, and both named RedSwitches IPs.",
+      "limitations": "Covers AWS CloudTrail management events only; GCP BYOA operators must run matching Cloud Audit Logs queries and database CQL query logs must be reviewed separately.",
+      "sources": [
+        {
+          "id": "sc-status-api",
+          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        }
+      ],
+      "artifact": {
+        "id": "sc-cloudtrail-hunt",
+        "filename": "hunt-scylladb-cloudtrail.sh",
+        "language": "sh",
+        "description": "Queries AWS CloudTrail across every region during ScyllaDB's 58-hour audit window for ScyllaCloud/ScyllaCloudRole calls, security group edits, and attacker IPs 43.250.54.169 and 43.250.54.165. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nSTART=\"2026-12-16T00:00:00Z\"\nEND=\"2026-12-18T10:00:00Z\"\n\nfor REGION in $(aws ec2 describe-regions --query 'Regions[].RegionName' --output text); do\n  echo \"=== Region: ${REGION} ===\"\n  aws cloudtrail lookup-events \\\n    --region \"${REGION}\" \\\n    --start-time \"${START}\" \\\n    --end-time \"${END}\" \\\n    --output json | jq -r '\n      .Events[]\n      | select(\n          (.Username // \"\" | test(\"ScyllaCloud\"; \"i\"))\n          or (.CloudTrailEvent | test(\"43\\\\.250\\\\.54\\\\.(169|165)|ScyllaCloudRole|AuthorizeSecurityGroupIngress|ModifySecurityGroupRules|CreateUser|CreateAccessKey\"; \"i\"))\n        )\n      | [.EventTime, .EventName, (.Username // \"-\"), .CloudTrailEvent]\n      | @tsv'\ndone"
+      }
+    },
+    {
+      "id": "sc-def-ip-165",
+      "kind": "indicator",
+      "value": "43.250.54.165",
+      "indicatorType": "ip",
+      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-19",
+      "context": "Second attacker-controlled IP address named in ScyllaDB's December 18 17:18 UTC remediation checklist for unauthorized customer security-group rules (RDAP: RedSwitches 43.250.54.0/24, Netherlands).",
+      "limitations": "Commercial hosting IP in RedSwitches NL block; prioritize firewall allowlist removal and CloudTrail or VPC Flow Log lookbacks across December 16–18.",
+      "sources": [
+        {
+          "id": "sc-status-api",
+          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-osint",
+          "title": "Passive Dec 19 RDAP, DNS, and CT audit: RedSwitches NL attacker block & 82 hostnames",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-osint",
+          "sourceUrl": "https://rdap.org/ip/43.250.54.169",
+          "sha256": "aee8739b5fbd0dc2439084f6e1a4abf4f33099eebed7e4ed6c995a7f55810cbe"
+        }
+      ]
+    },
+    {
+      "id": "sc-def-ip-169",
+      "kind": "indicator",
+      "value": "43.250.54.169",
+      "indicatorType": "ip",
+      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-19",
+      "context": "Attacker-controlled external IP address explicitly named in ScyllaDB's December 18 17:18 UTC status update as added to unauthorized customer security group and firewall allowlist rules (RDAP: RedSwitches 43.250.54.0/24, Netherlands).",
+      "limitations": "Commercial bare-metal hosting allocation; audit and block specifically on database ports (9042) and security-group ingress rules rather than assuming every host in 43.250.54.0/24 is malicious.",
+      "sources": [
+        {
+          "id": "sc-status-api",
+          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-osint",
+          "title": "Passive Dec 19 RDAP, DNS, and CT audit: RedSwitches NL attacker block & 82 hostnames",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-osint",
+          "sourceUrl": "https://rdap.org/ip/43.250.54.169",
+          "sha256": "aee8739b5fbd0dc2439084f6e1a4abf4f33099eebed7e4ed6c995a7f55810cbe"
+        }
+      ]
+    },
     {
       "id": "acronis-cpanel-2026-exploited-matrix",
       "kind": "detection",
