@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-19` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 32 | 0 | 32 | [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 33 | 0 | 33 | [Konami](https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 31 | 27 | 4 | [Kmart Australia](https://breachidents.com/incidents/kmart-australia-dec-2026-yotpo-order-data-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Redis](https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 17 | 16 | 1 | [Acronis](https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe) |

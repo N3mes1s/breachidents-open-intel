@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-19",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 72,
+  "count": 74,
   "references": [
+    {
+      "id": "kn-def-dmarc",
+      "kind": "detection",
+      "storySlug": "konami-dec-2026-konami-style-2-24m-accounts-breach",
+      "organization": "Konami",
+      "canonicalUrl": "https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-19",
+      "context": "Passive DNS check verifying strict DMARC p=reject across retail and corporate sibling domains (matching Konami's observed 3-domain p=reject posture while monitoring lookalike domains).",
+      "limitations": "Strict DMARC blocks exact-domain spoofing only; defenders must still warn buyers against lookalike domains, phone calls, and SMS lures referencing real order histories.",
+      "sources": [
+        {
+          "id": "kn-osint",
+          "title": "Passive Dec 19 DNS, CT & RDAP audit: Imperva WAF, bo.konamistyle.jp & strict DMARC p=reject",
+          "permalink": "https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach#receipt-kn-osint",
+          "sourceUrl": "https://www.konami.com/games/corporate/ja/news/notice/20261217/",
+          "sha256": "cb2497d9b3ee1efed3b416480eb7aaaee740046365913b5a356aeeb61c173d6b"
+        }
+      ],
+      "artifact": {
+        "id": "kn-dmarc-audit",
+        "filename": "check-konami-brand-dmarc.sh",
+        "language": "sh",
+        "description": "Verifies strict DMARC p=reject alignment across storefront and parent brand domains during post-breach phishing response. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in konamistyle.jp konami.com konami.jp; do\n  echo \"=== _dmarc.${d} ===\"\n  dig +short TXT \"_dmarc.${d}\"\ndone"
+      }
+    },
+    {
+      "id": "kn-def-retention",
+      "kind": "detection",
+      "storySlug": "konami-dec-2026-konami-style-2-24m-accounts-breach",
+      "organization": "Konami",
+      "canonicalUrl": "https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-19",
+      "context": "Read-only SQL retention audit directly addressing the 23-year live PII and digital-code retention pattern documented in Konami Digital Entertainment's December 17 breach notice.",
+      "limitations": "Table and column names are illustrative schemas and must be mapped to each organization's actual e-commerce database and local statutory tax-retention periods.",
+      "sources": [
+        {
+          "id": "kn-notice",
+          "title": "Konami Digital Entertainment official breach notice (Dec 17, 2026 19:30 JST)",
+          "permalink": "https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach#receipt-kn-notice",
+          "sourceUrl": "https://www.konami.com/games/corporate/ja/news/notice/20261217/",
+          "sha256": "f78be50d4178d4ac2be02b646bfcddb74858ee8fc4abbdb652b67b5faa05743d"
+        }
+      ],
+      "artifact": {
+        "id": "kn-retention-audit",
+        "filename": "audit-ecommerce-pii-retention.sql",
+        "language": "sql",
+        "description": "Read-only SQL check surfacing dormant e-commerce customer profiles, historical shipping slips, and plaintext digital license keys retained past a 3-year window. Limits step 2.",
+        "code": "-- Inspect multi-year PII & digital code retention exposure in live storefront DBs\nSELECT\n  'customers_over_3y_inactive' AS asset,\n  COUNT(*) AS row_count,\n  MIN(created_at) AS oldest_record\nFROM storefront_customers\nWHERE last_order_at < NOW() - INTERVAL '3 years'\nUNION ALL\nSELECT\n  'shipping_slips_over_3y' AS asset,\n  COUNT(*) AS row_count,\n  MIN(shipped_at) AS oldest_record\nFROM storefront_shipments\nWHERE shipped_at < NOW() - INTERVAL '3 years'\nUNION ALL\nSELECT\n  'stored_plaintext_digital_codes' AS asset,\n  COUNT(*) AS row_count,\n  MIN(issued_at) AS oldest_record\nFROM digital_product_codes\nWHERE redeemed_at IS NOT NULL OR issued_at < NOW() - INTERVAL '1 year';"
+      }
+    },
     {
       "id": "sc-def-cloudtrail",
       "kind": "detection",

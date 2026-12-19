@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-19",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 133,
+  "count": 134,
   "incidents": [
+    {
+      "slug": "konami-dec-2026-konami-style-2-24m-accounts-breach",
+      "organization": "Konami",
+      "title": "Konami Style: Unauthorized access exposes up to 2.24M accounts, 6M shipping records, and digital game codes",
+      "canonicalUrl": "https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach",
+      "incidentDate": "Dec 16–17, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized third-party access hit Konami Style Dec 16; entry method withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Up to 2.24M registrations, 6M shipping records (2003–2026), and PC/DLC game codes",
+      "whatHeldShort": "Customer passwords, credit card numbers, and payment details stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-19T17:22:00.000Z",
+      "modifiedDateValue": "2026-12-19T17:22:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "kn-notice",
+          "label": "Konami Digital Entertainment (Official Corporate Notice)",
+          "url": "https://www.konami.com/games/corporate/ja/news/notice/20261217",
+          "permalink": "https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach#receipt-kn-notice",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-19T17:20:56Z",
+          "sha256": "f78be50d4178d4ac2be02b646bfcddb74858ee8fc4abbdb652b67b5faa05743d"
+        }
+      ]
+    },
     {
       "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
       "organization": "ScyllaDB",
