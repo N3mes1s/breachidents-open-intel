@@ -1,0 +1,1211 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOfUtcDay": "2026-12-19",
+  "source": "https://breachidents.com",
+  "license": "CC-BY-4.0",
+  "count": 13,
+  "chains": [
+    {
+      "chainId": "yotpo-2026-saas-cascade",
+      "title": "Yotpo e-commerce SaaS, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-yotpo-2026-saas-cascade",
+      "summary": "Unauthorized access to an internal Yotpo system exposed shopper contact and order data across e-commerce brands including Barnes & Noble (and Paper Source), Filter by Molly-Mae, Lumene, and Ledger, while merchant storefronts and payment cards stayed untouched.",
+      "organizationCount": 5,
+      "latestUpdateIso": "2026-12-18",
+      "disclosures": [
+        {
+          "organization": "Yotpo",
+          "companySlug": "yotpo",
+          "companyUrl": "https://breachidents.com/companies/yotpo",
+          "storySlug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
+          "storyUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 10, 2026",
+          "disclosureDateIso": "2026-12-10",
+          "confirmedImpact": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev C",
+            "date": "Dec 18, 2026",
+            "isoDay": "2026-12-18",
+            "summary": "Expanded the Yotpo SaaS supply-chain cascade with Ledger as the fourth confirmed downstream victim following Ledger's December 17 customer notification confirming exposed names"
+          },
+          "receipt": {
+            "id": "yt-ceo-notice",
+            "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
+            "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+          }
+        },
+        {
+          "organization": "Filter by Molly-Mae",
+          "companySlug": "filter-by-molly-mae",
+          "companyUrl": "https://breachidents.com/companies/filter-by-molly-mae",
+          "storySlug": "filter-by-molly-mae-dec-2026-yotpo-loyalty-breach",
+          "storyUrl": "https://breachidents.com/incidents/filter-by-molly-mae-dec-2026-yotpo-loyalty-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 13, 2026",
+          "disclosureDateIso": "2026-12-13",
+          "confirmedImpact": "Customer names, email addresses, and phone numbers in Yotpo loyalty data (wider scope under check)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Storefront, customer passwords, payment cards, and bank details stayed untouched",
+          "unresolvedQuestion": "Total count of affected Filter by Molly-Mae customers and final confirmation of whether postal addresses applied to this specific merchant.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "mm-notice",
+            "label": "Filter by Molly-Mae (MMH International Ltd)",
+            "permalink": "https://breachidents.com/incidents/filter-by-molly-mae-dec-2026-yotpo-loyalty-breach#receipt-mm-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "df778264ea2808ac81eb0a1fe41d785e5680108da12d94ec708f229d68c1c2de"
+          }
+        },
+        {
+          "organization": "Barnes & Noble",
+          "companySlug": "barnes-noble",
+          "companyUrl": "https://breachidents.com/companies/barnes-noble",
+          "storySlug": "barnes-and-noble-dec-2026-yotpo-customer-order-breach",
+          "storyUrl": "https://breachidents.com/incidents/barnes-and-noble-dec-2026-yotpo-customer-order-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 14, 2026",
+          "disclosureDateIso": "2026-12-14",
+          "confirmedImpact": "First and last names, email addresses, some phone numbers, and order details held by Yotpo",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Customer payment data and Barnes & Noble core storefronts stayed unaffected",
+          "unresolvedQuestion": "Total count of affected Barnes & Noble and Paper Source customers, exact date range of affected orders, and whether B&N rotated or",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "bn-notice",
+            "label": "Barnes & Noble and Paper Source",
+            "permalink": "https://breachidents.com/incidents/barnes-and-noble-dec-2026-yotpo-customer-order-breach#receipt-bn-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "1f43fbf03ea7de91a99291b91912782d9034e6e329a0de363914cd1c8b220ea1"
+          }
+        },
+        {
+          "organization": "Lumene",
+          "companySlug": "lumene",
+          "companyUrl": "https://breachidents.com/companies/lumene",
+          "storySlug": "lumene-dec-2026-yotpo-reviews-loyalty-breach",
+          "storyUrl": "https://breachidents.com/incidents/lumene-dec-2026-yotpo-reviews-loyalty-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 14, 2026",
+          "disclosureDateIso": "2026-12-14",
+          "confirmedImpact": "Names, email addresses, and some phone numbers of Lumene webshop customers held in Yotpo",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Lumene webshop, passwords, payment cards, and purchase history stayed untouched",
+          "unresolvedQuestion": "Total count of affected Lumene customers and Yotpo's underlying root cause.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "lm-notice",
+            "label": "Lumene Group",
+            "permalink": "https://breachidents.com/incidents/lumene-dec-2026-yotpo-reviews-loyalty-breach#receipt-lm-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "9e634c917386f194e1df318b355ed0c98aa5c17e046369b72a190540176ad881"
+          }
+        },
+        {
+          "organization": "Ledger",
+          "companySlug": "ledger",
+          "companyUrl": "https://breachidents.com/companies/ledger",
+          "storySlug": "ledger-dec-2026-yotpo-hardware-wallet-order-breach",
+          "storyUrl": "https://breachidents.com/incidents/ledger-dec-2026-yotpo-hardware-wallet-order-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 17, 2026",
+          "disclosureDateIso": "2026-12-17",
+          "confirmedImpact": "Customer names, email addresses, and wallet order metadata (date, order ID, product) at Yotpo",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Ledger website, payment data, hardware devices, software, and recovery phrases stayed safe",
+          "unresolvedQuestion": "The initial entry vector into Yotpo's internal system and the total number of affected merchant brands among Yotpo's 35,000+ client stores.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "ld-decrypt",
+            "label": "Decrypt (Jose Antonio Lanz, quoting Ledger customer email)",
+            "permalink": "https://breachidents.com/incidents/ledger-dec-2026-yotpo-hardware-wallet-order-breach#receipt-ld-decrypt",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "6776582a393c1df51ac3e2d8631ee14ac4eaea9bf670ec65c344751e300f0bb1"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "nemesiis-2026-iis-campaign",
+      "title": "NemesIIS & IIS2Bleed, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-nemesiis-2026-iis-campaign",
+      "summary": "Mass exploitation of Microsoft's December 8 ASP.NET and IIS flaws (NemesIIS CVE-2026-142748 and IIS2Bleed CVE-2026-145705) hit 81 US government servers and 532 global IIS hosts within days, with Etherscan (Dec 14) and Trend Micro (Dec 15) confirmed as named victims.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2026-12-17",
+      "disclosures": [
+        {
+          "organization": "Microsoft IIS (NemesIIS)",
+          "companySlug": "microsoft-iis-nemesiis",
+          "companyUrl": "https://breachidents.com/companies/microsoft-iis-nemesiis",
+          "storySlug": "nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "storyUrl": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 11, 2026",
+          "disclosureDateIso": "2026-12-11",
+          "confirmedImpact": "123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Patched IIS hosts and military servers stayed unaffected",
+          "unresolvedQuestion": "Post-patch wild exploitation counts or Microsoft's internal binary diff details.",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev H",
+            "date": "Dec 17, 2026",
+            "isoDay": "2026-12-17",
+            "summary": "Added December 16 primary government and vendor confirmations for companion flaw IIS2Bleed (CVE-2026-145705, CWE-125, CVSS 7.5 Windows HTTP.sys out-of-bounds read leaking"
+          },
+          "receipt": {
+            "id": "nm-slcyber-writeup-dec09",
+            "label": "Searchlight Cyber Research (Adam Kues)",
+            "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-writeup-dec09",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "d293328c195c05f8e8d07c86c486e4106696a1a6b9913217c1ab325cbd3e41f4"
+          }
+        },
+        {
+          "organization": "Etherscan",
+          "companySlug": "etherscan",
+          "companyUrl": "https://breachidents.com/companies/etherscan",
+          "storySlug": "etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "storyUrl": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 14, 2026",
+          "disclosureDateIso": "2026-12-14",
+          "confirmedImpact": "Some Etherscan ASP.NET/IIS servers; exact services, secrets, and data scope under investigation",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Mainnet status operational; non-custodial explorer holds no wallet keys; scope under review",
+          "unresolvedQuestion": "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "es-status-q6ybsk24b2rw",
+            "label": "Etherscan Statuspage API",
+            "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb"
+          }
+        },
+        {
+          "organization": "Trend Micro",
+          "companySlug": "trend-micro",
+          "companyUrl": "https://breachidents.com/companies/trend-micro",
+          "storySlug": "trend-micro-dec-2026-nemesiis-iis-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 15, 2026",
+          "disclosureDateIso": "2026-12-15",
+          "confirmedImpact": "One affected Microsoft IIS server leaked Partner Portal names, company names, emails, usernames, and login passwords (count and password format withheld)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Core products, services, and customer contracts stayed unaffected",
+          "unresolvedQuestion": "How many total IIS servers were affected prior to containment, the exact compromised hostname, and the timestamp when exploitation occurred",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "tm-announce-jp",
+            "label": "Trend Micro Japan Official Announcement",
+            "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-announce-jp",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "ac54da0bf10f00c221c97e356bc184325d3886c5fa263fa36691bc661550318d"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "streamamg-2026-ott-cascade",
+      "title": "StreamAMG sports OTT hosting, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-streamamg-2026-ott-cascade",
+      "summary": "An attacker entered StreamAMG's hosting environment through a vulnerable legacy website and obtained credentials into wider hosting, downloading limited historical database data and forcing precautionary club OTT outages while exposing historical Wolves TV supporter records.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-16",
+      "disclosures": [
+        {
+          "organization": "StreamAMG",
+          "companySlug": "streamamg",
+          "companyUrl": "https://breachidents.com/companies/streamamg",
+          "storySlug": "streamamg-dec-2026-legacy-site-hosting-breach",
+          "storyUrl": "https://breachidents.com/incidents/streamamg-dec-2026-legacy-site-hosting-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 15, 2026",
+          "disclosureDateIso": "2026-12-15",
+          "confirmedImpact": "Part of StreamAMG's wider hosting environment and historical customer databases (including Wolves TV account contact, billing address, email, and card metadata)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Full payment card numbers, CVV codes, and bank details not accessed; Stripe and PayPal untouched",
+          "unresolvedQuestion": "Name of the vulnerable legacy website, CVE or flaw class exploited, exact credential type stolen, and full list of other affected sports",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "sa-wolves-notice",
+            "label": "Wolverhampton Wanderers FC (wolves.co.uk)",
+            "permalink": "https://breachidents.com/incidents/streamamg-dec-2026-legacy-site-hosting-breach#receipt-sa-wolves-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "21b5feca9d687676091a0a94763592dce0501af495377f8b74794ea3ca4e4751"
+          }
+        },
+        {
+          "organization": "Wolverhampton Wanderers (Wolves TV)",
+          "companySlug": "wolverhampton-wanderers-wolves-tv",
+          "companyUrl": "https://breachidents.com/companies/wolverhampton-wanderers-wolves-tv",
+          "storySlug": "wolves-tv-dec-2026-streamamg-supporter-data",
+          "storyUrl": "https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 15, 2026",
+          "disclosureDateIso": "2026-12-15",
+          "confirmedImpact": "Historical Wolves TV subscriber databases (contact details, billing addresses, subscription history, service emails, card-add IP, and card metadata)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Full card numbers, CVV, bank details, and core club systems not accessed; Stripe and PayPal safe",
+          "unresolvedQuestion": "Total count of notified Wolves TV subscribers, exact date range of the historical databases, and exact files downloaded.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "wv-notice",
+            "label": "Wolverhampton Wanderers FC (wolves.co.uk)",
+            "permalink": "https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data#receipt-wv-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "21b5feca9d687676091a0a94763592dce0501af495377f8b74794ea3ca4e4751"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "lg-cns-2026-cloudpc-cascade",
+      "title": "LG CNS & LG Group, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-lg-cns-2026-cloudpc-cascade",
+      "summary": "Suspected cyber intrusion signs in LG CNS’s shared Cloud PC (VDI) environment on December 6, 2026 coincided with an external cyberattack halting all 11 global LG Energy Solution plants (KRW 7.66T domestic revenue filed on DART) and Cloud PC disruptions across LG Electronics and peer affiliates.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2026-12-14",
+      "disclosures": [
+        {
+          "organization": "LG CNS",
+          "companySlug": "lg-cns",
+          "companyUrl": "https://breachidents.com/companies/lg-cns",
+          "storySlug": "lg-cns-dec-2026-cloudpc-vdi-intrusion",
+          "storyUrl": "https://breachidents.com/incidents/lg-cns-dec-2026-cloudpc-vdi-intrusion",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 7, 2026",
+          "disclosureDateIso": "2026-12-07",
+          "confirmedImpact": "Shared Cloud PC (VDI) environment serving multiple LG Group affiliates",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "No personal or customer data leak confirmed as of Dec 7; LG CNS and several affiliates restoring",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev C",
+            "date": "Dec 14, 2026",
+            "isoDay": "2026-12-14",
+            "summary": "Added the verified public dependents ripple naming LG Electronics (confirmed Cloud PC cutoff) alongside Korean Air (August 2026 official Korean-language newsroom announcement of"
+          },
+          "receipt": {
+            "id": "lgcns-joongang-notice",
+            "label": "JoongAng Ilbo (quoting LG CNS Dec 7 statement)",
+            "permalink": "https://breachidents.com/incidents/lg-cns-dec-2026-cloudpc-vdi-intrusion#receipt-lgcns-joongang-notice",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "406a83deebd3765e29a4d0e82b7135c69649658c6d2493aec4d09587d3c69120"
+          }
+        },
+        {
+          "organization": "LG Electronics",
+          "companySlug": "lg-electronics",
+          "companyUrl": "https://breachidents.com/companies/lg-electronics",
+          "storySlug": "lg-electronics-dec-2026-lgcns-cloudpc-cutoff",
+          "storyUrl": "https://breachidents.com/incidents/lg-electronics-dec-2026-lgcns-cloudpc-cutoff",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 7, 2026",
+          "disclosureDateIso": "2026-12-07",
+          "confirmedImpact": "Corporate Cloud PC (VDI) desktop access and internal employee workflows",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "No personal or customer data leak confirmed; local PCs kept core work moving",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "lge-joongang-25485199",
+            "label": "JoongAng Ilbo",
+            "permalink": "https://breachidents.com/incidents/lg-electronics-dec-2026-lgcns-cloudpc-cutoff#receipt-lge-joongang-25485199",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "f5693e752ce8e2b9235f26da5bce2304296b94d814cdf6679f1ff78cd67b73c4"
+          }
+        },
+        {
+          "organization": "LG Energy Solution",
+          "companySlug": "lg-energy-solution",
+          "companyUrl": "https://breachidents.com/companies/lg-energy-solution",
+          "storySlug": "lg-energy-solution-dec-2026-global-plant-shutdown",
+          "storyUrl": "https://breachidents.com/incidents/lg-energy-solution-dec-2026-global-plant-shutdown",
+          "role": "downstream",
+          "relationshipEvidence": "inferred",
+          "disclosureDate": "Dec 7, 2026",
+          "disclosureDateIso": "2026-12-07",
+          "confirmedImpact": "Global corporate and plant network cutoff halting all 11 manufacturing subsidiaries",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Rapid network cutoff deployed; cyber response solution applied for phased plant restarts",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev C",
+            "date": "Dec 7, 2026",
+            "isoDay": "2026-12-07",
+            "summary": "Added local US joint-venture impact confirming the GM–LG Energy Solution Ultium Cells plant in Lordstown, Ohio (~1,400 workers) sent workers home Sunday December 6 with return"
+          },
+          "receipt": {
+            "id": "lges-dart-20261207800244",
+            "label": "South Korea FSS DART",
+            "permalink": "https://breachidents.com/incidents/lg-energy-solution-dec-2026-global-plant-shutdown#receipt-lges-dart-20261207800244",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "80ad538b46c3cfaca6ee3cd7d565576a5371ccad50710734cfde53ae4f5569e8"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "au10tix-2026-idv-cascade",
+      "title": "AU10TIX, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-au10tix-2026-idv-cascade",
+      "summary": "Cross-tenant exploitation of an AU10TIX identity verification platform flaw starting from legitimate links issued by one customer account exposed onboarding ID documents and selfies across other organizations, confirmed downstream at Saxo Bank.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-14",
+      "disclosures": [
+        {
+          "organization": "AU10TIX",
+          "companySlug": "au10tix",
+          "companyUrl": "https://breachidents.com/companies/au10tix",
+          "storySlug": "au10tix-nov-2026-verification-link-cross-tenant-breach",
+          "storyUrl": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 5, 2026",
+          "disclosureDateIso": "2026-12-05",
+          "confirmedImpact": "Identity verification documents and selfies across multiple AU10TIX customer tenants (including Saxo Bank)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Vulnerability fixed within hours on Nov 25; no ongoing exposure for new verification requests",
+          "unresolvedQuestion": "The vulnerability class, how the initial verification links were acquired, the access start date, the list of affected customer",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "au-dec5-notice",
+            "label": "AU10TIX Blog",
+            "permalink": "https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#receipt-au-dec5-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "0f2138c853a3ce87aeb66de14fca2b9ac0e56bb427aa0c50f6783ba131fa5ed2"
+          }
+        },
+        {
+          "organization": "Saxo Bank",
+          "companySlug": "saxo-bank",
+          "companyUrl": "https://breachidents.com/companies/saxo-bank",
+          "storySlug": "saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+          "storyUrl": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 12, 2026",
+          "disclosureDateIso": "2026-12-12",
+          "confirmedImpact": "Onboarding passport/ID scans, selfies, signatures, dates of birth, and Dutch BSN numbers at AU10TIX",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Saxo Bank internal systems, bank accounts, balances, and customer logins stayed untouched",
+          "unresolvedQuestion": "Named downstream customers (Saxo Bank confirmed separately to its clients), affected Saxo customer count, and the technical vulnerability",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "apexx-2026",
+      "title": "APEXX Global to Ryanair and Jet2, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-apexx-2026",
+      "summary": "Unauthorized access to London-based payment orchestrator APEXX Global's database around December 3, 2026 cascaded into three named airlines: roughly 500,000 Ryanair passengers had names, contacts, and booking references exposed with zero payment data, about 75,000 Jet2 customers had limited personal data exposed alongside payment details for 23 customers, and roughly 100 Virgin Atlantic customers were affected with no payment details compromised.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2026-12-13",
+      "disclosures": [
+        {
+          "organization": "APEXX Global",
+          "companySlug": "apexx-global",
+          "companyUrl": "https://breachidents.com/companies/apexx-global",
+          "storySlug": "apexx-dec-2026-payment-orchestration-database-breach",
+          "storyUrl": "https://breachidents.com/incidents/apexx-dec-2026-payment-orchestration-database-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 11, 2026",
+          "disclosureDateIso": "2026-12-11",
+          "confirmedImpact": "APEXX database holding ~500k Ryanair passengers, ~75k Jet2 customers (23 payment details), and ~100 Virgin Atlantic customers",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Ryanair internal IT stayed untouched; zero Ryanair or Virgin Atlantic payment cards were accessed",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev B",
+            "date": "Dec 13, 2026",
+            "isoDay": "2026-12-13",
+            "summary": "Archived the updated BBC News report confirming Virgin Atlantic had roughly 100 customers affected with zero payment details compromised (APEXX processes under 1% of its"
+          },
+          "receipt": {
+            "id": "ax-bbc-statements",
+            "label": "BBC News (Lucy Hooker & Claire Keenan)",
+            "permalink": "https://breachidents.com/incidents/apexx-dec-2026-payment-orchestration-database-breach#receipt-ax-bbc-statements",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "82497318e2647f99c83bd2cd6fb4291bb5ba7e560c3b6c71411650139eb238c9"
+          }
+        },
+        {
+          "organization": "Jet2",
+          "companySlug": "jet2",
+          "companyUrl": "https://breachidents.com/companies/jet2",
+          "storySlug": "jet2-dec-2026-apexx-passenger-payment-breach",
+          "storyUrl": "https://breachidents.com/incidents/jet2-dec-2026-apexx-passenger-payment-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 11, 2026",
+          "disclosureDateIso": "2026-12-11",
+          "confirmedImpact": "Limited personal data for ~75,000 Jet2 customers plus payment details for 23 customers",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Payment details for >99.96 percent of affected Jet2 customers stayed safe; all 23 notified",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "j2-bbc-notice",
+            "label": "BBC News",
+            "permalink": "https://breachidents.com/incidents/jet2-dec-2026-apexx-passenger-payment-breach#receipt-j2-bbc-notice",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "82497318e2647f99c83bd2cd6fb4291bb5ba7e560c3b6c71411650139eb238c9"
+          }
+        },
+        {
+          "organization": "Ryanair",
+          "companySlug": "ryanair",
+          "companyUrl": "https://breachidents.com/companies/ryanair",
+          "storySlug": "ryanair-dec-2026-apexx-passenger-booking-breach",
+          "storyUrl": "https://breachidents.com/incidents/ryanair-dec-2026-apexx-passenger-booking-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 11, 2026",
+          "disclosureDateIso": "2026-12-11",
+          "confirmedImpact": "Names, contact details, and booking reference numbers for roughly 500,000 Ryanair passengers",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Ryanair's own IT systems and all passenger payment details stayed completely untouched",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "ry-bbc-notice",
+            "label": "BBC News",
+            "permalink": "https://breachidents.com/incidents/ryanair-dec-2026-apexx-passenger-booking-breach#receipt-ry-bbc-notice",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "82497318e2647f99c83bd2cd6fb4291bb5ba7e560c3b6c71411650139eb238c9"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "deployteq-2026-supply-chain",
+      "title": "Deployteq, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-deployteq-2026-supply-chain",
+      "summary": "A cyberattack on Dutch marketing and transactional messaging provider Deployteq triggered a multi-day platform cutoff on December 1, halting Transavia booking and boarding-pass emails and Amsterdam Airport Schiphol app push alerts and security time-slot confirmations while Deployteq rebuilt servers behind a new WAF and told customers to rotate integration credentials.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2026-12-13",
+      "disclosures": [
+        {
+          "organization": "Deployteq",
+          "companySlug": "deployteq",
+          "companyUrl": "https://breachidents.com/companies/deployteq",
+          "storySlug": "deployteq-dec-2026-platform-cyberattack-messaging-outage",
+          "storyUrl": "https://breachidents.com/incidents/deployteq-dec-2026-platform-cyberattack-messaging-outage",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 1, 2026",
+          "disclosureDateIso": "2026-12-01",
+          "confirmedImpact": "Involved platform servers rebuilt from scratch; possible exposure of customer integration secrets and recipient data still under investigation",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Platform isolated within 15 minutes of notice; no ransomware claim or confirmed exfiltration yet",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev B",
+            "date": "Dec 13, 2026",
+            "isoDay": "2026-12-13",
+            "summary": "Archived Deployteq's December 7–13 status updates documenting the multi-snapshot November 28 backup restore (losing edits made between November 28 and the December 1 17:30 CET"
+          },
+          "receipt": {
+            "id": "dt-nl-notice",
+            "label": "Deployteq NL Status Page",
+            "permalink": "https://breachidents.com/incidents/deployteq-dec-2026-platform-cyberattack-messaging-outage#receipt-dt-nl-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "26bdc312786e870fb07e1f73361b19a2857527ee1e333c326d23737a27c97cb4"
+          }
+        },
+        {
+          "organization": "Transavia",
+          "companySlug": "transavia",
+          "companyUrl": "https://breachidents.com/companies/transavia",
+          "storySlug": "transavia-dec-2026-deployteq-boarding-pass-outage",
+          "storyUrl": "https://breachidents.com/incidents/transavia-dec-2026-deployteq-boarding-pass-outage",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 2, 2026",
+          "disclosureDateIso": "2026-12-02",
+          "confirmedImpact": "Outbound transactional email pipeline (booking confirmations, check-in notices, and boarding-pass emails) tied to Deployteq",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "My Transavia portal, website booking, mobile app check-in, and flight operations stayed online",
+          "unresolvedQuestion": "Which specific Transavia API or CRM credentials were stored inside Deployteq or whether any were accessed.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "tr-securitynl",
+            "label": "Security.NL (quoting Transavia)",
+            "permalink": "https://breachidents.com/incidents/transavia-dec-2026-deployteq-boarding-pass-outage#receipt-tr-securitynl",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "1196c31ce30f3e9507e6c36c02ff7c947700fdbd97f8697adfc32eca080b8cea"
+          }
+        },
+        {
+          "organization": "Amsterdam Airport Schiphol",
+          "companySlug": "amsterdam-airport-schiphol",
+          "companyUrl": "https://breachidents.com/companies/amsterdam-airport-schiphol",
+          "storySlug": "schiphol-dec-2026-deployteq-app-push-messaging-outage",
+          "storyUrl": "https://breachidents.com/incidents/schiphol-dec-2026-deployteq-app-push-messaging-outage",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 3, 2026",
+          "disclosureDateIso": "2026-12-03",
+          "confirmedImpact": "Schiphol email confirmations, app push notifications, and security time-slot confirmation emails routed through Deployteq",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Security time-slot reservation portal stayed online (QR screenshots); airport operations ran",
+          "unresolvedQuestion": "Whether Schiphol’s per-flight passenger subscriptions or push credentials were exposed.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "sc-securitynl",
+            "label": "Security.NL (citing Luchtvaartnieuws / Schiphol)",
+            "permalink": "https://breachidents.com/incidents/schiphol-dec-2026-deployteq-app-push-messaging-outage#receipt-sc-securitynl",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "1196c31ce30f3e9507e6c36c02ff7c947700fdbd97f8697adfc32eca080b8cea"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "pipedream-2026-supply-chain",
+      "title": "Pipedream, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-pipedream-2026-supply-chain",
+      "summary": "After an attacker exploited a December 2 development-environment vulnerability at Pipedream to access a copy of some code and a separate December 3 Workspace Invitation vulnerability to join customer workspaces and steal stored static API keys, downstream customer Perplexity spotted key misuse overnight and Pipedream shut down its entire platform on December 4 (253 of 254 components down). Perplexity disabled hundreds of Computer connectors, confirmed attackers accessed a small number of customers’ Slack API keys, and contacted all affected customers by December 5.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-13",
+      "disclosures": [
+        {
+          "organization": "Pipedream",
+          "companySlug": "pipedream",
+          "companyUrl": "https://breachidents.com/companies/pipedream",
+          "storySlug": "pipedream-dec-2026-stored-static-api-keys-shutdown",
+          "storyUrl": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 4, 2026",
+          "disclosureDateIso": "2026-12-04",
+          "confirmedImpact": "Copy of some code in Pipedream’s dev environment (Dec 2) plus a limited number of customer workspaces and stored static API keys (Dec 3), including a small number of Perplexity Slack keys",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "No current sign user OAuth tokens were hit (per Perplexity); docs stayed up; full kill-switch cut",
+          "unresolvedQuestion": "Vulnerability classes and CVEs for both flaws, whether Dec 2’s copied code helped find the Dec 3 Workspace Invitation bug, exact",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev D",
+            "date": "Dec 13, 2026",
+            "isoDay": "2026-12-13",
+            "summary": "Archived Pipedream's December 10 (22:27 UTC) Statuspage update (b0z0nrj3gdk9) restoring Pipedream Connect after proactively revoking all Connect API client secrets and instructing"
+          },
+          "receipt": {
+            "id": "pd-dec5-update",
+            "label": "Pipedream Statuspage API",
+            "permalink": "https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-pd-dec5-update",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "e9c18587c23fc7f2a68dd493b110f7af3fc38e3132f70993d0bfd82a1e7a2064"
+          }
+        },
+        {
+          "organization": "Perplexity",
+          "companySlug": "perplexity",
+          "companyUrl": "https://breachidents.com/companies/perplexity",
+          "storySlug": "perplexity-dec-2026-pipedream-computer-connectors-keys",
+          "storyUrl": "https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 4, 2026",
+          "disclosureDateIso": "2026-12-04",
+          "confirmedImpact": "Static API keys stored on upstream vendor Pipedream for Computer connectors, including a small number of Perplexity customers’ Slack API keys (all affected customers contacted by Dec 5 02:03Z)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Perplexity-stored data & credentials untouched; web, apps, and core Computer stayed online",
+          "unresolvedQuestion": "The exact clock time of \"last night,\" how Perplexity detected the misuse, and which specific connectors were disabled.",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev B",
+            "date": "Dec 5, 2026",
+            "isoDay": "2026-12-05",
+            "summary": "Added Perplexity’s Dec 4 23:59 UTC confirmation that the Pipedream hack exposed a small number of customers’ Slack API keys (linking incident 01M910J9KVFNZVQ1SESSS2VFZF), Dec 5"
+          },
+          "receipt": {
+            "id": "px-statement",
+            "label": "Perplexity Statuspage API",
+            "permalink": "https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys#receipt-px-statement",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "d589b496a94aad73ec164ddbbdb3b9f19e8cdcef62ffec797b6d08fe24d963f4"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "tanstack-nx-github-2026",
+      "title": "TanStack to GitHub, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-tanstack-nx-github-2026",
+      "summary": "A pull_request_target cache-poisoning and OIDC memory-dump attack on TanStack Router poisoned 42 npm packages, slipped past an Nx contributor's pnpm 10.14 release-age rule to ship tampered Nx Console v18.95.0, and auto-updated onto a GitHub employee's laptop to copy ~4,300 internal repositories and expose the GHES upgrade signing key.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2026-12-11",
+      "disclosures": [
+        {
+          "organization": "TanStack",
+          "companySlug": "tanstack",
+          "companyUrl": "https://breachidents.com/companies/tanstack",
+          "storySlug": "tanstack-may-2026-oidc-cache-poisoning-npm",
+          "storyUrl": "https://breachidents.com/incidents/tanstack-may-2026-oidc-cache-poisoning-npm",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "May 11, 2026",
+          "disclosureDateIso": "2026-05-11",
+          "confirmedImpact": "84 versions across 42 TanStack Router and Start npm packages; install-time credential stealer exfiltrating cloud, GitHub, npm, and SSH secrets",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Query, Table, Form, Virtual, Store, and @tanstack/start meta-package untouched; no npm tokens stolen",
+          "unresolvedQuestion": "Does not enumerate every downstream organization that installed one of the 84 versions during the 4.5-hour window before npm finished",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "ts-postmortem",
+            "label": "TanStack Blog",
+            "permalink": "https://breachidents.com/incidents/tanstack-may-2026-oidc-cache-poisoning-npm#receipt-ts-postmortem",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "b23d3bcaad0ec52ee2a2774849c58b3d5def2c845ef4a8ad75084b73ff1f40e0"
+          }
+        },
+        {
+          "organization": "Nx Console",
+          "companySlug": "nx-console",
+          "companyUrl": "https://breachidents.com/companies/nx-console",
+          "storySlug": "nx-console-may-2026-vscode-extension-supply-chain",
+          "storyUrl": "https://breachidents.com/incidents/nx-console-may-2026-vscode-extension-supply-chain",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "May 18, 2026",
+          "disclosureDateIso": "2026-05-18",
+          "confirmedImpact": "Contributor gh CLI token, nrwl/nx-console release pipeline, and ~6,000 VS Code and Cursor editor activations stealing local credentials and dropping cat.py persistence",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Nx CLI (nx npm package), all official @nx/* plugins, and Nx Cloud were completely untouched",
+          "unresolvedQuestion": "Does not name individual downstream corporate victims hit by v18.95.0 (GitHub independently confirmed its own compromise).",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "nx-postmortem",
+            "label": "Nx Blog",
+            "permalink": "https://breachidents.com/incidents/nx-console-may-2026-vscode-extension-supply-chain#receipt-nx-postmortem",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "8c34032b395c5d6fc428c2d7dd91a67f2079a5e640b784b9c7e124455264c4d1"
+          }
+        },
+        {
+          "organization": "GitHub",
+          "companySlug": "github",
+          "companyUrl": "https://breachidents.com/companies/github",
+          "storySlug": "github-may-2026-nx-console-internal-repos-ghes-key",
+          "storyUrl": "https://breachidents.com/incidents/github-may-2026-nx-console-internal-repos-ghes-key",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "May 19, 2026",
+          "disclosureDateIso": "2026-05-19",
+          "confirmedImpact": "~4,300 GitHub-internal repos (incl. GHES signing key and LB/cache configs), 11 internal repos' Actions secrets, internal Slack/API queries, and limited customer-provided admin/support data",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Zero customer-hosted enterprises, orgs, or repos accessed; GHES binaries stayed valid",
+          "unresolvedQuestion": "Does not name the attacker, disclose the exact number of enterprise customers notified on December 10, or name the third-party review firm.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "gh-dec10-update",
+            "label": "The GitHub Blog",
+            "permalink": "https://breachidents.com/incidents/github-may-2026-nx-console-internal-repos-ghes-key#receipt-gh-dec10-update",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "61353badceaae07f1f8099e8db1c4d5b590589a7cd99de14ed6b957541ec92e7"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "nhn-cloud-hypervisor-2026",
+      "title": "NHN Cloud, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-nhn-cloud-hypervisor-2026",
+      "summary": "An attacker exploited an unnamed NVIDIA GPU driver vulnerability inside NHN Cloud’s Gwangju region on November 29, 2026, planting malware across the container and hypervisor layers and compromising an operations-management API. On December 8, affiliate payment platform NHN PAYCO confirmed the first downstream tenant data breach from the intrusion, disclosing that roughly 5.7 million personal members and 360,000 merchants had data exfiltrated on December 5 while payment credentials, cards, and encryption keys stayed safe.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-08",
+      "disclosures": [
+        {
+          "organization": "NHN Cloud",
+          "companySlug": "nhn-cloud",
+          "companyUrl": "https://breachidents.com/companies/nhn-cloud",
+          "storySlug": "nhn-cloud-nov-2026-gwangju-gpu-driver-hypervisor-breach",
+          "storyUrl": "https://breachidents.com/incidents/nhn-cloud-nov-2026-gwangju-gpu-driver-hypervisor-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 6, 2026",
+          "disclosureDateIso": "2026-12-06",
+          "confirmedImpact": "Gwangju GPU containers, hypervisor, ops API, and downstream NHN PAYCO (~6.06M member records)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "PAYCO login/payment passwords, cards, and encryption keys held; transit node powered off",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev C",
+            "date": "Dec 8, 2026",
+            "isoDay": "2026-12-08",
+            "summary": "Linked NHN Cloud into the new NHN Cloud Hypervisor Cascade after affiliate payment service NHN PAYCO confirmed on December 8 that ~5.7M personal members and ~360k merchants had"
+          },
+          "receipt": {
+            "id": "nhn-gwangju-disclosure",
+            "label": "BigGo Finance (reporting NHN Cloud Dec 6 Notice)",
+            "permalink": "https://breachidents.com/incidents/nhn-cloud-nov-2026-gwangju-gpu-driver-hypervisor-breach#receipt-nhn-gwangju-disclosure",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "f4e867d63e7588faa4f708dc038e0d2d3793088b1aecec29ab6d0fb92c0fa8ab"
+          }
+        },
+        {
+          "organization": "NHN PAYCO",
+          "companySlug": "nhn-payco",
+          "companyUrl": "https://breachidents.com/companies/nhn-payco",
+          "storySlug": "nhn-payco-dec-2026-nhn-cloud-hypervisor-member-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/nhn-payco-dec-2026-nhn-cloud-hypervisor-member-data-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 8, 2026",
+          "disclosureDateIso": "2026-12-08",
+          "confirmedImpact": "~5.7M personal members and ~360,000 merchants (plaintext DOB, gender, nationality, CI plus encrypted names, addresses, phones, bank accounts)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "PAYCO login IDs, passwords, payment passwords, card details, and database decryption keys held",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "payco-yonhap",
+            "label": "Yonhap News (AKR20261208112051017)",
+            "permalink": "https://breachidents.com/incidents/nhn-payco-dec-2026-nhn-cloud-hypervisor-member-data-breach#receipt-payco-yonhap",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "211d673335efa896e173eaf640ca19451c5d9358be1570d09cf9e56f164ac3fb"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "fireworks-2026-supply-chain",
+      "title": "Fireworks AI, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-fireworks-2026-supply-chain",
+      "summary": "A breach of an unnamed third-party cloud and stolen internal credentials at Fireworks AI led to separate incidents at Uber, Cursor and Notion, and through Notion to Render and Seiko Epson.",
+      "organizationCount": 6,
+      "latestUpdateIso": "2026-12-03",
+      "disclosures": [
+        {
+          "organization": "Notion",
+          "companySlug": "notion",
+          "companyUrl": "https://breachidents.com/companies/notion",
+          "storySlug": "notion-nov-2026-fireworks-ai-insights",
+          "storyUrl": "https://breachidents.com/incidents/notion-nov-2026-fireworks-ai-insights",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Nov 9, 2026",
+          "disclosureDateIso": "2026-11-09",
+          "confirmedImpact": "AI Insights chat transcripts for fewer than 1% of workspaces",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Notion’s own systems, core pages and databases",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev C",
+            "date": "Dec 3, 2026",
+            "isoDay": "2026-12-03",
+            "summary": "Added Seiko Epson’s Dec 1 official notice (revealing an Oct 5–24, 2026 Notion AI transcript window reported to Japan’s PPC) and Takuma’s confirmation of 97 affected individuals."
+          },
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/notion-nov-2026-fireworks-ai-insights",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Render",
+          "companySlug": "render",
+          "companyUrl": "https://breachidents.com/companies/render",
+          "storySlug": "render-nov-2026-notion-workspace-exposure",
+          "storyUrl": "https://breachidents.com/incidents/render-nov-2026-notion-workspace-exposure",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Nov 10, 2026",
+          "disclosureDateIso": "2026-11-10",
+          "confirmedImpact": "Render’s internal Notion AI Insights chat transcripts",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Render cloud, customer apps, production databases and Render APIs",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/render-nov-2026-notion-workspace-exposure",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Uber",
+          "companySlug": "uber",
+          "companyUrl": "https://breachidents.com/companies/uber",
+          "storySlug": "uber-oct-2026-fireworks-driver-bucket",
+          "storyUrl": "https://breachidents.com/incidents/uber-oct-2026-fireworks-driver-bucket",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Nov 10, 2026",
+          "disclosureDateIso": "2026-11-10",
+          "confirmedImpact": "Vendor cloud bucket holding 149,346 driver license images, extracted text, names, DOBs and addresses",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Uber core rider, trip and payout production databases",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/uber-oct-2026-fireworks-driver-bucket",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Cursor",
+          "companySlug": "cursor",
+          "companyUrl": "https://breachidents.com/companies/cursor",
+          "storySlug": "cursor-oct-2026-claude-code-extension",
+          "storyUrl": "https://breachidents.com/incidents/cursor-oct-2026-claude-code-extension",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Nov 13, 2026",
+          "disclosureDateIso": "2026-11-13",
+          "confirmedImpact": "2025 trace bucket (<0.01% credentials), internal SaaS, marketplace cache (Anthropic.claude-code 2.1.312/313)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Privacy Mode users, core code repos, Anthropic official npm/VS Code and non-admin SSH persistence",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev B",
+            "date": "Nov 13, 2026",
+            "isoDay": "2026-11-13",
+            "summary": "Full RCA tracing initial bucket key exposure back to Fireworks AI and detailing 2.1.312/2.1.313 reverse-SSH payload."
+          },
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/cursor-oct-2026-claude-code-extension",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Fireworks AI",
+          "companySlug": "fireworks-ai",
+          "companyUrl": "https://breachidents.com/companies/fireworks-ai",
+          "storySlug": "fireworks-oct-2026-supply-chain-cascade",
+          "storyUrl": "https://breachidents.com/incidents/fireworks-oct-2026-supply-chain-cascade",
+          "role": "downstream",
+          "relationshipEvidence": "inferred",
+          "disclosureDate": "Nov 17, 2026",
+          "disclosureDateIso": "2026-11-17",
+          "confirmedImpact": "Eval secrets, customer datasets, and every billing record made before Oct 30; spread to Uber, Cursor, Notion, Render and Seiko Epson",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Live inference, Nexus, payment cards and Anthropic’s official channels",
+          "unresolvedQuestion": "Withholds the third-party cloud provider's name and does not list individual affected customers.",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev D",
+            "date": "Dec 3, 2026",
+            "isoDay": "2026-12-03",
+            "summary": "Linked Seiko Epson’s Dec 1 official notice downstream of Notion (revealing an Oct 5–24 Notion AI transcript window), expanding the mapped Fireworks AI cascade to six breaches."
+          },
+          "receipt": {
+            "id": "fireworks-bulletins-nov17",
+            "label": "Fireworks AI Security Bulletins",
+            "permalink": "https://breachidents.com/incidents/fireworks-oct-2026-supply-chain-cascade#receipt-fireworks-bulletins-nov17",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "3664eb0ef1885190fc79774c745df8e472ca70f9e9d57c4524f336fb7520ee92"
+          }
+        },
+        {
+          "organization": "Seiko Epson",
+          "companySlug": "seiko-epson",
+          "companyUrl": "https://breachidents.com/companies/seiko-epson",
+          "storySlug": "seiko-epson-dec-2026-notion-fireworks-ai",
+          "storyUrl": "https://breachidents.com/incidents/seiko-epson-dec-2026-notion-fireworks-ai",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 1, 2026",
+          "disclosureDateIso": "2026-12-01",
+          "confirmedImpact": "Employee Notion AI inputs and responses from Oct 5–24, 2026 (potentially including customer and business-partner personal information)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Seiko Epson’s own corporate networks, internal IT systems, and customer services",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/seiko-epson-dec-2026-notion-fireworks-ai",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "trivy-2026-supply-chain",
+      "title": "Aqua Security Trivy, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-trivy-2026-supply-chain",
+      "summary": "Poisoned Trivy GitHub Actions and binaries harvested CI secrets that led to downstream breaches at Checkmarx, LiteLLM, and the European Commission.",
+      "organizationCount": 4,
+      "latestUpdateIso": "2026-07-06",
+      "disclosures": [
+        {
+          "organization": "Aqua Security Trivy",
+          "companySlug": "aqua-security-trivy",
+          "companyUrl": "https://breachidents.com/companies/aqua-security-trivy",
+          "storySlug": "aqua-trivy-mar-2026-supply-chain-cascade",
+          "storyUrl": "https://breachidents.com/incidents/aqua-trivy-mar-2026-supply-chain-cascade",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Mar 20, 2026",
+          "disclosureDateIso": "2026-03-20",
+          "confirmedImpact": "Open-source trivy-action, setup-trivy, Trivy v0.69.4 (plus Mar 22 Docker Hub 0.69.5/0.69.6 and internal repos), cascading into Checkmarx, LiteLLM, and the European Commission AWS account",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Aqua Security’s commercial platform (built off-GitHub with separate CI, secrets, and lagged gated fork), trivy-action tag v0.35.0, and SHA-pinned customer workflows",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/aqua-trivy-mar-2026-supply-chain-cascade",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Checkmarx",
+          "companySlug": "checkmarx",
+          "companyUrl": "https://breachidents.com/companies/checkmarx",
+          "storySlug": "checkmarx-mar-2026-trivy-actions-cascade",
+          "storyUrl": "https://breachidents.com/incidents/checkmarx-mar-2026-trivy-actions-cascade",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Mar 23, 2026",
+          "disclosureDateIso": "2026-03-23",
+          "confirmedImpact": "Checkmarx GitHub repos, kics-github-action and ast-github-action, OpenVSX/VS Code DevAssist extensions, KICS Docker image, Jenkins AST Scanner 2026.5.09, and limited infected workstations",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Checkmarx One SaaS environment, Checkmarx AWS production environment, and customer production data (not stored in GitHub repos)",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/checkmarx-mar-2026-trivy-actions-cascade",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "LiteLLM",
+          "companySlug": "litellm",
+          "companyUrl": "https://breachidents.com/companies/litellm",
+          "storySlug": "litellm-mar-2026-pypi-pth-stealer",
+          "storyUrl": "https://breachidents.com/incidents/litellm-mar-2026-pypi-pth-stealer",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Mar 24, 2026",
+          "disclosureDateIso": "2026-03-24",
+          "confirmedImpact": "PyPI releases litellm==1.82.7 (tampered proxy_server.py) and litellm==1.82.8 (litellm_init.pth auto-exec + proxy_server.py) stealing env vars, SSH, cloud, Kubernetes, and DB secrets",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Official LiteLLM Proxy Docker image (ghcr.io/berriai/litellm), LiteLLM Cloud, pinned v1.82.6 installs, and LiteLLM’s GitHub main repository",
+          "unresolvedQuestion": "Initial entry path inferred, not vendor-confirmed",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/litellm-mar-2026-pypi-pth-stealer",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "European Commission",
+          "companySlug": "european-commission",
+          "companyUrl": "https://breachidents.com/companies/european-commission",
+          "storySlug": "european-commission-mar-2026-aws-trivy",
+          "storyUrl": "https://breachidents.com/incidents/european-commission-mar-2026-aws-trivy",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Mar 27, 2026",
+          "disclosureDateIso": "2026-03-27",
+          "confirmedImpact": "AWS cloud backend for europa.eu web hosting, 91.7 GB compressed data across 42 Commission clients and at least 29 other EU entities, including 51,992 outbound email files (2.22 GB) and website DBs",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "European Commission internal networks, public europa.eu website availability and integrity (no defacement or downtime), and other Commission AWS accounts (no lateral movement observed)",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/european-commission-mar-2026-aws-trivy",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "salesloft-drift-2025",
+      "title": "Salesloft Drift, 2025",
+      "canonicalUrl": "https://breachidents.com/chains#chain-salesloft-drift-2025",
+      "summary": "Downstream impact on Cloudflare’s Salesforce support instance from the Salesloft Drift OAuth compromise.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2025-09-30",
+      "disclosures": [
+        {
+          "organization": "Salesloft Drift",
+          "companySlug": "salesloft-drift",
+          "companyUrl": "https://breachidents.com/companies/salesloft-drift",
+          "storySlug": "salesloft-drift-aug-2025-oauth-cascade",
+          "storyUrl": "https://breachidents.com/incidents/salesloft-drift-aug-2025-oauth-cascade",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Aug 20, 2025",
+          "disclosureDateIso": "2025-08-20",
+          "confirmedImpact": "Salesloft GitHub repos, Drift AWS environment secrets, Drift OAuth access and refresh tokens, and downstream customer Salesforce tenants including Cloudflare and Zscaler",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Salesloft core GCP and AWS production applications, Salesloft endpoints, and Salesloft’s email platform",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/salesloft-drift-aug-2025-oauth-cascade",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Zscaler",
+          "companySlug": "zscaler",
+          "companyUrl": "https://breachidents.com/companies/zscaler",
+          "storySlug": "zscaler-aug-2025-salesloft-drift-crm",
+          "storyUrl": "https://breachidents.com/incidents/zscaler-aug-2025-salesloft-drift-crm",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Aug 30, 2025",
+          "disclosureDateIso": "2025-08-30",
+          "confirmedImpact": "Names, business emails, titles, phone numbers, regional details, Zscaler product licensing and commercial info, and plain-text support case header fields (subject, description, resolution note)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Zscaler Zero Trust Exchange cloud, all customer security products, support file attachments, and internal production infrastructure",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/zscaler-aug-2025-salesloft-drift-crm",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        },
+        {
+          "organization": "Cloudflare",
+          "companySlug": "cloudflare",
+          "companyUrl": "https://breachidents.com/companies/cloudflare",
+          "storySlug": "cloudflare-aug-2025-salesloft-drift-cases",
+          "storyUrl": "https://breachidents.com/incidents/cloudflare-aug-2025-salesloft-drift-cases",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Sep 2, 2025",
+          "disclosureDateIso": "2025-09-02",
+          "confirmedImpact": "Salesforce Case subjects, freeform ticket correspondence, and requester contact info; 104 Cloudflare API tokens found in text and proactively rotated with zero misuse observed",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Case attachments/files, Cloudflare global edge network, proxy services, customer configurations, and all core product infrastructure",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": null,
+            "label": "Investigation record (no archived receipt)",
+            "permalink": "https://breachidents.com/incidents/cloudflare-aug-2025-salesloft-drift-cases",
+            "primaryVerified": false,
+            "sourceTier": "story-only",
+            "actionLabel": "Read investigation"
+          }
+        }
+      ]
+    }
+  ]
+}

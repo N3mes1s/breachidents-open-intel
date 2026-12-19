@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://breachidents.com/schemas/open-intel-chain-disclosures.v1.json",
+  "title": "Breachidents Open-Intel Vendor Chain Disclosure Trackers",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "asOfUtcDay",
+    "source",
+    "license",
+    "count",
+    "chains"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "asOfUtcDay": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "source": {
+      "const": "https://breachidents.com"
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "chains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "chainId",
+          "title",
+          "canonicalUrl",
+          "summary",
+          "organizationCount",
+          "latestUpdateIso",
+          "disclosures"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "chainId": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "canonicalUrl": {
+            "type": "string",
+            "pattern": "^https://breachidents\\.com/chains#chain-[a-z0-9-]+$"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "organizationCount": {
+            "type": "integer",
+            "minimum": 2
+          },
+          "latestUpdateIso": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "disclosures": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": [
+                "organization",
+                "companySlug",
+                "companyUrl",
+                "storySlug",
+                "storyUrl",
+                "role",
+                "relationshipEvidence",
+                "disclosureDate",
+                "disclosureDateIso",
+                "confirmedImpact",
+                "safetyBoundaryConfirmed",
+                "safetyBoundaryText",
+                "unresolvedQuestion",
+                "latestMaterialUpdate",
+                "receipt"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "organization": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "companySlug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "companyUrl": {
+                  "type": "string",
+                  "pattern": "^https://breachidents\\.com/companies/[a-z0-9-]+$"
+                },
+                "storySlug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "storyUrl": {
+                  "type": "string",
+                  "pattern": "^https://breachidents\\.com/incidents/[a-z0-9-]+$"
+                },
+                "role": {
+                  "enum": [
+                    "origin",
+                    "downstream"
+                  ]
+                },
+                "relationshipEvidence": {
+                  "enum": [
+                    "confirmed",
+                    "inferred"
+                  ]
+                },
+                "disclosureDate": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "disclosureDateIso": {
+                  "type": "string"
+                },
+                "confirmedImpact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "safetyBoundaryConfirmed": {
+                  "type": "boolean"
+                },
+                "safetyBoundaryText": {
+                  "type": "string"
+                },
+                "unresolvedQuestion": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "latestMaterialUpdate": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "revisionId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "date": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "isoDay": {
+                      "type": "string"
+                    },
+                    "summary": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "receipt": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "permalink",
+                    "primaryVerified",
+                    "sourceTier",
+                    "actionLabel"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "permalink": {
+                      "type": "string",
+                      "pattern": "^https://breachidents\\.com/incidents/[a-z0-9-]+(?:#receipt-[a-z0-9_-]+)?$"
+                    },
+                    "primaryVerified": {
+                      "type": "boolean"
+                    },
+                    "sourceTier": {
+                      "enum": [
+                        "primary-receipt",
+                        "secondary-receipt",
+                        "story-only"
+                      ]
+                    },
+                    "actionLabel": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+# Vendor Chain Disclosure Trackers
+
+Snapshot date (UTC): `2026-12-19` | Documented multi-company chains: `13` | License: `CC BY 4.0`
+
+Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
+
+### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 5 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Yotpo](https://breachidents.com/companies/yotpo) (origin) | Dec 10, 2026 | Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details | Initial entry path withheld by vendor | Rev C (Dec 18, 2026) | [Yotpo Official Blog (Tomer Tagrin, CEO)](https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice) (primary receipt) |
+| [Filter by Molly-Mae](https://breachidents.com/companies/filter-by-molly-mae) (confirmed link) | Dec 13, 2026 | Customer names, email addresses, and phone numbers in Yotpo loyalty data (wider scope under check) | Total count of affected Filter by Molly-Mae customers and final confirmation of whether postal addresses applied to this specific merchant. | Initial filing | [Filter by Molly-Mae (MMH International Ltd)](https://breachidents.com/incidents/filter-by-molly-mae-dec-2026-yotpo-loyalty-breach#receipt-mm-notice) (primary receipt) |
+| [Barnes & Noble](https://breachidents.com/companies/barnes-noble) (confirmed link) | Dec 14, 2026 | First and last names, email addresses, some phone numbers, and order details held by Yotpo | Total count of affected Barnes & Noble and Paper Source customers, exact date range of affected orders, and whether B&N rotated or | Initial filing | [Barnes & Noble and Paper Source](https://breachidents.com/incidents/barnes-and-noble-dec-2026-yotpo-customer-order-breach#receipt-bn-notice) (primary receipt) |
+| [Lumene](https://breachidents.com/companies/lumene) (confirmed link) | Dec 14, 2026 | Names, email addresses, and some phone numbers of Lumene webshop customers held in Yotpo | Total count of affected Lumene customers and Yotpo's underlying root cause. | Initial filing | [Lumene Group](https://breachidents.com/incidents/lumene-dec-2026-yotpo-reviews-loyalty-breach#receipt-lm-notice) (primary receipt) |
+| [Ledger](https://breachidents.com/companies/ledger) (confirmed link) | Dec 17, 2026 | Customer names, email addresses, and wallet order metadata (date, order ID, product) at Yotpo | The initial entry vector into Yotpo's internal system and the total number of affected merchant brands among Yotpo's 35,000+ client stores. | Initial filing | [Decrypt (Jose Antonio Lanz, quoting Ledger customer email)](https://breachidents.com/incidents/ledger-dec-2026-yotpo-hardware-wallet-order-breach#receipt-ld-decrypt) (archived secondary note) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### NemesIIS & IIS2Bleed, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-nemesiis-2026-iis-campaign
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Microsoft IIS (NemesIIS)](https://breachidents.com/companies/microsoft-iis-nemesiis) (origin) | Dec 11, 2026 | 123 working web shells on 81 US gov servers plus 532 fileless IIS loaders across 56 countries and 23 internal networks (ntds.dit, LSASS, Graph mail, cloud keys) | Post-patch wild exploitation counts or Microsoft's internal binary diff details. | Rev H (Dec 17, 2026) | [Searchlight Cyber Research (Adam Kues)](https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-slcyber-writeup-dec09) (primary receipt) |
+| [Etherscan](https://breachidents.com/companies/etherscan) (confirmed link) | Dec 14, 2026 | Some Etherscan ASP.NET/IIS servers; exact services, secrets, and data scope under investigation | Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or | Initial filing | [Etherscan Statuspage API](https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw) (primary receipt) |
+| [Trend Micro](https://breachidents.com/companies/trend-micro) (confirmed link) | Dec 15, 2026 | One affected Microsoft IIS server leaked Partner Portal names, company names, emails, usernames, and login passwords (count and password format withheld) | How many total IIS servers were affected prior to containment, the exact compromised hostname, and the timestamp when exploitation occurred | Initial filing | [Trend Micro Japan Official Announcement](https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-announce-jp) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-nemesiis-2026-iis-campaign) (CC BY 4.0; preserve canonical and receipt links).
+
+### StreamAMG sports OTT hosting, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-streamamg-2026-ott-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [StreamAMG](https://breachidents.com/companies/streamamg) (origin) | Dec 15, 2026 | Part of StreamAMG's wider hosting environment and historical customer databases (including Wolves TV account contact, billing address, email, and card metadata) | Name of the vulnerable legacy website, CVE or flaw class exploited, exact credential type stolen, and full list of other affected sports | Initial filing | [Wolverhampton Wanderers FC (wolves.co.uk)](https://breachidents.com/incidents/streamamg-dec-2026-legacy-site-hosting-breach#receipt-sa-wolves-notice) (primary receipt) |
+| [Wolverhampton Wanderers (Wolves TV)](https://breachidents.com/companies/wolverhampton-wanderers-wolves-tv) (confirmed link) | Dec 15, 2026 | Historical Wolves TV subscriber databases (contact details, billing addresses, subscription history, service emails, card-add IP, and card metadata) | Total count of notified Wolves TV subscribers, exact date range of the historical databases, and exact files downloaded. | Initial filing | [Wolverhampton Wanderers FC (wolves.co.uk)](https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data#receipt-wv-notice) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-streamamg-2026-ott-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### LG CNS & LG Group, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-lg-cns-2026-cloudpc-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [LG CNS](https://breachidents.com/companies/lg-cns) (origin) | Dec 7, 2026 | Shared Cloud PC (VDI) environment serving multiple LG Group affiliates | Initial entry path withheld by vendor | Rev C (Dec 14, 2026) | [JoongAng Ilbo (quoting LG CNS Dec 7 statement)](https://breachidents.com/incidents/lg-cns-dec-2026-cloudpc-vdi-intrusion#receipt-lgcns-joongang-notice) (archived secondary note) |
+| [LG Electronics](https://breachidents.com/companies/lg-electronics) (confirmed link) | Dec 7, 2026 | Corporate Cloud PC (VDI) desktop access and internal employee workflows | Initial entry path withheld by vendor | Initial filing | [JoongAng Ilbo](https://breachidents.com/incidents/lg-electronics-dec-2026-lgcns-cloudpc-cutoff#receipt-lge-joongang-25485199) (archived secondary note) |
+| [LG Energy Solution](https://breachidents.com/companies/lg-energy-solution) (inferred link) | Dec 7, 2026 | Global corporate and plant network cutoff halting all 11 manufacturing subsidiaries | Initial entry path withheld by vendor | Rev C (Dec 7, 2026) | [South Korea FSS DART](https://breachidents.com/incidents/lg-energy-solution-dec-2026-global-plant-shutdown#receipt-lges-dart-20261207800244) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-lg-cns-2026-cloudpc-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### AU10TIX, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-au10tix-2026-idv-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [AU10TIX](https://breachidents.com/companies/au10tix) (origin) | Dec 5, 2026 | Identity verification documents and selfies across multiple AU10TIX customer tenants (including Saxo Bank) | The vulnerability class, how the initial verification links were acquired, the access start date, the list of affected customer | Initial filing | [AU10TIX Blog](https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#receipt-au-dec5-notice) (primary receipt) |
+| [Saxo Bank](https://breachidents.com/companies/saxo-bank) (confirmed link) | Dec 12, 2026 | Onboarding passport/ID scans, selfies, signatures, dates of birth, and Dutch BSN numbers at AU10TIX | Named downstream customers (Saxo Bank confirmed separately to its clients), affected Saxo customer count, and the technical vulnerability | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach) (story only) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-au10tix-2026-idv-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### APEXX Global to Ryanair and Jet2, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-apexx-2026
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [APEXX Global](https://breachidents.com/companies/apexx-global) (origin) | Dec 11, 2026 | APEXX database holding ~500k Ryanair passengers, ~75k Jet2 customers (23 payment details), and ~100 Virgin Atlantic customers | Initial entry path withheld by vendor | Rev B (Dec 13, 2026) | [BBC News (Lucy Hooker & Claire Keenan)](https://breachidents.com/incidents/apexx-dec-2026-payment-orchestration-database-breach#receipt-ax-bbc-statements) (archived secondary note) |
+| [Jet2](https://breachidents.com/companies/jet2) (confirmed link) | Dec 11, 2026 | Limited personal data for ~75,000 Jet2 customers plus payment details for 23 customers | See full investigation for open scope questions | Initial filing | [BBC News](https://breachidents.com/incidents/jet2-dec-2026-apexx-passenger-payment-breach#receipt-j2-bbc-notice) (archived secondary note) |
+| [Ryanair](https://breachidents.com/companies/ryanair) (confirmed link) | Dec 11, 2026 | Names, contact details, and booking reference numbers for roughly 500,000 Ryanair passengers | See full investigation for open scope questions | Initial filing | [BBC News](https://breachidents.com/incidents/ryanair-dec-2026-apexx-passenger-booking-breach#receipt-ry-bbc-notice) (archived secondary note) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-apexx-2026) (CC BY 4.0; preserve canonical and receipt links).
+
+### Deployteq, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-deployteq-2026-supply-chain
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Deployteq](https://breachidents.com/companies/deployteq) (origin) | Dec 1, 2026 | Involved platform servers rebuilt from scratch; possible exposure of customer integration secrets and recipient data still under investigation | Initial entry path withheld by vendor | Rev B (Dec 13, 2026) | [Deployteq NL Status Page](https://breachidents.com/incidents/deployteq-dec-2026-platform-cyberattack-messaging-outage#receipt-dt-nl-notice) (primary receipt) |
+| [Transavia](https://breachidents.com/companies/transavia) (confirmed link) | Dec 2, 2026 | Outbound transactional email pipeline (booking confirmations, check-in notices, and boarding-pass emails) tied to Deployteq | Which specific Transavia API or CRM credentials were stored inside Deployteq or whether any were accessed. | Initial filing | [Security.NL (quoting Transavia)](https://breachidents.com/incidents/transavia-dec-2026-deployteq-boarding-pass-outage#receipt-tr-securitynl) (archived secondary note) |
+| [Amsterdam Airport Schiphol](https://breachidents.com/companies/amsterdam-airport-schiphol) (confirmed link) | Dec 3, 2026 | Schiphol email confirmations, app push notifications, and security time-slot confirmation emails routed through Deployteq | Whether Schiphol’s per-flight passenger subscriptions or push credentials were exposed. | Initial filing | [Security.NL (citing Luchtvaartnieuws / Schiphol)](https://breachidents.com/incidents/schiphol-dec-2026-deployteq-app-push-messaging-outage#receipt-sc-securitynl) (archived secondary note) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-deployteq-2026-supply-chain) (CC BY 4.0; preserve canonical and receipt links).
+
+### Pipedream, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-pipedream-2026-supply-chain
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Pipedream](https://breachidents.com/companies/pipedream) (origin) | Dec 4, 2026 | Copy of some code in Pipedream’s dev environment (Dec 2) plus a limited number of customer workspaces and stored static API keys (Dec 3), including a small number of Perplexity Slack keys | Vulnerability classes and CVEs for both flaws, whether Dec 2’s copied code helped find the Dec 3 Workspace Invitation bug, exact | Rev D (Dec 13, 2026) | [Pipedream Statuspage API](https://breachidents.com/incidents/pipedream-dec-2026-stored-static-api-keys-shutdown#receipt-pd-dec5-update) (primary receipt) |
+| [Perplexity](https://breachidents.com/companies/perplexity) (confirmed link) | Dec 4, 2026 | Static API keys stored on upstream vendor Pipedream for Computer connectors, including a small number of Perplexity customers’ Slack API keys (all affected customers contacted by Dec 5 02:03Z) | The exact clock time of "last night," how Perplexity detected the misuse, and which specific connectors were disabled. | Rev B (Dec 5, 2026) | [Perplexity Statuspage API](https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys#receipt-px-statement) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-pipedream-2026-supply-chain) (CC BY 4.0; preserve canonical and receipt links).
+
+### TanStack to GitHub, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-tanstack-nx-github-2026
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [TanStack](https://breachidents.com/companies/tanstack) (origin) | May 11, 2026 | 84 versions across 42 TanStack Router and Start npm packages; install-time credential stealer exfiltrating cloud, GitHub, npm, and SSH secrets | Does not enumerate every downstream organization that installed one of the 84 versions during the 4.5-hour window before npm finished | Initial filing | [TanStack Blog](https://breachidents.com/incidents/tanstack-may-2026-oidc-cache-poisoning-npm#receipt-ts-postmortem) (primary receipt) |
+| [Nx Console](https://breachidents.com/companies/nx-console) (confirmed link) | May 18, 2026 | Contributor gh CLI token, nrwl/nx-console release pipeline, and ~6,000 VS Code and Cursor editor activations stealing local credentials and dropping cat.py persistence | Does not name individual downstream corporate victims hit by v18.95.0 (GitHub independently confirmed its own compromise). | Initial filing | [Nx Blog](https://breachidents.com/incidents/nx-console-may-2026-vscode-extension-supply-chain#receipt-nx-postmortem) (primary receipt) |
+| [GitHub](https://breachidents.com/companies/github) (confirmed link) | May 19, 2026 | ~4,300 GitHub-internal repos (incl. GHES signing key and LB/cache configs), 11 internal repos' Actions secrets, internal Slack/API queries, and limited customer-provided admin/support data | Does not name the attacker, disclose the exact number of enterprise customers notified on December 10, or name the third-party review firm. | Initial filing | [The GitHub Blog](https://breachidents.com/incidents/github-may-2026-nx-console-internal-repos-ghes-key#receipt-gh-dec10-update) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-tanstack-nx-github-2026) (CC BY 4.0; preserve canonical and receipt links).
+
+### NHN Cloud, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-nhn-cloud-hypervisor-2026
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [NHN Cloud](https://breachidents.com/companies/nhn-cloud) (origin) | Dec 6, 2026 | Gwangju GPU containers, hypervisor, ops API, and downstream NHN PAYCO (~6.06M member records) | Initial entry path withheld by vendor | Rev C (Dec 8, 2026) | [BigGo Finance (reporting NHN Cloud Dec 6 Notice)](https://breachidents.com/incidents/nhn-cloud-nov-2026-gwangju-gpu-driver-hypervisor-breach#receipt-nhn-gwangju-disclosure) (archived secondary note) |
+| [NHN PAYCO](https://breachidents.com/companies/nhn-payco) (confirmed link) | Dec 8, 2026 | ~5.7M personal members and ~360,000 merchants (plaintext DOB, gender, nationality, CI plus encrypted names, addresses, phones, bank accounts) | See full investigation for open scope questions | Initial filing | [Yonhap News (AKR20261208112051017)](https://breachidents.com/incidents/nhn-payco-dec-2026-nhn-cloud-hypervisor-member-data-breach#receipt-payco-yonhap) (archived secondary note) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-nhn-cloud-hypervisor-2026) (CC BY 4.0; preserve canonical and receipt links).
+
+### Fireworks AI, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 6 | Canonical chain: https://breachidents.com/chains#chain-fireworks-2026-supply-chain
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Notion](https://breachidents.com/companies/notion) (confirmed link) | Nov 9, 2026 | AI Insights chat transcripts for fewer than 1% of workspaces | See full investigation for open scope questions | Rev C (Dec 3, 2026) | [Investigation record (no archived receipt)](https://breachidents.com/incidents/notion-nov-2026-fireworks-ai-insights) (story only) |
+| [Render](https://breachidents.com/companies/render) (confirmed link) | Nov 10, 2026 | Render’s internal Notion AI Insights chat transcripts | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/render-nov-2026-notion-workspace-exposure) (story only) |
+| [Uber](https://breachidents.com/companies/uber) (confirmed link) | Nov 10, 2026 | Vendor cloud bucket holding 149,346 driver license images, extracted text, names, DOBs and addresses | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/uber-oct-2026-fireworks-driver-bucket) (story only) |
+| [Cursor](https://breachidents.com/companies/cursor) (confirmed link) | Nov 13, 2026 | 2025 trace bucket (<0.01% credentials), internal SaaS, marketplace cache (Anthropic.claude-code 2.1.312/313) | See full investigation for open scope questions | Rev B (Nov 13, 2026) | [Investigation record (no archived receipt)](https://breachidents.com/incidents/cursor-oct-2026-claude-code-extension) (story only) |
+| [Fireworks AI](https://breachidents.com/companies/fireworks-ai) (inferred link) | Nov 17, 2026 | Eval secrets, customer datasets, and every billing record made before Oct 30; spread to Uber, Cursor, Notion, Render and Seiko Epson | Withholds the third-party cloud provider's name and does not list individual affected customers. | Rev D (Dec 3, 2026) | [Fireworks AI Security Bulletins](https://breachidents.com/incidents/fireworks-oct-2026-supply-chain-cascade#receipt-fireworks-bulletins-nov17) (primary receipt) |
+| [Seiko Epson](https://breachidents.com/companies/seiko-epson) (confirmed link) | Dec 1, 2026 | Employee Notion AI inputs and responses from Oct 5–24, 2026 (potentially including customer and business-partner personal information) | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/seiko-epson-dec-2026-notion-fireworks-ai) (story only) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-fireworks-2026-supply-chain) (CC BY 4.0; preserve canonical and receipt links).
+
+### Aqua Security Trivy, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-trivy-2026-supply-chain
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Aqua Security Trivy](https://breachidents.com/companies/aqua-security-trivy) (origin) | Mar 20, 2026 | Open-source trivy-action, setup-trivy, Trivy v0.69.4 (plus Mar 22 Docker Hub 0.69.5/0.69.6 and internal repos), cascading into Checkmarx, LiteLLM, and the European Commission AWS account | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/aqua-trivy-mar-2026-supply-chain-cascade) (story only) |
+| [Checkmarx](https://breachidents.com/companies/checkmarx) (confirmed link) | Mar 23, 2026 | Checkmarx GitHub repos, kics-github-action and ast-github-action, OpenVSX/VS Code DevAssist extensions, KICS Docker image, Jenkins AST Scanner 2026.5.09, and limited infected workstations | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/checkmarx-mar-2026-trivy-actions-cascade) (story only) |
+| [LiteLLM](https://breachidents.com/companies/litellm) (confirmed link) | Mar 24, 2026 | PyPI releases litellm==1.82.7 (tampered proxy_server.py) and litellm==1.82.8 (litellm_init.pth auto-exec + proxy_server.py) stealing env vars, SSH, cloud, Kubernetes, and DB secrets | Initial entry path inferred, not vendor-confirmed | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/litellm-mar-2026-pypi-pth-stealer) (story only) |
+| [European Commission](https://breachidents.com/companies/european-commission) (confirmed link) | Mar 27, 2026 | AWS cloud backend for europa.eu web hosting, 91.7 GB compressed data across 42 Commission clients and at least 29 other EU entities, including 51,992 outbound email files (2.22 GB) and website DBs | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/european-commission-mar-2026-aws-trivy) (story only) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-trivy-2026-supply-chain) (CC BY 4.0; preserve canonical and receipt links).
+
+### Salesloft Drift, 2025 Disclosure Timeline
+
+Snapshot: 2026-12-19 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-salesloft-drift-2025
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Salesloft Drift](https://breachidents.com/companies/salesloft-drift) (origin) | Aug 20, 2025 | Salesloft GitHub repos, Drift AWS environment secrets, Drift OAuth access and refresh tokens, and downstream customer Salesforce tenants including Cloudflare and Zscaler | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/salesloft-drift-aug-2025-oauth-cascade) (story only) |
+| [Zscaler](https://breachidents.com/companies/zscaler) (confirmed link) | Aug 30, 2025 | Names, business emails, titles, phone numbers, regional details, Zscaler product licensing and commercial info, and plain-text support case header fields (subject, description, resolution note) | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/zscaler-aug-2025-salesloft-drift-crm) (story only) |
+| [Cloudflare](https://breachidents.com/companies/cloudflare) (confirmed link) | Sep 2, 2025 | Salesforce Case subjects, freeform ticket correspondence, and requester contact info; 104 Cloudflare API tokens found in text and proactively rotated with zero misuse observed | See full investigation for open scope questions | Initial filing | [Investigation record (no archived receipt)](https://breachidents.com/incidents/cloudflare-aug-2025-salesloft-drift-cases) (story only) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-salesloft-drift-2025) (CC BY 4.0; preserve canonical and receipt links).

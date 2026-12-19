@@ -1,6 +1,6 @@
 # Attack Patterns (Topics) Index
 
-Snapshot date (UTC): `2026-12-18` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
+Snapshot date (UTC): `2026-12-19` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |

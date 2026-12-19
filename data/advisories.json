@@ -1,16 +1,252 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-18",
+  "asOfUtcDay": "2026-12-19",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 5,
+  "count": 13,
   "advisories": [
+    {
+      "id": "CVE-2026-152070",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152070",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-152070: Acronis security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 8.8 Scope Changed local privilege escalation from improper authorization in system log collection (CWE-863, SEC-12765) in Acronis Backup plugin for cPanel & WHM before build 1.9.3.1039 (plus unpatched branch 1.9.4 omitted from MITRE); added to CISA KEV 2026.12.18 (due January 1, 2027).",
+      "latestDateValue": "2026-12-18T23:34:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "organization": "Acronis",
+          "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "title": "Acronis cPanel plugin: Two new exploited LPE flaws force 1.9.4 downgrade",
+          "incidentDate": "Sep 16–Dec 18, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "45e86713887097c81f5c1135dabecf804922fd3aa8487a5456034d5a69d81334",
+          "receiptId": "ac-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-cisa-kev",
+          "organization": "Acronis",
+          "title": "CISA KEV 2026.12.18 & CISA ADP Flip (Dec 18, 19:46–21:20 UTC): Both cPanel CVEs due Jan 1",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.18) & CISA ADP",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:18:26Z",
+          "shows": "Archives CISA KEV 2026.12.18 adding both CVE-2026-152079 and CVE-2026-152070 with a January 1, 2027 remediation deadline and CISA ADP's 21:20 UTC active-exploitation update, while proving Acronis's CNA block still leaves branch 1.9.4 omitted.",
+          "leavesOut": "The branch 1.9.4 downgrade requirement (still omitted from Acronis's MITRE affected semver range) and Backup Options persistence checks."
+        },
+        {
+          "sha256": "3e5d19d0def1172f5e377c07cabf067c02d7f720cc2aa2b8bdb5260b56fd1b59",
+          "receiptId": "ac-mitre-70",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-70",
+          "organization": "Acronis",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 14:59 UTC): CVE-2026-152070 system log collection LPE",
+          "sourceName": "MITRE CVE.org (Acronis CNA / SEC-12765)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152070",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-18T08:19:05Z",
+          "shows": "Confirms directly from Acronis's CNA record that CVE-2026-152070 (SEC-12765) is a parallel CVSS 8.8 Scope Changed local privilege escalation in system log collection with the exact same 1.9.3.1039 cutoff and 1.9.4 semver omission.",
+          "leavesOut": "The vulnerable log-collection helper binary or API call, wild exploitation details, and the 1.9.4 downgrade mandate."
+        }
+      ],
+      "unresolvedQuestions": [
+        "The vulnerable log-collection helper binary or API call, wild exploitation details, and the 1.9.4 downgrade mandate.",
+        "The branch 1.9.4 downgrade requirement (still omitted from Acronis's MITRE affected semver range) and Backup Options persistence checks."
+      ]
+    },
+    {
+      "id": "CVE-2026-152079",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152079",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-152079: Acronis security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 8.8 Scope Changed local privilege escalation from OS command injection (CWE-78, SEC-12778) in Acronis Backup plugin for cPanel & WHM before build 1.9.3.1039 (plus unpatched branch 1.9.4 omitted from MITRE semver ranges); added to CISA KEV 2026.12.18 (due January 1, 2027).",
+      "latestDateValue": "2026-12-18T23:34:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "organization": "Acronis",
+          "canonicalUrl": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe",
+          "title": "Acronis cPanel plugin: Two new exploited LPE flaws force 1.9.4 downgrade",
+          "incidentDate": "Sep 16–Dec 18, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "45e86713887097c81f5c1135dabecf804922fd3aa8487a5456034d5a69d81334",
+          "receiptId": "ac-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-cisa-kev",
+          "organization": "Acronis",
+          "title": "CISA KEV 2026.12.18 & CISA ADP Flip (Dec 18, 19:46–21:20 UTC): Both cPanel CVEs due Jan 1",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.18) & CISA ADP",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:18:26Z",
+          "shows": "Archives CISA KEV 2026.12.18 adding both CVE-2026-152079 and CVE-2026-152070 with a January 1, 2027 remediation deadline and CISA ADP's 21:20 UTC active-exploitation update, while proving Acronis's CNA block still leaves branch 1.9.4 omitted.",
+          "leavesOut": "The branch 1.9.4 downgrade requirement (still omitted from Acronis's MITRE affected semver range) and Backup Options persistence checks."
+        },
+        {
+          "sha256": "2587781d7ee533b7a7b4f7f02a0f6b15bc1ccde6ff0bd009ba3a9c53229eaab2",
+          "receiptId": "ac-mitre-79",
+          "permalink": "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-79",
+          "organization": "Acronis",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 14:56 UTC): CVE-2026-152079 OS command injection LPE",
+          "sourceName": "MITRE CVE.org (Acronis CNA / SEC-12778)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152079",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-18T08:19:05Z",
+          "shows": "Establishes directly from Acronis's CNA record that CVE-2026-152079 (SEC-12778) is a CVSS 8.8 Scope Changed OS command injection local privilege escalation affecting the Linux cPanel & WHM backup plugin before build 1.9.3.1039.",
+          "leavesOut": "Vulnerable branch 1.9.4 (omitted from the semver affected block despite defaultStatus unaffected), active wild exploitation details, and Backup Options persistence checks."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Vulnerable branch 1.9.4 (omitted from the semver affected block despite defaultStatus unaffected), active wild exploitation details, and Backup Options persistence checks.",
+        "The branch 1.9.4 downgrade requirement (still omitted from Acronis's MITRE affected semver range) and Backup Options persistence checks."
+      ]
+    },
+    {
+      "id": "CVE-2026-146868",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-146868",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-146868: Mitel security advisory and archived disclosures",
+      "deck": "CVSS 9.9 Critical arbitrary file upload RCE (CWE-434) in the MiCollab Client Service affecting both Mitel MiCollab and MiVoice Business SVI; added to CISA KEV 2026.12.18 with a December 21 federal deadline and mandatory BOD 26-04 forensic triage.",
+      "latestDateValue": "2026-12-18T23:33:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "285c63442233471a098dd027a44ee45b2d7b9089e18d1f7f1e1c9a54167ab67a",
+          "receiptId": "mt-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-cisa-kev",
+          "organization": "Mitel",
+          "title": "CISA KEV 2026.12.18 & CISA ADP Flip (Dec 18, 19:46–21:21 UTC): 8 Mitel CVEs due Dec 21",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.18) & CISA ADP",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:18:26Z",
+          "shows": "Archives CISA KEV catalog 2026.12.18 adding all eight exploited Mitel CVEs with a 72-hour December 21 federal remediation deadline, mandatory BOD 26-04 forensic triage on seven of the eight CVEs, and CISA ADP's 21:21 UTC flip to Exploitation active on CVE-2026-146868.",
+          "leavesOut": "The seven unexploited companion flaws in MISA-2026-0015 (including CVSS 10.0 NPM RCEs CVE-2026-155121 and CVE-2026-155120) and concrete /slides/ webshell artifacts."
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "organization": "Mitel",
+          "title": "MITRE CVE 5.2 CNA + CISA ADP Bundle (Dec 18, 15:00–20:03 UTC): All 8 exploited Mitel CVEs",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026",
+          "savedAt": "2026-12-18T20:19:41Z",
+          "shows": "Archives all eight canonical MITRE CVE 5.2 CNA JSON entries published December 18 between 15:00 and 15:34 UTC, confirming exact CWE classifications (CWE-434, CWE-78, CWE-798, CWE-89, CWE-426, CWE-1188) and proving CISA ADP still recorded Exploitation: none across all five enriched CVEs through 20:03 UTC.",
+          "leavesOut": "Wild attack payloads, dropped webshell file locations, and active victim counts."
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "organization": "Mitel",
+          "title": "Mitel Product Security Advisory MISA-2026-0015 Rev 3.0 (Dec 17, 2026): 8 exploited & 7 companion CVEs",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-18T20:20:25Z",
+          "shows": "Establishes directly from Mitel's official primary advisory the December 2 initial disclosure date, December 17 Revision 3.0 patch release, all eight actively exploited CVEs (up to CVSS 9.9), seven companion flaws including two CVSS 10.0 NPM RCEs, partner-gated KB000129466 hardening caveats, and exclusion of end-of-support builds.",
+          "leavesOut": "Compromised enterprise customer counts, attacker IP addresses, and concrete filesystem webshell hunt paths (supplied separately by Lupovis)."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Compromised enterprise customer counts, attacker IP addresses, and concrete filesystem webshell hunt paths (supplied separately by Lupovis).",
+        "Wild attack payloads, dropped webshell file locations, and active victim counts.",
+        "The seven unexploited companion flaws in MISA-2026-0015 (including CVSS 10.0 NPM RCEs CVE-2026-155121 and CVE-2026-155120) and concrete /slides/ webshell artifacts."
+      ]
+    },
+    {
+      "id": "CVE-2026-146888",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-146888",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-146888: Mitel security advisory and archived disclosures",
+      "deck": "CVSS 9.0 Critical unauthenticated AWV command injection RCE (CWE-78) in Mitel MiCollab requiring an active conference ID; added to CISA KEV 2026.12.18 with a December 21 federal deadline and mandatory BOD 26-04 forensic triage.",
+      "latestDateValue": "2026-12-18T23:33:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "organization": "Mitel",
+          "canonicalUrl": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves",
+          "title": "Mitel MiCollab: Eight exploited flaws chain to RCE and /slides/ webshells",
+          "incidentDate": "Dec 2–18, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "285c63442233471a098dd027a44ee45b2d7b9089e18d1f7f1e1c9a54167ab67a",
+          "receiptId": "mt-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-cisa-kev",
+          "organization": "Mitel",
+          "title": "CISA KEV 2026.12.18 & CISA ADP Flip (Dec 18, 19:46–21:21 UTC): 8 Mitel CVEs due Dec 21",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.18) & CISA ADP",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:18:26Z",
+          "shows": "Archives CISA KEV catalog 2026.12.18 adding all eight exploited Mitel CVEs with a 72-hour December 21 federal remediation deadline, mandatory BOD 26-04 forensic triage on seven of the eight CVEs, and CISA ADP's 21:21 UTC flip to Exploitation active on CVE-2026-146868.",
+          "leavesOut": "The seven unexploited companion flaws in MISA-2026-0015 (including CVSS 10.0 NPM RCEs CVE-2026-155121 and CVE-2026-155120) and concrete /slides/ webshell artifacts."
+        },
+        {
+          "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
+          "receiptId": "mt-mitre",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
+          "organization": "Mitel",
+          "title": "MITRE CVE 5.2 CNA + CISA ADP Bundle (Dec 18, 15:00–20:03 UTC): All 8 exploited Mitel CVEs",
+          "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
+          "date": "Dec 18, 2026",
+          "savedAt": "2026-12-18T20:19:41Z",
+          "shows": "Archives all eight canonical MITRE CVE 5.2 CNA JSON entries published December 18 between 15:00 and 15:34 UTC, confirming exact CWE classifications (CWE-434, CWE-78, CWE-798, CWE-89, CWE-426, CWE-1188) and proving CISA ADP still recorded Exploitation: none across all five enriched CVEs through 20:03 UTC.",
+          "leavesOut": "Wild attack payloads, dropped webshell file locations, and active victim counts."
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "organization": "Mitel",
+          "title": "Mitel Product Security Advisory MISA-2026-0015 Rev 3.0 (Dec 17, 2026): 8 exploited & 7 companion CVEs",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-18T20:20:25Z",
+          "shows": "Establishes directly from Mitel's official primary advisory the December 2 initial disclosure date, December 17 Revision 3.0 patch release, all eight actively exploited CVEs (up to CVSS 9.9), seven companion flaws including two CVSS 10.0 NPM RCEs, partner-gated KB000129466 hardening caveats, and exclusion of end-of-support builds.",
+          "leavesOut": "Compromised enterprise customer counts, attacker IP addresses, and concrete filesystem webshell hunt paths (supplied separately by Lupovis)."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Compromised enterprise customer counts, attacker IP addresses, and concrete filesystem webshell hunt paths (supplied separately by Lupovis).",
+        "Wild attack payloads, dropped webshell file locations, and active victim counts.",
+        "The seven unexploited companion flaws in MISA-2026-0015 (including CVSS 10.0 NPM RCEs CVE-2026-155121 and CVE-2026-155120) and concrete /slides/ webshell artifacts."
+      ]
+    },
     {
       "id": "CVE-2026-142383",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142383",
-      "relation": "cve",
-      "headline": "CVE-2026-142383: Fortinet (FortiWeb) security advisory timeline and archived disclosures",
-      "deck": "Chronological reference for CVE-2026-142383 tracking 4 distinct SHA-256 archived primary disclosures across Fortinet (FortiWeb)'s multi-day response.",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-142383: Fortinet (FortiWeb) security advisory and archived disclosures",
+      "deck": "Unauthenticated CVSS 9.8 path-traversal and path-confusion vulnerability (CWE-22, Fortinet FG-IR-26-280) in the FortiWeb management GUI (8.0.2–8.0.5, 7.6.5–7.6.9, 7.4.10–7.4.13, 7.2.12) enabling full administrator requests through fwbcgi; actively exploited by December 15 and added to CISA KEV on December 16 (due December 19 with mandatory forensic triage).",
       "latestDateValue": "2026-12-18T17:25:00.000Z",
       "uniquePrimaryCount": 4,
       "stories": [
@@ -39,19 +275,6 @@
           "leavesOut": "Compromised production appliance totals, rogue administrator account names, and whether Fortinet's five IPs correspond to Stage 1 exploitation or Stage 2 post-exploitation."
         },
         {
-          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a",
-          "receiptId": "fw-cisa-kev",
-          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
-          "organization": "Fortinet (FortiWeb)",
-          "title": "CISA KEV Catalog 2026.12.16 (CVE-2026-142383): Dec 19 due date and mandatory BOD 26-04 forensic triage",
-          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
-          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "date": "Dec 16, 2026",
-          "savedAt": "2026-12-16T23:21:33Z",
-          "shows": "Confirms CISA added CVE-2026-142383 to KEV on December 16 (catalog 2026.12.16, 20:17 UTC) with a three-day December 19 due date and mandatory BOD 26-04 forensic triage requirements.",
-          "leavesOut": "Specific federal agency victims, ransomware attribution (listed Unknown), and custom IOC signatures beyond vendor remediation references."
-        },
-        {
           "sha256": "aa7739b09c0fc6a2a6b2bdfb3b74f5fc0a0bb421e58068c4f7c1dda54434579c",
           "receiptId": "fw-mitre-cve",
           "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-mitre-cve",
@@ -63,6 +286,19 @@
           "savedAt": "2026-12-16T23:21:32Z",
           "shows": "Provides machine-readable verification of all 14 vulnerable FortiWeb CPE builds, Fortinet's CVSS 3.1 9.8 Critical vector, and CISA ADP's December 16 18:37 UTC SSVC rating of active, automatable exploitation with total technical impact.",
           "leavesOut": "Exact HTTP path-confusion syntax, wild rogue administrator usernames, and post-exploitation internal pivoting telemetry."
+        },
+        {
+          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a",
+          "receiptId": "fw-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
+          "organization": "Fortinet (FortiWeb)",
+          "title": "CISA KEV Catalog 2026.12.16 (CVE-2026-142383): Dec 19 due date and mandatory BOD 26-04 forensic triage",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-16T23:21:33Z",
+          "shows": "Confirms CISA added CVE-2026-142383 to KEV on December 16 (catalog 2026.12.16, 20:17 UTC) with a three-day December 19 due date and mandatory BOD 26-04 forensic triage requirements.",
+          "leavesOut": "Specific federal agency victims, ransomware attribution (listed Unknown), and custom IOC signatures beyond vendor remediation references."
         },
         {
           "sha256": "318358a29d7e3c3f3de819c95d2d8b89416a262ed64f37feadeb9ccbcb556554",
@@ -89,8 +325,8 @@
       "id": "HCSEC-2026-64",
       "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
       "relation": "vendor-advisory",
-      "headline": "HCSEC-2026-64: HashiCorp security advisory timeline and archived disclosures",
-      "deck": "Chronological reference for HCSEC-2026-64 tracking 5 distinct SHA-256 archived primary disclosures across HashiCorp's multi-day response.",
+      "headline": "HCSEC-2026-64: HashiCorp security advisory and archived disclosures",
+      "deck": "Official HashiCorp security bulletin tracking the December 5 CI bot compromise, December 8 Signore1 clearance, December 9 HCP Terraform suspension, December 11 small-subset impact notice, December 15 full service restoration across 16 verified release channels, and December 17 investigation closure clearing HCP Terraform platform and cryptographic systems.",
       "latestDateValue": "2026-12-17T23:25:00.000Z",
       "uniquePrimaryCount": 5,
       "stories": [
@@ -180,11 +416,209 @@
       ]
     },
     {
+      "id": "CVE-2026-133146",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-133146",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-133146: Ping Identity (PingAM) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 4.0 9.5 Critical incomplete disallowed-input flaw (CWE-184 / CAPEC-233, SECADV202609) in self-hosted Ping Identity PingAM 7.0.0–8.1.1 (including standalone PingAM with PingIDM and ForgeOps deployments) exposing top-level realm self-service registration, added to CISA KEV on December 17 with a December 20 deadline and mandatory forensic triage.",
+      "latestDateValue": "2026-12-17T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+          "organization": "Ping Identity (PingAM)",
+          "canonicalUrl": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc",
+          "title": "Ping Identity PingAM: Exploited CVSS 9.5 CVE-2026-133146 lets signup collide with reserved admins",
+          "incidentDate": "Nov 19–Dec 17, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d4563b4c93082fa6c44613694f87c4c71e65d697c0b128220f3466bfe7c65e69",
+          "receiptId": "pg-mitre",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-mitre",
+          "organization": "Ping Identity (PingAM)",
+          "title": "Ping Identity MITRE CNA + CISA ADP (Dec 17 16:05–19:59 UTC): CVSS 4.0 9.5 E:A vs ADP \"none\"",
+          "sourceName": "CVE Program (Ping Identity CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-133146",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-17T20:19:11Z",
+          "shows": "Pins Ping Identity's eight affected PingAM release trains (7.0.0–8.1.1), confirms CWE-184 and CAPEC-233, captures Ping Identity's own E:A (ATTACKED) CVSS 4.0 9.5 vector with High subsequent-system impact (SC:H/SI:H), and proves CISA ADP still wrote Exploitation: \"none\" at 19:59:45 UTC just five minutes before KEV publication.",
+          "leavesOut": "Exact reserved identity names, specific patched maintenance version numbers, and step-by-step remediation details gated behind SECADV202609 on Ping's customer portal."
+        },
+        {
+          "sha256": "ea17a1f98feb59913a8f2c5b907e3abdf4eed9f5fbcb429a8b6fb93eb20dccb5",
+          "receiptId": "pg-kev",
+          "permalink": "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-kev",
+          "organization": "Ping Identity (PingAM)",
+          "title": "CISA KEV Catalog 2026.12.17 (20:04:47 UTC): Dec 20 BOD 26-04 deadline & forensicTriage Yes",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-17T20:19:11Z",
+          "shows": "Confirms CISA added CVE-2026-133146 alongside Barracuda ESG (CVE-2026-151754) and Drupal Core (CVE-2026-154269) in KEV release 2026.12.17 at 20:04:47 UTC with a three-day December 20 deadline and forensicTriage set to Yes under BOD 26-04.",
+          "leavesOut": "Observed wild attacker IPs, targeted reserved usernames, and victim organization counts."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Exact reserved identity names, specific patched maintenance version numbers, and step-by-step remediation details gated behind SECADV202609 on Ping's customer portal.",
+        "Observed wild attacker IPs, targeted reserved usernames, and victim organization counts."
+      ]
+    },
+    {
+      "id": "CVE-2026-151754",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-151754",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-151754: Barracuda Networks (Email Security Gateway) security advisory and archived disclosures",
+      "deck": "Actively exploited unauthenticated OS command injection (CWE-78) and missing authentication (CWE-306) in Barracuda Email Security Gateway builds before 9.4.0.033 (CVSS 4.0 9.2, MNDT-2026-0059), observed yielding root access, persistent malicious files, and log erasure on exposed ESG appliances.",
+      "latestDateValue": "2026-12-17T20:28:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+          "organization": "Barracuda Networks (Email Security Gateway)",
+          "canonicalUrl": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection",
+          "title": "Barracuda ESG: Exploited log-injection RCE CVE-2026-151754 gives attackers root and wipes logs",
+          "incidentDate": "Dec 11–17, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "989ca0f8565929f3b5f7b09cd4304d0536ea475ad0cc52c6b9516fd4dc570dba",
+          "receiptId": "bc-kev-dec17",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-kev-dec17",
+          "organization": "Barracuda Networks (Email Security Gateway)",
+          "title": "CISA KEV 2026.12.17 & CISA ADP Flip (Dec 17 18:50–20:04 UTC): Dec 20 deadline & Active SSVC",
+          "sourceName": "CISA KEV Catalog & MITRE CISA ADP",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-17T20:20:11Z",
+          "shows": "Closes the 23-hour federal tracking gap captured in Rev A: CISA ADP flipped Exploitation to active at 18:50:48 UTC and CISA KEV 2026.12.17 added CVE-2026-151754 at 20:04:47 UTC with a three-day December 20 BOD 26-04 deadline and forensicTriage set to Yes.",
+          "leavesOut": "Specific customer victim counts, attack start date, and malware or IP IOCs (still withheld)."
+        },
+        {
+          "sha256": "3c70e8482af3c164b4503443610e00a574f1d7688b3d16493ab46f394a902248",
+          "receiptId": "bc-advisory",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-advisory",
+          "organization": "Barracuda Networks (Email Security Gateway)",
+          "title": "Barracuda Security Advisory (Dec 16): Confirmed wild root access, implants & log erasure",
+          "sourceName": "Barracuda Networks Security Advisory",
+          "sourceUrl": "https://trust.barracuda.com/security/cve-2026-151754",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-17T11:21:18Z",
+          "shows": "Establishes confirmed active wild exploitation yielding root access, persistence, and log erasure; defines the exact firmware matrix (BNSF-40690 for 9.2.x–9.4.x; no patch for <=9.1.x, upgrade to 9.4.0.033); and confirms no other Barracuda products are affected.",
+          "leavesOut": "Exact vulnerable web endpoint path, attack start date, number of compromised appliances, email/credential exposure status, and file-path or network IOCs."
+        },
+        {
+          "sha256": "99cbf122a13795ff8ffa78adbc035fcd1b6d52ae9210cd6754ad15d622954801",
+          "receiptId": "bc-mitre",
+          "permalink": "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-mitre",
+          "organization": "Barracuda Networks (Email Security Gateway)",
+          "title": "MITRE CVE.org CNA + CISA ADP (Dec 16–17): CVSS 9.2 & stale CISA \"Exploitation: none\"",
+          "sourceName": "CVE Program (Mandiant CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-151754",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-17T11:20:22Z",
+          "shows": "Pins official CWE-78, CWE-306, CAPEC-88, and CVSS 4.0 9.2 metrics while proving CISA ADP Vulnrichment still flagged Exploitation: \"none\" on December 17 at 04:59 UTC even after Barracuda had already confirmed live root compromises on December 16.",
+          "leavesOut": "The BNSF-40690 hotfix mapping for 9.2.x and 9.3.x (MITRE lists only <9.4.0.033) and live compromise telemetry."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Exact vulnerable web endpoint path, attack start date, number of compromised appliances, email/credential exposure status, and file-path or network IOCs.",
+        "The BNSF-40690 hotfix mapping for 9.2.x and 9.3.x (MITRE lists only <9.4.0.033) and live compromise telemetry.",
+        "Specific customer victim counts, attack start date, and malware or IP IOCs (still withheld)."
+      ]
+    },
+    {
+      "id": "CVE-2026-154269",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-154269",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-154269: Drupal Core (JSON:API) security advisory and archived disclosures",
+      "deck": "Actively exploited unauthenticated Critical (17/25) Drupal Core JSON:API information disclosure (SA-CORE-2026-020; ANT-2026-A0G3R7C7, ANT-2026-5W3IZJDE, ANT-2026-6Q59KHDW) exposing restricted site data through five entity-query filter, sort, config-entity, and meta.omitted access-control gaps fixed in 10.6.24, 11.4.15, 11.5.1, and 12.0.1.",
+      "latestDateValue": "2026-12-17T20:28:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+          "organization": "Drupal Core (JSON:API)",
+          "canonicalUrl": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass",
+          "title": "Drupal Core: Exploited JSON:API flaw CVE-2026-154269 forces emergency EOL Drupal 10 patch",
+          "incidentDate": "Dec 16–17, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "e1be3506e94e02c4dd231f01de149418f296038f2f73614515e11575671e7f85",
+          "receiptId": "dr-kev-dec17",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-kev-dec17",
+          "organization": "Drupal Core (JSON:API)",
+          "title": "CISA KEV 2026.12.17 (20:04 UTC) vs MITRE 404 & NVD 0 Results: Dec 20 federal deadline",
+          "sourceName": "CISA KEV Catalog, MITRE CVE.org & NIST NVD",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-17T20:20:11Z",
+          "shows": "Confirms CISA added CVE-2026-154269 (CWE-862) to KEV 2026.12.17 at 20:04:47 UTC with a three-day December 20 BOD 26-04 deadline (forensicTriage: No) while proving both MITRE CVE.org and NIST NVD still lacked any CVE record 26 hours after Drupal's disclosure.",
+          "leavesOut": "Wild exploitation telemetry, victim site counts, and publication ETA for the missing MITRE CNA record."
+        },
+        {
+          "sha256": "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482",
+          "receiptId": "dr-sa-core",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core",
+          "organization": "Drupal Core (JSON:API)",
+          "title": "Drupal Security Advisories RSS (Dec 16): SA-CORE-2026-020 & 6 coordinated contrib CVEs",
+          "sourceName": "Drupal Security Team (drupal.org/security)",
+          "sourceUrl": "https://www.drupal.org/sa-core-2026-020",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-17T08:21:54Z",
+          "shows": "Verifies active wild exploitation, Critical 17/25 unauthenticated severity (AC:None/A:None), Anthropic OSS Scanner discovery across three IDs, partial Drupal Steward coverage, the one-off Drupal 10.6.24 EOL backport, and all six same-day contrib advisories (CVE-2026-154271 through CVE-2026-154276).",
+          "leavesOut": "Exact attack start timestamps, targeted victims or sectors, exploitation telemetry, and IOCs."
+        },
+        {
+          "sha256": "31d3eeafdee37dbbfafe059fd778387d393788703db0845f4ccd0fc884846d43",
+          "receiptId": "dr-release-10624",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-release-10624",
+          "organization": "Drupal Core (JSON:API)",
+          "title": "Drupal 10.6.24 Release Notes (Dec 16): EOL backport, meta.omitted lock & HTTP 500 caveat",
+          "sourceName": "Drupal Core Releases (drupal.org)",
+          "sourceUrl": "https://www.drupal.org/project/drupal/releases/10.6.24",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-17T08:21:51Z",
+          "shows": "Documents Drupal's rare EOL policy break five days after Drupal 10 retirement, confirms meta.omitted could cause production access bypasses, and warns ops teams about 500 errors on deeply nested Drupal 10 JSON:API queries (nudging migration to 11.4.15+).",
+          "leavesOut": "Line-level PHP root cause of the five query-access flaws fixed in the underlying security commit."
+        },
+        {
+          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a",
+          "receiptId": "dr-git-patch",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
+          "organization": "Drupal Core (JSON:API)",
+          "title": "Pinned Drupal Git Patch (9ef2eca7 & 931bbc89): Five JSON:API PHP access-bypass fixes",
+          "sourceName": "GitHub (drupal/drupal 10.6.23...10.6.24 & 12.0.0...12.0.1)",
+          "sourceUrl": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-17T08:21:54Z",
+          "shows": "Recovers the complete code-level root cause across five bypass mechanisms, confirms the MAX_ALTERNATIVES = 8 bound in TemporaryQueryGuard::secureConditionGroup(), and notes that both security commits (9ef2eca7ee5f and 931bbc89b083) carried a commit-title typo referencing SA-CORE-2026-016 instead of SA-CORE-2026-020.",
+          "leavesOut": "Which specific subset of the five patched paths attackers used in live wild exploitation before December 16."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Exact attack start timestamps, targeted victims or sectors, exploitation telemetry, and IOCs.",
+        "Line-level PHP root cause of the five query-access flaws fixed in the underlying security commit.",
+        "Which specific subset of the five patched paths attackers used in live wild exploitation before December 16.",
+        "Wild exploitation telemetry, victim site counts, and publication ETA for the missing MITRE CNA record."
+      ]
+    },
+    {
       "id": "CVE-2026-142748",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
-      "relation": "cve",
+      "relation": "cisa-kev",
       "headline": "CVE-2026-142748: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Trend Micro, Etherscan)",
-      "deck": "Chronological reference for CVE-2026-142748 connecting 3 documented incident investigations and 7 distinct SHA-256 archived primary disclosures.",
+      "deck": "Etherscan's December 14 status disclosure confirmed exploitation tied to CVE-2026-142748 (NemesIIS) on some ASP.NET/IIS servers, prompting patching and key rotation.",
       "latestDateValue": "2026-12-17T02:25:00.000Z",
       "uniquePrimaryCount": 7,
       "stories": [
@@ -231,45 +665,6 @@
           "leavesOut": "Total affected partner count, compromised IIS hostname, password storage format, and which NemesIIS attacker cluster hit the host."
         },
         {
-          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e",
-          "receiptId": "tm-slcyber-advisory",
-          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory",
-          "organization": "Trend Micro",
-          "title": "Searchlight Cyber Dec 8 advisory confirming default Windows IIS/ASP.NET exposure",
-          "sourceName": "Searchlight Cyber Advisory (Adam Kues)",
-          "sourceUrl": "https://www.slcyber.io/research/nemesiis",
-          "date": "Dec 8, 2026",
-          "savedAt": "2026-12-15T13:11:34Z",
-          "shows": "Confirms that CVE-2026-142748 affects stock IIS servers with classic ASP.NET enabled from Windows Server 2012 through 2025 regardless of whether a custom ASP.NET app is deployed.",
-          "leavesOut": "Specific customer telemetry or which Windows Server build Trend Micro ran."
-        },
-        {
-          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
-          "receiptId": "nm-microsoft-dec11",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
-          "organization": "Microsoft IIS (NemesIIS)",
-          "title": "Microsoft Security Blog Dec 11 primary guidance on CVE-2026-142748 & CVE-2026-105519",
-          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
-          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
-          "date": "Dec 11, 2026",
-          "savedAt": "2026-12-15T10:19:57Z",
-          "shows": "Provides official vendor confirmation of ARTEX-driven exploitation, pairs CVE-2026-142748 with Microsoft's December 10 out-of-band IIS update (CVE-2026-105519), and establishes that restarting IIS alone leaves patching incomplete without a full server reboot.",
-          "leavesOut": "Total customer compromise counts across Microsoft Defender telemetry."
-        },
-        {
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
-          "receiptId": "nm-lupovis-ai-dec14",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
-          "organization": "Microsoft IIS (NemesIIS)",
-          "title": "Lupovis Dec 14 telemetry of NemesIIS AI-key PowerShell sweep",
-          "sourceName": "Lupovis Threat Research",
-          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "date": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:38:05Z",
-          "shows": "Shows a third NemesIIS exploitation wave prioritizing AI model provider credentials ahead of traditional IIS configuration files on December 11.",
-          "leavesOut": "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
-        },
-        {
           "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf",
           "receiptId": "es-x-disclosure",
           "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
@@ -296,6 +691,19 @@
           "leavesOut": "Which specific servers or services were compromised, which CVE succeeded on each host, the first exploitation timestamp, and what data or secrets were accessed."
         },
         {
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "nm-lupovis-ai-dec14",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Lupovis Dec 14 telemetry of NemesIIS AI-key PowerShell sweep",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:38:05Z",
+          "shows": "Shows a third NemesIIS exploitation wave prioritizing AI model provider credentials ahead of traditional IIS configuration files on December 11.",
+          "leavesOut": "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
+        },
+        {
           "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e",
           "receiptId": "nm-cisa-kev",
           "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
@@ -307,6 +715,32 @@
           "savedAt": "2026-12-13T07:32:26Z",
           "shows": "Confirms federal emergency status, pre-auth ASP.NET dynamic compilation code injection, ransomware campaign linkage, and mandatory forensic triage beyond simple patching.",
           "leavesOut": "Individual compromised government agencies or enterprise victim identities."
+        },
+        {
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
+          "receiptId": "nm-microsoft-dec11",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Microsoft Security Blog Dec 11 primary guidance on CVE-2026-142748 & CVE-2026-105519",
+          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "date": "Dec 11, 2026",
+          "savedAt": "2026-12-15T10:19:57Z",
+          "shows": "Provides official vendor confirmation of ARTEX-driven exploitation, pairs CVE-2026-142748 with Microsoft's December 10 out-of-band IIS update (CVE-2026-105519), and establishes that restarting IIS alone leaves patching incomplete without a full server reboot.",
+          "leavesOut": "Total customer compromise counts across Microsoft Defender telemetry."
+        },
+        {
+          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e",
+          "receiptId": "tm-slcyber-advisory",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory",
+          "organization": "Trend Micro",
+          "title": "Searchlight Cyber Dec 8 advisory confirming default Windows IIS/ASP.NET exposure",
+          "sourceName": "Searchlight Cyber Advisory (Adam Kues)",
+          "sourceUrl": "https://www.slcyber.io/research/nemesiis",
+          "date": "Dec 8, 2026",
+          "savedAt": "2026-12-15T13:11:34Z",
+          "shows": "Confirms that CVE-2026-142748 affects stock IIS servers with classic ASP.NET enabled from Windows Server 2012 through 2025 regardless of whether a custom ASP.NET app is deployed.",
+          "leavesOut": "Specific customer telemetry or which Windows Server build Trend Micro ran."
         }
       ],
       "unresolvedQuestions": [
@@ -321,9 +755,9 @@
     {
       "id": "CVE-2026-145705",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-145705",
-      "relation": "cve",
+      "relation": "cisa-kev",
       "headline": "CVE-2026-145705: Documented breaches and primary disclosures (Microsoft IIS (NemesIIS), Etherscan)",
-      "deck": "Chronological reference for CVE-2026-145705 connecting 2 documented incident investigations and 3 distinct SHA-256 archived primary disclosures.",
+      "deck": "Etherscan's December 14 status disclosure also named CVE-2026-145705 (IIS2Bleed) alongside CVE-2026-142748 during its ASP.NET/IIS infrastructure review.",
       "latestDateValue": "2026-12-17T02:25:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -348,19 +782,6 @@
       ],
       "disclosures": [
         {
-          "sha256": "b9c34325ed1783a3d084cb9dd8513d5d923aabf6b6f5807463b4e27c7e31b6cc",
-          "receiptId": "nm-msrc-145705",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-msrc-145705",
-          "organization": "Microsoft IIS (NemesIIS)",
-          "title": "Microsoft MSRC SUG API v1.1 & MITRE CISA/Siemens ADP (CVE-2026-145705): Active wild exploitation confirmed Dec 16",
-          "sourceName": "Microsoft MSRC Security Update Guide API & MITRE CVE Program",
-          "sourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
-          "date": "Dec 16, 2026",
-          "savedAt": "2026-12-17T02:20:23Z",
-          "shows": "Proves Microsoft confirmed reliable evidence of wild CVE-2026-145705 exploitation on December 16 (disclosing privileged server heap memory) even while leaving its machine-readable exploited field set to No, alongside CISA ADP SSVC Active/Automatable and Siemens SADP advisories SSA-774070 and SSA-476645 covering 20 industrial, building, and rail families.",
-          "leavesOut": "Which specific attackers chained HTTP.sys heap disclosure ahead of ASP.NET code execution."
-        },
-        {
           "sha256": "557e04bd473d3f58b5c53cfa72d481091b37a23295aab34f1e47fa1c09917462",
           "receiptId": "nm-cisa-kev-145705",
           "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev-145705",
@@ -372,6 +793,19 @@
           "savedAt": "2026-12-16T23:21:33Z",
           "shows": "Confirms that companion IIS2Bleed (CVE-2026-145705, CWE-125) graduated from single-victim disclosures into CISA's Known Exploited Vulnerabilities catalog on December 16 with a three-day December 19 remediation deadline under BOD 26-04.",
           "leavesOut": "Named victim counts for HTTP.sys memory-leak exploitation and specific HTTP request payloads."
+        },
+        {
+          "sha256": "b9c34325ed1783a3d084cb9dd8513d5d923aabf6b6f5807463b4e27c7e31b6cc",
+          "receiptId": "nm-msrc-145705",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-msrc-145705",
+          "organization": "Microsoft IIS (NemesIIS)",
+          "title": "Microsoft MSRC SUG API v1.1 & MITRE CISA/Siemens ADP (CVE-2026-145705): Active wild exploitation confirmed Dec 16",
+          "sourceName": "Microsoft MSRC Security Update Guide API & MITRE CVE Program",
+          "sourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-17T02:20:23Z",
+          "shows": "Proves Microsoft confirmed reliable evidence of wild CVE-2026-145705 exploitation on December 16 (disclosing privileged server heap memory) even while leaving its machine-readable exploited field set to No, alongside CISA ADP SSVC Active/Automatable and Siemens SADP advisories SSA-774070 and SSA-476645 covering 20 industrial, building, and rail families.",
+          "leavesOut": "Which specific attackers chained HTTP.sys heap disclosure ahead of ASP.NET code execution."
         },
         {
           "sha256": "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
@@ -395,11 +829,77 @@
       ]
     },
     {
+      "id": "CVE-2026-131524",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-131524",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-131524: Cisco (Secure Firewall ASA & FTD) security advisory and archived disclosures",
+      "deck": "Unauthenticated CVSS 10.0 heap-based buffer overflow (CWE-122, Cisco Bug CSCwu17860) in the VPN web server of Cisco Secure Firewall ASA and FTD Software enabling remote root code execution; exploited in November 2026 and added to CISA KEV on December 16 (due December 19 with mandatory forensic triage).",
+      "latestDateValue": "2026-12-16T20:28:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+          "organization": "Cisco (Secure Firewall ASA & FTD)",
+          "canonicalUrl": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524",
+          "title": "Cisco ASA & FTD: Exploited CVSS 10.0 VPN RCE CVE-2026-131524 forces 3-day CISA forensic triage",
+          "incidentDate": "Nov–Dec 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "45798f2c1efdf6c949710694d39f5f8d9507d54ecd3a8b39b3867596c2961d91",
+          "receiptId": "cs-cve-nvd",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cve-nvd",
+          "organization": "Cisco (Secure Firewall ASA & FTD)",
+          "title": "MITRE CVE.org CNA Record (CVE-2026-131524): CVSS 10.0 Scope Changed across 133 ASA & 60 FTD builds",
+          "sourceName": "MITRE CVE.org CNA Record (Cisco CNA, CVE-2026-131524)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-131524",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-16T20:20:06Z",
+          "shows": "Independently verifies from the canonical CVE Program API that CVE-2026-131524 is a CWE-122 heap-based buffer overflow scored CVSS 3.1 10.0 (Scope Changed) impacting 133 Cisco Secure Firewall ASA Software versions and 60 Secure Firewall FTD Software versions.",
+          "leavesOut": "Live internet exposure counts or exploitation telemetry."
+        },
+        {
+          "sha256": "4d56da80bd5cbff30363a3de76a3b05b90c98e3eeb7c3c806f3645bafa8b9642",
+          "receiptId": "cs-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cisa-kev",
+          "organization": "Cisco (Secure Firewall ASA & FTD)",
+          "title": "CISA KEV Catalog 2026.12.16 (CVE-2026-131524): 3-day Dec 19 deadline & mandatory forensic triage",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-16T20:20:09Z",
+          "shows": "Confirms that CISA added CVE-2026-131524 within 110 minutes of Cisco's advisory, setting an unusually aggressive 3-day remediation deadline (December 19, 2026) and flagging forensicTriage: Yes under BOD 26-04 because patching alone does not remove existing implants.",
+          "leavesOut": "Whether specific federal civilian agencies suffered confirmed exploitation or whether ransomware operators have adopted the exploit (knownRansomwareCampaignUse: Unknown)."
+        },
+        {
+          "sha256": "7a8f607528bc2d868e7377c4e3afd6de90e75d392034a754cedb9ea8c971200b",
+          "receiptId": "cs-psirt-rce",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-rce",
+          "organization": "Cisco (Secure Firewall ASA & FTD)",
+          "title": "Cisco PSIRT CSAF (cisco-sa-asaftd-vpn-rce-r4rHZ4QV): CVE-2026-131524 CVSS 10.0 ASA/FTD RCE",
+          "sourceName": "Cisco PSIRT Security Advisory (cisco-sa-asaftd-vpn-rce-r4rHZ4QV)",
+          "sourceUrl": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+          "date": "Dec 16, 2026",
+          "savedAt": "2026-12-16T20:20:02Z",
+          "shows": "Proves directly from Cisco's machine-readable CSAF v1.0.0 advisory that CVE-2026-131524 (CSCwu17860) gives unauthenticated remote root code execution on ASA and FTD VPN web servers, saw active wild exploitation in November 2026, has zero workarounds, and was originally fixed in September 2026 grouped hardening builds.",
+          "leavesOut": "Attacker identity, number of compromised firewalls, exploit payload indicators, and why public individual CVE assignment waited until December 16 after November exploitation."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Attacker identity, number of compromised firewalls, exploit payload indicators, and why public individual CVE assignment waited until December 16 after November exploitation.",
+        "Whether specific federal civilian agencies suffered confirmed exploitation or whether ransomware operators have adopted the exploit (knownRansomwareCampaignUse: Unknown).",
+        "Live internet exposure counts or exploitation telemetry."
+      ]
+    },
+    {
       "id": "CVE-2026-140097",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-140097",
-      "relation": "cve",
-      "headline": "CVE-2026-140097: Vite (LILITH_VITE_V3) security advisory timeline and archived disclosures",
-      "deck": "Chronological reference for CVE-2026-140097 tracking 3 distinct SHA-256 archived primary disclosures across Vite (LILITH_VITE_V3)'s multi-day response.",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-140097: Vite (LILITH_VITE_V3) security advisory and archived disclosures",
+      "deck": "Pre-authentication remote code execution (CVSS 9.1, CWE-116) in Vite dev servers started with --host, added to CISA KEV on December 11 and exploited in the wild since November 15.",
       "latestDateValue": "2026-12-15T14:05:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -415,17 +915,17 @@
       ],
       "disclosures": [
         {
-          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
-          "receiptId": "vt-ghsa",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "vt-lupovis",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
           "organization": "Vite (LILITH_VITE_V3)",
-          "title": "Vite Security Advisory GHSA-p4f5-76q4-ffq7 (Nov 10, 2026)",
-          "sourceName": "Vite GitHub Security Advisory",
-          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
-          "date": "Nov 10, 2026",
+          "title": "Lupovis sensor telemetry decoding LILITH_VITE_V3 (Dec 14, 2026)",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026",
           "savedAt": "2026-12-15T08:38:05Z",
-          "shows": "Exact vulnerable virtual modules, affected versions across Vite 4 through 8 and vite-plus, fixed releases, and the precondition that --host or server.host exposes the dev server.",
-          "leavesOut": "Real-world attacker timelines, in-memory backdoor code, or which developer files were targeted in active campaigns."
+          "shows": "Exact UTC timestamps of pre-CVE exploitation, complete payload mechanics for Stages 1 through 3, fake AWS trace trigger format, host artifacts, and the December 12–14 multi-crew wave.",
+          "leavesOut": "Named victim organizations or total downstream repository and cloud account compromises caused by stolen AI coding-agent tokens."
         },
         {
           "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357",
@@ -441,17 +941,17 @@
           "leavesOut": "Early November sensor detections prior to CVE publication and individual attacker payload families."
         },
         {
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
-          "receiptId": "vt-lupovis",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
+          "receiptId": "vt-ghsa",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
           "organization": "Vite (LILITH_VITE_V3)",
-          "title": "Lupovis sensor telemetry decoding LILITH_VITE_V3 (Dec 14, 2026)",
-          "sourceName": "Lupovis Threat Research",
-          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "date": "Dec 14, 2026",
+          "title": "Vite Security Advisory GHSA-p4f5-76q4-ffq7 (Nov 10, 2026)",
+          "sourceName": "Vite GitHub Security Advisory",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "date": "Nov 10, 2026",
           "savedAt": "2026-12-15T08:38:05Z",
-          "shows": "Exact UTC timestamps of pre-CVE exploitation, complete payload mechanics for Stages 1 through 3, fake AWS trace trigger format, host artifacts, and the December 12–14 multi-crew wave.",
-          "leavesOut": "Named victim organizations or total downstream repository and cloud account compromises caused by stolen AI coding-agent tokens."
+          "shows": "Exact vulnerable virtual modules, affected versions across Vite 4 through 8 and vite-plus, fixed releases, and the precondition that --host or server.host exposes the dev server.",
+          "leavesOut": "Real-world attacker timelines, in-memory backdoor code, or which developer files were targeted in active campaigns."
         }
       ],
       "unresolvedQuestions": [

@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-18",
+  "asOfUtcDay": "2026-12-19",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 28,
   "advisories": [
     {
       "id": "CVE-2026-152070",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-152070",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152070",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-18T23:34:00.000Z",
       "uniquePrimaryCount": 2,
       "stories": [
@@ -44,9 +44,9 @@
     },
     {
       "id": "CVE-2026-152079",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-152079",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152079",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-18T23:34:00.000Z",
       "uniquePrimaryCount": 2,
       "stories": [
@@ -99,20 +99,20 @@
       ],
       "disclosures": [
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
@@ -136,28 +136,28 @@
       ],
       "disclosures": [
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
     {
       "id": "CVE-2026-146868",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-146868",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-146868",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-18T23:33:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -181,20 +181,20 @@
           "date": "Dec 18, 2026"
         },
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
@@ -218,28 +218,28 @@
       ],
       "disclosures": [
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
     {
       "id": "CVE-2026-146888",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-146888",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-146888",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-18T23:33:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -263,20 +263,20 @@
           "date": "Dec 18, 2026"
         },
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
@@ -300,20 +300,20 @@
       ],
       "disclosures": [
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
@@ -337,20 +337,20 @@
       ],
       "disclosures": [
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
@@ -374,20 +374,20 @@
       ],
       "disclosures": [
         {
-          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
-          "receiptId": "mt-misa",
-          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
-          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
-          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
-          "date": "Dec 17, 2026"
-        },
-        {
           "sha256": "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8",
           "receiptId": "mt-mitre",
           "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre",
           "sourceName": "MITRE CVE.org (Mitel CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-146868",
           "date": "Dec 18, 2026"
+        },
+        {
+          "sha256": "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+          "receiptId": "mt-misa",
+          "permalink": "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+          "sourceName": "Mitel Product Security (MISA-2026-0015 Revision 3.0)",
+          "sourceUrl": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+          "date": "Dec 17, 2026"
         }
       ]
     },
@@ -395,7 +395,7 @@
       "id": "CVE-2026-142383",
       "eligibleStandalone": true,
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142383",
-      "relation": "cve",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-18T17:25:00.000Z",
       "uniquePrimaryCount": 4,
       "stories": [
@@ -419,19 +419,19 @@
           "date": "Dec 18, 2026"
         },
         {
-          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a",
-          "receiptId": "fw-cisa-kev",
-          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
-          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
-          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-          "date": "Dec 16, 2026"
-        },
-        {
           "sha256": "aa7739b09c0fc6a2a6b2bdfb3b74f5fc0a0bb421e58068c4f7c1dda54434579c",
           "receiptId": "fw-mitre-cve",
           "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-mitre-cve",
           "sourceName": "CVE Program (Fortinet CNA & CISA ADP Vulnrichment)",
           "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-142383",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a",
+          "receiptId": "fw-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "date": "Dec 16, 2026"
         },
         {
@@ -565,9 +565,9 @@
     },
     {
       "id": "CVE-2026-133146",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-133146",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-133146",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-17T20:28:00.000Z",
       "uniquePrimaryCount": 2,
       "stories": [
@@ -602,9 +602,9 @@
     },
     {
       "id": "CVE-2026-151754",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-151754",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-151754",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-17T20:28:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -647,9 +647,9 @@
     },
     {
       "id": "CVE-2026-154269",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-154269",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-154269",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-17T20:28:00.000Z",
       "uniquePrimaryCount": 4,
       "stories": [
@@ -681,19 +681,19 @@
           "date": "Dec 16, 2026"
         },
         {
-          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a",
-          "receiptId": "dr-git-patch",
-          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
-          "sourceName": "GitHub (drupal/drupal 10.6.23...10.6.24 & 12.0.0...12.0.1)",
-          "sourceUrl": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
-          "date": "Dec 16, 2026"
-        },
-        {
           "sha256": "31d3eeafdee37dbbfafe059fd778387d393788703db0845f4ccd0fc884846d43",
           "receiptId": "dr-release-10624",
           "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-release-10624",
           "sourceName": "Drupal Core Releases (drupal.org)",
           "sourceUrl": "https://www.drupal.org/project/drupal/releases/10.6.24",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "5ffbc7d58c561564b4886c7c337bc3191f9a6a49931a0ce983f3dc282aaaa38a",
+          "receiptId": "dr-git-patch",
+          "permalink": "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-git-patch",
+          "sourceName": "GitHub (drupal/drupal 10.6.23...10.6.24 & 12.0.0...12.0.1)",
+          "sourceUrl": "https://github.com/drupal/drupal/compare/10.6.23...10.6.24",
           "date": "Dec 16, 2026"
         }
       ]
@@ -718,20 +718,20 @@
       ],
       "disclosures": [
         {
-          "sha256": "0087c0c0b092e5370c1ce20e3421f33839b0880ca3ea87e50904d82e17489a39",
-          "receiptId": "sap-patchday",
-          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-patchday",
-          "sourceName": "SAP Support Portal Security Patch Day",
-          "sourceUrl": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html",
-          "date": "Nov 10, 2026"
-        },
-        {
           "sha256": "ce8f1a9204253fab4e16c823272f25dfd29547df4a6a004cdc2659d84a7bc13f",
           "receiptId": "sap-mitre",
           "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-mitre",
           "sourceName": "CVE Program (SAP CNA & CISA ADP)",
           "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-120017",
           "date": "Dec 17, 2026"
+        },
+        {
+          "sha256": "0087c0c0b092e5370c1ce20e3421f33839b0880ca3ea87e50904d82e17489a39",
+          "receiptId": "sap-patchday",
+          "permalink": "https://breachidents.com/incidents/sap-dec-2026-netweaver-cve-2026-120017-saml-auth-bypass#receipt-sap-patchday",
+          "sourceName": "SAP Support Portal Security Patch Day",
+          "sourceUrl": "https://support.sap.com/en/my-support/knowledge-base/security-notes-news/november-2026.html",
+          "date": "Nov 10, 2026"
         }
       ]
     },
@@ -755,19 +755,19 @@
       ],
       "disclosures": [
         {
-          "sha256": "50d1358f49fc84b0ea2046e4768fba76ae437be1cd84671212a1d8e9bea35129",
-          "receiptId": "mk-fix-commit",
-          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-fix-commit",
-          "sourceName": "GitHub (open-legal-products/mike)",
-          "sourceUrl": "https://github.com/open-legal-products/mike/commit/25698235f4fd3159e7d1b856f39f2d42b5eeff83",
-          "date": "Dec 16, 2026"
-        },
-        {
           "sha256": "405be46c347f266e1b2e7d685d85f39254b5ff3135aeea22d15c30e371871e0a",
           "receiptId": "mk-incident-report",
           "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-incident-report",
           "sourceName": "Open Legal Products Security Blog (MikeOSS)",
           "sourceUrl": "https://mikeoss.com/articles/incident-report-13-december-2026",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "50d1358f49fc84b0ea2046e4768fba76ae437be1cd84671212a1d8e9bea35129",
+          "receiptId": "mk-fix-commit",
+          "permalink": "https://breachidents.com/incidents/mikeoss-dec-2026-libreoffice-cve-2026-63278-api-keys#receipt-mk-fix-commit",
+          "sourceName": "GitHub (open-legal-products/mike)",
+          "sourceUrl": "https://github.com/open-legal-products/mike/commit/25698235f4fd3159e7d1b856f39f2d42b5eeff83",
           "date": "Dec 16, 2026"
         },
         {
@@ -813,7 +813,7 @@
       "id": "CVE-2026-142748",
       "eligibleStandalone": true,
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
-      "relation": "cve",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-17T02:25:00.000Z",
       "uniquePrimaryCount": 7,
       "stories": [
@@ -855,30 +855,6 @@
           "date": "Dec 15, 2026"
         },
         {
-          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e",
-          "receiptId": "tm-slcyber-advisory",
-          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory",
-          "sourceName": "Searchlight Cyber Advisory (Adam Kues)",
-          "sourceUrl": "https://www.slcyber.io/research/nemesiis",
-          "date": "Dec 8, 2026"
-        },
-        {
-          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
-          "receiptId": "nm-microsoft-dec11",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
-          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
-          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
-          "date": "Dec 11, 2026"
-        },
-        {
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
-          "receiptId": "nm-lupovis-ai-dec14",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
-          "sourceName": "Lupovis Threat Research",
-          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "date": "Dec 14, 2026"
-        },
-        {
           "sha256": "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf",
           "receiptId": "es-x-disclosure",
           "permalink": "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
@@ -895,12 +871,36 @@
           "date": "Dec 14, 2026"
         },
         {
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "nm-lupovis-ai-dec14",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026"
+        },
+        {
           "sha256": "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e",
           "receiptId": "nm-cisa-kev",
           "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
           "sourceName": "CISA KEV Feed (JSON)",
           "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "date": "Dec 13, 2026"
+        },
+        {
+          "sha256": "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1",
+          "receiptId": "nm-microsoft-dec11",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+          "sourceName": "Microsoft Security Blog (Jeremiah Jasmin & Microsoft Security Research)",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance",
+          "date": "Dec 11, 2026"
+        },
+        {
+          "sha256": "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e",
+          "receiptId": "tm-slcyber-advisory",
+          "permalink": "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory",
+          "sourceName": "Searchlight Cyber Advisory (Adam Kues)",
+          "sourceUrl": "https://www.slcyber.io/research/nemesiis",
+          "date": "Dec 8, 2026"
         }
       ]
     },
@@ -908,7 +908,7 @@
       "id": "CVE-2026-145705",
       "eligibleStandalone": true,
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-145705",
-      "relation": "cve",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-17T02:25:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -933,19 +933,19 @@
       ],
       "disclosures": [
         {
-          "sha256": "b9c34325ed1783a3d084cb9dd8513d5d923aabf6b6f5807463b4e27c7e31b6cc",
-          "receiptId": "nm-msrc-145705",
-          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-msrc-145705",
-          "sourceName": "Microsoft MSRC Security Update Guide API & MITRE CVE Program",
-          "sourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
-          "date": "Dec 16, 2026"
-        },
-        {
           "sha256": "557e04bd473d3f58b5c53cfa72d481091b37a23295aab34f1e47fa1c09917462",
           "receiptId": "nm-cisa-kev-145705",
           "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev-145705",
           "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
           "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "b9c34325ed1783a3d084cb9dd8513d5d923aabf6b6f5807463b4e27c7e31b6cc",
+          "receiptId": "nm-msrc-145705",
+          "permalink": "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-msrc-145705",
+          "sourceName": "Microsoft MSRC Security Update Guide API & MITRE CVE Program",
+          "sourceUrl": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
           "date": "Dec 16, 2026"
         },
         {
@@ -960,9 +960,9 @@
     },
     {
       "id": "CVE-2026-131524",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-131524",
-      "relation": "cve",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-131524",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-16T20:28:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -978,19 +978,19 @@
       ],
       "disclosures": [
         {
-          "sha256": "4d56da80bd5cbff30363a3de76a3b05b90c98e3eeb7c3c806f3645bafa8b9642",
-          "receiptId": "cs-cisa-kev",
-          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cisa-kev",
-          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
-          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
-          "date": "Dec 16, 2026"
-        },
-        {
           "sha256": "45798f2c1efdf6c949710694d39f5f8d9507d54ecd3a8b39b3867596c2961d91",
           "receiptId": "cs-cve-nvd",
           "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cve-nvd",
           "sourceName": "MITRE CVE.org CNA Record (Cisco CNA, CVE-2026-131524)",
           "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-131524",
+          "date": "Dec 16, 2026"
+        },
+        {
+          "sha256": "4d56da80bd5cbff30363a3de76a3b05b90c98e3eeb7c3c806f3645bafa8b9642",
+          "receiptId": "cs-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cisa-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.16)",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
           "date": "Dec 16, 2026"
         },
         {
@@ -1036,7 +1036,7 @@
       "id": "CVE-2026-140097",
       "eligibleStandalone": true,
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-140097",
-      "relation": "cve",
+      "relation": "cisa-kev",
       "latestDateValue": "2026-12-15T14:05:00.000Z",
       "uniquePrimaryCount": 3,
       "stories": [
@@ -1052,12 +1052,12 @@
       ],
       "disclosures": [
         {
-          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
-          "receiptId": "vt-ghsa",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
-          "sourceName": "Vite GitHub Security Advisory",
-          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
-          "date": "Nov 10, 2026"
+          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+          "receiptId": "vt-lupovis",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
+          "sourceName": "Lupovis Threat Research",
+          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
+          "date": "Dec 14, 2026"
         },
         {
           "sha256": "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357",
@@ -1068,12 +1068,12 @@
           "date": "Dec 11, 2026"
         },
         {
-          "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
-          "receiptId": "vt-lupovis",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
-          "sourceName": "Lupovis Threat Research",
-          "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
-          "date": "Dec 14, 2026"
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
+          "receiptId": "vt-ghsa",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "sourceName": "Vite GitHub Security Advisory",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "date": "Nov 10, 2026"
         }
       ]
     },
@@ -1097,20 +1097,20 @@
       ],
       "disclosures": [
         {
-          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
-          "receiptId": "vt-ghsa",
-          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
-          "sourceName": "Vite GitHub Security Advisory",
-          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
-          "date": "Nov 10, 2026"
-        },
-        {
           "sha256": "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
           "receiptId": "vt-lupovis",
           "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis",
           "sourceName": "Lupovis Threat Research",
           "sourceUrl": "https://www.lupovis.io/blog/vite-cve-2026-140097-backdoor-two-weeks-before-cve",
           "date": "Dec 14, 2026"
+        },
+        {
+          "sha256": "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
+          "receiptId": "vt-ghsa",
+          "permalink": "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+          "sourceName": "Vite GitHub Security Advisory",
+          "sourceUrl": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "date": "Nov 10, 2026"
         }
       ]
     },
