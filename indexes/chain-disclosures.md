@@ -1,6 +1,6 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-20` | Documented multi-company chains: `14` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-20` | Documented multi-company chains: `15` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
@@ -19,6 +19,17 @@ Snapshot: 2026-12-20 UTC | Organizations documented: 7 | Canonical chain: https:
 | [Kmart Australia](https://breachidents.com/companies/kmart-australia) (confirmed link) | Dec 19, 2026 | Customer names, email addresses, order numbers, and purchased products held by Yotpo | Initial entry vector into Yotpo's internal system and full affected-merchant count across Yotpo's 35,000+ brands. | Initial filing | [ABC News Australia (Brianna Morris-Grant, quoting Kmart customer email)](https://breachidents.com/incidents/kmart-australia-dec-2026-yotpo-order-data-breach#receipt-km-abc) (archived secondary note) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### Checkin.com / GetID, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-20 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-checkin-getid-2026-kyc-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Checkin.com / GetID](https://breachidents.com/companies/checkin-com-getid) (origin) | Dec 20, 2026 | Support-uploaded KYC full names, personal ID numbers, and unexpired document numbers in dev cluster | Initial entry path withheld by vendor | Initial filing | [Checkin.com / GetID Customer Notice (published in full by @Razer_Rollbit)](https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach#receipt-cg-vendor-notice) (primary receipt) |
+| [Rollbit](https://breachidents.com/companies/rollbit) (confirmed link) | Dec 20, 2026 | Potential match to 1 Rollbit-linked individual's name, personal ID number, and unexpired document number at GetID | Whether Rollbit plans to suspend or replace Checkin.com / GetID, whether the potentially matched individual has been contacted directly | Initial filing | [Rollbit Co-Founder (@Razer_Rollbit on X)](https://breachidents.com/incidents/rollbit-dec-2026-getid-checkin-kyc-dev-breach#receipt-rb-x-disclosure) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-checkin-getid-2026-kyc-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### AU10TIX, 2026 Disclosure Timeline
 

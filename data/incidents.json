@@ -3,8 +3,83 @@
   "asOfUtcDay": "2026-12-20",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 138,
+  "count": 140,
   "incidents": [
+    {
+      "slug": "rollbit-dec-2026-getid-checkin-kyc-dev-breach",
+      "organization": "Rollbit",
+      "title": "Rollbit: GetID / Checkin.com dev-cluster breach potentially exposes customer KYC ID numbers",
+      "canonicalUrl": "https://breachidents.com/incidents/rollbit-dec-2026-getid-checkin-kyc-dev-breach",
+      "incidentDate": "Dec 17–19, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 20, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Third-party KYC dev breach",
+        "detail": "Unauthorized dev-cluster access and cross-tenant flaw at KYC vendor Checkin.com / GetID",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Potential match to 1 Rollbit-linked individual's name, personal ID number, and unexpired document number at GetID",
+      "whatHeldShort": "Rollbit's own systems untouched; GetID reports no ID photos, selfies, emails, or financial data",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-20T20:46:00.000Z",
+      "modifiedDateValue": "2026-12-20T20:46:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "rb-x-disclosure",
+          "label": "Rollbit Co-Founder (@Razer_Rollbit on X)",
+          "url": "https://x.com/Razer_Rollbit/status/2134698435647341048",
+          "permalink": "https://breachidents.com/incidents/rollbit-dec-2026-getid-checkin-kyc-dev-breach#receipt-rb-x-disclosure",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-20T20:31:28Z",
+          "sha256": "c0e4947494219d4964826347865b78df5d17cddd09c2ab37532639541e9f2d51"
+        }
+      ]
+    },
+    {
+      "slug": "checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach",
+      "organization": "Checkin.com / GetID",
+      "title": "Checkin.com / GetID: Dev cluster breach and platform flaw expose customer KYC ID numbers",
+      "canonicalUrl": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach",
+      "incidentDate": "Dec 17–19, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 20, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Dev entry & platform flaw",
+        "detail": "Unauthorized dev-cluster access chained with an undisclosed cross-tenant platform vulnerability",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Support-uploaded KYC full names, personal ID numbers, and unexpired document numbers in dev cluster",
+      "whatHeldShort": "Production and sandbox reported not breached; no ID images, selfies, emails, or auth data exposed",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-20T20:45:00.000Z",
+      "modifiedDateValue": "2026-12-20T20:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "cg-vendor-notice",
+          "label": "Checkin.com / GetID Customer Notice (published in full by @Razer_Rollbit)",
+          "url": "https://x.com/Razer_Rollbit/status/2134698435647341048",
+          "permalink": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach#receipt-cg-vendor-notice",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-20T20:32:50Z",
+          "sha256": "53be7c14409bc629a5994a7650f40dee3a1bb0a7630d2f609c27e12335a2d4e9"
+        },
+        {
+          "id": "cg-status-api",
+          "label": "Checkin.com Official Statuspage API v2",
+          "url": "https://status.checkin.com/",
+          "permalink": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach#receipt-cg-status-api",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-20T20:32:52Z",
+          "sha256": "344ebe282654e14be09671f7d29339c5960c602324b4fd9044bcb38f8cc0e2e6"
+        }
+      ]
+    },
     {
       "slug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
       "organization": "FreshBooks",

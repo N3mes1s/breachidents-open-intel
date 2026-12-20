@@ -3,8 +3,69 @@
   "asOfUtcDay": "2026-12-20",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 77,
+  "count": 79,
   "references": [
+    {
+      "id": "cg-def-status-audit",
+      "kind": "detection",
+      "storySlug": "checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach",
+      "organization": "Checkin.com / GetID",
+      "canonicalUrl": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-20",
+      "context": "Read-only Statuspage and DMARC posture script tracking whether Checkin.com publishes a formal incident update for the December 17 dev-cluster breach and verifying email anti-spoofing across all three vendor domains.",
+      "limitations": "Tracks public Statuspage API and DNS records only; private customer notifications require direct escalation to Checkin.com security or DPO contacts.",
+      "sources": [
+        {
+          "id": "cg-status-api",
+          "title": "Checkin.com Statuspage API (Dec 20, 20:32 UTC): Zero public security or sandbox incidents",
+          "permalink": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach#receipt-cg-status-api",
+          "sourceUrl": "https://status.checkin.com/",
+          "sha256": "344ebe282654e14be09671f7d29339c5960c602324b4fd9044bcb38f8cc0e2e6"
+        },
+        {
+          "id": "cg-osint",
+          "title": "Passive Dec 20 DNS, CT, RDAP & MFN.se Audit: AWS Ireland ops cluster & zero MAR release",
+          "permalink": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach#receipt-cg-osint",
+          "sourceUrl": "https://mfn.se/a/checkin-com-group",
+          "sha256": "3c2fd8a126d759942d6acedcd3de335cb2a79557e20fb8a8728547c6eba7398c"
+        }
+      ],
+      "artifact": {
+        "id": "cg-status-audit",
+        "filename": "check-checkin-disclosure-posture.sh",
+        "language": "sh",
+        "description": "Read-only monitor checking Checkin.com Statuspage JSON and strict DMARC enforcement across checkin.com, getid.com, and getid.ee. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\ncurl -sS https://status.checkin.com/api/v2/summary.json \\\n  | jq '{updated: .page.updated_at, status: .status.description, incidents: (.incidents | length)}'\nfor d in checkin.com getid.com getid.ee; do\n  printf \"%s DMARC: \" \"$d\"\n  dig +short TXT \"_dmarc.${d}\"\ndone"
+      }
+    },
+    {
+      "id": "cg-def-vendor-audit",
+      "kind": "detection",
+      "storySlug": "checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach",
+      "organization": "Checkin.com / GetID",
+      "canonicalUrl": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-20",
+      "context": "Enterprise KYC vendor audit checklist targeting live-data-in-dev support uploads, cross-tenant isolation flaws, and cross-environment credential rotation following Checkin.com / GetID's December 17 incident.",
+      "limitations": "Vendor assurance questionnaire; requires written vendor attestation and internal review of historical support-ticket attachments.",
+      "sources": [
+        {
+          "id": "cg-vendor-notice",
+          "title": "Checkin.com / GetID Customer Breach Notice (Dec 17–19 timeline, published Dec 20)",
+          "permalink": "https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach#receipt-cg-vendor-notice",
+          "sourceUrl": "https://x.com/Razer_Rollbit/status/2134698435647341048",
+          "sha256": "53be7c14409bc629a5994a7650f40dee3a1bb0a7630d2f609c27e12335a2d4e9"
+        }
+      ],
+      "artifact": {
+        "id": "cg-vendor-audit",
+        "filename": "kyc-vendor-dev-isolation-audit.yaml",
+        "language": "yaml",
+        "description": "Security questionnaire and ticket-hygiene checklist for enterprise teams auditing KYC vendors after Checkin.com / GetID's dev-cluster breach. Limits step 1.",
+        "code": "kyc_vendor_audit_questions:\n  - \"Confirm in writing whether any of our tenant users or support-case uploads resided in the breached Dec 17 dev cluster.\"\n  - \"Disclose the vulnerability class that enabled cross-tenant access and confirm whether the same codebase runs in sandbox or production.\"\n  - \"Explain why staging and production credentials were rotated if the dev cluster had zero shared secrets or IAM trust paths.\"\n  - \"Verify automated PII scrubbing and short retention TTLs on all support-ticket attachments and debugging environments.\"\n  - \"Confirm GDPR Article 33 supervisory notification timeline and affected end-user counts.\""
+      }
+    },
     {
       "id": "id-def-dll-official",
       "kind": "indicator",
