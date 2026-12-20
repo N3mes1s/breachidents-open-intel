@@ -3,8 +3,88 @@
   "asOfUtcDay": "2026-12-20",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 13,
+  "count": 14,
   "advisories": [
+    {
+      "id": "CVE-2026-131914",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-131914",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-131914: Idunno.AntiCsrf security advisory and archived disclosures",
+      "deck": "Actively exploited unauthenticated .NET ObjectStateFormatter deserialization RCE (CWE-502, CVSS 3.1 9.8 / 4.0 9.3, MNDT-2026-0048) in defunct ASP.NET WebForms library Idunno.AntiCsrf 0.9.1.0, listed in CISA KEV with mandatory BOD 26-04 forensic triage and zero vendor patch.",
+      "latestDateValue": "2026-12-20T08:06:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+          "organization": "Idunno.AntiCsrf",
+          "canonicalUrl": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+          "title": "Idunno.AntiCsrf: Actively exploited unpatched ASP.NET deserialization RCE (CVE-2026-131914)",
+          "incidentDate": "Nov 4–24, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "012cb0df0544b52c2e681c269c08ff5b9baeb57a205c1b52c5da7096a91b2122",
+          "receiptId": "id-kev",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-kev",
+          "organization": "Idunno.AntiCsrf",
+          "title": "CISA KEV Catalog 2026.12.18 (CVE-2026-131914): Nov 24 addition & BOD 26-04 forensic triage",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Nov 24, 2026",
+          "savedAt": "2026-12-20T07:54:13Z",
+          "shows": "Confirms federal KEV listing on November 24 with a three-day November 27 deadline, explicit forensicTriage Yes under BOD 26-04, and an official EoL discontinuation warning for third-party products bundling the legacy DLL.",
+          "leavesOut": "Which commercial or bespoke ASP.NET applications still bundle Idunno.AntiCsrf.dll, and whether ransomware crews have adopted the exploit (listed Unknown)."
+        },
+        {
+          "sha256": "9b0188dc406c299a91c9c71a3f9e41e075f369619d8c10686ad0b6251ce8f9e4",
+          "receiptId": "id-nvd",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-nvd",
+          "organization": "Idunno.AntiCsrf",
+          "title": "NIST NVD Record (CVE-2026-131914): CVSS 3.1 9.8 Critical & CWE-502 enrichment",
+          "sourceName": "NIST National Vulnerability Database",
+          "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
+          "date": "Nov 24, 2026",
+          "savedAt": "2026-12-20T07:54:12Z",
+          "shows": "Independently corroborates CVSS 3.1 9.8 Critical severity, network reachability with zero privileges or user interaction, and CISA SSVC 2.0.3 active-exploitation scoring.",
+          "leavesOut": "Custom internally recompiled DLL variants that retain the vulnerable ObjectStateFormatter sink under non-standard file hashes."
+        },
+        {
+          "sha256": "bb39c0235ca7894f123ec3b3d67c2e34580c57905964ed0a2c9d970535656ea9",
+          "receiptId": "id-mandiant",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mandiant",
+          "organization": "Idunno.AntiCsrf",
+          "title": "Mandiant MNDT-2026-0048 (Nov 18, 2026): Pre-Page_Load ObjectStateFormatter RCE & DLL hashes",
+          "sourceName": "Mandiant CNA Vulnerability Disclosures (GitHub)",
+          "sourceUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md",
+          "date": "Nov 18, 2026",
+          "savedAt": "2026-12-20T07:54:12Z",
+          "shows": "Documents the exact pre-Page_Load deserialization bug in AntiCsrfModule, the omitted-section CsrfSettings setter bug overwriting FormFieldName with \"RaiseException\", three SHA-256 hashes for official and rebuilt Idunno.AntiCsrf.dll binaries, and the permanent EoL removal steps.",
+          "leavesOut": "Named victim organizations from Mandiant's incident response cases, attacker IP addresses, and the specific .NET gadget chain or post-exploitation webshell families observed in the wild."
+        },
+        {
+          "sha256": "e39819498ad654f6516d0b43192df5f2eb6a2ded9d79f46f096323e2e6c62e81",
+          "receiptId": "id-mitre",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mitre",
+          "organization": "Idunno.AntiCsrf",
+          "title": "MITRE CVE.org CNA + CISA ADP (CVE-2026-131914): CVSS 4.0 9.3 ATTACKED & Active SSVC",
+          "sourceName": "CVE Program (Mandiant CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-131914",
+          "date": "Nov 18, 2026",
+          "savedAt": "2026-12-20T07:54:12Z",
+          "shows": "Preserves the authoritative CVE 5.1 record showing Mandiant CNA's CVSS 4.0 9.3 ATTACKED scoring and CISA ADP's SSVC Active / Automatable / Total classification aligned with KEV.",
+          "leavesOut": "Binary file hashes and IIS detection heuristics (published in Mandiant MNDT-2026-0048)."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Named victim organizations from Mandiant's incident response cases, attacker IP addresses, and the specific .NET gadget chain or post-exploitation webshell families observed in the wild.",
+        "Binary file hashes and IIS detection heuristics (published in Mandiant MNDT-2026-0048).",
+        "Custom internally recompiled DLL variants that retain the vulnerable ObjectStateFormatter sink under non-standard file hashes.",
+        "Which commercial or bespoke ASP.NET applications still bundle Idunno.AntiCsrf.dll, and whether ransomware crews have adopted the exploit (listed Unknown)."
+      ]
+    },
     {
       "id": "CVE-2026-152070",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152070",

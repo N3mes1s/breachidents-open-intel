@@ -3,8 +3,61 @@
   "asOfUtcDay": "2026-12-20",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 28,
+  "count": 29,
   "advisories": [
+    {
+      "id": "CVE-2026-131914",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-131914",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-20T08:06:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+          "organization": "Idunno.AntiCsrf",
+          "companyUrl": "https://breachidents.com/companies/idunno-anticsrf",
+          "canonicalUrl": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+          "title": "Idunno.AntiCsrf: Actively exploited unpatched ASP.NET deserialization RCE (CVE-2026-131914)",
+          "incidentDate": "Nov 4–24, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "012cb0df0544b52c2e681c269c08ff5b9baeb57a205c1b52c5da7096a91b2122",
+          "receiptId": "id-kev",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Nov 24, 2026"
+        },
+        {
+          "sha256": "9b0188dc406c299a91c9c71a3f9e41e075f369619d8c10686ad0b6251ce8f9e4",
+          "receiptId": "id-nvd",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-nvd",
+          "sourceName": "NIST National Vulnerability Database",
+          "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
+          "date": "Nov 24, 2026"
+        },
+        {
+          "sha256": "bb39c0235ca7894f123ec3b3d67c2e34580c57905964ed0a2c9d970535656ea9",
+          "receiptId": "id-mandiant",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mandiant",
+          "sourceName": "Mandiant CNA Vulnerability Disclosures (GitHub)",
+          "sourceUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md",
+          "date": "Nov 18, 2026"
+        },
+        {
+          "sha256": "e39819498ad654f6516d0b43192df5f2eb6a2ded9d79f46f096323e2e6c62e81",
+          "receiptId": "id-mitre",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mitre",
+          "sourceName": "CVE Program (Mandiant CNA & CISA ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-131914",
+          "date": "Nov 18, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-152070",
       "eligibleStandalone": true,

@@ -3,8 +3,86 @@
   "asOfUtcDay": "2026-12-20",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 74,
+  "count": 77,
   "references": [
+    {
+      "id": "id-def-dll-official",
+      "kind": "indicator",
+      "value": "da1efcfed182597ee946a9ef2895dfdfeab2bdff16855aeef01656d8158ead06",
+      "indicatorType": "hash",
+      "storySlug": "idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "organization": "Idunno.AntiCsrf",
+      "canonicalUrl": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-20",
+      "context": "SHA-256 of the official December 2008 CodePlex release build of Idunno.AntiCsrf.dll (v0.9.1.0, 69,632 bytes) vulnerable to CVE-2026-131914 unauthenticated ObjectStateFormatter RCE.",
+      "limitations": "Only matches the unmodified 2008 release binary; internally recompiled or customized builds carry different hashes and must also be hunted by module name in Web.config.",
+      "sources": [
+        {
+          "id": "id-mandiant",
+          "title": "Mandiant MNDT-2026-0048 (Nov 18, 2026): Pre-Page_Load ObjectStateFormatter RCE & DLL hashes",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mandiant",
+          "sourceUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md",
+          "sha256": "bb39c0235ca7894f123ec3b3d67c2e34580c57905964ed0a2c9d970535656ea9"
+        }
+      ]
+    },
+    {
+      "id": "id-def-dll-rebuild",
+      "kind": "indicator",
+      "value": "c5c994891783453ae85f3ef8efb48592b7c560aeb56f531ee9ea5736518246eb",
+      "indicatorType": "hash",
+      "storySlug": "idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "organization": "Idunno.AntiCsrf",
+      "canonicalUrl": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-20",
+      "context": "SHA-256 of the Release rebuild of CodePlex Idunno.AntiCsrf 0.9.1 Beta source (69,632 bytes) published in Mandiant MNDT-2026-0048.",
+      "limitations": "Debug rebuilds carry SHA-256 aa7bbad4a7ebc38519955ac65517716569508ee4f61fc2f1276086940501e9bf and bespoke source forks will not match fixed hashes.",
+      "sources": [
+        {
+          "id": "id-mandiant",
+          "title": "Mandiant MNDT-2026-0048 (Nov 18, 2026): Pre-Page_Load ObjectStateFormatter RCE & DLL hashes",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mandiant",
+          "sourceUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md",
+          "sha256": "bb39c0235ca7894f123ec3b3d67c2e34580c57905964ed0a2c9d970535656ea9"
+        }
+      ]
+    },
+    {
+      "id": "id-def-hunt",
+      "kind": "detection",
+      "storySlug": "idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "organization": "Idunno.AntiCsrf",
+      "canonicalUrl": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-20",
+      "context": "Read-only Windows IIS inventory sweep matching all three published Idunno.AntiCsrf.dll SHA-256 hashes alongside Web.config AntiCsrfModule and csrfSettings registrations.",
+      "limitations": "Scans C:\\inetpub by default; expand target paths to custom IIS physical paths returned by Get-Website and inspect IIS W3SVC logs separately for prior exploitation.",
+      "sources": [
+        {
+          "id": "id-mandiant",
+          "title": "Mandiant MNDT-2026-0048 (Nov 18, 2026): Pre-Page_Load ObjectStateFormatter RCE & DLL hashes",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mandiant",
+          "sourceUrl": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md",
+          "sha256": "bb39c0235ca7894f123ec3b3d67c2e34580c57905964ed0a2c9d970535656ea9"
+        },
+        {
+          "id": "id-kev",
+          "title": "CISA KEV Catalog 2026.12.18 (CVE-2026-131914): Nov 24 addition & BOD 26-04 forensic triage",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "sha256": "012cb0df0544b52c2e681c269c08ff5b9baeb57a205c1b52c5da7096a91b2122"
+        }
+      ],
+      "artifact": {
+        "id": "id-iis-hunt",
+        "filename": "hunt-idunno-anticsrf.sh",
+        "language": "sh",
+        "description": "PowerShell-ready inventory commands (wrapped for reference) to find Idunno.AntiCsrf.dll by filename or SHA-256 and detect AntiCsrfModule registrations across IIS Web.config files. Stops step 1.",
+        "code": "# Run in elevated PowerShell on Windows IIS servers:\n$known = @(\n  \"da1efcfed182597ee946a9ef2895dfdfeab2bdff16855aeef01656d8158ead06\",\n  \"c5c994891783453ae85f3ef8efb48592b7c560aeb56f531ee9ea5736518246eb\",\n  \"aa7bbad4a7ebc38519955ac65517716569508ee4f61fc2f1276086940501e9bf\"\n)\nGet-ChildItem -Path C:\\inetpub -Recurse -Filter \"*AntiCsrf*.dll\" -ErrorAction SilentlyContinue |\n  ForEach-Object { $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(); \"$($_.FullName) $h match=$($known -contains $h)\" }\nGet-ChildItem -Path C:\\inetpub -Recurse -Filter \"Web.config\" -ErrorAction SilentlyContinue |\n  Select-String -Pattern \"Idunno\\.AntiCsrf|AntiCsrfModule|csrfSettings\""
+      }
+    },
     {
       "id": "kn-def-dmarc",
       "kind": "detection",

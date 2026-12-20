@@ -3,8 +3,290 @@
   "asOfUtcDay": "2026-12-20",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 134,
+  "count": 138,
   "incidents": [
+    {
+      "slug": "gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "organization": "GMO Internet (Onamae.com & ConoHa WING)",
+      "title": "GMO Internet: Shared-hosting intrusion forces 7-day outage and full OS rebuild",
+      "canonicalUrl": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
+      "incidentDate": "Dec 12–20, 2026",
+      "incidentDateIso": "2026-12-12",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Vector withheld",
+        "detail": "Unauthorized third-party access to shared web servers; entry undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Shared Onamae.com and ConoHa WING web servers shut down 4+ days for full clean rebuild and Dec 12 backup rollback",
+      "whatHeldShort": "Mail servers showed no unauthorized traces; credit cards not held; member PII leak not confirmed",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-17T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-20T08:22:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "gmo-news6-dec17",
+          "label": "GMO Internet, Inc. Corporate Incident Log",
+          "url": "https://internet.gmo/info/news/6",
+          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-news6-dec17",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T07:32:10Z",
+          "sha256": "5d70325b6715c837aafda5d8751d27ec91a768511ccf82af1b641cdace4e484b"
+        },
+        {
+          "id": "gmo-onamae-11718",
+          "label": "GMO Internet Onamae.com Rental Server Notice",
+          "url": "https://www.onamae.com/news/article/11718",
+          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-onamae-11718",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T07:32:12Z",
+          "sha256": "9a5436300d36397d11871acd583061e908c51d2a8e70a95cc053f679f8ac627d"
+        }
+      ]
+    },
+    {
+      "slug": "alberta-dec-2026-dev-test-systems-350k-citizens-breach",
+      "organization": "Government of Alberta",
+      "title": "Government of Alberta: Breach of dev/test systems leaks data on ~350,000 citizens",
+      "canonicalUrl": "https://breachidents.com/incidents/alberta-dec-2026-dev-test-systems-350k-citizens-breach",
+      "incidentDate": "Dec 12–19, 2026",
+      "incidentDateIso": "2026-12-12",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Dev/test entry withheld",
+        "detail": "Intruder breached Alberta dev/test systems holding real PII; entry path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Alberta dev/test systems holding real names, DOBs, addresses, health care numbers, and SINs",
+      "whatHeldShort": "Core online services stayed largely available with brief hardening windows; scope review ongoing",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-20T08:08:00.000Z",
+      "modifiedDateValue": "2026-12-20T08:08:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "ab-dec17",
+          "label": "Government of Alberta Newsroom",
+          "url": "https://www.alberta.ca/announcements.cfm?xID=9830738BA0264-D60A-7862-A2294DEC3C0F58B6",
+          "permalink": "https://breachidents.com/incidents/alberta-dec-2026-dev-test-systems-350k-citizens-breach#receipt-ab-dec17",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-20T07:57:37Z",
+          "sha256": "ac4497dc5043a8ae4ff1f900e0c6797899327c7229a2eccc9ed374aa3c093aa6"
+        },
+        {
+          "id": "ab-dec19",
+          "label": "Government of Alberta Newsroom",
+          "url": "https://www.alberta.ca/release.cfm?xID=983219E2E41AF-C6D1-5EB0-D06F692D6E24277F",
+          "permalink": "https://breachidents.com/incidents/alberta-dec-2026-dev-test-systems-350k-citizens-breach#receipt-ab-dec19",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-20T07:57:37Z",
+          "sha256": "43f16849b722f45e00e7cb140deea586e5a3c0497f1602efc4eb477f373c8aeb"
+        }
+      ]
+    },
+    {
+      "slug": "csg-forte-dec-2026-cyberattack-payment-billing-shutdown",
+      "organization": "CSG Systems (CSG Forte)",
+      "title": "CSG Forte: Cyberattack disrupts 26 of 30 payment components and halts utility billing",
+      "canonicalUrl": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown",
+      "incidentDate": "Dec 16–20, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "CSG confirmed a cyberattack and FBI response; entry vector and data scope withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "26 of 30 CSG Forte payment rails and downstream utility billing distribution systems",
+      "whatHeldShort": "Four Forte support and E2EE components stayed operational; DC Water saw no data compromise yet",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-20T08:07:00.000Z",
+      "modifiedDateValue": "2026-12-20T08:07:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "csg-update",
+          "label": "CSG Systems Official Service Update",
+          "url": "https://www.csgi.com/csg-service-update",
+          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-update",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-20T07:54:15Z",
+          "sha256": "13a3ac3b22357fa8066463b08d37c6976069bd512c825f0a879f4cb18487a1d5"
+        },
+        {
+          "id": "csg-forte-sp",
+          "label": "CSG Forte Statuspage",
+          "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
+          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-forte-sp",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-20T07:54:15Z",
+          "sha256": "46f46f8eeb9c1d1b09b6776d4316078a9afdb496df62491beee65f1accf7e4c1"
+        },
+        {
+          "id": "csg-dcwater",
+          "label": "DC Water Newsroom",
+          "url": "https://www.dcwater.com/about-dc-water/media/news/dc-water-update-nationwide-billing-services-disruption",
+          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-dcwater",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-20T07:57:37Z",
+          "sha256": "1cd805d00a82097dc39c346fd3a9e7f2f9ba6eb24218391ffd9f8e2a38cffb3d"
+        }
+      ]
+    },
+    {
+      "slug": "idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "organization": "Idunno.AntiCsrf",
+      "title": "Idunno.AntiCsrf: Actively exploited unpatched ASP.NET deserialization RCE (CVE-2026-131914)",
+      "canonicalUrl": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce",
+      "incidentDate": "Nov 4–24, 2026",
+      "incidentDateIso": "2026-11-04",
+      "disclosedDate": "Nov 18, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Unkeyed .NET deserialization",
+        "detail": "Single POST to any .aspx hits unkeyed ObjectStateFormatter before Page_Load",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Unauthenticated remote code execution inside IIS w3wp.exe on exposed ASP.NET WebForms servers",
+      "whatHeldShort": "ASP.NET Core apps and sites using built-in AntiForgery stayed unaffected and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-20T08:06:00.000Z",
+      "modifiedDateValue": "2026-12-20T08:06:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "id-mandiant",
+          "label": "Mandiant CNA Vulnerability Disclosures (GitHub)",
+          "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mandiant",
+          "published": "Nov 18, 2026",
+          "savedAt": "2026-12-20T07:54:12Z",
+          "sha256": "bb39c0235ca7894f123ec3b3d67c2e34580c57905964ed0a2c9d970535656ea9"
+        },
+        {
+          "id": "id-mitre",
+          "label": "CVE Program (Mandiant CNA & CISA ADP)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-131914",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mitre",
+          "published": "Nov 18, 2026",
+          "savedAt": "2026-12-20T07:54:12Z",
+          "sha256": "e39819498ad654f6516d0b43192df5f2eb6a2ded9d79f46f096323e2e6c62e81"
+        },
+        {
+          "id": "id-nvd",
+          "label": "NIST National Vulnerability Database",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-nvd",
+          "published": "Nov 24, 2026",
+          "savedAt": "2026-12-20T07:54:12Z",
+          "sha256": "9b0188dc406c299a91c9c71a3f9e41e075f369619d8c10686ad0b6251ce8f9e4"
+        },
+        {
+          "id": "id-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "permalink": "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-kev",
+          "published": "Nov 24, 2026",
+          "savedAt": "2026-12-20T07:54:13Z",
+          "sha256": "012cb0df0544b52c2e681c269c08ff5b9baeb57a205c1b52c5da7096a91b2122"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-131914"
+      ]
+    },
+    {
+      "slug": "beyond-the-vines-dec-2026-yotpo-singapore-customer-breach",
+      "organization": "Beyond The Vines",
+      "title": "Beyond The Vines: Yotpo internal-system breach exposes Singapore customer order records",
+      "canonicalUrl": "https://breachidents.com/incidents/beyond-the-vines-dec-2026-yotpo-singapore-customer-breach",
+      "incidentDate": "Dec 10–18, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Third-party SaaS breach",
+        "detail": "Unauthorized access to Yotpo internal system holding Beyond The Vines Singapore records",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Singapore buyer emails, names, phone numbers, and order histories held inside Yotpo",
+      "whatHeldShort": "Passwords, payment cards, bank details, NRIC IDs, postal addresses, and own stores untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-20T08:05:00.000Z",
+      "modifiedDateValue": "2026-12-20T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "btv-notice",
+          "label": "Beyond The Vines Security Notice",
+          "url": "https://www.beyondthevines.com/pages/security-notice",
+          "permalink": "https://breachidents.com/incidents/beyond-the-vines-dec-2026-yotpo-singapore-customer-breach#receipt-btv-notice",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-20T07:54:12Z",
+          "sha256": "6abc1e4ce6b9080b99b2b14b566b2cd7b87ed17eff4af2e25b8ffd199449a47a"
+        },
+        {
+          "id": "btv-yotpo",
+          "label": "Yotpo Security Notice (CEO Tomer Tagrin)",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/beyond-the-vines-dec-2026-yotpo-singapore-customer-breach#receipt-btv-yotpo",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        }
+      ]
+    },
+    {
+      "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "organization": "Yotpo",
+      "title": "Yotpo: Internal-system breach exposes shopper order data across Barnes & Noble, Ledger, Kmart Australia, and more",
+      "canonicalUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "incidentDate": "Dec 10–20, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized access to an undisclosed Yotpo internal system; entry path still withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
+      "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:10:00.000Z",
+      "modifiedDateValue": "2026-12-20T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "yt-ceo-notice",
+          "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        },
+        {
+          "id": "yt-rotate-guide",
+          "label": "Yotpo Official Blog",
+          "url": "https://www.yotpo.com/blog/rotate-yotpo-api-keys",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-rotate-guide",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:54Z",
+          "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
+        }
+      ]
+    },
     {
       "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
       "organization": "ScyllaDB",
@@ -101,48 +383,6 @@
           "published": "Dec 14, 2026",
           "savedAt": "2026-12-15T08:39:56Z",
           "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
-        }
-      ]
-    },
-    {
-      "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
-      "organization": "Yotpo",
-      "title": "Yotpo: Internal-system breach exposes shopper order data across Barnes & Noble, Ledger, Kmart Australia, and more",
-      "canonicalUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
-      "incidentDate": "Dec 10–19, 2026",
-      "incidentDateIso": "2026-12-10",
-      "disclosedDate": "Dec 10, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Unauthorized access to an undisclosed Yotpo internal system; entry path still withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
-      "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-15T09:10:00.000Z",
-      "modifiedDateValue": "2026-12-19T08:59:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "yt-ceo-notice",
-          "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
-          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
-          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:39:56Z",
-          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
-        },
-        {
-          "id": "yt-rotate-guide",
-          "label": "Yotpo Official Blog",
-          "url": "https://www.yotpo.com/blog/rotate-yotpo-api-keys",
-          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-rotate-guide",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:39:54Z",
-          "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
         }
       ]
     },
@@ -1186,48 +1426,6 @@
           "published": "Dec 14, 2026",
           "savedAt": "2026-12-15T12:08:20Z",
           "sha256": "a33af4e79effe3fe96162b73706029013ec9dea02aee3fadcc217d3a570f4b4a"
-        }
-      ]
-    },
-    {
-      "slug": "gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
-      "organization": "GMO Internet (Onamae.com & ConoHa WING)",
-      "title": "GMO Internet: Shared-hosting intrusion forces 5-day outage and full server rebuild",
-      "canonicalUrl": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
-      "incidentDate": "Dec 12–17, 2026",
-      "incidentDateIso": "2026-12-12",
-      "disclosedDate": "Dec 14, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Vector withheld",
-        "detail": "Unauthorized third-party access to shared web servers; entry undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Shared Onamae.com and ConoHa WING web servers shut down 4+ days for full clean rebuild and Dec 12 backup rollback",
-      "whatHeldShort": "Mail servers showed no unauthorized traces; credit cards not held; member PII leak not confirmed",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-17T07:46:00.000Z",
-      "modifiedDateValue": "2026-12-17T07:46:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "gmo-news6-dec17",
-          "label": "GMO Internet, Inc. Corporate Incident Log",
-          "url": "https://internet.gmo/info/news/6",
-          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-news6-dec17",
-          "published": "Dec 17, 2026",
-          "savedAt": "2026-12-17T07:32:10Z",
-          "sha256": "5d70325b6715c837aafda5d8751d27ec91a768511ccf82af1b641cdace4e484b"
-        },
-        {
-          "id": "gmo-onamae-11718",
-          "label": "GMO Internet Onamae.com Rental Server Notice",
-          "url": "https://www.onamae.com/news/article/11718",
-          "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-onamae-11718",
-          "published": "Dec 17, 2026",
-          "savedAt": "2026-12-17T07:32:12Z",
-          "sha256": "9a5436300d36397d11871acd583061e908c51d2a8e70a95cc053f679f8ac627d"
         }
       ]
     },

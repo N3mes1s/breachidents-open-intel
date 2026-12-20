@@ -9,9 +9,9 @@
       "chainId": "yotpo-2026-saas-cascade",
       "title": "Yotpo e-commerce SaaS, 2026",
       "canonicalUrl": "https://breachidents.com/chains#chain-yotpo-2026-saas-cascade",
-      "summary": "Unauthorized access to an internal Yotpo system exposed shopper contact and order data across e-commerce brands including Barnes & Noble (and Paper Source), Filter by Molly-Mae, Lumene, Ledger, and Kmart Australia, while merchant storefronts and payment cards stayed untouched.",
-      "organizationCount": 6,
-      "latestUpdateIso": "2026-12-19",
+      "summary": "Unauthorized access to an internal Yotpo system exposed shopper contact and order data across seven linked stories spanning Yotpo, Barnes & Noble (and Paper Source), Filter by Molly-Mae, Lumene, Ledger, Kmart Australia, and Beyond The Vines while merchant storefronts and payment cards stayed untouched.",
+      "organizationCount": 7,
+      "latestUpdateIso": "2026-12-20",
       "disclosures": [
         {
           "organization": "Yotpo",
@@ -28,10 +28,10 @@
           "safetyBoundaryText": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
           "unresolvedQuestion": "Initial entry path withheld by vendor",
           "latestMaterialUpdate": {
-            "revisionId": "Rev D",
-            "date": "Dec 19, 2026",
-            "isoDay": "2026-12-19",
-            "summary": "Expanded the Yotpo SaaS supply-chain cascade with Kmart Australia as the fifth confirmed downstream brand (sixth chain organization) following Kmart's December 19 customer warning"
+            "revisionId": "Rev E",
+            "date": "Dec 20, 2026",
+            "isoDay": "2026-12-20",
+            "summary": "Expanded the Yotpo SaaS supply-chain cascade to seven linked stories by adding Singapore retailer Beyond The Vines as the sixth confirmed downstream brand following its December"
           },
           "receipt": {
             "id": "yt-ceo-notice",
@@ -141,6 +141,31 @@
             "sourceTier": "secondary-receipt",
             "actionLabel": "Inspect archived note",
             "sha256": "6776582a393c1df51ac3e2d8631ee14ac4eaea9bf670ec65c344751e300f0bb1"
+          }
+        },
+        {
+          "organization": "Beyond The Vines",
+          "companySlug": "beyond-the-vines",
+          "companyUrl": "https://breachidents.com/companies/beyond-the-vines",
+          "storySlug": "beyond-the-vines-dec-2026-yotpo-singapore-customer-breach",
+          "storyUrl": "https://breachidents.com/incidents/beyond-the-vines-dec-2026-yotpo-singapore-customer-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 18, 2026",
+          "disclosureDateIso": "2026-12-18",
+          "confirmedImpact": "Singapore buyer emails, names, phone numbers, and order histories held inside Yotpo",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Passwords, payment cards, bank details, NRIC IDs, postal addresses, and own stores untouched",
+          "unresolvedQuestion": "Total count of affected Singapore customers, exact historical order date range downloaded, and how the attacker originally accessed Yotpo's",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "btv-notice",
+            "label": "Beyond The Vines Security Notice",
+            "permalink": "https://breachidents.com/incidents/beyond-the-vines-dec-2026-yotpo-singapore-customer-breach#receipt-btv-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "6abc1e4ce6b9080b99b2b14b566b2cd7b87ed17eff4af2e25b8ffd199449a47a"
           }
         },
         {
