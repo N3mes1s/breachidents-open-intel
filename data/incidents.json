@@ -6,6 +6,57 @@
   "count": 140,
   "incidents": [
     {
+      "slug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "organization": "FreshBooks",
+      "title": "FreshBooks: Accounting platform pulled offline across all 10 services after security threat",
+      "canonicalUrl": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "incidentDate": "Dec 17–20, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Vector withheld",
+        "detail": "Security threat targeting FreshBooks systems; entry undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "All ten FreshBooks core services disrupted 80.5 hours; FreshBooks MCP split into critical major outage Dec 20",
+      "whatHeldShort": "Customer data reported not accessed, encrypted, or taken to date; partner payments ran during outage",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-18T23:30:00.000Z",
+      "modifiedDateValue": "2026-12-20T23:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "fb-status-api",
+          "label": "FreshBooks Official Statuspage (Atlassian Statuspage API v2)",
+          "url": "https://status.freshbooks.com/",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-status-api",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:19:46Z",
+          "sha256": "085309614f7e90af5ce921c470de236099a489bd61d3cbdc42938c1a2d37777f"
+        },
+        {
+          "id": "fb-app-down",
+          "label": "FreshBooks Application Login Portal (my.freshbooks.com)",
+          "url": "https://my.freshbooks.com/",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-app-down",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:19:39Z",
+          "sha256": "4b405462fc6b19b3573ec48936a6d6458ebc9b21bbe6a20995112696d6f11d94"
+        },
+        {
+          "id": "fb-faq-dec20",
+          "label": "FreshBooks Help Center API (Article 51288418846861)",
+          "url": "https://support.freshbooks.com/hc/en-us/articles/51288418846861-December-2026-Incident-Frequently-Asked-Questions-FAQ",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-faq-dec20",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-20T17:21:59Z",
+          "sha256": "1f49cf362cd73fbd1ac135ea0d5adb72695ff5a6aa62d590d467e0e4a7ef332c"
+        }
+      ]
+    },
+    {
       "slug": "rollbit-dec-2026-getid-checkin-kyc-dev-breach",
       "organization": "Rollbit",
       "title": "Rollbit: GetID / Checkin.com dev-cluster breach potentially exposes customer KYC ID numbers",
@@ -77,57 +128,6 @@
           "published": "Dec 20, 2026",
           "savedAt": "2026-12-20T20:32:52Z",
           "sha256": "344ebe282654e14be09671f7d29339c5960c602324b4fd9044bcb38f8cc0e2e6"
-        }
-      ]
-    },
-    {
-      "slug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
-      "organization": "FreshBooks",
-      "title": "FreshBooks: Accounting platform pulled offline across all 10 services after security threat",
-      "canonicalUrl": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown",
-      "incidentDate": "Dec 17–20, 2026",
-      "incidentDateIso": "2026-12-17",
-      "disclosedDate": "Dec 18, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Vector withheld",
-        "detail": "Security threat targeting FreshBooks systems; entry undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "All ten FreshBooks services offline 72 hours; ChatGPT/Claude MCP, AI Invoice builder, and exports still offline Dec 20",
-      "whatHeldShort": "Customer data reported not accessed, encrypted, or taken to date; partner payments ran during outage",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-18T23:30:00.000Z",
-      "modifiedDateValue": "2026-12-20T17:25:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "fb-status-api",
-          "label": "FreshBooks Official Statuspage (Atlassian Statuspage API v2)",
-          "url": "https://status.freshbooks.com/",
-          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-status-api",
-          "published": "Dec 18, 2026",
-          "savedAt": "2026-12-18T23:19:46Z",
-          "sha256": "085309614f7e90af5ce921c470de236099a489bd61d3cbdc42938c1a2d37777f"
-        },
-        {
-          "id": "fb-app-down",
-          "label": "FreshBooks Application Login Portal (my.freshbooks.com)",
-          "url": "https://my.freshbooks.com/",
-          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-app-down",
-          "published": "Dec 18, 2026",
-          "savedAt": "2026-12-18T23:19:39Z",
-          "sha256": "4b405462fc6b19b3573ec48936a6d6458ebc9b21bbe6a20995112696d6f11d94"
-        },
-        {
-          "id": "fb-faq-dec20",
-          "label": "FreshBooks Help Center API (Article 51288418846861)",
-          "url": "https://support.freshbooks.com/hc/en-us/articles/51288418846861-December-2026-Incident-Frequently-Asked-Questions-FAQ",
-          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-faq-dec20",
-          "published": "Dec 20, 2026",
-          "savedAt": "2026-12-20T17:21:59Z",
-          "sha256": "1f49cf362cd73fbd1ac135ea0d5adb72695ff5a6aa62d590d467e0e4a7ef332c"
         }
       ]
     },

@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-20` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 36 | 0 | 36 | [Checkin.com / GetID](https://breachidents.com/incidents/checkin-getid-dec-2026-dev-cluster-kyc-support-data-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 36 | 0 | 36 | [FreshBooks](https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 33 | 29 | 4 | [Rollbit](https://breachidents.com/incidents/rollbit-dec-2026-getid-checkin-kyc-dev-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Redis](https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 18 | 17 | 1 | [Idunno.AntiCsrf](https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce) |
