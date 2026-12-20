@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-19` | Stories indexed: `134` | Tracked advisories: `28` (`13` standalone) | Reviewed defender refs: `74`
+Snapshot date (UTC): `2026-12-20` | Stories indexed: `134` | Tracked advisories: `28` (`13` standalone) | Reviewed defender refs: `74`
 
 ## Browsable Indexes
 
@@ -15,7 +15,7 @@ Snapshot date (UTC): `2026-12-19` | Stories indexed: `134` | Tracked advisories:
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-19 UTC | Organizations documented: 6 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2026-12-20 UTC | Organizations documented: 6 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ See all 14 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 ### Recent Material Changes
 
+- **2026-12-20** (Rev C) [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#rev-revc): Archived ScyllaDB Cloud Statuspage Updates #9–#11 (Dec 19 22:08 UTC through Dec 20 00:32 UTC) confirming the Cloud Portal and Public API are back online for existing users (requiring first-login password reset through the Forgot Password link), cluster creation is restored, uncontacted customers have no evidence of compromise, and Zendesk support is reachable directly while in-app ticketing integration stays disabled.
 - **2026-12-19** (Published) [Konami](https://breachidents.com/incidents/konami-dec-2026-konami-style-2-24m-accounts-breach): Konami Digital Entertainment shut down its Japanese Konami Style online store on December 16 after unauthorized access potentially exposed up to 2.24 million customer accounts, 6 million shipping records spanning 23 years since 2003, and PC/DLC digital game codes while passwords and payment cards stayed safe. How they got in: Unauthorized third-party access hit Konami Style Dec 16; entry method withheld. What stayed safe: Customer passwords, credit card numbers, and payment details stayed untouched.
 - **2026-12-19** (Rev B) [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#rev-revb): Archived ScyllaDB's December 19 10:56 UTC Statuspage update (7th update on 8fs1nfq141x0) confirming that cloud.scylladb.com and the public API remain offline during final security work while customer clusters keep serving traffic, that all personal API access tokens for ScyllaDB Cloud accounts were revoked (requiring regeneration for automation/CI), and that all ScyllaDB Cloud portal and ScyllaDB University account passwords were reset as a precaution.
 - **2026-12-19** (Published) [Kmart Australia](https://breachidents.com/incidents/kmart-australia-dec-2026-yotpo-order-data-breach): Kmart Australia warned shoppers in a late-night notice reported December 19 that third-party reviews vendor Yotpo's breach exposed names, email addresses, order numbers, and products purchased, while phone numbers, addresses, passwords, and payment details stayed untouched. How they got in: Unauthorized access to Yotpo internal system holding synced Kmart Australia review and order records. What stayed safe: Customer phone numbers, addresses, passwords, payment details, and Kmart account information stayed untouched.
@@ -56,7 +57,6 @@ See all 14 documented multi-company vendor chains in [`indexes/chain-disclosures
 - **2026-12-19** (Published) [Officeworks](https://breachidents.com/incidents/officeworks-dec-2026-bazaarvoice-customer-review-breach): Australian retailer Officeworks notified customers that the Bazaarvoice AWS integration breach exposed shopper email addresses, order IDs, and customer-nominated nicknames while confirming no passwords, credit cards, or payment details were accessed. How they got in: Compromised third-party integration accessed Bazaarvoice AWS environment holding synced Officeworks review records. What stayed safe: Customer passwords, credit card details, payment information, and Officeworks core systems stayed untouched.
 - **2026-12-19** (Published) [Bazaarvoice](https://breachidents.com/incidents/bazaarvoice-nov-2026-aws-integration-retail-cascade): Product-reviews platform Bazaarvoice confirmed an attacker abused a compromised third-party integration between October 15 and October 22 to exfiltrate consumer order and review data from a single AWS environment, triggering a December 9 leak and downstream notices including Officeworks. How they got in: Compromised third-party integration entered one AWS env; partner name withheld. What stayed safe: Bazaarvoice services stayed up; other cloud envs, passwords, IDs, and cards untouched.
 - **2026-12-19** (Rev B) [AU10TIX](https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach#rev-revb): Expanded the AU10TIX 2026 IDV cascade with Coinbase as a second confirmed downstream victim after Coinbase's December 18 California Attorney General filing (sb24-634701) confirmed exposed names, dates of birth, government ID numbers, and viewable ID/selfie links, documented permanent AU10TIX termination, and independently established the exact October 19 to November 25 (37-day) exposure window omitted from AU10TIX's December 5 update.
-- **2026-12-19** (Published) [Coinbase](https://breachidents.com/incidents/coinbase-dec-2026-au10tix-kyc-identity-breach): Coinbase disclosed on December 18 that the AU10TIX identity-verification platform breach exposed names, dates of birth, government ID numbers, and links to ID images and selfies for a small group of customers between October 19 and November 25, prompting Coinbase to terminate AU10TIX. How they got in: Attacker exploited a cross-tenant vulnerability in vendor AU10TIX's identity verification systems. What stayed safe: Coinbase systems, customer funds, SSNs, credit cards, bank accounts, and passwords stayed untouched.
 
 ## Machine-Readable Datasets & Schemas
 
@@ -65,7 +65,7 @@ See all 14 documented multi-company vendor chains in [`indexes/chain-disclosures
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
 - [`data/defender-references.json`](data/defender-references.json): Explicitly reviewed detection scripts and indicators with scope limitations and SHA-256 source receipts.
 - [`data/chain-disclosures.json`](data/chain-disclosures.json): Citation-ready multi-company vendor chain disclosure timelines linking each organization to its latest material update and permanent receipt.
-- [`digests/daily/2026-12-19.md`](digests/daily/2026-12-19.md) and [`digests/weekly/2026-W51.md`](digests/weekly/2026-W51.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
+- [`digests/daily/2026-12-20.md`](digests/daily/2026-12-20.md) and [`digests/weekly/2026-W51.md`](digests/weekly/2026-W51.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
 - [`schemas/`](schemas/): JSON Schemas (Draft 2020-12) validating all machine-readable datasets.
 - [`checksums.sha256`](checksums.sha256): Deterministic SHA-256 verification manifest covering every file in this snapshot.
 
