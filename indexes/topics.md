@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-20` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 35 | 0 | 35 | [GMO Internet (Onamae.com & ConoHa WING)](https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 35 | 0 | 35 | [FreshBooks](https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 32 | 28 | 4 | [Beyond The Vines](https://breachidents.com/incidents/beyond-the-vines-dec-2026-yotpo-singapore-customer-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Redis](https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 18 | 17 | 1 | [Idunno.AntiCsrf](https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce) |

@@ -6,6 +6,90 @@
   "count": 138,
   "incidents": [
     {
+      "slug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "organization": "FreshBooks",
+      "title": "FreshBooks: Accounting platform pulled offline across all 10 services after security threat",
+      "canonicalUrl": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown",
+      "incidentDate": "Dec 17–20, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Vector withheld",
+        "detail": "Security threat targeting FreshBooks systems; entry undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "All ten FreshBooks services offline 72 hours; ChatGPT/Claude MCP, AI Invoice builder, and exports still offline Dec 20",
+      "whatHeldShort": "Customer data reported not accessed, encrypted, or taken to date; partner payments ran during outage",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-18T23:30:00.000Z",
+      "modifiedDateValue": "2026-12-20T17:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "fb-status-api",
+          "label": "FreshBooks Official Statuspage (Atlassian Statuspage API v2)",
+          "url": "https://status.freshbooks.com/",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-status-api",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:19:46Z",
+          "sha256": "085309614f7e90af5ce921c470de236099a489bd61d3cbdc42938c1a2d37777f"
+        },
+        {
+          "id": "fb-app-down",
+          "label": "FreshBooks Application Login Portal (my.freshbooks.com)",
+          "url": "https://my.freshbooks.com/",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-app-down",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-18T23:19:39Z",
+          "sha256": "4b405462fc6b19b3573ec48936a6d6458ebc9b21bbe6a20995112696d6f11d94"
+        },
+        {
+          "id": "fb-faq-dec20",
+          "label": "FreshBooks Help Center API (Article 51288418846861)",
+          "url": "https://support.freshbooks.com/hc/en-us/articles/51288418846861-December-2026-Incident-Frequently-Asked-Questions-FAQ",
+          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-faq-dec20",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-20T17:21:59Z",
+          "sha256": "1f49cf362cd73fbd1ac135ea0d5adb72695ff5a6aa62d590d467e0e4a7ef332c"
+        }
+      ]
+    },
+    {
+      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "title": "ScyllaDB Cloud: Internal dev-to-prod pivot exposes customer CQL passwords and opens firewall rules",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "incidentDate": "Dec 16–20, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Unauthorized dev/test credentials",
+        "detail": "Attacker entered internal dev/test with unauthorized credentials; how credentials were obtained is withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "ScyllaDB Cloud control plane, stored customer CQL passwords, and altered cluster firewall rules",
+      "whatHeldShort": "ScyllaDB database software stayed unaffected; NebuSec found no active control-plane persistence after rebuild",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-19T08:55:00.000Z",
+      "modifiedDateValue": "2026-12-20T17:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sc-status-api",
+          "label": "ScyllaDB Cloud Statuspage",
+          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-19T08:19:15Z",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        }
+      ]
+    },
+    {
       "slug": "gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild",
       "organization": "GMO Internet (Onamae.com & ConoHa WING)",
       "title": "GMO Internet: Shared-hosting intrusion forces 7-day outage and full OS rebuild",
@@ -284,39 +368,6 @@
           "published": "Dec 14, 2026",
           "savedAt": "2026-12-15T08:39:54Z",
           "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
-        }
-      ]
-    },
-    {
-      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "organization": "ScyllaDB",
-      "title": "ScyllaDB Cloud: Internal dev-to-prod pivot exposes customer CQL passwords and opens firewall rules",
-      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "incidentDate": "Dec 16–20, 2026",
-      "incidentDateIso": "2026-12-16",
-      "disclosedDate": "Dec 18, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Unauthorized dev/test credentials",
-        "detail": "Attacker entered internal dev/test with unauthorized credentials; how credentials were obtained is withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "ScyllaDB Cloud control plane, stored customer CQL passwords, and altered cluster firewall rules",
-      "whatHeldShort": "ScyllaDB database software stayed unaffected; NebuSec found no active control-plane persistence after rebuild",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-19T08:55:00.000Z",
-      "modifiedDateValue": "2026-12-20T02:22:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "sc-status-api",
-          "label": "ScyllaDB Cloud Statuspage",
-          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
-          "published": "Dec 19, 2026",
-          "savedAt": "2026-12-19T08:19:15Z",
-          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
         }
       ]
     },
@@ -682,48 +733,6 @@
           "published": "Dec 18, 2026",
           "savedAt": "2026-12-18T23:20:28Z",
           "sha256": "2f4cc792f8768eaacdfd2d49adf8bdba5d51ad12bbeb14ea11e2148fd1755b29"
-        }
-      ]
-    },
-    {
-      "slug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
-      "organization": "FreshBooks",
-      "title": "FreshBooks: Accounting platform pulled offline across all 10 services after security threat",
-      "canonicalUrl": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown",
-      "incidentDate": "Dec 17–18, 2026",
-      "incidentDateIso": "2026-12-17",
-      "disclosedDate": "Dec 18, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Vector withheld",
-        "detail": "Security threat targeting FreshBooks systems; entry undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "All ten FreshBooks web, mobile, invoicing, payments, payroll, and support services offline 33+ hours",
-      "whatHeldShort": "Customer account data reported unaffected to date; full forensic review ongoing",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-18T23:30:00.000Z",
-      "modifiedDateValue": "2026-12-18T23:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "fb-status-api",
-          "label": "FreshBooks Official Statuspage (Atlassian Statuspage API v2)",
-          "url": "https://status.freshbooks.com/",
-          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-status-api",
-          "published": "Dec 18, 2026",
-          "savedAt": "2026-12-18T23:19:46Z",
-          "sha256": "085309614f7e90af5ce921c470de236099a489bd61d3cbdc42938c1a2d37777f"
-        },
-        {
-          "id": "fb-app-down",
-          "label": "FreshBooks Application Login Portal (my.freshbooks.com)",
-          "url": "https://my.freshbooks.com/",
-          "permalink": "https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown#receipt-fb-app-down",
-          "published": "Dec 18, 2026",
-          "savedAt": "2026-12-18T23:19:39Z",
-          "sha256": "4b405462fc6b19b3573ec48936a6d6458ebc9b21bbe6a20995112696d6f11d94"
         }
       ]
     },
