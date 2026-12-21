@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 88,
+  "count": 93,
   "references": [
     {
       "id": "bn-def-citalab-hunt",
@@ -89,6 +89,108 @@
         "language": "sh",
         "description": "Checks DMARC and SPF enforcement on forskningsradet.no so mail admins can verify domain spoofing defenses during post-breach phishing waves. Limits step 3.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== SPF (forskningsradet.no) ===\"\ndig +short TXT forskningsradet.no | grep -i spf1\necho \"=== DMARC (_dmarc.forskningsradet.no) ===\"\ndig +short TXT _dmarc.forskningsradet.no"
+      }
+    },
+    {
+      "id": "gem-def-fork-pr-ioc-hunt",
+      "kind": "detection",
+      "storySlug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "organization": "Google Gemini CLI",
+      "canonicalUrl": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "CI/CD log and egress detection rule matching Wave 1 and Wave 2 actors, payload scripts, Actions cache-poisoning keys, log markers, and ntfy.sh / webhook.site exfiltration relays.",
+      "limitations": "Attackers rotated accounts, filenames, RSA keys, and relay services within 24 hours; pair IOC hunts with structural workflow_run and preview-approval controls.",
+      "sources": [
+        {
+          "id": "gem-issue-30958",
+          "title": "SafeDep disclosure in google-gemini/gemini-cli Issue",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-issue-30958",
+          "sourceUrl": "https://github.com/google-gemini/gemini-cli/issues/30958",
+          "sha256": "7c57233de0a8aafe920445ad2ae15eb80fa9064b5fbd7928f930025b63dfb937"
+        },
+        {
+          "id": "gem-safedep",
+          "title": "SafeDep Wave 1 (Dec 19) & Wave 2 (Dec 20) Fork PR Secret-Theft Technical Reports",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-safedep",
+          "sourceUrl": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+          "sha256": "f0933d5d4fdd026f3f1f36686c87e2d4b203cf00f3a6a321cfa4388f6d29973d"
+        }
+      ],
+      "artifact": {
+        "id": "gem-fork-pr-ioc-hunt",
+        "filename": "hunt-dec2026-fork-pr-campaign.yaml",
+        "language": "yaml",
+        "description": "SIEM and CI-telemetry rule hunting Wave 1 (massimotest2028) and Wave 2 (nespresso2020) payload filenames, cache keys, log markers, and exfiltration relays. Detects step 3.",
+        "code": "title: Unmerged Fork PR CI Secret-Theft Campaign Indicators (Dec 2026)\nstatus: production\nlogsource:\n  category: ci_cd_audit\ndetection:\n  actor_match:\n    github.actor:\n      - 'massimotest2028'\n      - 'nespresso2020'\n  file_or_marker:\n    raw_log|contains:\n      - 'capture-secret.cjs'\n      - 'cache-write-proof.cjs'\n      - 'chain-audit-probe.cjs'\n      - '_env_check.cjs'\n      - '_build_backend.py'\n      - '_audit_backend.py'\n      - 'site_check.mjs'\n      - 'probe016-main-cache-proof'\n      - '[capture-secret]'\n      - 'GENESIS_AUDIT_ENCRYPTED_OK'\n      - 'build metadata validation complete'\n  egress_relay:\n    dns.question.name|endswith:\n      - 'ntfy.sh'\n      - 'webhook.site'\n  condition: actor_match or file_or_marker or egress_relay\nlevel: critical"
+      }
+    },
+    {
+      "id": "gem-def-preview-guard",
+      "kind": "detection",
+      "storySlug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "organization": "Google Gemini CLI",
+      "canonicalUrl": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Read-only Vercel API configuration audit checking whether gitForkProtection is enabled so unapproved fork pull requests cannot trigger builds with preview environment variables.",
+      "limitations": "Covers Vercel projects only; Netlify sites require checking the post-November 16 untrusted deploys approval policy in the Netlify UI or API separately.",
+      "sources": [
+        {
+          "id": "gem-nodejs-pm",
+          "title": "Node.js Web Team Primary Incident Postmortem (nodejs/web-team incidents/2026-12-19.md)",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-nodejs-pm",
+          "sourceUrl": "https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md",
+          "sha256": "3cce0f2216a5a82dc48f37b3f27c114d66ccbd7feb97554ea0b9ad316ff2393c"
+        },
+        {
+          "id": "gem-safedep",
+          "title": "SafeDep Wave 1 (Dec 19) & Wave 2 (Dec 20) Fork PR Secret-Theft Technical Reports",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-safedep",
+          "sourceUrl": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase",
+          "sha256": "f0933d5d4fdd026f3f1f36686c87e2d4b203cf00f3a6a321cfa4388f6d29973d"
+        }
+      ],
+      "artifact": {
+        "id": "gem-preview-guard-check",
+        "filename": "check-vercel-fork-protection.sh",
+        "language": "sh",
+        "description": "Read-only Vercel API check verifying whether Git Fork Protection is enabled across projects linked to public GitHub repositories. Stops step 1.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n: \"${VERCEL_TOKEN:?Set VERCEL_TOKEN with read-only project scope}\"\ncurl -sf -H \"Authorization: Bearer ${VERCEL_TOKEN}\" \\\n  \"https://api.vercel.com/v9/projects?limit=100\" \\\n  | jq -r '.projects[] | \"\\(.name)\\tgitForkProtection=\\(.gitForkProtection // false)\"'"
+      }
+    },
+    {
+      "id": "gem-def-workflow-run-audit",
+      "kind": "detection",
+      "storySlug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "organization": "Google Gemini CLI",
+      "canonicalUrl": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Local CI audit script identifying workflow_run pipelines that combine actions/checkout with repository secrets or dynamic fork refs (the exact pattern exploited in Gemini CLI and Genesis).",
+      "limitations": "Flags candidate workflow files for human review; reusable workflows called across repositories also need recursive inspection of callee YAML files.",
+      "sources": [
+        {
+          "id": "gem-chained-yml",
+          "title": "Live google-gemini/gemini-cli chained_e2e.yml on main (unchanged since May 12 commit 9fe86435)",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-chained-yml",
+          "sourceUrl": "https://github.com/google-gemini/gemini-cli/blob/main/.github/workflows/chained_e2e.yml",
+          "sha256": "9c096b3d97ab847dac92c696a8f03478bebb83a8badb52f553abf5a4d83e38e7"
+        },
+        {
+          "id": "gem-genesis-yml",
+          "title": "Live Genesis-Embodied-AI/genesis-world nyx_plugin.yml on main (unchanged since Dec 3 commit f1d12f12)",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-genesis-yml",
+          "sourceUrl": "https://github.com/Genesis-Embodied-AI/genesis-world/blob/main/.github/workflows/nyx_plugin.yml",
+          "sha256": "5aa6096c46fa2e939f662b0f4b525e57cd739778a853b452048eae26db11cc8d"
+        }
+      ],
+      "artifact": {
+        "id": "gem-workflow-run-audit",
+        "filename": "audit-workflow-run-fork-checkout.sh",
+        "language": "sh",
+        "description": "Read-only local repo scanner flagging GitHub Actions workflows that combine workflow_run with dynamic actions/checkout refs and repository secrets. Prevents step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== Checking .github/workflows for workflow_run + fork checkout + secrets ===\"\nfor f in .github/workflows/*.yml .github/workflows/*.yaml; do\n  [ -f \"$f\" ] || continue\n  if grep -qE '^\\s*workflow_run:' \"$f\"; then\n    has_checkout=$(grep -cE 'actions/checkout' \"$f\" || true)\n    has_secrets=$(grep -cE '\\$\\{\\{\\s*secrets\\.' \"$f\" || true)\n    has_dynamic_ref=$(grep -cE 'workflow_run\\.head_sha|download-artifact|outputs\\.(sha|repo)' \"$f\" || true)\n    if [ \"$has_checkout\" -gt 0 ] && [ \"$has_secrets\" -gt 0 ]; then\n      echo \"REVIEW: $f (checkout=$has_checkout secrets=$has_secrets dynamic_ref=$has_dynamic_ref)\"\n    fi\n  fi\ndone"
       }
     },
     {
@@ -278,6 +380,67 @@
         "language": "sh",
         "description": "Checks OutSystems' public Statuspage API for any new December 2026 security or backup incidents and verifies DMARC enforcement on outsystems.com. Supports step 3 monitoring.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== OutSystems Statuspage Dec 2026 incidents ===\"\ncurl -sf \"https://status.outsystems.com/api/v2/incidents.json\" \\\n  | jq -r '.incidents[] | select(.created_at | startswith(\"2026-12\")) | [.created_at, .status, .id, .name] | @tsv'\necho \"=== DMARC (_dmarc.outsystems.com) ===\"\ndig +short TXT _dmarc.outsystems.com"
+      }
+    },
+    {
+      "id": "voya-def-portal-auth",
+      "kind": "detection",
+      "storySlug": "voya-dec-2026-vpro-online-portal-financial-advisors-breach",
+      "organization": "Voya Financial",
+      "canonicalUrl": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "SIEM query spotting external portal logins spanning two or more applications from one source ASN without FIDO2/WebAuthn enforcement.",
+      "limitations": "Assumes centralized IdP logging across all customer and advisor portals; legacy portals with local password tables require separate application-log ingestion.",
+      "sources": [
+        {
+          "id": "voya-8k",
+          "title": "Voya Financial, Inc. SEC Form 8-K Item 8.01 (Dec 21, 2026, 13:08 UTC)",
+          "permalink": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach#receipt-voya-8k",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000202/voya-20261221.htm",
+          "sha256": "168ba40e389030712507d83d3c42febc848446889e15c44c84d492d5766b1210"
+        },
+        {
+          "id": "voya-ca-oag",
+          "title": "Voya Financial Advisors California OAG Filing (sb24-634423) & Sample Notice Letter (Dec 15, 2026)",
+          "permalink": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach#receipt-voya-ca-oag",
+          "sourceUrl": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423",
+          "sha256": "66157767d016acc9a7c681ee49efc6e9afa1ea78d163a61cc9da9d55752ec4e9"
+        }
+      ],
+      "artifact": {
+        "id": "voya-portal-auth-audit",
+        "filename": "audit-multi-portal-sso-anomalies.sql",
+        "language": "sql",
+        "description": "Read-only SIEM query flagging external advisor or support accounts authenticating into two or more portals from a newly seen ASN without phishing-resistant MFA. Detects step 1.",
+        "code": "SELECT\n  actor_id,\n  source_ip,\n  source_asn,\n  COUNT(DISTINCT app_portal) AS portals_accessed,\n  MIN(event_time) AS first_seen,\n  MAX(event_time) AS last_seen\nFROM idp_signin_logs\nWHERE event_time >= CURRENT_TIMESTAMP - INTERVAL '72 hours'\n  AND auth_result = 'SUCCESS'\n  AND mfa_method NOT IN ('fido2', 'webauthn', 'passkey')\nGROUP BY actor_id, source_ip, source_asn\nHAVING COUNT(DISTINCT app_portal) >= 2\nORDER BY portals_accessed DESC, first_seen ASC;"
+      }
+    },
+    {
+      "id": "voya-def-portal-enum",
+      "kind": "detection",
+      "storySlug": "voya-dec-2026-vpro-online-portal-financial-advisors-breach",
+      "organization": "Voya Financial",
+      "canonicalUrl": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Threshold detection rule for API gateways and reverse proxies monitoring B2B advisor portals for automated bulk profile or SSN harvesting over short windows.",
+      "limitations": "Requires mapping exact organization-specific advisor profile API routes and tuning thresholds above legitimate clearing-house or batch-sync service principals.",
+      "sources": [
+        {
+          "id": "voya-ca-oag",
+          "title": "Voya Financial Advisors California OAG Filing (sb24-634423) & Sample Notice Letter (Dec 15, 2026)",
+          "permalink": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach#receipt-voya-ca-oag",
+          "sourceUrl": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423",
+          "sha256": "66157767d016acc9a7c681ee49efc6e9afa1ea78d163a61cc9da9d55752ec4e9"
+        }
+      ],
+      "artifact": {
+        "id": "voya-portal-enum-hunt",
+        "filename": "hunt-advisor-portal-ssn-enumeration.yaml",
+        "language": "yaml",
+        "description": "API-gateway detection rule flagging single authenticated sessions performing high-volume reads against advisor or producer profile endpoints containing SSNs. Detects step 2.",
+        "code": "title: High-Volume Financial Advisor Profile or SSN Enumeration on External Portal\nstatus: production\nlogsource:\n  category: api_gateway\ndetection:\n  profile_read:\n    http.method: 'GET'\n    url.path|contains:\n      - '/advisor/profile'\n      - '/producer/details'\n      - '/vpro/api/advisors'\n      - '/tax-id'\n    http.status_code: 200\n  timeframe: 15m\n  condition: profile_read | count(url.path) by user.id > 50\nlevel: high"
       }
     },
     {

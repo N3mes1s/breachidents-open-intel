@@ -3,8 +3,119 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 144,
+  "count": 146,
   "incidents": [
+    {
+      "slug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "organization": "Google Gemini CLI",
+      "title": "Google Gemini CLI & Genesis: Unmerged fork PRs bypass GitHub's Dec 2 block to steal CI secrets",
+      "canonicalUrl": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "incidentDate": "Dec 18–20, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 19, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Unmerged fork PR workflow_run & preview builds",
+        "detail": "Attacker rewrote npm, Python build-backend, and preview commands executed automatically before merge",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Gemini CLI GEMINI_API_KEY in public artifact; Genesis private plugin metadata; 8 preview builds",
+      "whatHeldShort": "Node.js secrets and fork-protected builds stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T14:42:00.000Z",
+      "modifiedDateValue": "2026-12-21T14:42:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 5,
+      "primarySources": [
+        {
+          "id": "gem-chained-yml",
+          "label": "GitHub (google-gemini/gemini-cli)",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/.github/workflows/chained_e2e.yml",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-chained-yml",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T14:25:20Z",
+          "sha256": "9c096b3d97ab847dac92c696a8f03478bebb83a8badb52f553abf5a4d83e38e7"
+        },
+        {
+          "id": "gem-issue-30958",
+          "label": "GitHub Issues (google-gemini/gemini-cli#30958)",
+          "url": "https://github.com/google-gemini/gemini-cli/issues/30958",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-issue-30958",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-21T14:25:21Z",
+          "sha256": "7c57233de0a8aafe920445ad2ae15eb80fa9064b5fbd7928f930025b63dfb937"
+        },
+        {
+          "id": "gem-genesis-yml",
+          "label": "GitHub (Genesis-Embodied-AI/genesis-world)",
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/blob/main/.github/workflows/nyx_plugin.yml",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-genesis-yml",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T14:25:21Z",
+          "sha256": "5aa6096c46fa2e939f662b0f4b525e57cd739778a853b452048eae26db11cc8d"
+        },
+        {
+          "id": "gem-nodejs-pm",
+          "label": "Node.js Web Team (GitHub)",
+          "url": "https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-nodejs-pm",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-21T14:25:22Z",
+          "sha256": "3cce0f2216a5a82dc48f37b3f27c114d66ccbd7feb97554ea0b9ad316ff2393c"
+        },
+        {
+          "id": "gem-trigger-yml",
+          "label": "GitHub (google-gemini/gemini-cli)",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/.github/workflows/trigger_e2e.yml",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-trigger-yml",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T14:27:07Z",
+          "sha256": "d2a54ececab5068235868f7320c8bf833fc63e399d5ac85bb0aaef1c656d0b7b"
+        }
+      ]
+    },
+    {
+      "slug": "voya-dec-2026-vpro-online-portal-financial-advisors-breach",
+      "organization": "Voya Financial",
+      "title": "Voya Financial: Unauthorized access to two online portals exposes financial advisors' SSNs",
+      "canonicalUrl": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach",
+      "incidentDate": "Oct 26–29, 2026",
+      "incidentDateIso": "2026-10-26",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Two online portals (VPro + unnamed)",
+        "detail": "Entry method withheld; Voya added access restrictions and authentication controls after containment",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Two Voya online portals (VPro confirmed, second unnamed); financial advisor names and SSNs",
+      "whatHeldShort": "Customer funds, account access, and core operations stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T14:40:00.000Z",
+      "modifiedDateValue": "2026-12-21T14:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "voya-8k",
+          "label": "U.S. SEC EDGAR (Voya Financial, Inc., CIK 0001535929)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1535929/000153592926000202/voya-20261221.htm",
+          "permalink": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach#receipt-voya-8k",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T14:22:35Z",
+          "sha256": "168ba40e389030712507d83d3c42febc848446889e15c44c84d492d5766b1210"
+        },
+        {
+          "id": "voya-ca-oag",
+          "label": "California Office of the Attorney General (Data Breach Portal)",
+          "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634423",
+          "permalink": "https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach#receipt-voya-ca-oag",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-21T14:25:20Z",
+          "sha256": "66157767d016acc9a7c681ee49efc6e9afa1ea78d163a61cc9da9d55752ec4e9"
+        }
+      ]
+    },
     {
       "slug": "hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
       "organization": "HMRC",

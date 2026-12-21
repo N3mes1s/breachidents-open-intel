@@ -4,9 +4,9 @@ Snapshot date (UTC): `2026-12-21` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 38 | 0 | 38 | [Nestlé](https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 39 | 0 | 39 | [Voya Financial](https://breachidents.com/incidents/voya-dec-2026-vpro-online-portal-financial-advisors-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 34 | 30 | 4 | [Research Council of Norway](https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Binance](https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist) |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 28 | 19 | 8 | [Google Gemini CLI](https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 19 | 18 | 1 | [HMRC](https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 12 | 10 | 2 | [AU10TIX](https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 8 | 8 | 0 | [Wolverhampton Wanderers (Wolves TV)](https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data) |
