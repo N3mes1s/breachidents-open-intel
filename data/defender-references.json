@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 93,
+  "count": 95,
   "references": [
     {
       "id": "bn-def-citalab-hunt",
@@ -259,6 +259,73 @@
         "language": "yaml",
         "description": "Detection rule flagging unauthenticated POST probes to Oracle WebLogic wls-wsat XMLDecoder endpoints or WebLogic Java processes spawning command shells. Detects step 2.",
         "code": "title: Oracle WebLogic wls-wsat RCE Probe or JVM Shell Spawn (CVE-2017-10271)\nstatus: production\nlogsource:\n  category: webserver_and_process\ndetection:\n  wls_wsat_post:\n    cs-method: 'POST'\n    cs-uri-stem|contains:\n      - '/wls-wsat/CoordinatorPortType'\n      - '/wls-wsat/RegistrationPortTypeRPC'\n      - '/wls-wsat/ParticipantPortType'\n      - '/wls-wsat/CoordinatorPortType11'\n  jvm_shell:\n    ParentImage|endswith: '/java'\n    ParentCommandLine|contains: 'weblogic.Server'\n    Image|endswith:\n      - '/sh'\n      - '/bash'\n      - '/python'\n      - '/python3'\n      - '/curl'\n      - '/cmd.exe'\n  condition: wls_wsat_post or jvm_shell\nlevel: critical"
+      }
+    },
+    {
+      "id": "iv-def-entra-hunt",
+      "kind": "detection",
+      "storySlug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "organization": "Ivanti",
+      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Microsoft Sentinel KQL query correlating Entra service-principal sign-ins for Ivanti ITSM integrations and all 23 published Tencent Cloud IP addresses from December 17 onward.",
+      "limitations": "Match custom tenant AppIds explicitly if your Ivanti Entra application uses an internal name without \"Ivanti\" or \"ITSM\", and correlate hits against MicrosoftGraphActivityLogs because Nomios noted unpublished attacker IPs beyond the 23 listed.",
+      "sources": [
+        {
+          "id": "iv-nomios",
+          "title": "Nomios UK CDOC Threat Intelligence Advisory (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-nomios",
+          "sourceUrl": "https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/",
+          "sha256": "4ea14963d51a71c9d3f18410c367adbacc95e1ea95ad8d81b049a97b149157c3"
+        },
+        {
+          "id": "iv-thn",
+          "title": "The Hacker News summary of Ivanti's login-gated Customer Advisory (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+          "sha256": "2643fa53bbcab8e23b5a8108e5713e3687c0d629c36a403cb3cde36a1ef47090"
+        }
+      ],
+      "artifact": {
+        "id": "iv-entra-hunt",
+        "filename": "hunt-ivanti-entra-app-graph-abuse.kql",
+        "language": "sql",
+        "description": "Microsoft Sentinel KQL query hunting Entra service-principal sign-ins and Microsoft Graph directory/mailbox queries linked to Ivanti ITSM applications from December 17 onward. Detects step 2.",
+        "code": "let PublishedIps = dynamic([\n  \"43.129.162.44\",\"43.132.115.221\",\"43.132.131.52\",\"43.132.192.10\",\n  \"43.132.193.105\",\"43.132.198.185\",\"43.135.15.21\",\"43.135.19.148\",\n  \"43.135.41.35\",\"43.135.87.132\",\"43.154.207.124\",\"43.159.193.195\",\n  \"43.162.132.81\",\"43.162.133.89\",\"43.162.217.241\",\"101.32.72.225\",\n  \"101.32.76.2\",\"101.32.202.214\",\"101.32.207.229\",\"119.28.10.96\",\n  \"124.156.107.54\",\"129.226.67.248\",\"150.109.104.46\"\n]);\nAADServicePrincipalSignInLogs\n| where TimeGenerated >= datetime(2026-12-17T00:00:00Z)\n| where ServicePrincipalName has_any (\"Ivanti\", \"HEAT\", \"Cherwell\", \"Neurons\", \"ITSM\")\n    or IPAddress in (PublishedIps)\n| project TimeGenerated, ServicePrincipalName, AppId, IPAddress,\n    Location = tostring(LocationDetails.countryOrRegion), ResultType, ResultDescription\n| sort by TimeGenerated asc"
+      }
+    },
+    {
+      "id": "iv-def-tencent-iocs",
+      "kind": "detection",
+      "storySlug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "organization": "Ivanti",
+      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-21",
+      "context": "Ivanti's 23 published Tencent Cloud (Aceville Pte. Ltd.) IPv4 indicators for Entra sign-in lookbacks and outbound/inbound firewall blocking (Ivanti explicitly noted Tencent IPs are never valid product callers).",
+      "limitations": "An IP match alone does not confirm compromise and attackers can shift infrastructure; pair IP blocking with immediate rotation of all 30 Ivanti ITSM integration credential types.",
+      "sources": [
+        {
+          "id": "iv-thn",
+          "title": "The Hacker News summary of Ivanti's login-gated Customer Advisory (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+          "sha256": "2643fa53bbcab8e23b5a8108e5713e3687c0d629c36a403cb3cde36a1ef47090"
+        },
+        {
+          "id": "iv-osint",
+          "title": "Passive APNIC RDAP on Ivanti's attacker IPs + DNS/CT audit for ivanti.com & ivanticloud.com",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-osint",
+          "sha256": "d4e203bb9a0ebf3b057fda12d8dece6f577e662a05719e4eef3063fc1306eda2"
+        }
+      ],
+      "artifact": {
+        "id": "iv-tencent-ip-block",
+        "filename": "ivanti-dec2026-tencent-iocs.txt",
+        "language": "text",
+        "description": "Complete list of 23 Tencent Cloud / Aceville Pte. Ltd. IPv4 addresses published in Ivanti's customer advisory (updated Dec 20 10:15 AM MT) for Entra Conditional Access and SIEM lookbacks. Limits step 3.",
+        "code": "43.129.162.44\n43.132.115.221\n43.132.131.52\n43.132.192.10\n43.132.193.105\n43.132.198.185\n43.135.15.21\n43.135.19.148\n43.135.41.35\n43.135.87.132\n43.154.207.124\n43.159.193.195\n43.162.132.81\n43.162.133.89\n43.162.217.241\n101.32.72.225\n101.32.76.2\n101.32.202.214\n101.32.207.229\n119.28.10.96\n124.156.107.54\n129.226.67.248\n150.109.104.46"
       }
     },
     {

@@ -3,8 +3,83 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 146,
+  "count": 147,
   "incidents": [
+    {
+      "slug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "organization": "Ivanti",
+      "title": "Ivanti Cloud ITSM: Stolen integration credential database used to enter customer Microsoft 365 tenants",
+      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "incidentDate": "Dec 17–21, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Cloud ITSM credential database (withheld)",
+        "detail": "Ivanti claims automated AI tooling (ARTEX) abused product features without a zero-day, but withheld exact entry",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "All 13 Cloud ITSM pods suspended; shared integration credential database; customer Microsoft 365 tenants hit",
+      "whatHeldShort": "75 non-ITSM Ivanti Cloud pods stayed unaffected and untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T20:30:00.000Z",
+      "modifiedDateValue": "2026-12-21T20:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "iv-status-api",
+          "label": "Ivanti Cloud Statuspage",
+          "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-status-api",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T20:20:28Z",
+          "sha256": "7bd7a858daba0033986086fb91ab35782fbc04626e1b39110bf79705e055c0c0"
+        }
+      ]
+    },
+    {
+      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "title": "ScyllaDB Cloud: Internal dev-to-prod pivot exposes customer CQL passwords and opens firewall rules",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "incidentDate": "Dec 16–21, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Unauthorized dev/test credentials",
+        "detail": "Attacker entered internal dev/test with unauthorized credentials; how credentials were obtained is withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "ScyllaDB Cloud control plane, stored customer CQL passwords, and altered cluster firewall rules",
+      "whatHeldShort": "ScyllaDB database software stayed unaffected; NebuSec found no active control-plane persistence after rebuild",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-19T08:55:00.000Z",
+      "modifiedDateValue": "2026-12-21T20:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "sc-status-api",
+          "label": "ScyllaDB Cloud Statuspage",
+          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-19T08:19:15Z",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-dor-blog",
+          "label": "ScyllaDB Official Blog (Dor Laor)",
+          "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-dor-blog",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T20:20:28Z",
+          "sha256": "15699a1dd625dba1b700b4c971aecfe03ac3dac987f8ee659fe48b700b8b5cbd"
+        }
+      ]
+    },
     {
       "slug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
       "organization": "Google Gemini CLI",
@@ -503,39 +578,6 @@
           "published": "Dec 20, 2026",
           "savedAt": "2026-12-20T20:32:52Z",
           "sha256": "344ebe282654e14be09671f7d29339c5960c602324b4fd9044bcb38f8cc0e2e6"
-        }
-      ]
-    },
-    {
-      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "organization": "ScyllaDB",
-      "title": "ScyllaDB Cloud: Internal dev-to-prod pivot exposes customer CQL passwords and opens firewall rules",
-      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "incidentDate": "Dec 16–20, 2026",
-      "incidentDateIso": "2026-12-16",
-      "disclosedDate": "Dec 18, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Unauthorized dev/test credentials",
-        "detail": "Attacker entered internal dev/test with unauthorized credentials; how credentials were obtained is withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "ScyllaDB Cloud control plane, stored customer CQL passwords, and altered cluster firewall rules",
-      "whatHeldShort": "ScyllaDB database software stayed unaffected; NebuSec found no active control-plane persistence after rebuild",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-19T08:55:00.000Z",
-      "modifiedDateValue": "2026-12-20T17:25:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "sc-status-api",
-          "label": "ScyllaDB Cloud Statuspage",
-          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
-          "published": "Dec 19, 2026",
-          "savedAt": "2026-12-19T08:19:15Z",
-          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
         }
       ]
     },
