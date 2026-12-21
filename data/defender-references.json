@@ -3,8 +3,68 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 84,
+  "count": 86,
   "references": [
+    {
+      "id": "bn-def-citalab-hunt",
+      "kind": "detection",
+      "storySlug": "binance-oct-2026-dprk-pyenv-heist",
+      "organization": "Binance",
+      "canonicalUrl": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-21",
+      "context": "Local developer workstation hunt for North Korean TraderTraitor CITA Lab Git remotes and shell history entries covering both FBI PSA I-121726-PSA domains and CT-observed admin subdomains.",
+      "limitations": "Searches local Git configurations and default shell history files only; enterprise-wide coverage requires SIEM DNS, proxy, and email gateway retro-hunts back to June 16, 2026.",
+      "sources": [
+        {
+          "id": "bn-fbi-psa",
+          "title": "FBI IC3 Public Service Announcement I-121726-PSA (Dec 17, 2026)",
+          "permalink": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist#receipt-bn-fbi-psa",
+          "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261217",
+          "sha256": "f7b5e1c4f5193e1ff79f9713d945ab2a64cd015b0ba48fa0eb84c6107c7e9a18"
+        },
+        {
+          "id": "bn-citalab-osint",
+          "title": "Passive Certspotter CT and DNS audit for citalab.com and citalab.net",
+          "permalink": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist#receipt-bn-citalab-osint",
+          "sha256": "263a809944f66cf8b4633c4ca622d0a2e9f31bf3bba7013ba9b8a04e38975a52"
+        }
+      ],
+      "artifact": {
+        "id": "bn-citalab-hunt",
+        "filename": "hunt-citalab-git-and-history.sh",
+        "language": "sh",
+        "description": "Scans developer Git configs, shell histories, and local clones for any contact with FBI-named CITA Lab domains or undisclosed admin subdomains discovered in Certificate Transparency. Detects step 1.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nPATTERN='citalab\\.(com|net)'\necho \"=== Checking Git remotes across $HOME ===\"\nfind \"$HOME\" -maxdepth 4 -name config -path '*/.git/config' -print0 2>/dev/null \\\n  | xargs -0 grep -HnE \"$PATTERN\" 2>/dev/null || echo \"No matching Git remotes\"\necho \"=== Checking shell histories ===\"\ngrep -HnE \"$PATTERN\" \"$HOME/.zsh_history\" \"$HOME/.bash_history\" 2>/dev/null || echo \"No matching shell history\""
+      }
+    },
+    {
+      "id": "bn-def-es-rule",
+      "kind": "detection",
+      "storySlug": "binance-oct-2026-dprk-pyenv-heist",
+      "organization": "Binance",
+      "canonicalUrl": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "macOS process and file-write rule flagging non-Homebrew tampering inside /opt/homebrew/Cellar and pyenv shims spawning interactive zsh shells.",
+      "limitations": "Requires macOS EndpointSecurity or EDR telemetry with process parent-child lineage and filesystem rename events enabled.",
+      "sources": [
+        {
+          "id": "bn-fbi-psa",
+          "title": "FBI IC3 Public Service Announcement I-121726-PSA (Dec 17, 2026)",
+          "permalink": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist#receipt-bn-fbi-psa",
+          "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261217",
+          "sha256": "f7b5e1c4f5193e1ff79f9713d945ab2a64cd015b0ba48fa0eb84c6107c7e9a18"
+        }
+      ],
+      "artifact": {
+        "id": "bn-es-rule",
+        "filename": "macos-pyenv-shim-tamper.yaml",
+        "language": "yaml",
+        "description": "Detection rule flagging non-Homebrew processes replacing files inside /opt/homebrew/Cellar or spawning interactive zsh directly from a language version-manager shim.",
+        "code": "title: Suspicious Homebrew Shim Replacement or Shell Spawn (macOS)\nstatus: production\nlogsource:\n  product: macos\n  category: process_creation\ndetection:\n  shim_zsh:\n    ParentImage|contains:\n      - '/opt/homebrew/Cellar/pyenv/'\n      - '/opt/homebrew/bin/pyenv'\n    Image|endswith: '/zsh'\n  non_brew_write:\n    TargetFilename|startswith: '/opt/homebrew/Cellar/'\n    Image|does_not_contain: '/Homebrew/'\n  condition: shim_zsh or non_brew_write\nlevel: critical"
+      }
+    },
     {
       "id": "fr-def-dmarc-check",
       "kind": "detection",

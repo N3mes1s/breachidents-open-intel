@@ -6,7 +6,7 @@ Snapshot date (UTC): `2026-12-21` | Full directory: [breachidents.com/topics](ht
 | --- | ---: | ---: | ---: | --- |
 | [Vector withheld](https://breachidents.com/topics/vector-withheld) | 38 | 0 | 38 | [Nestlé](https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 34 | 30 | 4 | [Research Council of Norway](https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Redis](https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach) |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 27 | 18 | 8 | [Binance](https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 18 | 17 | 1 | [Idunno.AntiCsrf](https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 12 | 10 | 2 | [AU10TIX](https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 8 | 8 | 0 | [Wolverhampton Wanderers (Wolves TV)](https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data) |

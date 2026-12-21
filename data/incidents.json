@@ -6,6 +6,39 @@
   "count": 143,
   "incidents": [
     {
+      "slug": "binance-oct-2026-dprk-pyenv-heist",
+      "organization": "Binance",
+      "title": "Binance: a fake job interview swapped a pyenv shim and led to a $6.3B wallet heist",
+      "canonicalUrl": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist",
+      "incidentDate": "Oct 29, 2026",
+      "incidentDateIso": "2026-10-29",
+      "disclosedDate": "Nov 3, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Fake job interview coding repo",
+        "detail": "DPRK recruiters lured an engineer into running a malicious assignment repo on a work Mac",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Developer Macs (pyenv shim swap), internal AI tool pivot to Wallet DevOps, container deploy token, and wallet-signing authorization",
+      "whatHeldShort": "June Mac was caught and wiped; billions traced, frozen, or backstopped by Binance",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-11-03T22:00:00.000Z",
+      "modifiedDateValue": "2026-12-21T08:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "bn-fbi-psa",
+          "label": "FBI Internet Crime Complaint Center (IC3)",
+          "url": "https://www.ic3.gov/PSA/2026/PSA261217",
+          "permalink": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist#receipt-bn-fbi-psa",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-21T08:21:42Z",
+          "sha256": "f7b5e1c4f5193e1ff79f9713d945ab2a64cd015b0ba48fa0eb84c6107c7e9a18"
+        }
+      ]
+    },
+    {
       "slug": "nestle-dec-2026-microsoft-entra-id-1m-directory-breach",
       "organization": "Nestlé",
       "title": "Nestlé: Verified Microsoft Entra ID directory dump exposes 1,048,287 unique emails",
@@ -4776,29 +4809,6 @@
       "publishedAt": "2026-11-06T14:00:00.000Z",
       "modifiedDateValue": "2026-11-06",
       "hasPreciseModifiedTime": false,
-      "primaryReceiptCount": 0,
-      "primarySources": []
-    },
-    {
-      "slug": "binance-oct-2026-dprk-pyenv-heist",
-      "organization": "Binance",
-      "title": "Binance: a fake job interview swapped a pyenv shim and led to a $6.3B wallet heist",
-      "canonicalUrl": "https://breachidents.com/incidents/binance-oct-2026-dprk-pyenv-heist",
-      "incidentDate": "Oct 29, 2026",
-      "incidentDateIso": "2026-10-29",
-      "disclosedDate": "Nov 3, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Fake job interview coding repo",
-        "detail": "DPRK recruiters lured an engineer into running a malicious assignment repo on a work Mac",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Developer Macs (pyenv shim swap), internal AI tool pivot to Wallet DevOps, container deploy token, and wallet-signing authorization",
-      "whatHeldShort": "June compromised Mac was caught and wiped, though team org knowledge leaked; billions traced, frozen, or backstopped by Binance",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-11-03T22:00:00.000Z",
-      "modifiedDateValue": "2026-11-03T22:00:00.000Z",
-      "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 0,
       "primarySources": []
     },
