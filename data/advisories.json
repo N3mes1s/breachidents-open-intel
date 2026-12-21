@@ -3,8 +3,60 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 14,
+  "count": 15,
   "advisories": [
+    {
+      "id": "CVE-2017-10271",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2017-10271",
+      "relation": "cisa-kev",
+      "headline": "CVE-2017-10271: HMRC security advisory and archived disclosures",
+      "deck": "Actively exploited unauthenticated Oracle WebLogic Server WLS Security XMLDecoder deserialization RCE (patched October 2017, added to CISA KEV February 10, 2022 with known ransomware campaign use) exploited against an unpatched legacy HMRC data-center host in September–October 2023 to steal 8.5 million contact records.",
+      "latestDateValue": "2026-12-21T11:30:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+          "organization": "HMRC",
+          "canonicalUrl": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+          "title": "HMRC: Unpatched 2017 Oracle WebLogic flaw exposes 8.5 million UK contact records",
+          "incidentDate": "Sep 1 – Oct 25, 2023",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "534f6f74d5d7a14663b40ce7912354184dd889777b86651bc999d0fd4a412e38",
+          "receiptId": "hmrc-kev",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-kev",
+          "organization": "HMRC",
+          "title": "CISA KEV Catalog entry for CVE-2017-10271 (added Feb 10, 2022)",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Feb 10, 2022",
+          "savedAt": "2026-12-21T11:18:08Z",
+          "shows": "Proves CVE-2017-10271 had been listed on CISA's Known Exploited Vulnerabilities catalog with known ransomware campaign use for 13 months before HMRC's March 2023 deferral and 19 months before September 2023 exploitation.",
+          "leavesOut": "HMRC-specific deployment details and internal ICO reprimand findings."
+        },
+        {
+          "sha256": "f234653600e4cad50bba5afe0ae56551306b409b96ebc0e1e1f4e5fc3d0e1d85",
+          "receiptId": "hmrc-mitre",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-mitre",
+          "organization": "HMRC",
+          "title": "MITRE CVE 5.2 & CISA ADP record for CVE-2017-10271 (Oracle WebLogic WLS Security)",
+          "sourceName": "MITRE CVE.org / CISA ADP",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2017-10271",
+          "date": "Oct 19, 2017",
+          "savedAt": "2026-12-21T11:20:05Z",
+          "shows": "Confirms Oracle published CVE-2017-10271 in October 2017 across WebLogic Server 10.3.6.0.0 through 12.2.1.2.0 and CISA ADP rates exploitation as active and automatable.",
+          "leavesOut": "Does not name the specific WebLogic branch running inside HMRC's legacy data center."
+        }
+      ],
+      "unresolvedQuestions": [
+        "HMRC-specific deployment details and internal ICO reprimand findings.",
+        "Does not name the specific WebLogic branch running inside HMRC's legacy data center."
+      ]
+    },
     {
       "id": "CVE-2026-131914",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-131914",

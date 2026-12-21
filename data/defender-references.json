@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 86,
+  "count": 88,
   "references": [
     {
       "id": "bn-def-citalab-hunt",
@@ -89,6 +89,74 @@
         "language": "sh",
         "description": "Checks DMARC and SPF enforcement on forskningsradet.no so mail admins can verify domain spoofing defenses during post-breach phishing waves. Limits step 3.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== SPF (forskningsradet.no) ===\"\ndig +short TXT forskningsradet.no | grep -i spf1\necho \"=== DMARC (_dmarc.forskningsradet.no) ===\"\ndig +short TXT _dmarc.forskningsradet.no"
+      }
+    },
+    {
+      "id": "hmrc-def-kev-waiver-audit",
+      "kind": "detection",
+      "storySlug": "hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+      "organization": "HMRC",
+      "canonicalUrl": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Read-only governance script cross-checking deferred migration risk-acceptance CVE lists against the live CISA KEV catalog to prevent unpatched KEV exposure during slipped exits.",
+      "limitations": "Relies on an accurate asset and vulnerability inventory; unindexed shadow legacy servers still require network discovery scanning.",
+      "sources": [
+        {
+          "id": "hmrc-kev",
+          "title": "CISA KEV Catalog entry for CVE-2017-10271 (added Feb 10, 2022)",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "sha256": "534f6f74d5d7a14663b40ce7912354184dd889777b86651bc999d0fd4a412e38"
+        },
+        {
+          "id": "hmrc-govuk",
+          "title": "GOV.UK HMRC corporate report responding to ICO reprimand (Dec 18, 2026)",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-govuk",
+          "sourceUrl": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident",
+          "sha256": "a0d2e71baa741ef70d998fc08a4a4cf5af871050fb326380ce3b2fd3ce3d82b9"
+        }
+      ],
+      "artifact": {
+        "id": "hmrc-kev-waiver-audit",
+        "filename": "audit-kev-migration-waivers.sh",
+        "language": "sh",
+        "description": "Cross-checks a local CSV list of deferred-patch CVEs against the live CISA KEV catalog so known exploited vulnerabilities never sit behind slipped migration waivers. Limits step 1.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nWAIVERS=\"${1:-waived-cves.txt}\"\ncurl -sf \"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json\" \\\n  | jq -r '.vulnerabilities[].cveID' | sort -u > /tmp/kev-ids.txt\necho \"=== Deferred CVEs that are ACTIVE in CISA KEV (cancel waivers immediately) ===\"\ngrep -Fxf /tmp/kev-ids.txt \"$WAIVERS\" || echo \"No CISA KEV matches found\""
+      }
+    },
+    {
+      "id": "hmrc-def-weblogic-hunt",
+      "kind": "detection",
+      "storySlug": "hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+      "organization": "HMRC",
+      "canonicalUrl": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Web access and EDR detection rule targeting Oracle WebLogic CVE-2017-10271 wls-wsat SOAP exploitation and unexpected JVM child-shell spawns on legacy middleware hosts.",
+      "limitations": "Requires reverse-proxy/WebLogic HTTP access logs and endpoint process-creation telemetry on legacy data-center hosts.",
+      "sources": [
+        {
+          "id": "hmrc-mitre",
+          "title": "MITRE CVE 5.2 & CISA ADP record for CVE-2017-10271 (Oracle WebLogic WLS Security)",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-mitre",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2017-10271",
+          "sha256": "f234653600e4cad50bba5afe0ae56551306b409b96ebc0e1e1f4e5fc3d0e1d85"
+        },
+        {
+          "id": "hmrc-sw",
+          "title": "SecurityWeek summary of UK ICO reprimand findings (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-sw",
+          "sourceUrl": "https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/",
+          "sha256": "4b174c104c69b74280dfdbbc57bc97e0b916adabf5fa53070040794f13b9eaad"
+        }
+      ],
+      "artifact": {
+        "id": "hmrc-weblogic-hunt",
+        "filename": "hunt-weblogic-cve-2017-10271.yaml",
+        "language": "yaml",
+        "description": "Detection rule flagging unauthenticated POST probes to Oracle WebLogic wls-wsat XMLDecoder endpoints or WebLogic Java processes spawning command shells. Detects step 2.",
+        "code": "title: Oracle WebLogic wls-wsat RCE Probe or JVM Shell Spawn (CVE-2017-10271)\nstatus: production\nlogsource:\n  category: webserver_and_process\ndetection:\n  wls_wsat_post:\n    cs-method: 'POST'\n    cs-uri-stem|contains:\n      - '/wls-wsat/CoordinatorPortType'\n      - '/wls-wsat/RegistrationPortTypeRPC'\n      - '/wls-wsat/ParticipantPortType'\n      - '/wls-wsat/CoordinatorPortType11'\n  jvm_shell:\n    ParentImage|endswith: '/java'\n    ParentCommandLine|contains: 'weblogic.Server'\n    Image|endswith:\n      - '/sh'\n      - '/bash'\n      - '/python'\n      - '/python3'\n      - '/curl'\n      - '/cmd.exe'\n  condition: wls_wsat_post or jvm_shell\nlevel: critical"
       }
     },
     {

@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 143,
+  "count": 144,
   "incidents": [
+    {
+      "slug": "hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+      "organization": "HMRC",
+      "title": "HMRC: Unpatched 2017 Oracle WebLogic flaw exposes 8.5 million UK contact records",
+      "canonicalUrl": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach",
+      "incidentDate": "Sep 1 – Oct 25, 2023",
+      "incidentDateIso": "2023-09-01",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Unpatched WebLogic RCE",
+        "detail": "Attacker exploited CVE-2017-10271 after HMRC deferred patching for a slipped migration",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Legacy HMRC data-center WebLogic server holding 8.5M customer names, addresses, and contact dates",
+      "whatHeldShort": "Taxpayer accounts and Coherence systems stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T11:30:00.000Z",
+      "modifiedDateValue": "2026-12-21T11:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "hmrc-govuk",
+          "label": "HM Revenue & Customs (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-govuk",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-21T11:20:40Z",
+          "sha256": "a0d2e71baa741ef70d998fc08a4a4cf5af871050fb326380ce3b2fd3ce3d82b9"
+        },
+        {
+          "id": "hmrc-kev",
+          "label": "CISA Known Exploited Vulnerabilities Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-kev",
+          "published": "Feb 10, 2022",
+          "savedAt": "2026-12-21T11:18:08Z",
+          "sha256": "534f6f74d5d7a14663b40ce7912354184dd889777b86651bc999d0fd4a412e38"
+        },
+        {
+          "id": "hmrc-mitre",
+          "label": "MITRE CVE.org / CISA ADP",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2017-10271",
+          "permalink": "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-mitre",
+          "published": "Oct 19, 2017",
+          "savedAt": "2026-12-21T11:20:05Z",
+          "sha256": "f234653600e4cad50bba5afe0ae56551306b409b96ebc0e1e1f4e5fc3d0e1d85"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2017-10271"
+      ]
+    },
     {
       "slug": "binance-oct-2026-dprk-pyenv-heist",
       "organization": "Binance",
