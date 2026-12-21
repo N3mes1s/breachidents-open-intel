@@ -1,10 +1,61 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-20",
+  "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 140,
   "incidents": [
+    {
+      "slug": "csg-forte-dec-2026-cyberattack-payment-billing-shutdown",
+      "organization": "CSG Systems (CSG Forte)",
+      "title": "CSG Forte: Cyberattack disrupts 26 of 30 payment components and halts utility billing",
+      "canonicalUrl": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown",
+      "incidentDate": "Dec 16–21, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "CSG confirmed a cyberattack and FBI response; entry vector and data scope withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "26 of 30 CSG Forte payment rails and downstream utility billing distribution systems",
+      "whatHeldShort": "Four Forte support and E2EE components stayed operational; DC Water saw no data compromise yet",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-20T08:07:00.000Z",
+      "modifiedDateValue": "2026-12-21T05:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "csg-update",
+          "label": "CSG Systems Official Service Update",
+          "url": "https://www.csgi.com/csg-service-update",
+          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-update",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-20T07:54:15Z",
+          "sha256": "13a3ac3b22357fa8066463b08d37c6976069bd512c825f0a879f4cb18487a1d5"
+        },
+        {
+          "id": "csg-forte-sp",
+          "label": "CSG Forte Statuspage",
+          "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
+          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-forte-sp",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-20T07:54:15Z",
+          "sha256": "46f46f8eeb9c1d1b09b6776d4316078a9afdb496df62491beee65f1accf7e4c1"
+        },
+        {
+          "id": "csg-dcwater",
+          "label": "DC Water Newsroom",
+          "url": "https://www.dcwater.com/about-dc-water/media/news/dc-water-update-nationwide-billing-services-disruption",
+          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-dcwater",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-20T07:57:37Z",
+          "sha256": "1cd805d00a82097dc39c346fd3a9e7f2f9ba6eb24218391ffd9f8e2a38cffb3d"
+        }
+      ]
+    },
     {
       "slug": "freshbooks-dec-2026-accounting-platform-security-shutdown",
       "organization": "FreshBooks",
@@ -245,57 +296,6 @@
           "published": "Dec 19, 2026",
           "savedAt": "2026-12-20T07:57:37Z",
           "sha256": "43f16849b722f45e00e7cb140deea586e5a3c0497f1602efc4eb477f373c8aeb"
-        }
-      ]
-    },
-    {
-      "slug": "csg-forte-dec-2026-cyberattack-payment-billing-shutdown",
-      "organization": "CSG Systems (CSG Forte)",
-      "title": "CSG Forte: Cyberattack disrupts 26 of 30 payment components and halts utility billing",
-      "canonicalUrl": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown",
-      "incidentDate": "Dec 16–20, 2026",
-      "incidentDateIso": "2026-12-16",
-      "disclosedDate": "Dec 17, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "CSG confirmed a cyberattack and FBI response; entry vector and data scope withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "26 of 30 CSG Forte payment rails and downstream utility billing distribution systems",
-      "whatHeldShort": "Four Forte support and E2EE components stayed operational; DC Water saw no data compromise yet",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-20T08:07:00.000Z",
-      "modifiedDateValue": "2026-12-20T08:07:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "csg-update",
-          "label": "CSG Systems Official Service Update",
-          "url": "https://www.csgi.com/csg-service-update",
-          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-update",
-          "published": "Dec 19, 2026",
-          "savedAt": "2026-12-20T07:54:15Z",
-          "sha256": "13a3ac3b22357fa8066463b08d37c6976069bd512c825f0a879f4cb18487a1d5"
-        },
-        {
-          "id": "csg-forte-sp",
-          "label": "CSG Forte Statuspage",
-          "url": "https://status.forte.net/incidents/wzjdg4q11kvh",
-          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-forte-sp",
-          "published": "Dec 20, 2026",
-          "savedAt": "2026-12-20T07:54:15Z",
-          "sha256": "46f46f8eeb9c1d1b09b6776d4316078a9afdb496df62491beee65f1accf7e4c1"
-        },
-        {
-          "id": "csg-dcwater",
-          "label": "DC Water Newsroom",
-          "url": "https://www.dcwater.com/about-dc-water/media/news/dc-water-update-nationwide-billing-services-disruption",
-          "permalink": "https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#receipt-csg-dcwater",
-          "published": "Dec 18, 2026",
-          "savedAt": "2026-12-20T07:57:37Z",
-          "sha256": "1cd805d00a82097dc39c346fd3a9e7f2f9ba6eb24218391ffd9f8e2a38cffb3d"
         }
       ]
     },
