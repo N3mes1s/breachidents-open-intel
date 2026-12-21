@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 15,
+  "count": 16,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -191,6 +191,66 @@
             "sourceTier": "secondary-receipt",
             "actionLabel": "Inspect archived note",
             "sha256": "cbe398a4cd71666fc0c1c19e218566c6e07460862f74a9e11dfeca293d129be6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "outsystems-2026-backup-cascade",
+      "title": "OutSystems retained cloud backup breach",
+      "canonicalUrl": "https://breachidents.com/chains#chain-outsystems-2026-backup-cascade",
+      "summary": "OutSystems disclosed privately on December 13, 2026 that attackers stole retained cloud backup files belonging to offboarded customer Research Council of Norway 93 days after September 11 decommissioning, exposing ~28,000 individuals while broader tenant impact stays undisclosed.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-21",
+      "disclosures": [
+        {
+          "organization": "OutSystems",
+          "companySlug": "outsystems",
+          "companyUrl": "https://breachidents.com/companies/outsystems",
+          "storySlug": "outsystems-dec-2026-retained-cloud-backup-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 15, 2026",
+          "disclosureDateIso": "2026-12-15",
+          "confirmedImpact": "Retained OutSystems cloud database backup files holding structured grant applications and PII",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Uploaded file attachments and the agency's on-prem systems stayed untouched",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "os-fr-dec18",
+            "label": "Research Council of Norway",
+            "permalink": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach#receipt-os-fr-dec18",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "ac5deb3473ea17f7e23167f6dc19a17c05e156f56bf979e3788611dfe53f9999"
+          }
+        },
+        {
+          "organization": "Research Council of Norway",
+          "companySlug": "research-council-of-norway",
+          "companyUrl": "https://breachidents.com/companies/research-council-of-norway",
+          "storySlug": "forskningsradet-dec-2026-outsystems-zombie-backup-breach",
+          "storyUrl": "https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 15, 2026",
+          "disclosureDateIso": "2026-12-15",
+          "confirmedImpact": "Retained OutSystems database backups holding 7y Skattefunn and Apr–Sep 11 structured grant records",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Uploaded file attachments, BankID logins, Security Act records, and on-prem systems stayed safe",
+          "unresolvedQuestion": "Does not list exact per-field counts (such as how many Norwegian national ID numbers were entered inside form fields) or whether OutSystems",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "fr-dec18",
+            "label": "Research Council of Norway",
+            "permalink": "https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach#receipt-fr-dec18",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "ac5deb3473ea17f7e23167f6dc19a17c05e156f56bf979e3788611dfe53f9999"
           }
         }
       ]

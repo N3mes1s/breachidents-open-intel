@@ -3,8 +3,134 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 140,
+  "count": 143,
   "incidents": [
+    {
+      "slug": "nestle-dec-2026-microsoft-entra-id-1m-directory-breach",
+      "organization": "Nestlé",
+      "title": "Nestlé: Verified Microsoft Entra ID directory dump exposes 1,048,287 unique emails",
+      "canonicalUrl": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach",
+      "incidentDate": "Dec 7–20, 2026",
+      "incidentDateIso": "2026-12-07",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entra access withheld",
+        "detail": "Attacker exported ~1M-account Microsoft Entra ID directory; initial access path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Microsoft Entra ID directory holding 1,048,287 employee & guest emails, titles, phones, locations",
+      "whatHeldShort": "No passwords or financial data in verified Entra dump; Nestlé said operations stayed unaffected",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-21T07:47:00.000Z",
+      "modifiedDateValue": "2026-12-21T07:47:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "ne-hibp-api",
+          "label": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com/Breach/Nestle",
+          "permalink": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach#receipt-ne-hibp-api",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-21T07:32:07Z",
+          "sha256": "7126fb544280f8278cf4d75f180e3d3dd03b2f1b4e8f861faebbce8d6ff5c088"
+        },
+        {
+          "id": "ne-hibp-x",
+          "label": "Have I Been Pwned",
+          "url": "https://x.com/haveibeenpwned/status/2134550743445070218",
+          "permalink": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach#receipt-ne-hibp-x",
+          "published": "Dec 20, 2026",
+          "savedAt": "2026-12-21T07:34:47Z",
+          "sha256": "bc69addf2b2a16fc11a05483be950d0ccf7c0d7389ba8a8308477cda8fdb5c32"
+        }
+      ]
+    },
+    {
+      "slug": "forskningsradet-dec-2026-outsystems-zombie-backup-breach",
+      "organization": "Research Council of Norway",
+      "title": "Research Council of Norway: Undeleted OutSystems backups expose ~28,000 grant applicants",
+      "canonicalUrl": "https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach",
+      "incidentDate": "Dec 13–18, 2026",
+      "incidentDateIso": "2026-12-13",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Former vendor cloud backup",
+        "detail": "Attackers stole undeleted OutSystems cloud backups 93 days after Sep 11 on-prem move",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Retained OutSystems database backups holding 7y Skattefunn and Apr–Sep 11 structured grant records",
+      "whatHeldShort": "Uploaded file attachments, BankID logins, Security Act records, and on-prem systems stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-21T07:46:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "fr-dec18",
+          "label": "Research Council of Norway",
+          "url": "https://www.forskningsradet.no/en/news/2026/update-data-breach",
+          "permalink": "https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach#receipt-fr-dec18",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-21T07:34:42Z",
+          "sha256": "ac5deb3473ea17f7e23167f6dc19a17c05e156f56bf979e3788611dfe53f9999"
+        },
+        {
+          "id": "fr-dec15",
+          "label": "Research Council of Norway",
+          "url": "https://www.forskningsradet.no/en/news/2026/data-breach-supplier",
+          "permalink": "https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach#receipt-fr-dec15",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-21T07:32:06Z",
+          "sha256": "95117eac74c2b0dcbbb609dcbdbd35061a44518eea25e834a1b93077cbbdfa0f"
+        }
+      ]
+    },
+    {
+      "slug": "outsystems-dec-2026-retained-cloud-backup-data-breach",
+      "organization": "OutSystems",
+      "title": "OutSystems: Cloud backup breach steals offboarded customer files held 93 days past deletion",
+      "canonicalUrl": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach",
+      "incidentDate": "Sep 11 – Dec 13, 2026",
+      "incidentDateIso": "2026-09-11",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Backup entry withheld",
+        "detail": "Attackers accessed retained OutSystems cloud backup files; technical entry path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Retained OutSystems cloud database backup files holding structured grant applications and PII",
+      "whatHeldShort": "Uploaded file attachments and the agency's on-prem systems stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-21T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "os-fr-dec18",
+          "label": "Research Council of Norway",
+          "url": "https://www.forskningsradet.no/en/news/2026/update-data-breach",
+          "permalink": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach#receipt-os-fr-dec18",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-21T07:34:42Z",
+          "sha256": "ac5deb3473ea17f7e23167f6dc19a17c05e156f56bf979e3788611dfe53f9999"
+        },
+        {
+          "id": "os-fr-dec15",
+          "label": "Research Council of Norway",
+          "url": "https://www.forskningsradet.no/en/news/2026/data-breach-supplier",
+          "permalink": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach#receipt-os-fr-dec15",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-21T07:32:06Z",
+          "sha256": "95117eac74c2b0dcbbb609dcbdbd35061a44518eea25e834a1b93077cbbdfa0f"
+        }
+      ]
+    },
     {
       "slug": "csg-forte-dec-2026-cyberattack-payment-billing-shutdown",
       "organization": "CSG Systems (CSG Forte)",

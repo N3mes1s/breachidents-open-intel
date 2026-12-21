@@ -3,8 +3,155 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 79,
+  "count": 84,
   "references": [
+    {
+      "id": "fr-def-dmarc-check",
+      "kind": "detection",
+      "storySlug": "forskningsradet-dec-2026-outsystems-zombie-backup-breach",
+      "organization": "Research Council of Norway",
+      "canonicalUrl": "https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-21",
+      "context": "Read-only DNS posture check verifying forskningsradet.no SPF and DMARC enforcement while ~28,000 notified grant applicants face targeted phishing.",
+      "limitations": "Verifies domain-level email authentication only; cannot detect lookalike-domain phishing campaigns or inspect private OutSystems backup logs.",
+      "sources": [
+        {
+          "id": "fr-osint",
+          "title": "Passive DNS, RDAP, and CT audit for forskningsradet.no",
+          "permalink": "https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach#receipt-fr-osint",
+          "sha256": "0be268cf19bfa9ce3a252c2a702cf7dfd7606f1a5059e763b41f22ebef77be0c"
+        }
+      ],
+      "artifact": {
+        "id": "fr-dmarc-check",
+        "filename": "check-forskningsradet-dmarc.sh",
+        "language": "sh",
+        "description": "Checks DMARC and SPF enforcement on forskningsradet.no so mail admins can verify domain spoofing defenses during post-breach phishing waves. Limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== SPF (forskningsradet.no) ===\"\ndig +short TXT forskningsradet.no | grep -i spf1\necho \"=== DMARC (_dmarc.forskningsradet.no) ===\"\ndig +short TXT _dmarc.forskningsradet.no"
+      }
+    },
+    {
+      "id": "ne-def-entra-hardening",
+      "kind": "detection",
+      "storySlug": "nestle-dec-2026-microsoft-entra-id-1m-directory-breach",
+      "organization": "Nestlé",
+      "canonicalUrl": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-21",
+      "context": "Microsoft Entra ID authorization-policy audit verifying whether external B2B guests or ordinary users can enumerate full tenant directories over Microsoft Graph.",
+      "limitations": "Requires authenticated Graph Security/Global Reader permissions in your own tenant; cannot inspect Nestlé's private tenant configuration.",
+      "sources": [
+        {
+          "id": "ne-entra-oidc",
+          "title": "Live Microsoft Entra ID OIDC discovery for nestle.com",
+          "permalink": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach#receipt-ne-entra-oidc",
+          "sourceUrl": "https://login.microsoftonline.com/nestle.com/v2.0/.well-known/openid-configuration",
+          "sha256": "2dfa5dce6b74178e0169a6e4aa96f94c9341cd9ae19da84c1ae27906c07c9712"
+        },
+        {
+          "id": "ne-hibp-api",
+          "title": "Have I Been Pwned API v3 verified breach record (Dec 20, 2026)",
+          "permalink": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach#receipt-ne-hibp-api",
+          "sourceUrl": "https://haveibeenpwned.com/Breach/Nestle",
+          "sha256": "7126fb544280f8278cf4d75f180e3d3dd03b2f1b4e8f861faebbce8d6ff5c088"
+        }
+      ],
+      "artifact": {
+        "id": "ne-entra-hardening",
+        "filename": "audit-entra-guest-and-graph-reads.sh",
+        "language": "sh",
+        "description": "Checks your Microsoft Entra ID authorization policy for over-permissive external guest directory reads and lists service principals granted Directory.Read.All or User.Read.All. Limits step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check Entra ID Guest User Access restriction (most restrictive = 2af84b1e-32c8-42b7-82bc-daa82404023b) ===\"\naz rest --method GET \\\n  --url \"https://graph.microsoft.com/v1.0/policies/authorizationPolicy\" \\\n  --query '{guestUserRoleId:guestUserRoleId, defaultUserReadOtherUsers:defaultUserRolePermissions.allowedToReadOtherUsers}'\necho \"=== 2. List service principals with Directory.Read.All or User.Read.All ===\"\naz rest --method GET \\\n  --url \"https://graph.microsoft.com/v1.0/servicePrincipals?\\$filter=appId eq '00000003-0000-0000-c000-000000000000'&\\$select=id\" \\\n  | jq -r '.value[0].id'"
+      }
+    },
+    {
+      "id": "ne-def-graph-hunt",
+      "kind": "detection",
+      "storySlug": "nestle-dec-2026-microsoft-entra-id-1m-directory-breach",
+      "organization": "Nestlé",
+      "canonicalUrl": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "KQL detection hunting paginated Microsoft Graph /v1.0/users directory sweeps across employee, B2B guest, and service-principal principals.",
+      "limitations": "Requires MicrosoftGraphActivityLogs diagnostic streaming to Azure Log Analytics or Sentinel to be enabled prior to an incident.",
+      "sources": [
+        {
+          "id": "ne-hibp-api",
+          "title": "Have I Been Pwned API v3 verified breach record (Dec 20, 2026)",
+          "permalink": "https://breachidents.com/incidents/nestle-dec-2026-microsoft-entra-id-1m-directory-breach#receipt-ne-hibp-api",
+          "sourceUrl": "https://haveibeenpwned.com/Breach/Nestle",
+          "sha256": "7126fb544280f8278cf4d75f180e3d3dd03b2f1b4e8f861faebbce8d6ff5c088"
+        }
+      ],
+      "artifact": {
+        "id": "ne-graph-hunt",
+        "filename": "hunt-bulk-graph-user-enumeration.sh",
+        "language": "sh",
+        "description": "KQL hunting query for Azure Log Analytics MicrosoftGraphActivityLogs to spot bulk paginated /v1.0/users directory exports. Detects step 3.",
+        "code": "# Run in Microsoft Sentinel / Azure Log Analytics (KQL):\n# MicrosoftGraphActivityLogs\n# | where TimeGenerated > ago(30d)\n# | where RequestMethod == \"GET\" and RequestUri has_any (\"/v1.0/users\", \"/beta/users\")\n# | summarize Requests = count(), SkipTokenPages = countif(RequestUri has \"$skiptoken\"),\n#             DistinctIPs = dcount(IPAddress), IPs = make_set(IPAddress, 10)\n#             by UserId, ServicePrincipalId, AppId, bin(TimeGenerated, 1h)\n# | where Requests >= 25 or SkipTokenPages >= 10\n# | sort by Requests desc"
+      }
+    },
+    {
+      "id": "os-def-offboard-checklist",
+      "kind": "detection",
+      "storySlug": "outsystems-dec-2026-retained-cloud-backup-data-breach",
+      "organization": "OutSystems",
+      "canonicalUrl": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Enterprise SaaS/PaaS offboarding checklist targeting zombie backup retention gaps where access-removal notices omit database snapshot and archive destruction verification.",
+      "limitations": "Contractual and governance verification template; cannot independently inspect a vendor's internal backup buckets without vendor attestation or CMEK key revocation.",
+      "sources": [
+        {
+          "id": "os-fr-dec18",
+          "title": "Research Council of Norway update & FAQ (Dec 18, 2026)",
+          "permalink": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach#receipt-os-fr-dec18",
+          "sourceUrl": "https://www.forskningsradet.no/en/news/2026/update-data-breach/",
+          "sha256": "ac5deb3473ea17f7e23167f6dc19a17c05e156f56bf979e3788611dfe53f9999"
+        }
+      ],
+      "artifact": {
+        "id": "os-offboard-checklist",
+        "filename": "vendor-backup-offboarding-audit.yaml",
+        "language": "yaml",
+        "description": "Structured vendor offboarding verification checklist ensuring database backups, cold snapshots, and replicas are cryptographically or provably destroyed upon cloud exit. Limits step 1.",
+        "code": "vendor_offboarding_controls:\n  provider: OutSystems Cloud (or any managed SaaS/PaaS database)\n  required_before_closeout:\n    - access_termination_timestamp_utc\n    - primary_database_deletion_certificate\n    - automated_backup_and_snapshot_purge_certificate\n    - cross_region_and_cold_archive_purge_certificate\n    - cmek_kms_key_revocation_and_destruction_log\n  post_dec13_inquiry:\n    - confirm_whether_retired_tenant_backups_persisted_past_contract_end\n    - confirm_whether_backup_storage_tier_shared_affected_plane"
+      }
+    },
+    {
+      "id": "os-def-status-audit",
+      "kind": "detection",
+      "storySlug": "outsystems-dec-2026-retained-cloud-backup-data-breach",
+      "organization": "OutSystems",
+      "canonicalUrl": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-21",
+      "context": "Read-only Statuspage API and DNS check tracking whether OutSystems publishes a public incident advisory for its December 2026 retained cloud backup breach.",
+      "limitations": "Monitors public Statuspage feeds only; private customer security notices require direct written escalation to OutSystems security or account teams.",
+      "sources": [
+        {
+          "id": "os-status-api",
+          "title": "Live OutSystems Statuspage API snapshot (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach#receipt-os-status-api",
+          "sourceUrl": "https://status.outsystems.com/api/v2/summary.json",
+          "sha256": "c0292db89827a33836f87c7e70f269af094340fc1b6f730b6dabb67719687694"
+        },
+        {
+          "id": "os-osint",
+          "title": "Passive DNS, RDAP, and CT audit for outsystems.com & outsystemscloud.com",
+          "permalink": "https://breachidents.com/incidents/outsystems-dec-2026-retained-cloud-backup-data-breach#receipt-os-osint",
+          "sha256": "c8dbf6c5701844438aa8c716afe20533e5248b27b8af1c5d0181da6320467684"
+        }
+      ],
+      "artifact": {
+        "id": "os-status-audit",
+        "filename": "check-outsystems-status-and-dmarc.sh",
+        "language": "sh",
+        "description": "Checks OutSystems' public Statuspage API for any new December 2026 security or backup incidents and verifies DMARC enforcement on outsystems.com. Supports step 3 monitoring.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== OutSystems Statuspage Dec 2026 incidents ===\"\ncurl -sf \"https://status.outsystems.com/api/v2/incidents.json\" \\\n  | jq -r '.incidents[] | select(.created_at | startswith(\"2026-12\")) | [.created_at, .status, .id, .name] | @tsv'\necho \"=== DMARC (_dmarc.outsystems.com) ===\"\ndig +short TXT _dmarc.outsystems.com"
+      }
+    },
     {
       "id": "cg-def-status-audit",
       "kind": "detection",
