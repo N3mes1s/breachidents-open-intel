@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 95,
+  "count": 99,
   "references": [
     {
       "id": "bn-def-citalab-hunt",
@@ -63,6 +63,66 @@
         "language": "yaml",
         "description": "Detection rule flagging non-Homebrew processes replacing files inside /opt/homebrew/Cellar or spawning interactive zsh directly from a language version-manager shim.",
         "code": "title: Suspicious Homebrew Shim Replacement or Shell Spawn (macOS)\nstatus: production\nlogsource:\n  product: macos\n  category: process_creation\ndetection:\n  shim_zsh:\n    ParentImage|contains:\n      - '/opt/homebrew/Cellar/pyenv/'\n      - '/opt/homebrew/bin/pyenv'\n    Image|endswith: '/zsh'\n  non_brew_write:\n    TargetFilename|startswith: '/opt/homebrew/Cellar/'\n    Image|does_not_contain: '/Homebrew/'\n  condition: shim_zsh or non_brew_write\nlevel: critical"
+      }
+    },
+    {
+      "id": "erie-def-claims-egress",
+      "kind": "detection",
+      "storySlug": "erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration",
+      "organization": "Erie Indemnity",
+      "canonicalUrl": "https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Network-flow detection rule spotting quiet multi-hundred-megabyte exfiltration from internal policy and claims network segments outside approved backup destinations.",
+      "limitations": "Substitute internal claims/policy CIDR ranges and inspect TLS SNI/proxy logs so attackers abusing legitimate cloud-storage endpoints are not missed by broad domain allowlists.",
+      "sources": [
+        {
+          "id": "erie-8k",
+          "title": "Erie Indemnity Company SEC Form 8-K Item 8.01 (Dec 21, 2026, 21:05 UTC; Earliest Event Dec 16)",
+          "permalink": "https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration#receipt-erie-8k",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+          "sha256": "98d4ff2bb15fa079c03d6baeeefd657d8759bdad96bda7bad7aa570c8e4fc7e5"
+        }
+      ],
+      "artifact": {
+        "id": "erie-claims-egress-hunt",
+        "filename": "hunt-insurance-claims-egress.yaml",
+        "language": "yaml",
+        "description": "Network-egress detection rule flagging high-volume outbound transfers from underwriting or claims subnets to non-whitelisted external destinations. Detects step 2.",
+        "code": "title: High-Volume Outbound Transfer From Policy or Claims Subnet\nstatus: production\nlogsource:\n  category: network_flow\ndetection:\n  claims_egress:\n    source.ip|cidr:\n      - '198.51.100.0/24'\n    destination.port:\n      - 443\n      - 22\n    network.bytes|gte: 536870912\n  filter_approved_backup:\n    destination.domain|endswith:\n      - '.amazonaws.com'\n      - '.blob.core.windows.net'\n  condition: claims_egress and not filter_approved_backup\nlevel: high"
+      }
+    },
+    {
+      "id": "erie-def-portal-audit",
+      "kind": "detection",
+      "storySlug": "erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration",
+      "organization": "Erie Indemnity",
+      "canonicalUrl": "https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-21",
+      "context": "Read-only access-log query flagging high-velocity policy or claims record retrieval from a single external agent or adjuster portal account.",
+      "limitations": "Requires centralized portal HTTP access logging with authenticated user IDs and tuning above legitimate bulk agency-sync integrations.",
+      "sources": [
+        {
+          "id": "erie-8k",
+          "title": "Erie Indemnity Company SEC Form 8-K Item 8.01 (Dec 21, 2026, 21:05 UTC; Earliest Event Dec 16)",
+          "permalink": "https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration#receipt-erie-8k",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+          "sha256": "98d4ff2bb15fa079c03d6baeeefd657d8759bdad96bda7bad7aa570c8e4fc7e5"
+        },
+        {
+          "id": "erie-osint",
+          "title": "Passive ARIN RDAP, Cloudflare DoH, & Certspotter CT audit for erieinsurance.com",
+          "permalink": "https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration#receipt-erie-osint",
+          "sha256": "62dabfd2f4a046f6c0dd3aea34e50fe1ec1a44f0dfae0425a603785fa7d59448"
+        }
+      ],
+      "artifact": {
+        "id": "erie-portal-claims-audit",
+        "filename": "audit-agent-portal-policy-scraping.sql",
+        "language": "sql",
+        "description": "Read-only portal-log query detecting single external agent or adjuster accounts pulling unusually high counts of distinct policy or claim records. Detects step 1.",
+        "code": "SELECT\n  user_id,\n  source_ip,\n  COUNT(DISTINCT policy_or_claim_id) AS distinct_records,\n  COUNT(*) AS total_requests,\n  MIN(event_time) AS window_start,\n  MAX(event_time) AS window_end\nFROM portal_access_logs\nWHERE event_time >= CURRENT_TIMESTAMP - INTERVAL '7 days'\n  AND endpoint_path LIKE '/claims/%'\n  AND http_status = 200\nGROUP BY user_id, source_ip\nHAVING COUNT(DISTINCT policy_or_claim_id) >= 100\nORDER BY distinct_records DESC;"
       }
     },
     {
@@ -508,6 +568,66 @@
         "language": "yaml",
         "description": "API-gateway detection rule flagging single authenticated sessions performing high-volume reads against advisor or producer profile endpoints containing SSNs. Detects step 2.",
         "code": "title: High-Volume Financial Advisor Profile or SSN Enumeration on External Portal\nstatus: production\nlogsource:\n  category: api_gateway\ndetection:\n  profile_read:\n    http.method: 'GET'\n    url.path|contains:\n      - '/advisor/profile'\n      - '/producer/details'\n      - '/vpro/api/advisors'\n      - '/tax-id'\n    http.status_code: 200\n  timeframe: 15m\n  condition: profile_read | count(url.path) by user.id > 50\nlevel: high"
+      }
+    },
+    {
+      "id": "yz-def-dmarc-audit",
+      "kind": "detection",
+      "storySlug": "yazio-dec-2026-analytics-environment-credentials-breach",
+      "organization": "YAZIO",
+      "canonicalUrl": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-21",
+      "context": "Read-only DNS verification flagging monitoring-only DMARC policies (p=none or sp=none) that expose breached customers to convincing domain-spoofed phishing.",
+      "limitations": "Checks DNS policy syntax only; full spoofing resistance also requires aligned SPF/DKIM across every authorized transactional mail sender before enforcing p=reject.",
+      "sources": [
+        {
+          "id": "yz-faq",
+          "title": "YAZIO Official Help Center Security FAQ (53342829722129, Dec 2) & Dec 21 Account-Deletion Banner",
+          "permalink": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach#receipt-yz-faq",
+          "sourceUrl": "https://help.yazio.com/hc/en-us/articles/53342829722129-Important-Security-Update-from-Yazio",
+          "sha256": "0a1e394fdf6f725305c134e32fcff880e071c189e1ca8fba0bedc44e55e8f3e9"
+        },
+        {
+          "id": "yz-osint",
+          "title": "Passive Cloudflare DoH, RDAP, & Certspotter CT audit for yazio.com (DMARC p=none)",
+          "permalink": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach#receipt-yz-osint",
+          "sha256": "410083d160bac672e5f32ed35ea76ae1e7eda94066d7ecd90a3648802f91a847"
+        }
+      ],
+      "artifact": {
+        "id": "yz-dmarc-audit",
+        "filename": "check-dmarc-enforcement.sh",
+        "language": "sh",
+        "description": "Read-only DNS audit verifying whether customer-facing domains enforce DMARC p=reject or p=quarantine on both apex and subdomains (flagging p=none / sp=none). Limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor domain in \"$@\"; do\n  rec=$(dig +short TXT \"_dmarc.${domain}\" | tr -d '\"' | head -n 1)\n  echo \"${domain}: ${rec:-MISSING}\"\n  if echo \"$rec\" | grep -qiE 'p=none|sp=none'; then\n    echo \"  WARN: ${domain} allows spoofed apex or subdomain emails (p=none / sp=none)\"\n  fi\ndone"
+      }
+    },
+    {
+      "id": "yz-def-warehouse-hunt",
+      "kind": "detection",
+      "storySlug": "yazio-dec-2026-analytics-environment-credentials-breach",
+      "organization": "YAZIO",
+      "canonicalUrl": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-21",
+      "context": "Analytics warehouse audit query identifying service-account bulk exports touching user PII, invoices, or connected integration tables.",
+      "limitations": "Requires warehouse query-history retention covering the full intrusion window and mapping organization-specific table names.",
+      "sources": [
+        {
+          "id": "yz-ca-oag",
+          "title": "YAZIO GmbH California OAG Filing (sb24-634656) & Sample Notice Letter (Nov 15–16 Breach, Filed Dec 17)",
+          "permalink": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach#receipt-yz-ca-oag",
+          "sourceUrl": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634656",
+          "sha256": "b50cb209c1a48dec2deaaf54c1a97064e8e751b1770f3861fc1c5cadb3782f03"
+        }
+      ],
+      "artifact": {
+        "id": "yz-warehouse-export-hunt",
+        "filename": "hunt-analytics-warehouse-bulk-pii-export.sql",
+        "language": "sql",
+        "description": "Warehouse query-history audit spotting technical service accounts running large off-hours exports on user PII or billing tables from unexpected client IPs. Detects step 1.",
+        "code": "SELECT\n  query_id,\n  user_name,\n  role_name,\n  client_ip,\n  rows_produced,\n  bytes_scanned,\n  start_time,\n  LEFT(query_text, 160) AS query_snippet\nFROM warehouse_query_history\nWHERE start_time >= CURRENT_TIMESTAMP - INTERVAL '45 days'\n  AND (rows_produced >= 100000 OR query_text ILIKE '%COPY INTO%' OR query_text ILIKE '%UNLOAD%')\n  AND query_text ~* '(users|emails|invoices|subscriptions|polar|oauth|tokens)'\nORDER BY rows_produced DESC, start_time DESC;"
       }
     },
     {

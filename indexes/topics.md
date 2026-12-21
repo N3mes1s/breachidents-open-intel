@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-21` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 40 | 0 | 40 | [Ivanti](https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 42 | 0 | 42 | [Erie Indemnity](https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 34 | 30 | 4 | [Research Council of Norway](https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 28 | 19 | 8 | [Google Gemini CLI](https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 19 | 18 | 1 | [HMRC](https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach) |

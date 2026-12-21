@@ -3,8 +3,161 @@
   "asOfUtcDay": "2026-12-21",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 147,
+  "count": 149,
   "incidents": [
+    {
+      "slug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "organization": "Google Gemini CLI",
+      "title": "Google Gemini CLI & Genesis: Unmerged fork PRs bypass GitHub's Dec 2 block to steal CI secrets",
+      "canonicalUrl": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
+      "incidentDate": "Dec 18–20, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 19, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Unmerged fork PR workflow_run & preview builds",
+        "detail": "Attacker rewrote npm, Python build-backend, and preview commands executed automatically before merge",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Gemini CLI GEMINI_API_KEY in public artifact; Genesis private plugin metadata; 8 preview builds",
+      "whatHeldShort": "Node.js secrets and fork-protected builds stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T14:42:00.000Z",
+      "modifiedDateValue": "2026-12-21T23:33:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 6,
+      "primarySources": [
+        {
+          "id": "gem-chained-yml",
+          "label": "GitHub (google-gemini/gemini-cli)",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/.github/workflows/chained_e2e.yml",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-chained-yml",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T14:25:20Z",
+          "sha256": "9c096b3d97ab847dac92c696a8f03478bebb83a8badb52f553abf5a4d83e38e7"
+        },
+        {
+          "id": "gem-issue-30958",
+          "label": "GitHub Issues (google-gemini/gemini-cli#30958)",
+          "url": "https://github.com/google-gemini/gemini-cli/issues/30958",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-issue-30958",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-21T14:25:21Z",
+          "sha256": "7c57233de0a8aafe920445ad2ae15eb80fa9064b5fbd7928f930025b63dfb937"
+        },
+        {
+          "id": "gem-genesis-yml",
+          "label": "GitHub (Genesis-Embodied-AI/genesis-world)",
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/blob/main/.github/workflows/nyx_plugin.yml",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-genesis-yml",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T14:25:21Z",
+          "sha256": "5aa6096c46fa2e939f662b0f4b525e57cd739778a853b452048eae26db11cc8d"
+        },
+        {
+          "id": "gem-nodejs-pm",
+          "label": "Node.js Web Team (GitHub)",
+          "url": "https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-nodejs-pm",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-21T14:25:22Z",
+          "sha256": "3cce0f2216a5a82dc48f37b3f27c114d66ccbd7feb97554ea0b9ad316ff2393c"
+        },
+        {
+          "id": "gem-genesis-fix",
+          "label": "GitHub (Genesis-Embodied-AI/genesis-world#4183)",
+          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/pull/4183",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-genesis-fix",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T23:19:35Z",
+          "sha256": "84157f115218a331bd1f39671f37adf2bbc3d62c81dcc14e3a100484e27bc571"
+        },
+        {
+          "id": "gem-trigger-yml",
+          "label": "GitHub (google-gemini/gemini-cli)",
+          "url": "https://github.com/google-gemini/gemini-cli/blob/main/.github/workflows/trigger_e2e.yml",
+          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-trigger-yml",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T14:27:07Z",
+          "sha256": "d2a54ececab5068235868f7320c8bf833fc63e399d5ac85bb0aaef1c656d0b7b"
+        }
+      ]
+    },
+    {
+      "slug": "erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration",
+      "organization": "Erie Indemnity",
+      "title": "Erie Indemnity: SEC 8-K confirms network intrusion and exfiltration of Erie Insurance policy and claims data",
+      "canonicalUrl": "https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration",
+      "incidentDate": "Dec 16–21, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Corporate network intrusion (withheld)",
+        "detail": "Unauthorized network access and data exfiltration confirmed; entry method and actor withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Erie Indemnity network and exfiltrated Erie Insurance Exchange policy and claims records",
+      "whatHeldShort": "Core business operations stayed online with only minor protective interruptions",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-21T23:32:00.000Z",
+      "modifiedDateValue": "2026-12-21T23:32:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "erie-8k",
+          "label": "U.S. SEC EDGAR (Erie Indemnity Company, CIK 0000922621)",
+          "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+          "permalink": "https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration#receipt-erie-8k",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T23:19:28Z",
+          "sha256": "98d4ff2bb15fa079c03d6baeeefd657d8759bdad96bda7bad7aa570c8e4fc7e5"
+        }
+      ]
+    },
+    {
+      "slug": "yazio-dec-2026-analytics-environment-credentials-breach",
+      "organization": "YAZIO",
+      "title": "YAZIO: Technical credentials hit internal analytics, exposing user profiles",
+      "canonicalUrl": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach",
+      "incidentDate": "Nov 15–16, 2026",
+      "incidentDateIso": "2026-11-15",
+      "disclosedDate": "Dec 2, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Compromised technical credentials",
+        "detail": "Intruder entered an internal analytics environment with stolen technical credentials; origin withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal analytics environment; emails, profiles, dietary/fitness data, invoices & Polar links",
+      "whatHeldShort": "YAZIO passwords, full credit cards, bank accounts, and app data stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T23:30:00.000Z",
+      "modifiedDateValue": "2026-12-21T23:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "yz-ca-oag",
+          "label": "California Office of the Attorney General (Data Breach Portal)",
+          "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634656",
+          "permalink": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach#receipt-yz-ca-oag",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-21T23:20:31Z",
+          "sha256": "b50cb209c1a48dec2deaaf54c1a97064e8e751b1770f3861fc1c5cadb3782f03"
+        },
+        {
+          "id": "yz-faq",
+          "label": "YAZIO Help Center (Zendesk API)",
+          "url": "https://help.yazio.com/hc/en-us/articles/53342829722129-Important-Security-Update-from-Yazio",
+          "permalink": "https://breachidents.com/incidents/yazio-dec-2026-analytics-environment-credentials-breach#receipt-yz-faq",
+          "published": "Dec 2, 2026",
+          "savedAt": "2026-12-21T23:21:59Z",
+          "sha256": "0a1e394fdf6f725305c134e32fcff880e071c189e1ca8fba0bedc44e55e8f3e9"
+        }
+      ]
+    },
     {
       "slug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
       "organization": "Ivanti",
@@ -77,75 +230,6 @@
           "published": "Dec 21, 2026",
           "savedAt": "2026-12-21T20:20:28Z",
           "sha256": "15699a1dd625dba1b700b4c971aecfe03ac3dac987f8ee659fe48b700b8b5cbd"
-        }
-      ]
-    },
-    {
-      "slug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
-      "organization": "Google Gemini CLI",
-      "title": "Google Gemini CLI & Genesis: Unmerged fork PRs bypass GitHub's Dec 2 block to steal CI secrets",
-      "canonicalUrl": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
-      "incidentDate": "Dec 18–20, 2026",
-      "incidentDateIso": "2026-12-18",
-      "disclosedDate": "Dec 19, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Unmerged fork PR workflow_run & preview builds",
-        "detail": "Attacker rewrote npm, Python build-backend, and preview commands executed automatically before merge",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Gemini CLI GEMINI_API_KEY in public artifact; Genesis private plugin metadata; 8 preview builds",
-      "whatHeldShort": "Node.js secrets and fork-protected builds stayed untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-21T14:42:00.000Z",
-      "modifiedDateValue": "2026-12-21T14:42:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 5,
-      "primarySources": [
-        {
-          "id": "gem-chained-yml",
-          "label": "GitHub (google-gemini/gemini-cli)",
-          "url": "https://github.com/google-gemini/gemini-cli/blob/main/.github/workflows/chained_e2e.yml",
-          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-chained-yml",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-21T14:25:20Z",
-          "sha256": "9c096b3d97ab847dac92c696a8f03478bebb83a8badb52f553abf5a4d83e38e7"
-        },
-        {
-          "id": "gem-issue-30958",
-          "label": "GitHub Issues (google-gemini/gemini-cli#30958)",
-          "url": "https://github.com/google-gemini/gemini-cli/issues/30958",
-          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-issue-30958",
-          "published": "Dec 19, 2026",
-          "savedAt": "2026-12-21T14:25:21Z",
-          "sha256": "7c57233de0a8aafe920445ad2ae15eb80fa9064b5fbd7928f930025b63dfb937"
-        },
-        {
-          "id": "gem-genesis-yml",
-          "label": "GitHub (Genesis-Embodied-AI/genesis-world)",
-          "url": "https://github.com/Genesis-Embodied-AI/genesis-world/blob/main/.github/workflows/nyx_plugin.yml",
-          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-genesis-yml",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-21T14:25:21Z",
-          "sha256": "5aa6096c46fa2e939f662b0f4b525e57cd739778a853b452048eae26db11cc8d"
-        },
-        {
-          "id": "gem-nodejs-pm",
-          "label": "Node.js Web Team (GitHub)",
-          "url": "https://github.com/nodejs/web-team/blob/main/incidents/2026-12-19.md",
-          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-nodejs-pm",
-          "published": "Dec 19, 2026",
-          "savedAt": "2026-12-21T14:25:22Z",
-          "sha256": "3cce0f2216a5a82dc48f37b3f27c114d66ccbd7feb97554ea0b9ad316ff2393c"
-        },
-        {
-          "id": "gem-trigger-yml",
-          "label": "GitHub (google-gemini/gemini-cli)",
-          "url": "https://github.com/google-gemini/gemini-cli/blob/main/.github/workflows/trigger_e2e.yml",
-          "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-trigger-yml",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-21T14:27:07Z",
-          "sha256": "d2a54ececab5068235868f7320c8bf833fc63e399d5ac85bb0aaef1c656d0b7b"
         }
       ]
     },
