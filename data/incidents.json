@@ -3,8 +3,92 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 156,
+  "count": 158,
   "incidents": [
+    {
+      "slug": "dicker-data-dec-2026-microsoft-csp-tap-gdap-breach",
+      "organization": "Dicker Data",
+      "title": "Dicker Data Microsoft CSP breach: App creds & TAP bypass hit 62 partner tenancies",
+      "canonicalUrl": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach",
+      "incidentDate": "Dec 19–22, 2026",
+      "incidentDateIso": "2026-12-19",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Compromised CSP app creds",
+        "detail": "Compromised app credentials + Entra ID TAP MFA bypass; how creds leaked stays undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "62 Microsoft tenancies across 53 partners targeted; rogue admin accounts, zz* apps, and password resets in accessed tenancies",
+      "whatHeldShort": "Dicker Data internal systems, ERP, and billing stayed untouched; uncontacted partners stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-22T23:30:00.000Z",
+      "modifiedDateValue": "2026-12-22T23:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "dd-asx-dec22",
+          "label": "Australian Securities Exchange (ASX: DDR Announcement 2924-03177890-2A1718496)",
+          "url": "https://cdn-api.markitdigital.com/apiman-gateway/ASX/asx-research/1.0/file/2924-03177890-2A1718496",
+          "permalink": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach#receipt-dd-asx-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T23:22:20Z",
+          "sha256": "ee3725302b9c74dc977f48b619ba8a6f62e6611e58aa354202cb8e966c178912"
+        },
+        {
+          "id": "dd-update-dec21",
+          "label": "Dicker Data Official Incident Statement",
+          "url": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
+          "permalink": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach#receipt-dd-update-dec21",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T23:20:32Z",
+          "sha256": "309d46454efb27eb97ee21dfee210fd16175e5dfe6c90c468f0de3406d1ae87e"
+        },
+        {
+          "id": "dd-iocs-dec22",
+          "label": "Dicker Data Official Partner Guidance (Check your Microsoft tenancy)",
+          "url": "https://www.dickerdata.com.au/blog/check-your-microsoft-tenancy",
+          "permalink": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach#receipt-dd-iocs-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T23:22:20Z",
+          "sha256": "2adbb9ccb9480ced2546a346e1522eaf9421ccd15c26efff6a9e6d32fb02a56f"
+        }
+      ]
+    },
+    {
+      "slug": "sompo-japan-dec-2026-scala-i-entry-27m-records-breach",
+      "organization": "Sompo Japan Insurance",
+      "title": "Sompo Japan: Up to 27.57M records exposed in second Scala Communications vendor breach",
+      "canonicalUrl": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach",
+      "incidentDate": "Dec 4–21, 2026",
+      "incidentDateIso": "2026-12-04",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Vendor web server intrusion",
+        "detail": "Attacker planted malicious program on Scala i-entry web server; entry flaw stays undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Up to 27.57M aggregate Sompo policyholder, insured, free-text, and employee survey records across Scala's 8-client shared i-entry database",
+      "whatHeldShort": "Sompo internal core systems stayed untouched; bank accounts, cards, and My Number IDs stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-22T23:30:00.000Z",
+      "modifiedDateValue": "2026-12-22T23:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sj-scala-dec08",
+          "label": "Scala Group / Scala Communications Official Disclosure (scalagrp.jp/news/scom-1208)",
+          "url": "https://scalagrp.jp/news/scom-1208",
+          "permalink": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach#receipt-sj-scala-dec08",
+          "published": "Dec 8, 2026",
+          "savedAt": "2026-12-22T23:21:32Z",
+          "sha256": "7995aa61088d4f10f86f80696764fe4d05eb302bfc4ab9d7da357953218ef444"
+        }
+      ]
+    },
     {
       "slug": "w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
       "organization": "World Wide Web Consortium (W3C)",

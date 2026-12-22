@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 113,
+  "count": 117,
   "references": [
     {
       "id": "apple-ddm-ios-27-3-1-enforcement",
@@ -178,6 +178,73 @@
         "language": "json",
         "description": "EVM log filter configuration for real-time alerting on UpgradeableBeacon Upgraded events and Safe ExecutionSuccess transactions on protocol admin contracts. Detects step 2.",
         "code": "{\n  \"eventTopics\": {\n    \"UpgradeableBeacon_Upgraded\": \"0x1cf3b03a6cf19fa2baba4df148e9dcabedea7f8a5c07840e207e5c089be95d3e\",\n    \"Safe_ExecutionSuccess\": \"0x442e715f626346e8c54381002da614f62bee8d27386535b2521ec8540898556e\"\n  },\n  \"watchContracts\": [\n    \"0x76e1736ea8cda4d0ed4923b8e119586716c5725f\",\n    \"0xcb34f261a5284554bb9fea8aa12a0578c4ba3fc6\",\n    \"0x991872559f227337e300382077f0045ae9e50da2\",\n    \"0x34cc57c7f1ce05e4be4b3e3f24b6c128f007089a\"\n  ],\n  \"attackerAddresses\": [\n    \"0xfa959bbbf772fd5cbe56d840e68ab64820ea1d9f\",\n    \"0x4C14FE74CF97dce6d5E3b0A3508588C60D1A98BC\",\n    \"0x9Bd3fd4Ec268854a4Bbc15845c804e7dCACd7A01\"\n  ],\n  \"action\": \"page_oncall_and_trigger_guardian_pause_if_no_timelock_tx\"\n}"
+      }
+    },
+    {
+      "id": "dicker-data-graph-gdap-tap-audit",
+      "kind": "detection",
+      "storySlug": "dicker-data-dec-2026-microsoft-csp-tap-gdap-breach",
+      "organization": "Dicker Data",
+      "canonicalUrl": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-22",
+      "context": "Read-only Microsoft Graph PowerShell audit enumerating post-Dec-18 users, zz*/zed*/gdapops* naming patterns, zz* app registrations and new secrets, Temporary Access Pass policy state, and standing GDAP partner relationships.",
+      "limitations": "Read-only triage only; inspect Deleted users, existing app registrations for newly added secrets, and Azure subscription IAM/Activity logs separately before revoking suspicious identities.",
+      "sources": [
+        {
+          "id": "dd-update-dec21",
+          "title": "Dicker Data Cyber Security Incident Update (Dec 21, updated Dec 22): 62 tenancies, TAP MFA bypass & GDAP strip",
+          "permalink": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach#receipt-dd-update-dec21",
+          "sourceUrl": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
+          "sha256": "309d46454efb27eb97ee21dfee210fd16175e5dfe6c90c468f0de3406d1ae87e"
+        },
+        {
+          "id": "dd-iocs-dec22",
+          "title": "Dicker Data Tenancy Check Guide (Dec 22): 20 attacker IPs, zz*/gdapops* accounts & Dec 26 log cliff",
+          "permalink": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach#receipt-dd-iocs-dec22",
+          "sourceUrl": "https://www.dickerdata.com.au/blog/check-your-microsoft-tenancy",
+          "sha256": "2adbb9ccb9480ced2546a346e1522eaf9421ccd15c26efff6a9e6d32fb02a56f"
+        }
+      ],
+      "artifact": {
+        "id": "dd-graph-audit-ps1",
+        "filename": "audit-entra-gdap-and-tap-persistence.ps1",
+        "language": "powershell",
+        "description": "Read-only Microsoft Graph PowerShell triage exporting post-Dec-18 users, rogue zz*/zed*/gdapops* patterns, new app registrations/secrets, and active GDAP delegated admin relationships before the Dec 26 Entra ID Free 7-day log expiry cliff. Stops step 2 and limits step 3.",
+        "code": "# Requires Microsoft.Graph modules with Global Reader / Directory.Read.All\nConnect-MgGraph -Scopes \"Directory.Read.All\",\"AuditLog.Read.All\",\"DelegatedAdminRelationship.Read.All\",\"Policy.Read.All\"\n$Since = (Get-Date \"2026-12-18T00:00:00Z\").ToString(\"o\")\n\nWrite-Host \"[1/4] Users matching zz*, zed*, gdapops* or created since Dec 18:\"\nGet-MgUser -All -Property Id,DisplayName,UserPrincipalName,CreatedDateTime,AccountEnabled |\n  Where-Object { $_.CreatedDateTime -ge $Since -or $_.UserPrincipalName -match '^(zz|zed|gdapops)' } |\n  Select-Object UserPrincipalName,DisplayName,CreatedDateTime,AccountEnabled\n\nWrite-Host \"[2/4] App registrations created since Dec 18 or starting with zz:\"\nGet-MgApplication -All -Property Id,AppId,DisplayName,CreatedDateTime,PasswordCredentials |\n  Where-Object { $_.CreatedDateTime -ge $Since -or $_.DisplayName -match '^zz' } |\n  Select-Object DisplayName,AppId,CreatedDateTime,@{n='Secrets';e={$_.PasswordCredentials.Count}}\n\nWrite-Host \"[3/4] Active Temporary Access Pass policy state:\"\nGet-MgPolicyAuthenticationMethodPolicyAuthenticationMethodConfiguration -AuthenticationMethodConfigurationId \"TemporaryAccessPass\" |\n  Select-Object Id,State\n\nWrite-Host \"[4/4] Active GDAP partner relationships:\"\nGet-MgTenantRelationshipDelegatedAdminRelationship | Select-Object DisplayName,Status,EndDateTime"
+      }
+    },
+    {
+      "id": "dicker-data-sentinel-kql-hunt",
+      "kind": "detection",
+      "storySlug": "dicker-data-dec-2026-microsoft-csp-tap-gdap-breach",
+      "organization": "Dicker Data",
+      "canonicalUrl": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-22",
+      "context": "Microsoft Sentinel / Log Analytics KQL query hunting Dicker Data's 20 published attacker IPs across 38.179.74.0/24, 149.126.93.0/24, and 154.64.155.0/24 (also seen in ClickDimensions), Service provider cross-tenant Azure CLI logins, Python/curl User-Agents, rogue zz*/zed*/gdapops* accounts, and Temporary Access Pass events.",
+      "limitations": "Requires Sentinel/Log Analytics ingestion or exported CSVs; Entra ID Free tenancies purge December 19 sign-in and audit entries starting December 26 unless manually downloaded first.",
+      "sources": [
+        {
+          "id": "dd-iocs-dec22",
+          "title": "Dicker Data Tenancy Check Guide (Dec 22): 20 attacker IPs, zz*/gdapops* accounts & Dec 26 log cliff",
+          "permalink": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach#receipt-dd-iocs-dec22",
+          "sourceUrl": "https://www.dickerdata.com.au/blog/check-your-microsoft-tenancy",
+          "sha256": "2adbb9ccb9480ced2546a346e1522eaf9421ccd15c26efff6a9e6d32fb02a56f"
+        },
+        {
+          "id": "dd-osint-dec22",
+          "title": "Cross-incident IOC correlation (ClickDimensions match) & passive Dec 22 DNS/CT/RDAP audit",
+          "permalink": "https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach#receipt-dd-osint-dec22",
+          "sha256": "59ecb4dc810cda3ad49b082008c67d02321caac62d91fffea40925e090a715de"
+        }
+      ],
+      "artifact": {
+        "id": "dd-entra-kql-hunt",
+        "filename": "hunt-dicker-data-csp-tap-gdap.kql",
+        "language": "kql",
+        "description": "Microsoft Sentinel / Log Analytics KQL query hunting Dicker Data's 20 published attacker IPs (shared with ClickDimensions), Service provider cross-tenant logins, zz*/zed*/gdapops* accounts, zz* apps, Azure CLI, Python/curl User-Agents, and Temporary Access Pass issuance. Limits step 3.",
+        "code": "let AttackerSubnets = dynamic([\"38.179.74.0/24\", \"149.126.93.0/24\", \"154.64.155.0/24\"]);\nlet SharedAzureIps = dynamic([\"52.187.246.221\", \"2603:1010:3:8::274\"]);\nlet SuspiciousUAs = dynamic([\"python-requests/2.34.2\", \"Python-urllib/3.12\", \"curl/7.88.1\", \"curl/8.21.0\"]);\nlet AzureCliAppId = \"04b07795-8ddb-461a-bbee-02f9e1bf7b46\";\n\nunion isfuzzy=true SigninLogs, AADNonInteractiveUserSignInLogs, AADServicePrincipalSignInLogs\n| where TimeGenerated >= datetime(2026-12-18T00:00:00Z)\n| where ipv4_is_in_any_range(IPAddress, AttackerSubnets)\n   or IPAddress in (SharedAzureIps)\n   or UserAgent has_any (SuspiciousUAs)\n   or (CrossTenantAccessType == \"serviceProvider\" and AppId == AzureCliAppId)\n| project TimeGenerated, Type, UserPrincipalName, ServicePrincipalName, IPAddress, AppDisplayName, AppId, CrossTenantAccessType, UserAgent, ResultType\n| sort by TimeGenerated desc\n\n// Run separately on AuditLogs for Dec 18+ persistence & TAP creation:\n// AuditLogs\n// | where TimeGenerated >= datetime(2026-12-18T00:00:00Z)\n// | where OperationName in (\"Add user\", \"Add member to role\", \"Admin registered security info\", \"Consent to application\", \"Add service principal\", \"Update application - Certificates and secrets management\")\n// | where tostring(TargetResources) matches regex @\"(?i)\\b(zz[a-z0-9]{2,}|zed[a-z0-9]{2,}|gdapops\\d+)\\b\" or tostring(AdditionalDetails) has \"Temporary Access Pass\""
       }
     },
     {
@@ -360,6 +427,73 @@
         "language": "yaml",
         "description": "Hardened GitHub Actions PyPI Trusted Publishing pattern gated on signed version tags, mandatory test completion, and a protected GitHub Environment with human reviewers.",
         "code": "name: Release to PyPI (Tag & Environment Gated)\non:\n  push:\n    tags:\n      - 'v[0-9]+.[0-9]+.[0-9]+'\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pytest -q\n  build:\n    needs: [test]\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: python -m build\n      - uses: actions/upload-artifact@v4\n        with:\n          name: dist\n          path: dist/\n  publish:\n    needs: [test, build]\n    runs-on: ubuntu-latest\n    environment: pypi-release # Configure Required Reviewers + tag-only policy in GitHub Settings\n    permissions:\n      id-token: write\n    steps:\n      - uses: actions/download-artifact@v4\n        with:\n          name: dist\n          path: dist/\n      - uses: pypa/gh-action-pypi-publish@v1.14.3\n        with:\n          attestations: true"
+      }
+    },
+    {
+      "id": "sompo-scala-dmarc-audit",
+      "kind": "detection",
+      "storySlug": "sompo-japan-dec-2026-scala-i-entry-27m-records-breach",
+      "organization": "Sompo Japan Insurance",
+      "canonicalUrl": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-22",
+      "context": "Read-only DNS audit verifying DMARC enforcement (p=none vs p=reject) and SPF posture across affected insurer and breached vendor domains during post-breach notification waves.",
+      "limitations": "Checks domain-level email authentication only; does not stop lookalike domains or voice vishing calls citing leaked policy numbers.",
+      "sources": [
+        {
+          "id": "sj-osint-dec22",
+          "title": "Passive Dec 22 DNS, CT & RDAP posture across Sompo Japan, Sompo HD, and Scala domains",
+          "permalink": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach#receipt-sj-osint-dec22",
+          "sha256": "4276f9b9c390b30e69c3c3cdbe3b339773b799b702d2e9861f14dc6690a0f14b"
+        },
+        {
+          "id": "sj-scala-dec08",
+          "title": "Scala Group Official Notice (Dec 8, 2026): 14h 43m i-entry intrusion across 8 client companies & admin hashes",
+          "permalink": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach#receipt-sj-scala-dec08",
+          "sourceUrl": "https://scalagrp.jp/news/scom-1208",
+          "sha256": "7995aa61088d4f10f86f80696764fe4d05eb302bfc4ab9d7da357953218ef444"
+        }
+      ],
+      "artifact": {
+        "id": "sj-dmarc-spoof-check",
+        "filename": "check-insurer-vendor-dmarc.sh",
+        "language": "bash",
+        "description": "Read-only DNS verification checking DMARC enforcement and SPF policy across insurer and breached vendor domains during post-breach customer notification windows. Limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in sompo-japan.co.jp sompo-hd.com scala-com.jp scalagrp.jp; do\n  echo \"=== $d ===\"\n  printf \"DMARC: \"\n  dig +short TXT \"_dmarc.$d\" | tr '\\n' ' '\n  echo \"\"\n  printf \"SPF:   \"\n  dig +short TXT \"$d\" | grep -i 'v=spf1' || echo \"(none)\"\ndone"
+      }
+    },
+    {
+      "id": "sompo-scala-survey-minimization-policy",
+      "kind": "detection",
+      "storySlug": "sompo-japan-dec-2026-scala-i-entry-27m-records-breach",
+      "organization": "Sompo Japan Insurance",
+      "canonicalUrl": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-22",
+      "context": "Third-party risk and data-minimization control spec replacing raw policy numbers, DOBs, and long-term survey retention in shared multi-client vendor databases with opaque tokens and repeat-breach suspension gates.",
+      "limitations": "Preventive architecture control; existing exposed records still require customer-service caller-verification hardening so leaked policy numbers and DOBs cannot authorize account changes.",
+      "sources": [
+        {
+          "id": "sj-scala-dec08",
+          "title": "Scala Group Official Notice (Dec 8, 2026): 14h 43m i-entry intrusion across 8 client companies & admin hashes",
+          "permalink": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach#receipt-sj-scala-dec08",
+          "sourceUrl": "https://scalagrp.jp/news/scom-1208",
+          "sha256": "7995aa61088d4f10f86f80696764fe4d05eb302bfc4ab9d7da357953218ef444"
+        },
+        {
+          "id": "sj-esecurity-dec21",
+          "title": "eSecurity Planet (Dec 21, 2026): Full 7-category 27,573,000 table & multi-client Sigma impact",
+          "permalink": "https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach#receipt-sj-esecurity-dec21",
+          "sourceUrl": "https://www.esecurityplanet.com/threats/news-sompo-japan-vendor-breach-apac-japan/",
+          "sha256": "7787da9d888733da8dacd4892758d2a7903126df401a61f213d0fff2fa007d00"
+        }
+      ],
+      "artifact": {
+        "id": "sj-vendor-audit-checklist",
+        "filename": "audit-third-party-survey-pii.yaml",
+        "language": "yaml",
+        "description": "Third-party risk control checklist preventing multi-million-row policyholder PII retention inside shared external survey/form databases after repeat vendor compromises. Stops step 2.",
+        "code": "third_party_survey_controls:\n  data_minimization:\n    prohibit_fields: [policy_number, date_of_birth, health_free_text, government_id, password]\n    use_opaque_survey_token: true\n    max_vendor_retention_days: 14\n  tenant_isolation:\n    require_dedicated_database: true\n    ban_shared_multi_client_schemas: true\n  repeat_incident_gate:\n    trigger: \"any security breach on sibling product line (e.g., i-ask -> i-entry)\"\n    mandatory_action: \"suspend PII sync across all products from same vendor until independent forensic closure\""
       }
     },
     {
