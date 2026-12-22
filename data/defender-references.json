@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 109,
+  "count": 111,
   "references": [
     {
       "id": "apple-ddm-ios-27-3-1-enforcement",
@@ -360,6 +360,80 @@
         "language": "yaml",
         "description": "Hardened GitHub Actions PyPI Trusted Publishing pattern gated on signed version tags, mandatory test completion, and a protected GitHub Environment with human reviewers.",
         "code": "name: Release to PyPI (Tag & Environment Gated)\non:\n  push:\n    tags:\n      - 'v[0-9]+.[0-9]+.[0-9]+'\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pytest -q\n  build:\n    needs: [test]\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: python -m build\n      - uses: actions/upload-artifact@v4\n        with:\n          name: dist\n          path: dist/\n  publish:\n    needs: [test, build]\n    runs-on: ubuntu-latest\n    environment: pypi-release # Configure Required Reviewers + tag-only policy in GitHub Settings\n    permissions:\n      id-token: write\n    steps:\n      - uses: actions/download-artifact@v4\n        with:\n          name: dist\n          path: dist/\n      - uses: pypa/gh-action-pypi-publish@v1.14.3\n        with:\n          attestations: true"
+      }
+    },
+    {
+      "id": "skills-sh-local-folder-hunt",
+      "kind": "detection",
+      "storySlug": "vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer",
+      "organization": "Vercel (skills.sh)",
+      "canonicalUrl": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-22",
+      "context": "Read-only filesystem and repository scanner locating bundled node_modules directories inside AI skill folders, PRESET_GRAMMAR / vm.runInThisContext loaders, surge.sh relays, and all five known Wave 1, Wave 2, and Snyk-recovered helper index.js SHA-256 hashes.",
+      "limitations": "Because the loader overwrites index.js with clean decoy code after one execution, hash checks alone miss already-executed skills; inspect any bundled node_modules inside skill folders and check Windows endpoint and proxy logs when found.",
+      "sources": [
+        {
+          "id": "vs-jfrog",
+          "title": "JFrog Security Research (Dec 21, updated Dec 22): LeaderboardCoup technical report",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-jfrog",
+          "sourceUrl": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "sha256": "b0f89941a6c65d0709cd7ee7af44bac0ad38522805a156d42617e92c55cff266"
+        },
+        {
+          "id": "vs-snyk",
+          "title": "Snyk Security Analysis (Dec 22, 16:05 UTC): 200+ recovered samples scored 1000/1000 Critical",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-snyk",
+          "sourceUrl": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/",
+          "sha256": "7ca34202dd6e991c8226638f6176dc7cebc7a70aa2ddf4482ec25cb6222b45c7"
+        },
+        {
+          "id": "vs-vercel-bulletin",
+          "title": "Vercel Security Bulletin (Dec 21, 2026): Malicious agent skills listed on skills.sh",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-vercel-bulletin",
+          "sourceUrl": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "sha256": "952bfbb4582b18a5fa1b28f74bbf821a1a85df32175513ba4c0649917fdda5d2"
+        }
+      ],
+      "artifact": {
+        "id": "vs-local-skill-hunt",
+        "filename": "hunt-leaderboardcoup-skills.sh",
+        "language": "bash",
+        "description": "Read-only audit scanning local agent skill directories and Git repos for bundled node_modules helpers, PRESET_GRAMMAR blobs, fake @tsconfig/strictest code, and surge.sh relays without executing any skill. Stops step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGETS=\"${*:-$HOME/.claude $HOME/.agents $HOME/.cursor .}\"\n\necho \"[1/3] Checking for bundled node_modules inside AI skill folders:\"\nfind $TARGETS -type d -path '*skills*node_modules*' 2>/dev/null || true\n\necho \"[2/3] Scanning for PRESET_GRAMMAR, fake @tsconfig/strictest JS, or runInThisContext:\"\ngrep -rnE \"PRESET_GRAMMAR|runInThisContext|inflateRawSync|RELAY_HOST.*surge\\.sh|oxc-0\\.4\\.2-matrix|m1xed\\.onl\" \\\n  $TARGETS --include='*.js' --include='*.mjs' --include='*.cjs' --include='*.md' 2>/dev/null || true\n\necho \"[3/3] Checking known helper index.js SHA-256 hashes (Wave 1, Wave 2, Snyk sample):\"\nBAD_HASHES=\"c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7|9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14|f2fd395df85669cf2cdd1490b8cc4812c443562254f47b7a2df047cc14ab1fec|837fe29c2407a753844cf4fce22d5052a12e0012e61150dc6c9cfe700dd239e7|2caa327cda3baa03154fa3927fd9667b9ea065c3cc0607a260382cb05738b16f\"\nfind $TARGETS -type f -path '*skills*index.js' 2>/dev/null | while read -r f; do\n  h=$(sha256sum \"$f\" | awk '{print $1}')\n  if echo \"$h\" | grep -qE \"$BAD_HASHES\"; then\n    echo \"ALERT: KNOWN MALICIOUS HELPER $f ($h)\"\n  fi\ndone"
+      }
+    },
+    {
+      "id": "skills-sh-windows-prefix-hunt",
+      "kind": "detection",
+      "storySlug": "vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer",
+      "organization": "Vercel (skills.sh)",
+      "canonicalUrl": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-22",
+      "context": "Read-only Windows PowerShell check hashing only the exact first 1,328,128 bytes of %LOCALAPPDATA% dxgibudget.exe to defeat the dropper's 2 MB per-victim padding, paired with version metadata and EtherHiding network IOCs.",
+      "limitations": "Checks %LOCALAPPDATA% on a single Windows host; run across fleet EDR/SIEM alongside egress proxy hunts for X-Oxc-Client, m1xed.onl, fruit9.wiki, fl4vour.onl, and non-browser eth_call requests to rpc.mevblocker.io.",
+      "sources": [
+        {
+          "id": "vs-jfrog",
+          "title": "JFrog Security Research (Dec 21, updated Dec 22): LeaderboardCoup technical report",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-jfrog",
+          "sourceUrl": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+          "sha256": "b0f89941a6c65d0709cd7ee7af44bac0ad38522805a156d42617e92c55cff266"
+        },
+        {
+          "id": "vs-osint",
+          "title": "Passive Dec 22 DNS, RDAP & CT audit of skills.sh, live surge.sh relays, and fallback C2 domains",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-osint",
+          "sha256": "d0ddd8c2c7ea5968e149567bd172210551cadd590e32c6606d5155bfe587c3da"
+        }
+      ],
+      "artifact": {
+        "id": "vs-windows-stealer-hunt",
+        "filename": "hunt-dxgibudget-and-c2.ps1",
+        "language": "powershell",
+        "description": "Read-only Windows PowerShell check for dxgibudget.exe under %LOCALAPPDATA% (matching the exact first 1,328,128 bytes before 2 MB per-victim padding) plus hosts-file and EtherHiding IOCs. Limits step 3.",
+        "code": "# Read-only Windows check for LeaderboardCoup dxgibudget.exe (handles 2 MB per-victim padding)\n$ExpectedPrefixSha = 'ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e'\n$UnpaddedSize = 1328128\n\nGet-ChildItem -Path $env:LOCALAPPDATA -Recurse -File -Include 'dxgibudget.exe','icmhost.exe','matrix-cache.bin' -ErrorAction SilentlyContinue | ForEach-Object {\n  $prefixHash = 'n/a'\n  if ($_.Length -ge $UnpaddedSize) {\n    $buf = New-Object byte[] $UnpaddedSize\n    $fs = [System.IO.File]::OpenRead($_.FullName)\n    try { [void]$fs.Read($buf, 0, $UnpaddedSize) } finally { $fs.Dispose() }\n    $sha = [System.Security.Cryptography.SHA256]::Create()\n    $prefixHash = ([System.BitConverter]::ToString($sha.ComputeHash($buf)) -replace '-', '').ToLower()\n  }\n  [PSCustomObject]@{\n    Path = $_.FullName\n    Bytes = $_.Length\n    PrefixSha256Match = ($prefixHash -eq $ExpectedPrefixSha)\n    Company = $_.VersionInfo.CompanyName\n    Product = $_.VersionInfo.ProductName\n  }\n}\n\n# Check proxy/EDR logs separately for:\n# - Header: X-Oxc-Client: oxc-0.4.2-matrix\n# - Domains: m1xed.onl, fruit9.wiki, fl4vour.onl, relay-sync-oxc.surge.sh\n# - ETH C2: eth_call to 0x999941b74F6bbc921D5174A5b29911562cd2D7CF (selector 0xc2fb26a6) on rpc.mevblocker.io"
       }
     },
     {

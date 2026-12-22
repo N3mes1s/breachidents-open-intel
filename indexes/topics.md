@@ -6,7 +6,7 @@ Snapshot date (UTC): `2026-12-22` | Full directory: [breachidents.com/topics](ht
 | --- | ---: | ---: | ---: | --- |
 | [Vector withheld](https://breachidents.com/topics/vector-withheld) | 45 | 0 | 45 | [Click (ClickDimensions)](https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 34 | 30 | 4 | [Research Council of Norway](https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 29 | 19 | 9 | [Milvus (PyMilvus)](https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer) |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 30 | 20 | 9 | [Vercel (skills.sh)](https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 20 | 19 | 1 | [Apple (iOS & iPadOS)](https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 12 | 10 | 2 | [AU10TIX](https://breachidents.com/incidents/au10tix-nov-2026-verification-link-cross-tenant-breach) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 8 | 8 | 0 | [Wolverhampton Wanderers (Wolves TV)](https://breachidents.com/incidents/wolves-tv-dec-2026-streamamg-supporter-data) |

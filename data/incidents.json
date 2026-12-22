@@ -3,8 +3,59 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 154,
+  "count": 155,
   "incidents": [
+    {
+      "slug": "vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer",
+      "organization": "Vercel (skills.sh)",
+      "title": "Vercel skills.sh LeaderboardCoup: 10,025 fake AI agent skills hijacked Hot rankings to drop dxgibudget.exe",
+      "canonicalUrl": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer",
+      "incidentDate": "Dec 19–22, 2026",
+      "incidentDateIso": "2026-12-19",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Poisoned AI agent skills",
+        "detail": "10,025 fake skills gamed skills.sh Hot and Trending lists to auto-run dxgibudget.exe",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Windows and WSL developer machines executing skills lost browser passwords, cookies, wallets, clipboard, and Steam/Roblox sessions",
+      "whatHeldShort": "macOS and pure Linux hosts stayed unaffected; legitimate skills stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-22T17:40:00.000Z",
+      "modifiedDateValue": "2026-12-22T17:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "vs-jfrog",
+          "label": "JFrog Security Research (Yair Benamou & David Cohen)",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-jfrog",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T17:21:00Z",
+          "sha256": "b0f89941a6c65d0709cd7ee7af44bac0ad38522805a156d42617e92c55cff266"
+        },
+        {
+          "id": "vs-vercel-bulletin",
+          "label": "Vercel Knowledge Base Security Bulletin",
+          "url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-vercel-bulletin",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-22T17:24:32Z",
+          "sha256": "952bfbb4582b18a5fa1b28f74bbf821a1a85df32175513ba4c0649917fdda5d2"
+        },
+        {
+          "id": "vs-snyk",
+          "label": "Snyk Security Blog",
+          "url": "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills",
+          "permalink": "https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer#receipt-vs-snyk",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T17:21:00Z",
+          "sha256": "7ca34202dd6e991c8226638f6176dc7cebc7a70aa2ddf4482ec25cb6222b45c7"
+        }
+      ]
+    },
     {
       "slug": "pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer",
       "organization": "Milvus (PyMilvus)",
