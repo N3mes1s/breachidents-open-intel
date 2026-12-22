@@ -3,8 +3,149 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 149,
+  "count": 152,
   "incidents": [
+    {
+      "slug": "click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "organization": "Click (ClickDimensions)",
+      "title": "Click (ClickDimensions): Platform shut down as stolen Entra app secrets hit 18 tenants",
+      "canonicalUrl": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "incidentDate": "Dec 21, 2026",
+      "incidentDateIso": "2026-12-21",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Upstream secret source withheld",
+        "detail": "Click shut down its platform for unusual activity while withholding how customer Entra ID secrets were obtained",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "77 of 89 global Click services shut down; customer Entra ID app secrets abused across 18 tenants for Dataverse, ARM, and Graph tokens",
+      "whatHeldShort": "Huntress revoked abused secrets in monitored tenants; Click has not yet confirmed unaffected scope",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-22T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-22T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "click-status",
+          "label": "Click (ClickDimensions) Statuspage",
+          "url": "https://status.clickdimensions.com/",
+          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-status",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-22T07:31:49Z",
+          "sha256": "f0629e1917bc4dea7fe9f105ef61bfbc0445b9e05ee57d8838bc78b992526a79"
+        }
+      ]
+    },
+    {
+      "slug": "dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain",
+      "organization": "DexFi",
+      "title": "DexFi: Compromised 2-of-3 Safe multisig signers upgrade vault beacon to drain ~$1.62M",
+      "canonicalUrl": "https://breachidents.com/incidents/dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain",
+      "incidentDate": "Dec 20, 2026",
+      "incidentDateIso": "2026-12-20",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "2-of-3 Safe signer compromise (withheld)",
+        "detail": "Two valid Safe multisig owners signed malicious upgrades; how keys were stolen stays undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "2-of-3 Safe multisig upgraded shared vault beacons across 8 chains, draining ~$1.62M TVL (~856.97 ETH bridged to Mainnet)",
+      "whatHeldShort": "DexFi Bond Fund Aave position on Base stayed intact and unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-22T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-22T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "dexfi-postmortem",
+          "label": "DexFi (@DexFinance)",
+          "url": "https://x.com/DexFinance/status/2135095059121074268",
+          "permalink": "https://breachidents.com/incidents/dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain#receipt-dexfi-postmortem",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-22T07:32:03Z",
+          "sha256": "4b57e80985806a4ca0fe849ca9e42845f31fc47732305699758f72d12c60161d"
+        }
+      ]
+    },
+    {
+      "slug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "organization": "Ivanti",
+      "title": "Ivanti Cloud ITSM: Stolen integration credential database used to enter customer Microsoft 365 tenants",
+      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "incidentDate": "Dec 17–22, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Cloud ITSM credential database (withheld)",
+        "detail": "Ivanti claims automated AI tooling (ARTEX) abused product features without a zero-day, but withheld exact entry",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "All 13 Cloud ITSM pods suspended; shared integration credential database; customer Microsoft 365 tenants hit",
+      "whatHeldShort": "75 non-ITSM Ivanti Cloud pods stayed unaffected and untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T20:30:00.000Z",
+      "modifiedDateValue": "2026-12-22T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "iv-status-api",
+          "label": "Ivanti Cloud Statuspage",
+          "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-status-api",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T20:20:28Z",
+          "sha256": "7bd7a858daba0033986086fb91ab35782fbc04626e1b39110bf79705e055c0c0"
+        },
+        {
+          "id": "iv-msft-storm3429",
+          "label": "Microsoft Threat Intelligence (@MsftSecIntel)",
+          "url": "https://x.com/MsftSecIntel/status/2135135786915807389",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-msft-storm3429",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-22T07:32:03Z",
+          "sha256": "b68235cf97f5c070d3d8043c23d4553e4c1832f41aac7d47d646db9945fe3d10"
+        }
+      ]
+    },
+    {
+      "slug": "kdol-dec-2026-ai-unemployment-system-cyberattack",
+      "organization": "Kansas Department of Labor",
+      "title": "Kansas Department of Labor: AI cyberattack forces disaster order, exposes 8-year UI records",
+      "canonicalUrl": "https://breachidents.com/incidents/kdol-dec-2026-ai-unemployment-system-cyberattack",
+      "incidentDate": "Dec 7–21, 2026",
+      "incidentDateIso": "2026-12-07",
+      "disclosedDate": "Dec 15, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "AI-driven UI system entry (withheld)",
+        "detail": "KDOL confirmed artificial intelligence was used for unauthorized UI access but withheld the technical entry vector",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Public UI portal offline 13+ days forcing Disaster Order 26-08; Jul 2018–Dec 2026 claimant records may have been accessed",
+      "whatHeldShort": "No indications of altered claims, account takeovers, or fraudulent claims as of Dec 15",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-22T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-22T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "kdol-govdelivery",
+          "label": "Kansas Office of the Governor (KDOL)",
+          "url": "https://content.govdelivery.com/accounts/KSOG/bulletins/4368105",
+          "permalink": "https://breachidents.com/incidents/kdol-dec-2026-ai-unemployment-system-cyberattack#receipt-kdol-govdelivery",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-22T07:31:51Z",
+          "sha256": "74f0b7ec86ffe2b418cd83ec88bf078671f56cd47fa61e83a548c42f8da55585"
+        }
+      ]
+    },
     {
       "slug": "gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft",
       "organization": "Google Gemini CLI",
@@ -155,39 +296,6 @@
           "published": "Dec 2, 2026",
           "savedAt": "2026-12-21T23:21:59Z",
           "sha256": "0a1e394fdf6f725305c134e32fcff880e071c189e1ca8fba0bedc44e55e8f3e9"
-        }
-      ]
-    },
-    {
-      "slug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
-      "organization": "Ivanti",
-      "title": "Ivanti Cloud ITSM: Stolen integration credential database used to enter customer Microsoft 365 tenants",
-      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
-      "incidentDate": "Dec 17–21, 2026",
-      "incidentDateIso": "2026-12-17",
-      "disclosedDate": "Dec 21, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Cloud ITSM credential database (withheld)",
-        "detail": "Ivanti claims automated AI tooling (ARTEX) abused product features without a zero-day, but withheld exact entry",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "All 13 Cloud ITSM pods suspended; shared integration credential database; customer Microsoft 365 tenants hit",
-      "whatHeldShort": "75 non-ITSM Ivanti Cloud pods stayed unaffected and untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-21T20:30:00.000Z",
-      "modifiedDateValue": "2026-12-21T20:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "iv-status-api",
-          "label": "Ivanti Cloud Statuspage",
-          "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
-          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-status-api",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-21T20:20:28Z",
-          "sha256": "7bd7a858daba0033986086fb91ab35782fbc04626e1b39110bf79705e055c0c0"
         }
       ]
     },

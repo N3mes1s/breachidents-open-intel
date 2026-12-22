@@ -3,8 +3,142 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 99,
+  "count": 103,
   "references": [
+    {
+      "id": "cl-def-audit-secrets",
+      "kind": "detection",
+      "storySlug": "click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "organization": "Click (ClickDimensions)",
+      "canonicalUrl": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-22",
+      "context": "Microsoft Sentinel KQL audit query catching rogue Entra ID application client-secret and owner modifications across every app in the tenant to uncover post-takeover persistence.",
+      "limitations": "Baseline expected IaC and CI/CD secret-rotation principals to filter planned changes, and verify MFA status on every human ActorUPN modifying application credentials.",
+      "sources": [
+        {
+          "id": "click-thn",
+          "title": "The Hacker News report on Huntress 18-tenant ClickDimensions telemetry (Dec 22, 2026)",
+          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+          "sha256": "dff100bde03e7242584903ea646142151c33ac2dfa012d6039b85e294eb268b5"
+        },
+        {
+          "id": "click-status",
+          "title": "Click Statuspage API (incident ssjkfrq1f1h4, captured Dec 22 07:31 UTC)",
+          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-status",
+          "sourceUrl": "https://status.clickdimensions.com/",
+          "sha256": "f0629e1917bc4dea7fe9f105ef61bfbc0445b9e05ee57d8838bc78b992526a79"
+        }
+      ],
+      "artifact": {
+        "id": "cl-audit-secret-plant",
+        "filename": "hunt-entra-rogue-app-secrets.kql",
+        "language": "sql",
+        "description": "Microsoft Sentinel KQL query hunting unauthorized client secret additions across all Entra ID application registrations to detect secondary persistence like the 6-secret takeover Huntress observed. Detects step 3.",
+        "code": "AuditLogs\n| where TimeGenerated >= datetime(2026-12-18T00:00:00Z)\n| where OperationName in (\n    \"Update application - Certificates and secrets management\",\n    \"Add service principal credentials\",\n    \"Add owner to application\"\n  )\n| extend ActorUPN = tostring(InitiatedBy.user.userPrincipalName),\n         ActorIP = tostring(InitiatedBy.user.ipAddress),\n         TargetApp = tostring(TargetResources[0].displayName)\n| project TimeGenerated, OperationName, TargetApp, ActorUPN, ActorIP, Result\n| sort by TimeGenerated desc"
+      }
+    },
+    {
+      "id": "cl-def-sp-hunt",
+      "kind": "detection",
+      "storySlug": "click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "organization": "Click (ClickDimensions)",
+      "canonicalUrl": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-22",
+      "context": "Microsoft Sentinel KQL hunt covering all three Huntress-reported attacker /24 ranges (Cogent and HongKong-GlobalNetwork) plus ClickDimensions Entra service-principal token requests to Dataverse, ARM, and Microsoft Graph.",
+      "limitations": "Include your tenant's exact Click Entra AppId if renamed locally, and also inspect MicrosoftGraphActivityLogs / UserAgent fields (Python-urllib/3.12, python-requests/2.34.2) in case attacker source IPs rotate beyond the three reported /24 blocks.",
+      "sources": [
+        {
+          "id": "click-thn",
+          "title": "The Hacker News report on Huntress 18-tenant ClickDimensions telemetry (Dec 22, 2026)",
+          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+          "sha256": "dff100bde03e7242584903ea646142151c33ac2dfa012d6039b85e294eb268b5"
+        },
+        {
+          "id": "click-osint",
+          "title": "Passive ARIN/APNIC RDAP on Huntress CIDRs + DNS & CT audit for clickdimensions.com",
+          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-osint",
+          "sha256": "91aa8644beded5e4332ee43b5730a4771ce5fd8587cce211e1e5263d87953060"
+        }
+      ],
+      "artifact": {
+        "id": "cl-entra-sp-hunt",
+        "filename": "hunt-clickdimensions-entra-secret-abuse.kql",
+        "language": "sql",
+        "description": "Microsoft Sentinel KQL query hunting non-interactive Entra service-principal sign-ins from Huntress's three reported attacker /24 ranges and Python User-Agents targeting Dataverse, ARM, or Microsoft Graph. Detects step 2.",
+        "code": "AADServicePrincipalSignInLogs\n| where TimeGenerated >= datetime(2026-12-18T00:00:00Z)\n| where ipv4_is_in_any_range(IPAddress, dynamic([\"38.179.74.0/24\", \"149.126.93.0/24\", \"154.64.155.0/24\"]))\n    or ServicePrincipalName has_any (\"ClickDimensions\", \"Click Marketing\", \"ClickDynamics\")\n| project TimeGenerated, ServicePrincipalName, AppId, IPAddress, ResourceDisplayName, ResultType, ResultDescription\n| sort by TimeGenerated asc"
+      }
+    },
+    {
+      "id": "df-def-beacon-watch",
+      "kind": "detection",
+      "storySlug": "dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain",
+      "organization": "DexFi",
+      "canonicalUrl": "https://breachidents.com/incidents/dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-22",
+      "context": "Real-time EVM event topic filter for UpgradeableBeacon Upgraded and Safe ExecutionSuccess events to page operators immediately whenever an admin Safe alters vault implementation contracts.",
+      "limitations": "Alerting alone cannot stop an untimelocked beacon upgrade once mined in the same block; pair event monitoring with a mandatory 24-to-72-hour on-chain TimelockController and independent guardian pause role.",
+      "sources": [
+        {
+          "id": "dexfi-panda",
+          "title": "PandaSecurity On-Chain Forensics (Base & Arbitrum Safe Signature Recovery, Dec 20, 2026)",
+          "permalink": "https://breachidents.com/incidents/dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain#receipt-dexfi-panda",
+          "sourceUrl": "https://www.panda-security.xyz/blog/dexfi-safe-signed-beacon-upgrade-lp-drain/",
+          "sha256": "374a2c674c90a693fe96f4f7c0ee1fda120c3f9514ef7d5460f99611be9fbba6"
+        },
+        {
+          "id": "dexfi-postmortem",
+          "title": "DexFi Official Security Incident Postmortem (@DexFinance, Dec 21 19:28 UTC)",
+          "permalink": "https://breachidents.com/incidents/dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain#receipt-dexfi-postmortem",
+          "sourceUrl": "https://x.com/DexFinance/status/2135095059121074268",
+          "sha256": "4b57e80985806a4ca0fe849ca9e42845f31fc47732305699758f72d12c60161d"
+        }
+      ],
+      "artifact": {
+        "id": "df-beacon-watch",
+        "filename": "monitor-beacon-upgrade-and-safe-exec.json",
+        "language": "json",
+        "description": "EVM log filter configuration for real-time alerting on UpgradeableBeacon Upgraded events and Safe ExecutionSuccess transactions on protocol admin contracts. Detects step 2.",
+        "code": "{\n  \"eventTopics\": {\n    \"UpgradeableBeacon_Upgraded\": \"0x1cf3b03a6cf19fa2baba4df148e9dcabedea7f8a5c07840e207e5c089be95d3e\",\n    \"Safe_ExecutionSuccess\": \"0x442e715f626346e8c54381002da614f62bee8d27386535b2521ec8540898556e\"\n  },\n  \"watchContracts\": [\n    \"0x76e1736ea8cda4d0ed4923b8e119586716c5725f\",\n    \"0xcb34f261a5284554bb9fea8aa12a0578c4ba3fc6\",\n    \"0x991872559f227337e300382077f0045ae9e50da2\",\n    \"0x34cc57c7f1ce05e4be4b3e3f24b6c128f007089a\"\n  ],\n  \"attackerAddresses\": [\n    \"0xfa959bbbf772fd5cbe56d840e68ab64820ea1d9f\",\n    \"0x4C14FE74CF97dce6d5E3b0A3508588C60D1A98BC\",\n    \"0x9Bd3fd4Ec268854a4Bbc15845c804e7dCACd7A01\"\n  ],\n  \"action\": \"page_oncall_and_trigger_guardian_pause_if_no_timelock_tx\"\n}"
+      }
+    },
+    {
+      "id": "kd-def-dmarc-audit",
+      "kind": "detection",
+      "storySlug": "kdol-dec-2026-ai-unemployment-system-cyberattack",
+      "organization": "Kansas Department of Labor",
+      "canonicalUrl": "https://breachidents.com/incidents/kdol-dec-2026-ai-unemployment-system-cyberattack",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-22",
+      "context": "Read-only DNS verification script checking SPF and DMARC enforcement on citizen-facing unemployment portals so agencies eliminate domain spoofing during multi-week breach outages.",
+      "limitations": "DMARC enforcement stops post-breach email impersonation of .gov benefit domains but does not remediate the undisclosed web, API, or identity flaw that allowed unauthorized UI access.",
+      "sources": [
+        {
+          "id": "kdol-osint",
+          "title": "Passive DNS & Certspotter CT audit for getkansasbenefits.gov & dol.ks.gov (Dec 22, 2026)",
+          "permalink": "https://breachidents.com/incidents/kdol-dec-2026-ai-unemployment-system-cyberattack#receipt-kdol-osint",
+          "sha256": "4eb409cc945b99a36053f22510ebf975d1fb7556fb7bff4584cccf4c58024ece"
+        },
+        {
+          "id": "kdol-govdelivery",
+          "title": "Kansas Office of the Governor / KDOL Official Bulletin 4368105 (Dec 15, 2026)",
+          "permalink": "https://breachidents.com/incidents/kdol-dec-2026-ai-unemployment-system-cyberattack#receipt-kdol-govdelivery",
+          "sourceUrl": "https://content.govdelivery.com/accounts/KSOG/bulletins/4368105",
+          "sha256": "74f0b7ec86ffe2b418cd83ec88bf078671f56cd47fa61e83a548c42f8da55585"
+        }
+      ],
+      "artifact": {
+        "id": "kd-dmarc-audit",
+        "filename": "check-gov-portal-dmarc-and-spf.sh",
+        "language": "bash",
+        "description": "Read-only DNS hygiene check verifying SPF and DMARC p=reject enforcement across citizen-facing government benefit domains to block post-breach benefit phishing. Limits step 3.",
+        "code": "for domain in getkansasbenefits.gov dol.ks.gov; do\n  echo \"=== $domain ===\"\n  dig +short TXT \"$domain\" | grep -i spf || echo \"SPF: MISSING\"\n  dig +short TXT \"_dmarc.$domain\" || echo \"DMARC: MISSING\"\ndone"
+      }
+    },
     {
       "id": "bn-def-citalab-hunt",
       "kind": "detection",
