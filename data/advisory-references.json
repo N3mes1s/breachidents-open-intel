@@ -3,8 +3,119 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 30,
+  "count": 33,
   "advisories": [
+    {
+      "id": "CVE-2026-114015",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-114015",
+      "relation": "cve",
+      "latestDateValue": "2026-12-22T08:30:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "organization": "Apple (iOS & iPadOS)",
+          "companyUrl": "https://breachidents.com/companies/apple-ios-ipados",
+          "canonicalUrl": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "title": "Apple iOS 27.3.1: Exploited MobileBackup SQLite zero-day CVE-2026-145459 patched",
+          "incidentDate": "Dec 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "44d836847b0d4490a34e6a9678c5f7c30cc52554442bbc5ce48965c5699b42cd",
+          "receiptId": "ap-150281",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-150281",
+          "sourceName": "Apple Product Security Advisory 150281 (iOS 27.3.1 & iPadOS 27.3.1)",
+          "sourceUrl": "https://support.apple.com/en-us/150281",
+          "date": "Dec 21, 2026"
+        },
+        {
+          "sha256": "ff18ea53de5321e97aa566074c0f4236f6462475eaa7530a244a13eb9be7071a",
+          "receiptId": "ap-150283-legacy",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-150283-legacy",
+          "sourceName": "Apple Product Security Advisory 150283 (iOS 18.7.13 & iPadOS 18.7.13)",
+          "sourceUrl": "https://support.apple.com/en-us/150283",
+          "date": "Dec 21, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145443",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-145443",
+      "relation": "cve",
+      "latestDateValue": "2026-12-22T08:30:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "organization": "Apple (iOS & iPadOS)",
+          "companyUrl": "https://breachidents.com/companies/apple-ios-ipados",
+          "canonicalUrl": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "title": "Apple iOS 27.3.1: Exploited MobileBackup SQLite zero-day CVE-2026-145459 patched",
+          "incidentDate": "Dec 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "44d836847b0d4490a34e6a9678c5f7c30cc52554442bbc5ce48965c5699b42cd",
+          "receiptId": "ap-150281",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-150281",
+          "sourceName": "Apple Product Security Advisory 150281 (iOS 27.3.1 & iPadOS 27.3.1)",
+          "sourceUrl": "https://support.apple.com/en-us/150281",
+          "date": "Dec 21, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-145459",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-145459",
+      "relation": "cve",
+      "latestDateValue": "2026-12-22T08:30:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "organization": "Apple (iOS & iPadOS)",
+          "companyUrl": "https://breachidents.com/companies/apple-ios-ipados",
+          "canonicalUrl": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "title": "Apple iOS 27.3.1: Exploited MobileBackup SQLite zero-day CVE-2026-145459 patched",
+          "incidentDate": "Dec 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "22b375fc06d95dcba0e0f499bd9f94e3267ff0f21466d33dbad0c6e860e50a34",
+          "receiptId": "ap-mitre-145459",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-mitre-145459",
+          "sourceName": "MITRE CVE Program 5.2 API & CISA ADP Vulnrichment (CVE-2026-145459)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-145459",
+          "date": "Dec 22, 2026"
+        },
+        {
+          "sha256": "44d836847b0d4490a34e6a9678c5f7c30cc52554442bbc5ce48965c5699b42cd",
+          "receiptId": "ap-150281",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-150281",
+          "sourceName": "Apple Product Security Advisory 150281 (iOS 27.3.1 & iPadOS 27.3.1)",
+          "sourceUrl": "https://support.apple.com/en-us/150281",
+          "date": "Dec 21, 2026"
+        },
+        {
+          "sha256": "53769a7a81bceeb22d53fdac6ade84db6ee4f1babe0610d6720b42a9d895daf3",
+          "receiptId": "ap-maddie-x",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-maddie-x",
+          "sourceName": "Maddie Stone (@maddiestone, OpenAI) on X",
+          "sourceUrl": "https://x.com/maddiestone/status/2135098405185900775",
+          "date": "Dec 21, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2017-10271",
       "eligibleStandalone": true,
