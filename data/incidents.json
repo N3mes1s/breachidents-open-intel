@@ -6,6 +6,52 @@
   "count": 153,
   "incidents": [
     {
+      "slug": "pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "organization": "pyxcp",
+      "title": "pyxcp: Hijacked maintainer account shipped import-time infostealer through PyPI Trusted Publishing",
+      "canonicalUrl": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "incidentDate": "Nov 24–Dec 9, 2026",
+      "incidentDateIso": "2026-11-24",
+      "disclosedDate": "Dec 9, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Maintainer account takeover",
+        "detail": "Hijacked GitHub account pushed unsigned commits directly to master",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Malicious Linux x86_64 and Windows x86_64 wheels plus sdist on PyPI with delayed import-time credential theft and systemd persistence",
+      "whatHeldShort": "pyxcp 0.31.0 and macOS arm64 wheels stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-10T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-22T11:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "px-ghsa-dec22",
+          "label": "GitHub Advisory Database (GHSA-gqqj-m359-r25p)",
+          "url": "https://github.com/advisories/GHSA-gqqj-m359-r25p",
+          "permalink": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer#receipt-px-ghsa-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T11:19:30Z",
+          "sha256": "bdb6f6932c70cb357da8d7da5b83a2a3231afa57d83515e8d8d66cc386ebc49c"
+        },
+        {
+          "id": "px-osv-dec22",
+          "label": "OpenSSF Malicious Packages OSV (MAL-2026-22224)",
+          "url": "https://github.com/ossf/malicious-packages/blob/622924cb7ca2f77eb45efec1383b0d175f5c394e/osv/malicious/pypi/pyxcp/MAL-2026-22224.json",
+          "permalink": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer#receipt-px-osv-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T11:20:13Z",
+          "sha256": "1f32c4c88339c5266e2cf39e113e7101e2dbf3008583841b8e5617b37a0d6eb3"
+        }
+      ],
+      "advisoryIds": [
+        "GHSA-gqqj-m359-r25p",
+        "MAL-2026-22224"
+      ]
+    },
+    {
       "slug": "apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
       "organization": "Apple (iOS & iPadOS)",
       "title": "Apple iOS 27.3.1: Exploited MobileBackup SQLite zero-day CVE-2026-145459 patched",
@@ -3770,29 +3816,6 @@
           "sha256": "a42aad4918e08d02a76247f2df5fcde8a9cbad413b96154cc3000c6b7af2ecd6"
         }
       ]
-    },
-    {
-      "slug": "pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
-      "organization": "pyxcp",
-      "title": "pyxcp: Hijacked maintainer account shipped import-time infostealer through PyPI Trusted Publishing",
-      "canonicalUrl": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
-      "incidentDate": "Nov 24–Dec 9, 2026",
-      "incidentDateIso": "2026-11-24",
-      "disclosedDate": "Dec 9, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Maintainer account takeover",
-        "detail": "Hijacked GitHub account pushed unsigned commits directly to master",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Malicious Linux x86_64 and Windows x86_64 wheels plus sdist on PyPI with delayed import-time credential theft and systemd persistence",
-      "whatHeldShort": "pyxcp 0.31.0 and macOS arm64 wheels untouched; 0.31.3 CI failed; PyPI removed 0.31.1 and 0.31.2",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-10T07:45:00.000Z",
-      "modifiedDateValue": "2026-12-10T07:45:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 0,
-      "primarySources": []
     },
     {
       "slug": "cyber-security-cloud-nov-2026-github-credentials-repo-breach",

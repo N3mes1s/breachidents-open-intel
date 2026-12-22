@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 105,
+  "count": 107,
   "references": [
     {
       "id": "apple-ddm-ios-27-3-1-enforcement",
@@ -211,6 +211,80 @@
         "language": "bash",
         "description": "Read-only DNS hygiene check verifying SPF and DMARC p=reject enforcement across citizen-facing government benefit domains to block post-breach benefit phishing. Limits step 3.",
         "code": "for domain in getkansasbenefits.gov dol.ks.gov; do\n  echo \"=== $domain ===\"\n  dig +short TXT \"$domain\" | grep -i spf || echo \"SPF: MISSING\"\n  dig +short TXT \"_dmarc.$domain\" || echo \"DMARC: MISSING\"\ndone"
+      }
+    },
+    {
+      "id": "pyxcp-host-triage",
+      "kind": "detection",
+      "storySlug": "pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "organization": "pyxcp",
+      "canonicalUrl": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-22",
+      "context": "Read-only Linux endpoint triage script checking Python environments, pip wheel caches, Stage 2/3 paths (/tmp/pyxcp-tcg.bin, pip-http-cache), systemd user timer pip-cache-upd, and masqueraded python3-config processes for both pyxcp 0.31.1 and 0.31.2.",
+      "limitations": "Covers Linux host artifacts only; Windows developers should separately audit %TEMP%\\pyxcp-tcg.exe and _xcp_daq_stub.pyd across virtualenvs and internal PyPI mirrors, and rotate all reachable credentials from a clean host.",
+      "sources": [
+        {
+          "id": "px-flatt",
+          "title": "GMO Flatt Security technical teardown of pyxcp 0.31.1 and 0.31.2 (Dec 10, 2026)",
+          "permalink": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer#receipt-px-flatt",
+          "sourceUrl": "https://blog.flatt.tech/entry/pyxcp_compromise",
+          "sha256": "42c9d8043ef42914e0e4c4c6f964feb2b8a1ec9d1ba23fba971e173209c337a4"
+        },
+        {
+          "id": "px-osv-dec22",
+          "title": "OpenSSF / Amazon Inspector MAL-2026-22224 (Dec 22, 07:55 UTC): 26 artifact evidence hashes",
+          "permalink": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer#receipt-px-osv-dec22",
+          "sourceUrl": "https://github.com/ossf/malicious-packages/blob/622924cb7ca2f77eb45efec1383b0d175f5c394e/osv/malicious/pypi/pyxcp/MAL-2026-22224.json",
+          "sha256": "1f32c4c88339c5266e2cf39e113e7101e2dbf3008583841b8e5617b37a0d6eb3"
+        },
+        {
+          "id": "px-osint-dec22",
+          "title": "Passive Dec 22 DNS, RIPE RDAP & PyPI download check: dl.deployreport.io revived on 65.108.137.221",
+          "permalink": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer#receipt-px-osint-dec22",
+          "sha256": "19f59327eafe8df99514636b910f386df3393602fed6fb8f3ba8033f4d9a2146"
+        }
+      ],
+      "artifact": {
+        "id": "px-host-triage",
+        "filename": "triage-pyxcp-host.sh",
+        "language": "sh",
+        "description": "Read-only Linux triage script to check Python environments, pip caches, systemd user timers, and filesystem staging paths for pyxcp 0.31.1/0.31.2 and Stage 3 persistence artifacts.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check installed pyxcp version and bundled stub files ===\"\npython3 -m pip freeze 2>/dev/null | grep -iE '^pyxcp==' || true\npython3 -m pip show -f pyxcp 2>/dev/null | grep -i '_xcp_daq_stub' || true\npython3 -m pip cache list pyxcp 2>/dev/null || true\n\necho \"=== 2. Check Stage 2/3 host paths across /home and /root ===\"\nls -la /tmp/pyxcp-tcg.bin 2>/dev/null || true\nfor h in /root /home/*; do\n  [ -d \"$h\" ] || continue\n  ls -la \"$h/.local/bin/pip-http-cache\" \"$h/.config/systemd/user/pip-cache-upd.\"* \"$h/.cache/pip/http-v2/\" 2>/dev/null || true\ndone\n\necho \"=== 3. Check active systemd user timers and python3-config processes ===\"\nsystemctl --user list-timers --all 2>/dev/null | grep -i 'pip-cache-upd' || true\nps -eo pid,ppid,user,cmd | grep -iE 'python3-config|pip-http-cache' | grep -v grep || true"
+      }
+    },
+    {
+      "id": "pyxcp-safe-publish-workflow",
+      "kind": "detection",
+      "storySlug": "pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "organization": "pyxcp",
+      "canonicalUrl": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-22",
+      "context": "Hardened GitHub Actions PyPI Trusted Publishing baseline gating pypa/gh-action-pypi-publish on signed release tags, mandatory test job completion, and a protected GitHub Environment with required human reviewers.",
+      "limitations": "Prevents ungated branch-push publication but must be paired with GitHub branch protection, hardware-backed MFA, signed commits, and immediate PAT/SSH revocation after any maintainer compromise.",
+      "sources": [
+        {
+          "id": "px-flatt",
+          "title": "GMO Flatt Security technical teardown of pyxcp 0.31.1 and 0.31.2 (Dec 10, 2026)",
+          "permalink": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer#receipt-px-flatt",
+          "sourceUrl": "https://blog.flatt.tech/entry/pyxcp_compromise",
+          "sha256": "42c9d8043ef42914e0e4c4c6f964feb2b8a1ec9d1ba23fba971e173209c337a4"
+        },
+        {
+          "id": "px-ghsa-dec22",
+          "title": "GitHub Advisory GHSA-gqqj-m359-r25p (Dec 22, 09:32 UTC): Critical CWE-506 listing 0.31.1 only",
+          "permalink": "https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer#receipt-px-ghsa-dec22",
+          "sourceUrl": "https://github.com/advisories/GHSA-gqqj-m359-r25p",
+          "sha256": "bdb6f6932c70cb357da8d7da5b83a2a3231afa57d83515e8d8d66cc386ebc49c"
+        }
+      ],
+      "artifact": {
+        "id": "px-safe-publish-wf",
+        "filename": "safe-pypi-trusted-publishing.yml",
+        "language": "yaml",
+        "description": "Hardened GitHub Actions PyPI Trusted Publishing pattern gated on signed version tags, mandatory test completion, and a protected GitHub Environment with human reviewers.",
+        "code": "name: Release to PyPI (Tag & Environment Gated)\non:\n  push:\n    tags:\n      - 'v[0-9]+.[0-9]+.[0-9]+'\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pytest -q\n  build:\n    needs: [test]\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: python -m build\n      - uses: actions/upload-artifact@v4\n        with:\n          name: dist\n          path: dist/\n  publish:\n    needs: [test, build]\n    runs-on: ubuntu-latest\n    environment: pypi-release # Configure Required Reviewers + tag-only policy in GitHub Settings\n    permissions:\n      id-token: write\n    steps:\n      - uses: actions/download-artifact@v4\n        with:\n          name: dist\n          path: dist/\n      - uses: pypa/gh-action-pypi-publish@v1.14.3\n        with:\n          attestations: true"
       }
     },
     {
