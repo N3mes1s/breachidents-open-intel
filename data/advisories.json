@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-21",
+  "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 15,
@@ -458,7 +458,7 @@
       "canonicalUrl": "https://breachidents.com/advisories/HCSEC-2026-64",
       "relation": "vendor-advisory",
       "headline": "HCSEC-2026-64: HashiCorp security advisory and archived disclosures",
-      "deck": "Official HashiCorp security bulletin tracking the December 5 CI bot compromise, December 8 Signore1 clearance, December 9 HCP Terraform suspension, December 11 small-subset impact notice, December 15 full service restoration across 16 verified release channels, and December 17 investigation closure clearing HCP Terraform platform and cryptographic systems.",
+      "deck": "Chronological reference for HCSEC-2026-64 tracking 5 distinct SHA-256 archived primary disclosures for HashiCorp.",
       "latestDateValue": "2026-12-17T23:25:00.000Z",
       "uniquePrimaryCount": 5,
       "stories": [
@@ -740,8 +740,6 @@
       ],
       "unresolvedQuestions": [
         "Exact attack start timestamps, targeted victims or sectors, exploitation telemetry, and IOCs.",
-        "Line-level PHP root cause of the five query-access flaws fixed in the underlying security commit.",
-        "Which specific subset of the five patched paths attackers used in live wild exploitation before December 16.",
         "Wild exploitation telemetry, victim site counts, and publication ETA for the missing MITRE CNA record."
       ]
     },
@@ -881,7 +879,7 @@
         "Individual compromised government agencies or enterprise victim identities.",
         "Total customer compromise counts across Microsoft Defender telemetry.",
         "Does not name which servers were compromised, whether CVE-2026-142748 or CVE-2026-145705 landed on each host, or whether the intrusion came from Operator 1, Operator 2, or another actor.",
-        "Total affected partner count, compromised IIS hostname, password storage format, and which NemesIIS attacker cluster hit the host."
+        "Operator attribution or link to Infrawatch's Operator 1, SOCRadar's Operator 2, or the Vite LILITH_VITE_V3 group."
       ]
     },
     {

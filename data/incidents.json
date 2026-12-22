@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-21",
+  "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 149,
@@ -1926,8 +1926,8 @@
         "detail": "Unauthorized criminal access to customer database (Dec 4) and additional systems (Dec 8); entry vector withheld",
         "evidence": "withheld"
       },
-      "whatItReachedShort": "~14M Australian customer records (names, DOBs, contacts, loyalty numbers) plus a trans-Tasman e-commerce shutdown costing ~A$180M in six days",
-      "whatHeldShort": "Physical stores, distribution centers, and Dec 4 payment cards, bank details, and passwords stayed unaffected",
+      "whatItReachedShort": "Database holding ~14M Australian customer records (exact affected count undetermined) plus a trans-Tasman e-commerce shutdown with ~A$180M in reduced sales over six days",
+      "whatHeldShort": "Physical stores stayed operational; Dec 4 payment cards, bank details, and passwords were not accessed",
       "safetyBoundaryConfirmed": true,
       "publishedAt": "2026-12-15T12:18:00.000Z",
       "modifiedDateValue": "2026-12-17T07:47:00.000Z",
@@ -3449,8 +3449,8 @@
         "evidence": "confirmed"
       },
       "whatItReachedShort": "~4,300 GitHub-internal repos (incl. GHES signing key and LB/cache configs), 11 internal repos' Actions secrets, internal Slack/API queries, and limited customer-provided admin/support data",
-      "whatHeldShort": "Zero customer-hosted enterprises, orgs, or repos accessed; GHES binaries stayed valid",
-      "safetyBoundaryConfirmed": true,
+      "whatHeldShort": "GitHub found no evidence of access to customer enterprises, orgs, or repos; GHES binaries stayed valid",
+      "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-12-11T07:27:00.000Z",
       "modifiedDateValue": "2026-12-11T07:27:00.000Z",
       "hasPreciseModifiedTime": true,
@@ -4228,8 +4228,8 @@
         "evidence": "withheld"
       },
       "whatItReachedShort": "Subset of Mixpanel customer accounts (reported exposure of tokens, keys, or session cookies); exact affected customer count, exposed data fields, and open-source CVE remain undisclosed",
-      "whatHeldShort": "No API outage; core ingestion kept running; malicious access blocked Nov 30 and patched Dec 1",
-      "safetyBoundaryConfirmed": true,
+      "whatHeldShort": "No API outage occurred during forced Dec 1–2 revocation of pre-existing tokens and secrets",
+      "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-12-06T06:30:00.000Z",
       "modifiedDateValue": "2026-12-06",
       "hasPreciseModifiedTime": false,

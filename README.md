@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-21` | Stories indexed: `149` | Tracked advisories: `30` (`15` standalone) | Reviewed defender refs: `99`
+Snapshot date (UTC): `2026-12-22` | Stories indexed: `149` | Tracked advisories: `30` (`15` standalone) | Reviewed defender refs: `99`
 
 ## Browsable Indexes
 
@@ -15,7 +15,7 @@ Snapshot date (UTC): `2026-12-21` | Stories indexed: `149` | Tracked advisories:
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-21 UTC | Organizations documented: 7 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2026-12-22 UTC | Organizations documented: 7 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ See all 16 documented multi-company vendor chains in [`indexes/chain-disclosures
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
 - [`data/defender-references.json`](data/defender-references.json): Explicitly reviewed detection scripts and indicators with scope limitations and SHA-256 source receipts.
 - [`data/chain-disclosures.json`](data/chain-disclosures.json): Citation-ready multi-company vendor chain disclosure timelines linking each organization to its latest material update and permanent receipt.
-- [`digests/daily/2026-12-21.md`](digests/daily/2026-12-21.md) and [`digests/weekly/2026-W52.md`](digests/weekly/2026-W52.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
+- [`digests/daily/2026-12-22.md`](digests/daily/2026-12-22.md) and [`digests/weekly/2026-W52.md`](digests/weekly/2026-W52.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
 - [`schemas/`](schemas/): JSON Schemas (Draft 2020-12) validating all machine-readable datasets.
 - [`checksums.sha256`](checksums.sha256): Deterministic SHA-256 verification manifest covering every file in this snapshot.
 
