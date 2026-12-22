@@ -3,8 +3,63 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 153,
+  "count": 154,
   "incidents": [
+    {
+      "slug": "pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer",
+      "organization": "Milvus (PyMilvus)",
+      "title": "PyMilvus 3.0.6: Hijacked CI bot shipped credential stealer, then a Python bug stopped exfiltration",
+      "canonicalUrl": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer",
+      "incidentDate": "Dec 22, 2026",
+      "incidentDateIso": "2026-12-22",
+      "disclosedDate": "Dec 22, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Hijacked CI merge bot",
+        "detail": "Compromised sre-ci-robot pushed to master and cut v3.0.6; how bot tokens leaked stays undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Tampered pymilvus 3.0.6 on PyPI (~30m) and 3.1.0rc122 on TestPyPI synced to mirrors; AI & cloud stealer crashed before sending",
+      "whatHeldShort": "PyMilvus 3.0.5 and earlier versions stayed untouched; outbound credential uploads were blocked",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-22T14:35:00.000Z",
+      "modifiedDateValue": "2026-12-22T14:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "pm-issue-4037",
+          "label": "GitHub Issue milvus-io/pymilvus#4037 (Upwind Security & Maintainer XuanYang-cn)",
+          "url": "https://github.com/milvus-io/pymilvus/issues/4037",
+          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-issue-4037",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T14:24:40Z",
+          "sha256": "0862fa2020eede6a0fb3fc3feb40fa01841fabef5d0bc7a433da37fe017ef73d"
+        },
+        {
+          "id": "pm-ghsa-dec22",
+          "label": "GitHub Advisory Database (GHSA-3qrm-jmpj-x547)",
+          "url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547",
+          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-ghsa-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T14:22:40Z",
+          "sha256": "958b3a570298f3d424864415541b686d5e644c16f384f243a5eb7da8a0834738"
+        },
+        {
+          "id": "pm-osv-dec22",
+          "label": "OpenSSF Malicious Packages OSV (MAL-2026-22228)",
+          "url": "https://github.com/ossf/malicious-packages/blob/1924ae5b23367b5fb016a5d00c3d040f5868ec06/osv/malicious/pypi/pymilvus/MAL-2026-22228.json",
+          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-osv-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T14:24:40Z",
+          "sha256": "0b6817f9f09fbbfb06f36da436099b408b9527dece9def46ddd96635ce1876b3"
+        }
+      ],
+      "advisoryIds": [
+        "GHSA-3qrm-jmpj-x547",
+        "MAL-2026-22228"
+      ]
+    },
     {
       "slug": "pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
       "organization": "pyxcp",
