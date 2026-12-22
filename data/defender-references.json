@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 111,
+  "count": 113,
   "references": [
     {
       "id": "apple-ddm-ios-27-3-1-enforcement",
@@ -434,6 +434,73 @@
         "language": "powershell",
         "description": "Read-only Windows PowerShell check for dxgibudget.exe under %LOCALAPPDATA% (matching the exact first 1,328,128 bytes before 2 MB per-victim padding) plus hosts-file and EtherHiding IOCs. Limits step 3.",
         "code": "# Read-only Windows check for LeaderboardCoup dxgibudget.exe (handles 2 MB per-victim padding)\n$ExpectedPrefixSha = 'ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e'\n$UnpaddedSize = 1328128\n\nGet-ChildItem -Path $env:LOCALAPPDATA -Recurse -File -Include 'dxgibudget.exe','icmhost.exe','matrix-cache.bin' -ErrorAction SilentlyContinue | ForEach-Object {\n  $prefixHash = 'n/a'\n  if ($_.Length -ge $UnpaddedSize) {\n    $buf = New-Object byte[] $UnpaddedSize\n    $fs = [System.IO.File]::OpenRead($_.FullName)\n    try { [void]$fs.Read($buf, 0, $UnpaddedSize) } finally { $fs.Dispose() }\n    $sha = [System.Security.Cryptography.SHA256]::Create()\n    $prefixHash = ([System.BitConverter]::ToString($sha.ComputeHash($buf)) -replace '-', '').ToLower()\n  }\n  [PSCustomObject]@{\n    Path = $_.FullName\n    Bytes = $_.Length\n    PrefixSha256Match = ($prefixHash -eq $ExpectedPrefixSha)\n    Company = $_.VersionInfo.CompanyName\n    Product = $_.VersionInfo.ProductName\n  }\n}\n\n# Check proxy/EDR logs separately for:\n# - Header: X-Oxc-Client: oxc-0.4.2-matrix\n# - Domains: m1xed.onl, fruit9.wiki, fl4vour.onl, relay-sync-oxc.surge.sh\n# - ETH C2: eth_call to 0x999941b74F6bbc921D5174A5b29911562cd2D7CF (selector 0xc2fb26a6) on rpc.mevblocker.io"
+      }
+    },
+    {
+      "id": "w3c-vnu-nginx-proxy-guard",
+      "kind": "detection",
+      "storySlug": "w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+      "organization": "World Wide Web Consortium (W3C)",
+      "canonicalUrl": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-22",
+      "context": "Emergency reverse-proxy guard blocking query-string schema/preset parameters and restricting POST submissions to trusted networks while upgrading Nu HTML Checker to 26.12.22.",
+      "limitations": "Temporary mitigation only; upgrade to Nu HTML Checker 26.12.22 (removing Schematron and Saxon completely) and isolate validator instances from internal networks and cloud metadata.",
+      "sources": [
+        {
+          "id": "w3c-ghsa-h42g",
+          "title": "GitHub Advisory GHSA-h42g-x9f9-rgvr (Dec 22, 10:54 UTC): Critical CVSS 9.8 Nu HTML Checker RCE",
+          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-ghsa-h42g",
+          "sourceUrl": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+          "sha256": "2b78f3a9b90f57a919e694b9d1a338976b64af86a6c53b21887b68db978f6e77"
+        },
+        {
+          "id": "w3c-osint-dec22",
+          "title": "Passive Dec 22 W3C Statuspage API, vnu release, DNS, RDAP & DMARC verification",
+          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-osint-dec22",
+          "sha256": "8ec1a361aac00a20fa7c0ad9fe7ceff21f4018fde6ce987f9d0143ab0f4fb6b9"
+        }
+      ],
+      "artifact": {
+        "id": "w3c-vnu-nginx-mitigation",
+        "filename": "nginx-block-vnu-external-schemas.conf",
+        "language": "nginx",
+        "description": "Temporary reverse-proxy mitigation while upgrading Nu HTML Checker to 26.12.22: restricts checker exposure, blocks custom schema/preset query params, and disables multipart POST schema injection until patched. Stops step 1.",
+        "code": "# Temporary mitigation ONLY: upgrade Nu HTML Checker to >= 26.12.22 immediately\nlocation / {\n    # Reject any query string passing non-empty schema or preset parameters\n    if ($arg_schema != \"\") { return 403; }\n    if ($arg_preset != \"\") { return 403; }\n\n    # Default vnu web form accepts schema/preset in multipart/form-data POST bodies\n    # (invisible to query filters). Restrict POST to trusted operator CIDRs until 26.12.22:\n    limit_except GET HEAD {\n        allow 192.0.2.0/24;\n        deny all;\n    }\n\n    proxy_pass http://vnu_backend;\n}"
+      }
+    },
+    {
+      "id": "w3c-vnu-version-and-log-audit",
+      "kind": "detection",
+      "storySlug": "w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+      "organization": "World Wide Web Consortium (W3C)",
+      "canonicalUrl": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-22",
+      "context": "Read-only inventory and log-hunting script detecting Nu HTML Checker (< 26.12.22) across npm vnu-jar, Maven nu.validator:validator, Docker, and live JVM processes, plus GET access-log checks for attacker-supplied schema or preset URLs.",
+      "limitations": "Default HTTP access logs do not record multipart/form-data POST bodies where schema and preset fields can also be delivered; pair with JVM/EDR child-process hunting and treat exposed pre-26.12.22 servers as potentially compromised per GHSA-h42g-x9f9-rgvr.",
+      "sources": [
+        {
+          "id": "w3c-ghsa-h42g",
+          "title": "GitHub Advisory GHSA-h42g-x9f9-rgvr (Dec 22, 10:54 UTC): Critical CVSS 9.8 Nu HTML Checker RCE",
+          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-ghsa-h42g",
+          "sourceUrl": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+          "sha256": "2b78f3a9b90f57a919e694b9d1a338976b64af86a6c53b21887b68db978f6e77"
+        },
+        {
+          "id": "w3c-status-dec22",
+          "title": "W3C Statuspage Incident rldclvrkyfxb (Dec 22, 13:12 UTC): System intrusion & global password reset",
+          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-status-dec22",
+          "sourceUrl": "https://status.w3.org/incidents/rldclvrkyfxb",
+          "sha256": "2023bcd49a79f671a4dfc22505448f4aef4e395824750f4ebf6000b13cbe9b2b"
+        }
+      ],
+      "artifact": {
+        "id": "w3c-vnu-audit-script",
+        "filename": "audit-vnu-ghsa-h42g-x9f9-rgvr.sh",
+        "language": "bash",
+        "description": "Read-only inventory and web-log audit locating vulnerable Nu HTML Checker (< 26.12.22) JAR, npm, Maven, or Docker deployments and flagging suspicious schema/preset requests. Limits step 1 and step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_FILE=\"${1:-/var/log/nginx/access.log}\"\n\necho \"[1/3] Checking local npm / Maven / Docker references to Nu HTML Checker (< 26.12.22):\"\ngrep -rnE '\"vnu-jar\"|nu\\.validator|ghcr\\.io/validator/validator' . \\\n  --include='package*.json' --include='pom.xml' --include='build.gradle*' --include='Dockerfile*' --include='*compose*.yml' 2>/dev/null || true\n\necho \"[2/3] Checking running Java processes for nu.validator.servlet.Main or vnu.jar:\"\nps -ef | grep -iE 'nu\\.validator|vnu\\.(jar|war)' | grep -v grep || echo \"No local vnu Java process found\"\n\necho \"[3/3] Scanning HTTP access log for non-empty schema/preset query params (NOTE: POST bodies require WAF/body logs):\"\nif [ -f \"$LOG_FILE\" ]; then\n  grep -iE '(schema|preset)=[^& ]*(data:|http|https|%3a|%2f)' \"$LOG_FILE\" | head -n 50 || true\nelse\n  echo \"Pass access log path as arg 1 (remember multipart/form-data POST bodies do not appear in default access logs).\"\nfi"
       }
     },
     {

@@ -3,8 +3,88 @@
   "asOfUtcDay": "2026-12-22",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 15,
+  "count": 16,
   "advisories": [
+    {
+      "id": "CVE-2026-145459",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-145459",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-145459: Apple (iOS & iPadOS) security advisory and archived disclosures",
+      "deck": "Actively exploited Apple iOS and iPadOS MobileBackup vulnerability (CISA ADP CWE-89, CVSS 3.1 7.0 HIGH) where processing a maliciously crafted SQLite database during backup can lead to arbitrary code execution on versions before iOS 27.3; fixed in iOS 27.3.1 and iPadOS 27.3.1, and added to CISA KEV catalog 2026.12.22 on December 22 (17:44 UTC) with a 3-day December 25 BOD 26-04 deadline and mandatory forensic triage.",
+      "latestDateValue": "2026-12-22T20:25:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "organization": "Apple (iOS & iPadOS)",
+          "canonicalUrl": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day",
+          "title": "Apple iOS 27.3.1: Exploited MobileBackup SQLite zero-day CVE-2026-145459 patched",
+          "incidentDate": "Dec 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "0b9d46f0607c9e4869ad32c875922324afe4f5214bcb78c23bbccb110d617393",
+          "receiptId": "ap-cisa-kev-dec22",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-cisa-kev-dec22",
+          "organization": "Apple (iOS & iPadOS)",
+          "title": "CISA KEV Catalog 2026.12.22 (Dec 22, 17:44 UTC): CVE-2026-145459 added with Dec 25 deadline & forensic triage",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog (2026.12.22)",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "date": "Dec 22, 2026",
+          "savedAt": "2026-12-22T20:20:39Z",
+          "shows": "Confirms directly from CISA's live KEV JSON feed (released December 22 at 17:44:22 UTC) that CISA added CVE-2026-145459 under BOD 26-04 with an aggressive 3-day December 25 deadline and mandatory forensic triage (forensicTriage=Yes).",
+          "leavesOut": "Specific targeted spyware attribution, federal agency exploitation counts, or guidance for legacy iOS 18.7.13 and iPadOS 26.7.5 devices omitted from Apple's CVE-2026-145459 advisory."
+        },
+        {
+          "sha256": "22b375fc06d95dcba0e0f499bd9f94e3267ff0f21466d33dbad0c6e860e50a34",
+          "receiptId": "ap-mitre-145459",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-mitre-145459",
+          "organization": "Apple (iOS & iPadOS)",
+          "title": "MITRE CVE.org 5.2 & CISA ADP Vulnrichment (CVE-2026-145459): Dec 4 reservation & CWE-89 / CVSS 7.0",
+          "sourceName": "MITRE CVE Program 5.2 API & CISA ADP Vulnrichment (CVE-2026-145459)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-145459",
+          "date": "Dec 22, 2026",
+          "savedAt": "2026-12-22T08:22:04Z",
+          "shows": "Documents the exact 17-day coordination window between Apple's December 4 CVE reservation and the December 21 patch release, plus CISA ADP's December 22 enrichment assigning CWE-89, CVSS 3.1 7.0 HIGH (local attack, high complexity, user interaction required, total CIA impact), and SSVC Technical Impact total while leaving SSVC Exploitation tagged none.",
+          "leavesOut": "Technical exploit chain mechanics, affected legacy branch enumerations, or CISA KEV listing dates."
+        },
+        {
+          "sha256": "44d836847b0d4490a34e6a9678c5f7c30cc52554442bbc5ce48965c5699b42cd",
+          "receiptId": "ap-150281",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-150281",
+          "organization": "Apple (iOS & iPadOS)",
+          "title": "Apple Support Advisory 150281 (iOS 27.3.1 & iPadOS 27.3.1): MobileBackup zero-day CVE-2026-145459",
+          "sourceName": "Apple Product Security Advisory 150281 (iOS 27.3.1 & iPadOS 27.3.1)",
+          "sourceUrl": "https://support.apple.com/en-us/150281",
+          "date": "Dec 21, 2026",
+          "savedAt": "2026-12-22T08:23:09Z",
+          "shows": "Proves directly from Apple's official iOS 27.3.1 and iPadOS 27.3.1 security advisory that CVE-2026-145459 sits in MobileBackup, triggers arbitrary code execution from a crafted SQLite database, saw targeted exploitation before iOS 27.3, and was fixed by restricting the folders where backup SQLite databases are processed.",
+          "leavesOut": "How attackers delivered or triggered the crafted SQLite database, which spyware tool or operator ran the campaign, and whether legacy iOS 18.x or iPadOS 26.x branches are affected."
+        },
+        {
+          "sha256": "53769a7a81bceeb22d53fdac6ade84db6ee4f1babe0610d6720b42a9d895daf3",
+          "receiptId": "ap-maddie-x",
+          "permalink": "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-maddie-x",
+          "organization": "Apple (iOS & iPadOS)",
+          "title": "Maddie Stone (@maddiestone, OpenAI) Dec 21 19:41 UTC: In-the-wild 0-day burned with Citizen Lab & GPT-6.2 Cyber",
+          "sourceName": "Maddie Stone (@maddiestone, OpenAI) on X",
+          "sourceUrl": "https://x.com/maddiestone/status/2135098405185900775",
+          "date": "Dec 21, 2026",
+          "savedAt": "2026-12-22T08:23:47Z",
+          "shows": "Moves beyond Apple's cautious \"may have been exploited\" language with a direct first-person confirmation from co-reporter Maddie Stone (OpenAI) that CVE-2026-145459 was an in-the-wild zero-day investigated jointly with Bill Marczak of The Citizen Lab and assisted by OpenAI's GPT-6.2 Cyber model.",
+          "leavesOut": "Victim sector, spyware family name, delivery vector, and forensic IOCs from Citizen Lab samples."
+        }
+      ],
+      "unresolvedQuestions": [
+        "How attackers delivered or triggered the crafted SQLite database, which spyware tool or operator ran the campaign, and whether legacy iOS 18.x or iPadOS 26.x branches are affected.",
+        "Technical exploit chain mechanics, affected legacy branch enumerations, or CISA KEV listing dates.",
+        "Victim sector, spyware family name, delivery vector, and forensic IOCs from Citizen Lab samples.",
+        "Specific targeted spyware attribution, federal agency exploitation counts, or guidance for legacy iOS 18.7.13 and iPadOS 26.7.5 devices omitted from Apple's CVE-2026-145459 advisory."
+      ]
+    },
     {
       "id": "CVE-2017-10271",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2017-10271",
