@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 16,
+  "count": 17,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -191,6 +191,66 @@
             "sourceTier": "secondary-receipt",
             "actionLabel": "Inspect archived note",
             "sha256": "cbe398a4cd71666fc0c1c19e218566c6e07460862f74a9e11dfeca293d129be6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "quickfetch-2026-webrtc-skimmer-cascade",
+      "title": "QuickFetch WebRTC supply-chain skimmers, 2026",
+      "canonicalUrl": "https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade",
+      "summary": "QuickFetch altered customer-specific JavaScript files hosted by third-party cloud vendors (TransPerfect OneLink, Clarip, Queue-Fair, NextBee, Adora POS, ArrowPOS, and UserWay) to inject fileless WebRTC payment-card skimmers across DigiCert, Barnes & Noble, Gap, Lowe's, Fandango, and Spectrum using one shared RSA key and Alibaba-DNS dingzhi888/dingzhi999 relay chains.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-23",
+      "disclosures": [
+        {
+          "organization": "QuickFetch (WebRTC Skimmer Campaign)",
+          "companySlug": "quickfetch-webrtc-skimmer-campaign",
+          "companyUrl": "https://breachidents.com/companies/quickfetch-webrtc-skimmer-campaign",
+          "storySlug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+          "storyUrl": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 22, 2026",
+          "disclosureDateIso": "2026-12-22",
+          "confirmedImpact": "Cloud-hosted third-party vendor scripts across S3, Azure, and GCP delivering WebRTC checkout card skimmers",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "77 other OneLink and 41 other Queue-Fair customer files stayed untouched",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "qf-sansec",
+            "label": "Sansec Forensics Team",
+            "permalink": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+          }
+        },
+        {
+          "organization": "DigiCert",
+          "companySlug": "digicert",
+          "companyUrl": "https://breachidents.com/companies/digicert",
+          "storySlug": "digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer",
+          "storyUrl": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 22, 2026",
+          "disclosureDateIso": "2026-12-22",
+          "confirmedImpact": "DigiCert shopping-cart payment cards, CVVs, names, addresses, phones, and emails through OneLink",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "77 other OneLink customer files stayed clean; core DigiCert CA issuance stayed untouched",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "dc-sansec",
+            "label": "Sansec Forensics Team",
+            "permalink": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer#receipt-dc-sansec",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
           }
         }
       ]

@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 120,
+  "count": 123,
   "references": [
     {
       "id": "amd-def-integration-audit",
@@ -63,6 +63,39 @@
         "language": "yaml",
         "description": "Email-gateway detection rule flagging lookalike password-reset or iPrescribe promo-code lures exploiting the December 2026 AdvancedMD outage that fail DMARC alignment.",
         "code": "title: Unaligned AdvancedMD Outage or Password-Reset Phishing Lure\nstatus: production\nlogsource:\n  category: email_gateway\ndetection:\n  outage_lure:\n    subject|contains:\n      - 'AdvancedMD'\n      - 'Patient Portal password'\n      - 'iPrescribe promo'\n      - 'EHR restoration'\n  unaligned_auth:\n    dmarc_result:\n      - 'fail'\n      - 'none'\n    sender_domain|neq: 'advancedmd.com'\n  condition: outage_lure and unaligned_auth\nlevel: high"
+      }
+    },
+    {
+      "id": "dc-def-buyer-dns-hunt",
+      "kind": "detection",
+      "storySlug": "digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer",
+      "organization": "DigiCert",
+      "canonicalUrl": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "SIEM DNS query helping enterprise security teams check whether any IT or DevOps buyer who purchased DigiCert certificates after December 17 triggered the wxqzav.com loader or digicert.selusogrowh.com WebRTC exfiltration channel.",
+      "limitations": "Covers corporate-network DNS telemetry only; buyers purchasing certificates from unmanaged home networks or mobile hotspots should still audit December 2026 card statements and reissue exposed cards.",
+      "sources": [
+        {
+          "id": "dc-sansec",
+          "title": "Sansec Forensics: DigiCert Shopping Cart Skimmed Through TransPerfect OneLink (Dec 22, 2026)",
+          "permalink": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer#receipt-dc-sansec",
+          "sourceUrl": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+        },
+        {
+          "id": "dc-osint",
+          "title": "Passive Dec 23 DNS & RDAP check on DigiCert Imperva WAF, OneLink parent & live attacker relays",
+          "permalink": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer#receipt-dc-osint",
+          "sha256": "cc4c1259c0cf224fdb33aaf8abf857ed8f5f8e43cd36c69ed5c2d91996f36652"
+        }
+      ],
+      "artifact": {
+        "id": "dc-card-buyer-dns-hunt",
+        "filename": "hunt-digicert-quickfetch-exposure.sql",
+        "language": "sql",
+        "description": "Read-only SIEM DNS/proxy query identifying any employee or procurement workstation that contacted DigiCert's QuickFetch loader or WebRTC C2 while purchasing certificates in December 2026. Detects victim card exposure.",
+        "code": "SELECT\n  event_time,\n  src_host,\n  user_name,\n  dns_query,\n  resolved_ip\nFROM dns_resolver_logs\nWHERE event_time >= TIMESTAMP '2026-12-17 00:00:00'\n  AND (\n    dns_query LIKE '%wxqzav.com'\n    OR dns_query LIKE '%selusogrowh.com'\n    OR dns_query LIKE '%dingzhi888.com'\n    OR dns_query LIKE '%dingzhi999.com'\n    OR resolved_ip IN ('39.109.59.58', '45.207.207.185', '45.207.207.184')\n  )\nORDER BY event_time ASC;"
       }
     },
     {
@@ -130,6 +163,66 @@
         "language": "text",
         "description": "Complete list of 23 Tencent Cloud / Aceville Pte. Ltd. IPv4 addresses published in Ivanti's customer advisory (updated Dec 20 10:15 AM MT) for Entra Conditional Access and SIEM lookbacks. Limits step 3.",
         "code": "43.129.162.44\n43.132.115.221\n43.132.131.52\n43.132.192.10\n43.132.193.105\n43.132.198.185\n43.135.15.21\n43.135.19.148\n43.135.41.35\n43.135.87.132\n43.154.207.124\n43.159.193.195\n43.162.132.81\n43.162.133.89\n43.162.217.241\n101.32.72.225\n101.32.76.2\n101.32.202.214\n101.32.207.229\n119.28.10.96\n124.156.107.54\n129.226.67.248\n129.226.120.225\n150.109.104.46"
+      }
+    },
+    {
+      "id": "qf-def-rpz-block",
+      "kind": "detection",
+      "storySlug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "organization": "QuickFetch (WebRTC Skimmer Campaign)",
+      "canonicalUrl": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "DNS RPZ and firewall sinkhole targeting QuickFetch's shared dingzhi888.com and dingzhi999.com CNAME relay backbone so defenders catch all 40+ rotating six-letter loader domains and staged selusogrowh.com targets simultaneously.",
+      "limitations": "Requires recursive DNS RPZ or egress firewall inspection of CNAME responses (rpz-nsdname / CNAME-chasing); shopper browsers outside corporate networks still require checkout script isolation and strict CSP script-src.",
+      "sources": [
+        {
+          "id": "qf-sansec",
+          "title": "Sansec Forensics: QuickFetch Supply Chain Attacks Hit DigiCert & Barnes & Noble (Dec 22, 2026)",
+          "permalink": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec",
+          "sourceUrl": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+        },
+        {
+          "id": "qf-osint",
+          "title": "Passive Dec 23 DNS, CT & APNIC RDAP unmasking shared dingzhi888 & dingzhi999 Hong Kong relays",
+          "permalink": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-osint",
+          "sha256": "cc4c1259c0cf224fdb33aaf8abf857ed8f5f8e43cd36c69ed5c2d91996f36652"
+        }
+      ],
+      "artifact": {
+        "id": "qf-dns-rpz-block",
+        "filename": "quickfetch-dingzhi-rpz-blocklist.txt",
+        "language": "text",
+        "description": "BIND RPZ / DNS firewall policy blocking QuickFetch's persistent Alibaba-DNS CNAME relay hubs (dingzhi888.com and dingzhi999.com), active selusogrowh.com C2, and live loader/IP indicators. Stops step 3 across all rotating six-letter front domains.",
+        "code": "; QuickFetch persistent CNAME relay & C2 RPZ sinkhole (Dec 23, 2026)\n*.dingzhi888.com              CNAME .\ndingzhi888.com                CNAME .\n*.dingzhi999.com              CNAME .\ndingzhi999.com                CNAME .\n*.selusogrowh.com             CNAME .\nselusogrowh.com               CNAME .\n*.wxqzav.com                  CNAME .\n*.rafuhu.com                  CNAME .\n*.qjvuxi.com                  CNAME .\n*.donorprefect.net            CNAME .\n; Block resolved Hong Kong relay IPs (Cloud Innovation / TTL-HK / VH Global):\n; 45.207.207.184, 45.207.207.185, 39.109.59.58, 43.255.159.68"
+      }
+    },
+    {
+      "id": "qf-def-webrtc-guard",
+      "kind": "detection",
+      "storySlug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "organization": "QuickFetch (WebRTC Skimmer Campaign)",
+      "canonicalUrl": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Lightweight checkout-page WebRTC guard alerting security teams and blocking unexpected RTCPeerConnection creation on payment pages where CSP connect-src offers zero WebRTC protection.",
+      "limitations": "Must load before third-party scripts (inline nonce-protected in <head>) and should only run on payment routes with zero legitimate WebRTC video/chat features; pair with hosted processor payment iframes and PCI DSS 4.0.1 Req 6.4.3 / 11.6.1 monitoring.",
+      "sources": [
+        {
+          "id": "qf-sansec",
+          "title": "Sansec Forensics: QuickFetch Supply Chain Attacks Hit DigiCert & Barnes & Noble (Dec 22, 2026)",
+          "permalink": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec",
+          "sourceUrl": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+        }
+      ],
+      "artifact": {
+        "id": "qf-checkout-csp-monitor",
+        "filename": "checkout-script-and-webrtc-guard.js",
+        "language": "javascript",
+        "description": "Read-only client-side telemetry snippet for checkout pages detecting unauthorized script injections or unexpected WebRTC RTCPeerConnection instantiation (which bypasses CSP connect-src). Detects step 2 and step 3.",
+        "code": "// Deploy strictly on checkout pages that do NOT use legitimate WebRTC video/audio\n(function guardCheckoutWebRTC() {\n  const reportEndpoint = '/api/security/client-telemetry';\n  const OrigRTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;\n  if (!OrigRTC) return;\n  window.RTCPeerConnection = function blockedCheckoutRTC(...args) {\n    const stack = new Error('Unexpected RTCPeerConnection on checkout').stack || '';\n    navigator.sendBeacon?.(\n      reportEndpoint,\n      JSON.stringify({ event: 'webrtc_checkout_block', url: location.pathname, stack: stack.slice(0, 600) })\n    );\n    throw new Error('RTCPeerConnection blocked by checkout security policy');\n  };\n})();"
       }
     },
     {

@@ -1,6 +1,6 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-23` | Documented multi-company chains: `16` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-23` | Documented multi-company chains: `17` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
@@ -19,6 +19,17 @@ Snapshot: 2026-12-23 UTC | Organizations documented: 7 | Canonical chain: https:
 | [Kmart Australia](https://breachidents.com/companies/kmart-australia) (confirmed link) | Dec 19, 2026 | Customer names, email addresses, order numbers, and purchased products held by Yotpo | Initial entry vector into Yotpo's internal system and full affected-merchant count across Yotpo's 35,000+ brands. | Initial filing | [ABC News Australia (Brianna Morris-Grant, quoting Kmart customer email)](https://breachidents.com/incidents/kmart-australia-dec-2026-yotpo-order-data-breach#receipt-km-abc) (archived secondary note) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### QuickFetch WebRTC supply-chain skimmers, 2026 Disclosure Timeline
+
+Snapshot: 2026-12-23 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [QuickFetch (WebRTC Skimmer Campaign)](https://breachidents.com/companies/quickfetch-webrtc-skimmer-campaign) (origin) | Dec 22, 2026 | Cloud-hosted third-party vendor scripts across S3, Azure, and GCP delivering WebRTC checkout card skimmers | Initial entry path withheld by vendor | Initial filing | [Sansec Forensics Team](https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec) (primary receipt) |
+| [DigiCert](https://breachidents.com/companies/digicert) (confirmed link) | Dec 22, 2026 | DigiCert shopping-cart payment cards, CVVs, names, addresses, phones, and emails through OneLink | Initial entry path withheld by vendor | Initial filing | [Sansec Forensics Team](https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer#receipt-dc-sansec) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### OutSystems retained cloud backup breach Disclosure Timeline
 

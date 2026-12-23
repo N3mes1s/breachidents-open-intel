@@ -9,6 +9,6 @@ Snapshot date (UTC): `2026-12-23` | Full directory: [breachidents.com/topics](ht
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 30 | 20 | 9 | [Milvus (PyMilvus)](https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 21 | 20 | 1 | [World Wide Web Consortium (W3C)](https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 13 | 10 | 3 | [Dicker Data](https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach) |
-| [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 9 | 8 | 1 | [Sompo Japan Insurance](https://breachidents.com/incidents/sompo-japan-dec-2026-scala-i-entry-27m-records-breach) |
+| [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 11 | 8 | 3 | [DigiCert](https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer) |
 | [Source-control account](https://breachidents.com/topics/source-control-account) | 4 | 3 | 1 | [1Password](https://breachidents.com/incidents/1password-nov-2026-github-ci-injection) |
 | [Leaked cloud key](https://breachidents.com/topics/leaked-cloud-key) | 2 | 2 | 0 | [Together AI](https://breachidents.com/incidents/together-ai-nov-2026-coding-agent-xorl-prompt-leak) |

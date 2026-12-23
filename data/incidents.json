@@ -3,8 +3,83 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 159,
+  "count": 161,
   "incidents": [
+    {
+      "slug": "digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer",
+      "organization": "DigiCert",
+      "title": "DigiCert shopping cart skimmed through TransPerfect OneLink in QuickFetch attack",
+      "canonicalUrl": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer",
+      "incidentDate": "Dec 17–22, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 22, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "OneLink settings JS edited",
+        "detail": "Attacker edited DigiCert's TransPerfect OneLink JS file; write path stays undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "DigiCert shopping-cart payment cards, CVVs, names, addresses, phones, and emails through OneLink",
+      "whatHeldShort": "77 other OneLink customer files stayed clean; core DigiCert CA issuance stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T06:29:00.000Z",
+      "modifiedDateValue": "2026-12-23T06:29:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "dc-sansec",
+          "label": "Sansec Forensics Team",
+          "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "permalink": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer#receipt-dc-sansec",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T06:21:01Z",
+          "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+        },
+        {
+          "id": "dc-status-api",
+          "label": "DigiCert Statuspage API",
+          "url": "https://status.digicert.com/api/v2/incidents.json",
+          "permalink": "https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer#receipt-dc-status-api",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T06:22:02Z",
+          "sha256": "0ad26c0c4870f9d14f6fa3412e196f7596c4f324a4812df3da3ec606dc78bfe2"
+        }
+      ]
+    },
+    {
+      "slug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "organization": "QuickFetch (WebRTC Skimmer Campaign)",
+      "title": "QuickFetch WebRTC supply-chain skimmers hit DigiCert, Barnes & Noble, Gap, and Lowe's",
+      "canonicalUrl": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "incidentDate": "Jun 5 – Dec 22, 2026",
+      "incidentDateIso": "2026-06-05",
+      "disclosedDate": "Dec 22, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Cloud vendor JS tampering",
+        "detail": "Attacker wrote single-line loaders into vendor JS on S3, Azure & GCP; key theft withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Cloud-hosted third-party vendor scripts across S3, Azure, and GCP delivering WebRTC checkout card skimmers",
+      "whatHeldShort": "77 other OneLink and 41 other Queue-Fair customer files stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T06:28:00.000Z",
+      "modifiedDateValue": "2026-12-23T06:28:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "qf-sansec",
+          "label": "Sansec Forensics Team",
+          "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "permalink": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T06:21:01Z",
+          "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+        }
+      ]
+    },
     {
       "slug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
       "organization": "Ivanti",
