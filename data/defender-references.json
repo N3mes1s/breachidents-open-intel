@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 131,
+  "count": 132,
   "references": [
     {
       "id": "amd-def-integration-audit",
@@ -405,6 +405,141 @@
         "description": "Read-only client-side telemetry snippet for checkout pages detecting unauthorized script injections or unexpected WebRTC RTCPeerConnection instantiation (which bypasses CSP connect-src). Detects step 2 and step 3.",
         "code": "// Deploy strictly on checkout pages that do NOT use legitimate WebRTC video/audio\n(function guardCheckoutWebRTC() {\n  const reportEndpoint = '/api/security/client-telemetry';\n  const OrigRTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;\n  if (!OrigRTC) return;\n  window.RTCPeerConnection = function blockedCheckoutRTC(...args) {\n    const stack = new Error('Unexpected RTCPeerConnection on checkout').stack || '';\n    navigator.sendBeacon?.(\n      reportEndpoint,\n      JSON.stringify({ event: 'webrtc_checkout_block', url: location.pathname, stack: stack.slice(0, 600) })\n    );\n    throw new Error('RTCPeerConnection blocked by checkout security policy');\n  };\n})();"
       }
+    },
+    {
+      "id": "sc-def-cloudtrail",
+      "kind": "detection",
+      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Extended Dec 14–20 multi-region AWS CloudTrail hunt covering BOTH Wave 1 BYOA cross-account activity (Dec 16 21:11Z – Dec 17 07:28Z) and Wave 2 persistence attempts (Dec 19 up to 18:52Z) across all five primary NebuSec attacker IPs.",
+      "limitations": "Covers AWS CloudTrail management events only; GCP BYOA operators must run matching Cloud Audit Logs queries for CreateServiceAccountKey and CQL logs must be reviewed separately.",
+      "sources": [
+        {
+          "id": "sc-status-api",
+          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-nebusec-report",
+          "title": "NebuSec Forensic Report (Dec 22, 2026): Build-monitor SSRF, Jenkins Script Console & Dec 19 Wave 2 re-entry",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
+          "sourceUrl": "https://nebusec.ai/research/scylladb-security-incident/",
+          "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
+        }
+      ],
+      "artifact": {
+        "id": "sc-cloudtrail-hunt",
+        "filename": "hunt-scylladb-cloudtrail.sh",
+        "language": "sh",
+        "description": "Queries AWS CloudTrail across every region from Dec 14 through Dec 20 (covering BOTH Wave 1 and Dec 19 Wave 2) for ScyllaCloud/ScyllaCloudRole calls, SG edits, IAM/EKS persistence, and all five primary NebuSec attacker IPs. Limits steps 2 and 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nSTART=\"2026-12-14T00:00:00Z\"\nEND=\"2026-12-20T23:59:59Z\"\n\nfor REGION in $(aws ec2 describe-regions --query 'Regions[].RegionName' --output text); do\n  echo \"=== Region: ${REGION} ===\"\n  aws cloudtrail lookup-events \\\n    --region \"${REGION}\" \\\n    --start-time \"${START}\" \\\n    --end-time \"${END}\" \\\n    --output json | jq -r '\n      .Events[]\n      | select(\n          (.Username // \"\" | test(\"ScyllaCloud\"; \"i\"))\n          or (.CloudTrailEvent | test(\"43\\\\.250\\\\.54\\\\.(169|165)|84\\\\.201\\\\.5\\\\.230|193\\\\.178\\\\.159\\\\.151|35\\\\.150\\\\.207\\\\.230|ScyllaCloudRole|AuthorizeSecurityGroupIngress|ModifySecurityGroupRules|UpdateAssumeRolePolicy|CreateAccessEntry|CreateUser|CreateAccessKey\"; \"i\"))\n        )\n      | [.EventTime, .EventName, (.Username // \"-\"), .CloudTrailEvent]\n      | @tsv'\ndone"
+      }
+    },
+    {
+      "id": "sc-def-ip-165",
+      "kind": "indicator",
+      "value": "43.250.54.165",
+      "indicatorType": "ip",
+      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Second Wave 1 attacker IP (Dec 17–18) confirmed by ScyllaDB and NebuSec for direct customer cluster connections and unauthorized firewall rules (RedSwitches AS50049, Amsterdam NL).",
+      "limitations": "Commercial hosting IP in RedSwitches NL block; prioritize firewall allowlist removal and CloudTrail/VPC Flow Log lookbacks from December 14 onward.",
+      "sources": [
+        {
+          "id": "sc-status-api",
+          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-nebusec-report",
+          "title": "NebuSec Forensic Report (Dec 22, 2026): Build-monitor SSRF, Jenkins Script Console & Dec 19 Wave 2 re-entry",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
+          "sourceUrl": "https://nebusec.ai/research/scylladb-security-incident/",
+          "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
+        },
+        {
+          "id": "sc-osint",
+          "title": "Passive Dec 19 RDAP, DNS, and CT audit: RedSwitches NL attacker block & 82 hostnames",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-osint",
+          "sourceUrl": "https://rdap.org/ip/43.250.54.169",
+          "sha256": "aee8739b5fbd0dc2439084f6e1a4abf4f33099eebed7e4ed6c995a7f55810cbe"
+        }
+      ]
+    },
+    {
+      "id": "sc-def-ip-169",
+      "kind": "indicator",
+      "value": "43.250.54.169",
+      "indicatorType": "ip",
+      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Primary Wave 1 attacker IP (Dec 16–19) confirmed by ScyllaDB and NebuSec for build-monitor SSRF exploitation, scanning, lab DB access, and customer cluster connections (RedSwitches AS50049, Amsterdam NL).",
+      "limitations": "Commercial bare-metal hosting allocation; audit and block specifically on database ports (9042), CI endpoints, and security-group ingress rules rather than assuming every host in 43.250.54.0/24 is malicious.",
+      "sources": [
+        {
+          "id": "sc-status-api",
+          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-nebusec-report",
+          "title": "NebuSec Forensic Report (Dec 22, 2026): Build-monitor SSRF, Jenkins Script Console & Dec 19 Wave 2 re-entry",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
+          "sourceUrl": "https://nebusec.ai/research/scylladb-security-incident/",
+          "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
+        },
+        {
+          "id": "sc-osint",
+          "title": "Passive Dec 19 RDAP, DNS, and CT audit: RedSwitches NL attacker block & 82 hostnames",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-osint",
+          "sourceUrl": "https://rdap.org/ip/43.250.54.169",
+          "sha256": "aee8739b5fbd0dc2439084f6e1a4abf4f33099eebed7e4ed6c995a7f55810cbe"
+        }
+      ]
+    },
+    {
+      "id": "sc-def-ip-230",
+      "kind": "indicator",
+      "value": "84.201.5.230",
+      "indicatorType": "ip",
+      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Wave 2 re-entry IP (Dec 19 up to 18:52 UTC) confirmed by NebuSec for repeat build-monitor exploitation, AWS sessions, 36 GCP service-account key creations, and OIDC probes (RIPE RDAP: UltaHost Inc AS214036 / 84.201.5.0/24, Frankfurt DE).",
+      "limitations": "Commercial VPS allocation that can be reassigned; correlate CloudTrail/GCP Audit Log hits on December 19 with IAM role trust edits, EKS access entries, or GCP key creations.",
+      "sources": [
+        {
+          "id": "sc-nebusec-report",
+          "title": "NebuSec Forensic Report (Dec 22, 2026): Build-monitor SSRF, Jenkins Script Console & Dec 19 Wave 2 re-entry",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
+          "sourceUrl": "https://nebusec.ai/research/scylladb-security-incident/",
+          "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
+        },
+        {
+          "id": "sc-osint-dec23",
+          "title": "Passive Dec 23 RDAP & DNS audit: Wave 2 IP 84.201.5.230 (UltaHost DE) & fc-jenkins DNS",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-osint-dec23",
+          "sourceUrl": "https://rdap.org/ip/84.201.5.230",
+          "sha256": "39d3958acfbd66730a0de1ddf4beb5dab7b8171a0c5b6f4d27b89c771df9aeda"
+        }
+      ]
     },
     {
       "id": "trellix-hx-enisa-kev-parity",
@@ -1890,91 +2025,6 @@
         "description": "Read-only SQL check surfacing dormant e-commerce customer profiles, historical shipping slips, and plaintext digital license keys retained past a 3-year window. Limits step 2.",
         "code": "-- Inspect multi-year PII & digital code retention exposure in live storefront DBs\nSELECT\n  'customers_over_3y_inactive' AS asset,\n  COUNT(*) AS row_count,\n  MIN(created_at) AS oldest_record\nFROM storefront_customers\nWHERE last_order_at < NOW() - INTERVAL '3 years'\nUNION ALL\nSELECT\n  'shipping_slips_over_3y' AS asset,\n  COUNT(*) AS row_count,\n  MIN(shipped_at) AS oldest_record\nFROM storefront_shipments\nWHERE shipped_at < NOW() - INTERVAL '3 years'\nUNION ALL\nSELECT\n  'stored_plaintext_digital_codes' AS asset,\n  COUNT(*) AS row_count,\n  MIN(issued_at) AS oldest_record\nFROM digital_product_codes\nWHERE redeemed_at IS NOT NULL OR issued_at < NOW() - INTERVAL '1 year';"
       }
-    },
-    {
-      "id": "sc-def-cloudtrail",
-      "kind": "detection",
-      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "organization": "ScyllaDB",
-      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "evidence": "confirmed",
-      "reviewedAt": "2026-12-19",
-      "context": "Multi-region AWS CloudTrail hunt implementing ScyllaDB's official 58-hour audit guidance for ScyllaCloud and ScyllaCloudRole activity, security-group ingress edits, and both named RedSwitches IPs.",
-      "limitations": "Covers AWS CloudTrail management events only; GCP BYOA operators must run matching Cloud Audit Logs queries and database CQL query logs must be reviewed separately.",
-      "sources": [
-        {
-          "id": "sc-status-api",
-          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
-          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
-          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
-        }
-      ],
-      "artifact": {
-        "id": "sc-cloudtrail-hunt",
-        "filename": "hunt-scylladb-cloudtrail.sh",
-        "language": "sh",
-        "description": "Queries AWS CloudTrail across every region during ScyllaDB's 58-hour audit window for ScyllaCloud/ScyllaCloudRole calls, security group edits, and attacker IPs 43.250.54.169 and 43.250.54.165. Limits step 2.",
-        "code": "#!/usr/bin/env bash\nset -euo pipefail\nSTART=\"2026-12-16T00:00:00Z\"\nEND=\"2026-12-18T10:00:00Z\"\n\nfor REGION in $(aws ec2 describe-regions --query 'Regions[].RegionName' --output text); do\n  echo \"=== Region: ${REGION} ===\"\n  aws cloudtrail lookup-events \\\n    --region \"${REGION}\" \\\n    --start-time \"${START}\" \\\n    --end-time \"${END}\" \\\n    --output json | jq -r '\n      .Events[]\n      | select(\n          (.Username // \"\" | test(\"ScyllaCloud\"; \"i\"))\n          or (.CloudTrailEvent | test(\"43\\\\.250\\\\.54\\\\.(169|165)|ScyllaCloudRole|AuthorizeSecurityGroupIngress|ModifySecurityGroupRules|CreateUser|CreateAccessKey\"; \"i\"))\n        )\n      | [.EventTime, .EventName, (.Username // \"-\"), .CloudTrailEvent]\n      | @tsv'\ndone"
-      }
-    },
-    {
-      "id": "sc-def-ip-165",
-      "kind": "indicator",
-      "value": "43.250.54.165",
-      "indicatorType": "ip",
-      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "organization": "ScyllaDB",
-      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "evidence": "observed",
-      "reviewedAt": "2026-12-19",
-      "context": "Second attacker-controlled IP address named in ScyllaDB's December 18 17:18 UTC remediation checklist for unauthorized customer security-group rules (RDAP: RedSwitches 43.250.54.0/24, Netherlands).",
-      "limitations": "Commercial hosting IP in RedSwitches NL block; prioritize firewall allowlist removal and CloudTrail or VPC Flow Log lookbacks across December 16–18.",
-      "sources": [
-        {
-          "id": "sc-status-api",
-          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
-          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
-          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
-        },
-        {
-          "id": "sc-osint",
-          "title": "Passive Dec 19 RDAP, DNS, and CT audit: RedSwitches NL attacker block & 82 hostnames",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-osint",
-          "sourceUrl": "https://rdap.org/ip/43.250.54.169",
-          "sha256": "aee8739b5fbd0dc2439084f6e1a4abf4f33099eebed7e4ed6c995a7f55810cbe"
-        }
-      ]
-    },
-    {
-      "id": "sc-def-ip-169",
-      "kind": "indicator",
-      "value": "43.250.54.169",
-      "indicatorType": "ip",
-      "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "organization": "ScyllaDB",
-      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "evidence": "observed",
-      "reviewedAt": "2026-12-19",
-      "context": "Attacker-controlled external IP address explicitly named in ScyllaDB's December 18 17:18 UTC status update as added to unauthorized customer security group and firewall allowlist rules (RDAP: RedSwitches 43.250.54.0/24, Netherlands).",
-      "limitations": "Commercial bare-metal hosting allocation; audit and block specifically on database ports (9042) and security-group ingress rules rather than assuming every host in 43.250.54.0/24 is malicious.",
-      "sources": [
-        {
-          "id": "sc-status-api",
-          "title": "ScyllaDB Cloud Statuspage API JSON (8fs1nfq141x0, six updates Dec 18–19)",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
-          "sourceUrl": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
-          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
-        },
-        {
-          "id": "sc-osint",
-          "title": "Passive Dec 19 RDAP, DNS, and CT audit: RedSwitches NL attacker block & 82 hostnames",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-osint",
-          "sourceUrl": "https://rdap.org/ip/43.250.54.169",
-          "sha256": "aee8739b5fbd0dc2439084f6e1a4abf4f33099eebed7e4ed6c995a7f55810cbe"
-        }
-      ]
     },
     {
       "id": "acronis-cpanel-2026-exploited-matrix",

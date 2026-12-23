@@ -6,6 +6,57 @@
   "count": 165,
   "incidents": [
     {
+      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "title": "ScyllaDB Cloud: Build-monitor SSRF steals Jenkins creds and sparks Dec 19 re-entry",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "incidentDate": "Dec 16–21, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Build-monitor SSRF -> CI",
+        "detail": "Unauthenticated zero-day SSRF in public Jenkins build monitor leaked admin token and decrypted CI secrets",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Jenkins creds, private GitHub repos, AWS Secrets Manager CQL passwords, 11 customer clusters & Wave 2 IAM/GCP keys",
+      "whatHeldShort": "ScyllaDB database software and published releases stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-19T08:55:00.000Z",
+      "modifiedDateValue": "2026-12-23T11:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "sc-nebusec-report",
+          "label": "NebuSec Independent Forensic Report",
+          "url": "https://nebusec.ai/research/scylladb-security-incident",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T11:21:19Z",
+          "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
+        },
+        {
+          "id": "sc-status-api",
+          "label": "ScyllaDB Cloud Statuspage",
+          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-19T08:19:15Z",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-dor-dec22",
+          "label": "ScyllaDB Official Blog (Dor Laor)",
+          "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-dor-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T11:21:19Z",
+          "sha256": "2f0288e25570049c1541190c3f64a42052d8b5447876ce942ab9c1d84b88fb00"
+        }
+      ]
+    },
+    {
       "slug": "guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards",
       "organization": "Guitar Center",
       "title": "Guitar Center: Legacy API key and SSRF proxy expose 4.37M cards",
@@ -992,48 +1043,6 @@
           "published": "Dec 2, 2026",
           "savedAt": "2026-12-21T23:21:59Z",
           "sha256": "0a1e394fdf6f725305c134e32fcff880e071c189e1ca8fba0bedc44e55e8f3e9"
-        }
-      ]
-    },
-    {
-      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "organization": "ScyllaDB",
-      "title": "ScyllaDB Cloud: Internal dev-to-prod pivot exposes customer CQL passwords and opens firewall rules",
-      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "incidentDate": "Dec 16–21, 2026",
-      "incidentDateIso": "2026-12-16",
-      "disclosedDate": "Dec 18, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Unauthorized dev/test credentials",
-        "detail": "Attacker entered internal dev/test with unauthorized credentials; how credentials were obtained is withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "ScyllaDB Cloud control plane, stored customer CQL passwords, and altered cluster firewall rules",
-      "whatHeldShort": "ScyllaDB database software stayed unaffected; NebuSec found no active control-plane persistence after rebuild",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-19T08:55:00.000Z",
-      "modifiedDateValue": "2026-12-21T20:25:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "sc-status-api",
-          "label": "ScyllaDB Cloud Statuspage",
-          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
-          "published": "Dec 19, 2026",
-          "savedAt": "2026-12-19T08:19:15Z",
-          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
-        },
-        {
-          "id": "sc-dor-blog",
-          "label": "ScyllaDB Official Blog (Dor Laor)",
-          "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-dor-blog",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-21T20:20:28Z",
-          "sha256": "15699a1dd625dba1b700b4c971aecfe03ac3dac987f8ee659fe48b700b8b5cbd"
         }
       ]
     },
