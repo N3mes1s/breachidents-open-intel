@@ -1,10 +1,70 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-22",
+  "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 117,
+  "count": 119,
   "references": [
+    {
+      "id": "amd-def-integration-audit",
+      "kind": "detection",
+      "storySlug": "advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
+      "organization": "AdvancedMD",
+      "canonicalUrl": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Read-only egress proxy query helping medical practices and billing firms separate authorized sync retries from unauthorized hosts probing AdvancedMD API, sFTP, and ODBC endpoints as integrations come back online.",
+      "limitations": "Replace RFC 5737 documentation IPs (192.0.2.10, 192.0.2.11) with your practice's approved billing/EHR integration host IPs before running.",
+      "sources": [
+        {
+          "id": "amd-resource-center",
+          "title": "AdvancedMD Security Incident Response Resource Center (Updated Dec 22, 2026 16:37 & 18:44 MST)",
+          "permalink": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage#receipt-amd-resource-center",
+          "sourceUrl": "https://info.advancedmd.com/security-incident-response-resource-center.html",
+          "sha256": "77e8c5064834e8f8d9a534a0308ea090a8d09c724199596178d32717cb429d39"
+        }
+      ],
+      "artifact": {
+        "id": "amd-integration-reconnect-hunt",
+        "filename": "audit-ehr-integration-reconnect-anomalies.sql",
+        "language": "sql",
+        "description": "Read-only firewall or proxy query flagging unexpected source hosts or bursty API/sFTP/ODBC reconnection attempts targeting healthcare EHR endpoints during staged recovery. Detects post-outage credential misuse.",
+        "code": "SELECT\n  src_ip,\n  dest_host,\n  dest_port,\n  http_status,\n  COUNT(*) AS req_count,\n  MIN(event_time) AS first_seen,\n  MAX(event_time) AS last_seen\nFROM egress_proxy_logs\nWHERE event_time >= CURRENT_TIMESTAMP - INTERVAL '24 hours'\n  AND dest_host LIKE '%.advancedmd.com'\n  AND src_ip NOT IN ('192.0.2.10', '192.0.2.11')\nGROUP BY src_ip, dest_host, dest_port, http_status\nORDER BY req_count DESC;"
+      }
+    },
+    {
+      "id": "amd-def-phishing-rule",
+      "kind": "detection",
+      "storySlug": "advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
+      "organization": "AdvancedMD",
+      "canonicalUrl": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Email-security rule catching spoofed AdvancedMD password-reset and DrFirst iPrescribe promo-code phishing campaigns targeting clinicians during staged recovery.",
+      "limitations": "Legitimate notices sent through third-party clinic clearinghouses or DrFirst (drfirst.com) should be allowlisted by verified DKIM domain to prevent false positives.",
+      "sources": [
+        {
+          "id": "amd-osint",
+          "title": "Passive Cloudflare DoH, Certspotter CT (59 names) & ARIN RDAP audit for advancedmd.com",
+          "permalink": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage#receipt-amd-osint",
+          "sha256": "463617d34f51df26ae7f5a4827f9764222d43d4f368f487f5a7a5536939616b5"
+        },
+        {
+          "id": "amd-resource-center",
+          "title": "AdvancedMD Security Incident Response Resource Center (Updated Dec 22, 2026 16:37 & 18:44 MST)",
+          "permalink": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage#receipt-amd-resource-center",
+          "sourceUrl": "https://info.advancedmd.com/security-incident-response-resource-center.html",
+          "sha256": "77e8c5064834e8f8d9a534a0308ea090a8d09c724199596178d32717cb429d39"
+        }
+      ],
+      "artifact": {
+        "id": "amd-phishing-dmarc-rule",
+        "filename": "detect-advancedmd-outage-phishing.yaml",
+        "language": "yaml",
+        "description": "Email-gateway detection rule flagging lookalike password-reset or iPrescribe promo-code lures exploiting the December 2026 AdvancedMD outage that fail DMARC alignment.",
+        "code": "title: Unaligned AdvancedMD Outage or Password-Reset Phishing Lure\nstatus: production\nlogsource:\n  category: email_gateway\ndetection:\n  outage_lure:\n    subject|contains:\n      - 'AdvancedMD'\n      - 'Patient Portal password'\n      - 'iPrescribe promo'\n      - 'EHR restoration'\n  unaligned_auth:\n    dmarc_result:\n      - 'fail'\n      - 'none'\n    sender_domain|neq: 'advancedmd.com'\n  condition: outage_lure and unaligned_auth\nlevel: high"
+      }
+    },
     {
       "id": "apple-ddm-ios-27-3-1-enforcement",
       "kind": "detection",

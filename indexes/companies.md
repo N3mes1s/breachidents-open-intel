@@ -1,6 +1,6 @@
 # Company Breach Dossiers Index
 
-Snapshot date (UTC): `2026-12-22` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
+Snapshot date (UTC): `2026-12-23` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
 
 | Company | Stories | Primary Sources | Latest Incident | Dossier & Latest Investigation |
 | --- | ---: | ---: | --- | --- |
@@ -18,6 +18,7 @@ Snapshot date (UTC): `2026-12-22` | Full directory: [breachidents.com/companies]
 | [FreshBooks](https://breachidents.com/companies/freshbooks) | 1 | 3 | 2026-12-17 | [Vendor brief](https://breachidents.com/companies/freshbooks) / [Story](https://breachidents.com/incidents/freshbooks-dec-2026-accounting-platform-security-shutdown) |
 | [Ivanti](https://breachidents.com/companies/ivanti) | 1 | 2 | 2026-12-17 | [Vendor brief](https://breachidents.com/companies/ivanti) / [Story](https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach) |
 | [Rollbit](https://breachidents.com/companies/rollbit) | 1 | 1 | 2026-12-17 | [Vendor brief](https://breachidents.com/companies/rollbit) / [Story](https://breachidents.com/incidents/rollbit-dec-2026-getid-checkin-kyc-dev-breach) |
+| [AdvancedMD](https://breachidents.com/companies/advancedmd) | 1 | 3 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/advancedmd) / [Story](https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage) |
 | [CSG Systems (CSG Forte)](https://breachidents.com/companies/csg-systems-csg-forte) | 1 | 3 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/csg-systems-csg-forte) / [Story](https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown) |
 | [Drupal Core (JSON:API)](https://breachidents.com/companies/drupal-core-json-api) | 1 | 4 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/drupal-core-json-api) / [Story](https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass) |
 | [Erie Indemnity](https://breachidents.com/companies/erie-indemnity) | 1 | 1 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/erie-indemnity) / [Story](https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration) |

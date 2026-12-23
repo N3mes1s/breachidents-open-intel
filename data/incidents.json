@@ -1,10 +1,61 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-22",
+  "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 158,
+  "count": 159,
   "incidents": [
+    {
+      "slug": "advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
+      "organization": "AdvancedMD",
+      "title": "AdvancedMD EHR cyberattack: 5-day nationwide shutdown hits 65,000 US practitioners",
+      "canonicalUrl": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
+      "incidentDate": "Dec 16–22, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Unauthorized activity",
+        "detail": "Entry method withheld; Report Center 504 alert preceded full shutdown by 10 hours",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Platform-wide shutdown across Practice Manager, EHR, billing, APIs, and reporting for 65,000+ practitioners",
+      "whatHeldShort": "Vendor reports no PHI/PII involvement to date; DrFirst iPrescribe fallback stayed available",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-23T02:35:00.000Z",
+      "modifiedDateValue": "2026-12-23T02:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "amd-status-api",
+          "label": "AdvancedMD Statuspage API",
+          "url": "https://status.advancedmd.com/api/v2/incidents.json",
+          "permalink": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage#receipt-amd-status-api",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T02:20:11Z",
+          "sha256": "1e5b71632dac628e76a180be7ebce6a94223c4be4a92afb1b22a044cda4a4488"
+        },
+        {
+          "id": "amd-resource-center",
+          "label": "AdvancedMD Security Incident Resource Center",
+          "url": "https://info.advancedmd.com/security-incident-response-resource-center.html",
+          "permalink": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage#receipt-amd-resource-center",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T02:20:11Z",
+          "sha256": "77e8c5064834e8f8d9a534a0308ea090a8d09c724199596178d32717cb429d39"
+        },
+        {
+          "id": "amd-affinity-center",
+          "label": "The Affinity Center",
+          "url": "https://www.theaffinitycenter.com/",
+          "permalink": "https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage#receipt-amd-affinity-center",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T02:21:37Z",
+          "sha256": "d70440fc492eb096874a4edc3a99b0465a30128ff90824054dfc6771093d2825"
+        }
+      ]
+    },
     {
       "slug": "dicker-data-dec-2026-microsoft-csp-tap-gdap-breach",
       "organization": "Dicker Data",

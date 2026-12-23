@@ -1,10 +1,10 @@
 # Attack Patterns (Topics) Index
 
-Snapshot date (UTC): `2026-12-22` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
+Snapshot date (UTC): `2026-12-23` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 45 | 0 | 45 | [Click (ClickDimensions)](https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 46 | 0 | 46 | [AdvancedMD](https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 34 | 30 | 4 | [Research Council of Norway](https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 30 | 20 | 9 | [Vercel (skills.sh)](https://breachidents.com/incidents/vercel-skills-sh-dec-2026-leaderboardcoup-ai-skills-stealer) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 21 | 20 | 1 | [World Wide Web Consortium (W3C)](https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach) |
