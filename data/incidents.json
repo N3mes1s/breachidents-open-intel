@@ -3,8 +3,74 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 165,
+  "count": 167,
   "incidents": [
+    {
+      "slug": "khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "organization": "Khaleej Times (DarkSword News CDN Wave)",
+      "title": "Khaleej Times & 9 news sites: CDN edge rewrites pushed DarkSword iOS spyware",
+      "canonicalUrl": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "incidentDate": "Nov 28 – Dec 10, 2026",
+      "incidentDateIso": "2026-11-28",
+      "disclosedDate": "Dec 11, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "CDN edge & site rewrite",
+        "detail": "4,794-byte edge prefix on all 37 Khaleej Times JS files; entry creds withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "All 37 Khaleej Times CDN scripts, 8 more news sites, sabis.net, and unpatched iOS <=18.7.2 phones",
+      "whatHeldShort": "iOS 26 devices stayed untouched; sibling publishers on the same CDN stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T14:36:00.000Z",
+      "modifiedDateValue": "2026-12-23T14:36:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "kt-iverify",
+          "label": "iVerify Mobile Security Report (Austin Larsen)",
+          "url": "https://www.iverify.com/blog/ios-exploit-kits-global-news-sites",
+          "permalink": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign#receipt-kt-iverify",
+          "published": "Dec 11, 2026",
+          "savedAt": "2026-12-23T14:23:15Z",
+          "sha256": "eedf322fa82df6b9cf154e2732824e5899a42dd0d00220b166280fcd01db0924"
+        }
+      ]
+    },
+    {
+      "slug": "itch-io-dec-2026-legacy-2015-database-api-key-replay-breach",
+      "organization": "itch.io",
+      "title": "itch.io: stolen 2015 database backup yielded live keys 11 years later",
+      "canonicalUrl": "https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach",
+      "incidentDate": "Dec 15, 2026",
+      "incidentDateIso": "2026-12-15",
+      "disclosedDate": "Dec 19, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Older server break-in",
+        "detail": "Entry method on the legacy server holding the 2015 DB copy remains undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "2015 DB backup, 2013 code, live API/email/payment tokens, 10 live logins, 575 claimed purchases, and 43,000 password resets",
+      "whatHeldShort": "Full payment card numbers and card security codes stayed untouched; post-April 2015 records stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T14:35:00.000Z",
+      "modifiedDateValue": "2026-12-23T14:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "it-notice",
+          "label": "itch.io Official Notice of Security Incident",
+          "url": "https://itch.io/docs/general/security-incident-2026",
+          "permalink": "https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach#receipt-it-notice",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-23T14:23:13Z",
+          "sha256": "7fbb70943c10ae0ab7e2b0872149cc9c97de3b9af64a6f96e07387711aefc395"
+        }
+      ]
+    },
     {
       "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
       "organization": "ScyllaDB",

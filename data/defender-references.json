@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 132,
+  "count": 137,
   "references": [
     {
       "id": "amd-def-integration-audit",
@@ -159,6 +159,66 @@
       }
     },
     {
+      "id": "it-dmarc-and-dormant-replay-hunt",
+      "kind": "detection",
+      "storySlug": "itch-io-dec-2026-legacy-2015-database-api-key-replay-breach",
+      "organization": "itch.io",
+      "canonicalUrl": "https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Verifies _dmarc enforces quarantine or reject before mass password-reset waves and flags sudden API gateway authentication from credentials dormant for more than 180 days.",
+      "limitations": "Dormant-key alerts can fire on infrequent seasonal scripts or returning developers; pair with IP reputation and burst-rate checks to separate legitimate logins from backup replay.",
+      "sources": [
+        {
+          "id": "it-osint",
+          "title": "Passive Dec 23 DNS, Certspotter CT & ARIN RDAP: monitor-only DMARC p=none & direct itch.zone origin",
+          "permalink": "https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach#receipt-it-osint",
+          "sha256": "d237e96bc415dae0e3f62465f465d6eabe789252218984b6867d6be8a1c70c29"
+        },
+        {
+          "id": "it-notice",
+          "title": "itch.io Official Notice of Security Incident (Leaf Corcoran): 2015 backup theft & live 2026 token replay",
+          "permalink": "https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach#receipt-it-notice",
+          "sourceUrl": "https://itch.io/docs/general/security-incident-2026",
+          "sha256": "7fbb70943c10ae0ab7e2b0872149cc9c97de3b9af64a6f96e07387711aefc395"
+        }
+      ],
+      "artifact": {
+        "id": "it-verify-dmarc-and-replay",
+        "filename": "check-dmarc-and-dormant-key-replay.sh",
+        "language": "sh",
+        "description": "Read-only DNS DMARC enforcement check plus log hunt for dormant API keys or bulk historical download-token claims from freshly registered accounts.",
+        "code": "# 1. Verify DMARC policy is p=quarantine or p=reject before sending mass reset emails\ndig +short TXT _dmarc.example.org | grep -E \"p=(quarantine|reject)\" \\\n  || echo \"ALERT: DMARC is monitor-only (p=none) or missing during reset rollout\"\n\n# 2. Alert when an API key dormant >180 days authenticates from a new client IP\n# Adapt field names to your JSON API gateway log schema\njq -r 'select(.auth_type==\"api_key\" and (.key_age_days // 0) > 365 and (.days_since_last_use // 0) > 180)\n       | [.timestamp, .client_ip, .key_id, .path, .status] | @tsv' \\\n  /var/log/api-gateway/access.jsonl 2>/dev/null || echo \"No dormant key replay hits\""
+      }
+    },
+    {
+      "id": "it-stale-tokens-bcrypt-audit",
+      "kind": "detection",
+      "storySlug": "itch-io-dec-2026-legacy-2015-database-api-key-replay-breach",
+      "organization": "itch.io",
+      "canonicalUrl": "https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "PostgreSQL read-only audit locating decade-old non-expiring API keys, unconsumed email verification links, and low-work-factor bcrypt hashes that turn stale backups into live production takeovers.",
+      "limitations": "Table and column names must be mapped to your application schema; valid long-lived service tokens must be reviewed manually before bulk revocation to avoid breaking legitimate builds.",
+      "sources": [
+        {
+          "id": "it-notice",
+          "title": "itch.io Official Notice of Security Incident (Leaf Corcoran): 2015 backup theft & live 2026 token replay",
+          "permalink": "https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach#receipt-it-notice",
+          "sourceUrl": "https://itch.io/docs/general/security-incident-2026",
+          "sha256": "7fbb70943c10ae0ab7e2b0872149cc9c97de3b9af64a6f96e07387711aefc395"
+        }
+      ],
+      "artifact": {
+        "id": "it-audit-stale-tokens",
+        "filename": "audit-stale-credentials-and-bcrypt.sql",
+        "language": "sql",
+        "description": "Read-only PostgreSQL audit locating non-expiring API keys, unconsumed legacy email verification links, and low-work-factor bcrypt password hashes across production auth tables.",
+        "code": "-- 1. Find active API or payment-processor tokens older than 365 days with no expiry\nSELECT id, user_id, scope, created_at, last_used_at\nFROM api_tokens\nWHERE revoked_at IS NULL\n  AND (expires_at IS NULL OR expires_at > NOW() + INTERVAL '365 days')\n  AND created_at < NOW() - INTERVAL '365 days'\nORDER BY created_at ASC;\n\n-- 2. Find unconsumed email verification or magic download tokens older than 24 hours\nSELECT COUNT(*) AS stale_verification_tokens, MIN(created_at) AS oldest_token\nFROM email_verification_tokens\nWHERE used_at IS NULL\n  AND created_at < NOW() - INTERVAL '24 hours';\n\n-- 3. Inventory legacy bcrypt cost factors below cost 12 ($2a$/$2b$/$2y$)\nSELECT SUBSTRING(password_hash FROM 1 FOR 7) AS bcrypt_prefix, COUNT(*) AS accounts\nFROM users\nWHERE password_hash LIKE '$2%'\nGROUP BY 1\nORDER BY 1;"
+      }
+    },
+    {
       "id": "iv-def-msft-persistence",
       "kind": "detection",
       "storySlug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
@@ -224,6 +284,94 @@
         "description": "Complete list of 23 Tencent Cloud / Aceville Pte. Ltd. IPv4 addresses published in Ivanti's customer advisory (updated Dec 20 10:15 AM MT) for Entra Conditional Access and SIEM lookbacks. Limits step 3.",
         "code": "43.129.162.44\n43.132.115.221\n43.132.131.52\n43.132.192.10\n43.132.193.105\n43.132.198.185\n43.135.15.21\n43.135.19.148\n43.135.41.35\n43.135.87.132\n43.154.207.124\n43.159.193.195\n43.162.132.81\n43.162.133.89\n43.162.217.241\n101.32.72.225\n101.32.76.2\n101.32.202.214\n101.32.207.229\n119.28.10.96\n124.156.107.54\n129.226.67.248\n129.226.120.225\n150.109.104.46"
       }
+    },
+    {
+      "id": "kt-cdn-edge-js-integrity-diff",
+      "kind": "detection",
+      "storySlug": "khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "organization": "Khaleej Times (DarkSword News CDN Wave)",
+      "canonicalUrl": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Compares externally served CDN JavaScript SHA-256 digests against CI build manifests, flags stripped ETag/Last-Modified validators, and scans for _sw9, x-safari-https://, and __XINIOS_BEACON__ injection markers.",
+      "limitations": "Requires updating expected SHA-256 hashes on every legitimate frontend deploy; CDN features that legitimately minify or rewrite JS at the edge can cause hash drift unless pinned.",
+      "sources": [
+        {
+          "id": "kt-iverify",
+          "title": "iVerify Report (Austin Larsen, Dec 11, 2026): 9 news sites, 4,794-byte CDN edge rewrite & beacon-shim.js",
+          "permalink": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign#receipt-kt-iverify",
+          "sourceUrl": "https://www.iverify.com/blog/ios-exploit-kits-global-news-sites",
+          "sha256": "eedf322fa82df6b9cf154e2732824e5899a42dd0d00220b166280fcd01db0924"
+        }
+      ],
+      "artifact": {
+        "id": "kt-diff-cdn-edge-js",
+        "filename": "verify-cdn-edge-js-integrity.sh",
+        "language": "sh",
+        "description": "Compare the live SHA-256 hash and ETag header served by your CDN edge against your origin build manifest and flag injected Safari-lure or beacon-shim strings immediately.",
+        "code": "# External synthetic check: verify served CDN JS matches expected build SHA-256 and has no injector\nURL=\"https://cdn.yoursite.example/assets/app.bundle.js\"\nEXPECTED_SHA=\"REPLACE_WITH_CI_BUILD_SHA256\"\nTMP_BODY=\"$(mktemp)\"\ncurl -fsS -D /tmp/edge-headers.txt \"$URL\" -o \"$TMP_BODY\"\nACTUAL_SHA=\"$(sha256sum \"$TMP_BODY\" | awk '{print $1}')\"\nif [ \"$ACTUAL_SHA\" != \"$EXPECTED_SHA\" ]; then\n  echo \"CRITICAL: CDN edge JS hash mismatch ($ACTUAL_SHA != $EXPECTED_SHA)\"\nfi\ngrep -qE '__sw9if|_sw9|x-safari-https://|__XINIOS_BEACON__|/weifile/' \"$TMP_BODY\" \\\n  && echo \"CRITICAL: DarkSword/L.A.OJ injector signature detected in served JS\"\ngrep -qiE '^(etag|last-modified):' /tmp/edge-headers.txt \\\n  || echo \"WARN: CDN response missing ETag and Last-Modified validators\"\nrm -f \"$TMP_BODY\" /tmp/edge-headers.txt"
+      }
+    },
+    {
+      "id": "kt-hunt-laoj-dns-indicators",
+      "kind": "detection",
+      "storySlug": "khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "organization": "Khaleej Times (DarkSword News CDN Wave)",
+      "canonicalUrl": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Searches corporate DNS, proxy, and mobile VPN logs from November 13, 2026 onward for live L.A.OJ DarkSword router domains, affiliate IPs, and /channel/*/weifile/ exploit-kit paths.",
+      "limitations": "Disposable exploit-kit domains rotate every few weeks; pair IOC log hunts with MDM OS-floor enforcement (iOS 26 or 18.7.7) and behavioral monitoring because on-device traces age off within days.",
+      "sources": [
+        {
+          "id": "kt-iverify",
+          "title": "iVerify Report (Austin Larsen, Dec 11, 2026): 9 news sites, 4,794-byte CDN edge rewrite & beacon-shim.js",
+          "permalink": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign#receipt-kt-iverify",
+          "sourceUrl": "https://www.iverify.com/blog/ios-exploit-kits-global-news-sites",
+          "sha256": "eedf322fa82df6b9cf154e2732824e5899a42dd0d00220b166280fcd01db0924"
+        },
+        {
+          "id": "kt-osint",
+          "title": "Passive Dec 23 DNS & RIPE/ARIN RDAP: L.A.OJ kit domains still live on 93.152.209.21 (DEDIK SERVICES)",
+          "permalink": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign#receipt-kt-osint",
+          "sha256": "974681d10b28d48189058f8017f73f0c24742478a3abae41013878a1c408b7fc"
+        }
+      ],
+      "artifact": {
+        "id": "kt-hunt-laoj-dns",
+        "filename": "hunt-darksword-laoj-indicators.sh",
+        "language": "sh",
+        "description": "Search DNS resolver, proxy, and mobile VPN logs from November 13, 2026 onward for live L.A.OJ DarkSword/Coruna router domains, affiliate IPs, and /channel/*/weifile/ request paths.",
+        "code": "# Hunt corporate DNS, proxy, or mobile VPN logs back to Nov 13, 2026 for L.A.OJ indicators\nPATTERN='2tk1o2d6xrebzjo\\.icu|4uda1n18wkfeta2\\.icu|cfiunxbmdm\\.monster|xfuaxlw4-afs\\.icu|ganh63mks3ys\\.icu|ebzgddobsbv\\.sbs|1hhun6r2-q\\.rest|h67329vrzrzsmc\\.top|hsnxjtw\\.click|auuabuub\\.top|lzios\\.shop|weifile\\.rest|trxusdtvip\\.com|qd\\.typescripthub\\.com|usdtsacas\\.my|93\\.152\\.209\\.21|85\\.239\\.144\\.252|154\\.12\\.32\\.80|216\\.22\\.17\\.213|/channel/[^/]+/weifile/'\ngrep -rnE \"$PATTERN\" /var/log/dns/ /var/log/proxy/ /var/log/vpn/ 2>/dev/null \\\n  || echo \"No L.A.OJ DarkSword indicators found\""
+      }
+    },
+    {
+      "id": "kt-laoj-primary-router-domain",
+      "kind": "indicator",
+      "value": "2tk1o2d6xrebzjo.icu",
+      "indicatorType": "domain",
+      "storySlug": "khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "organization": "Khaleej Times (DarkSword News CDN Wave)",
+      "canonicalUrl": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Primary L.A.OJ DarkSword/Coruna iframe router and stealer exfiltration domain confirmed still resolving live to 93.152.209.21 (DEDIK SERVICES LIMITED) on December 23, 2026.",
+      "limitations": "Blocking this domain stops active L.A.OJ callbacks today but will trail future affiliate domain rotations; combine DNS sinkholing with strict CSP frame-src and iOS updates.",
+      "sources": [
+        {
+          "id": "kt-iverify",
+          "title": "iVerify Report (Austin Larsen, Dec 11, 2026): 9 news sites, 4,794-byte CDN edge rewrite & beacon-shim.js",
+          "permalink": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign#receipt-kt-iverify",
+          "sourceUrl": "https://www.iverify.com/blog/ios-exploit-kits-global-news-sites",
+          "sha256": "eedf322fa82df6b9cf154e2732824e5899a42dd0d00220b166280fcd01db0924"
+        },
+        {
+          "id": "kt-osint",
+          "title": "Passive Dec 23 DNS & RIPE/ARIN RDAP: L.A.OJ kit domains still live on 93.152.209.21 (DEDIK SERVICES)",
+          "permalink": "https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign#receipt-kt-osint",
+          "sha256": "974681d10b28d48189058f8017f73f0c24742478a3abae41013878a1c408b7fc"
+        }
+      ]
     },
     {
       "id": "mirth-cve-2026-128050-sigma",

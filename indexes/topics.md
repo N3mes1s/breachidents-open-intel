@@ -4,8 +4,8 @@ Snapshot date (UTC): `2026-12-23` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 45 | 0 | 45 | [Ivanti](https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach) |
-| [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 34 | 30 | 4 | [Research Council of Norway](https://breachidents.com/incidents/forskningsradet-dec-2026-outsystems-zombie-backup-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 46 | 0 | 46 | [itch.io](https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach) |
+| [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 35 | 30 | 5 | [Khaleej Times (DarkSword News CDN Wave)](https://breachidents.com/incidents/khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 31 | 21 | 9 | [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 23 | 22 | 1 | [NextGen Healthcare (Mirth Connect)](https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 15 | 11 | 4 | [Guitar Center](https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards) |
