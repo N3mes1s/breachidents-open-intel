@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 137,
+  "count": 143,
   "references": [
     {
       "id": "amd-def-integration-audit",
@@ -755,6 +755,176 @@
         "language": "sh",
         "description": "Reverse-proxy Host-header allowlist and blocklist snippet hardening an external Trellix HX agent check-in proxy against Host-header spoofing and unauthenticated admin/PDF routes. Stops step 1.",
         "code": "# Example reverse-proxy guard placed in front of an internet-facing HX agent endpoint\n# Enforce exact expected Host header (blunts CVE-2026-107101 Host-header spoofing)\n# server {\n#   listen 443 ssl;\n#   server_name hx-agent.example.com;\n#   if ($http_host != \"hx-agent.example.com\") { return 444; }\n#   # Restrict console/admin/PDF/update-upload routes strictly to internal VPN CIDRs (replace 192.0.2.0/24)\n#   location ~* ^/(hx/api/plugins|pdf|admin|content) {\n#     allow 192.0.2.0/24;\n#     deny all;\n#   }\n# }"
+      }
+    },
+    {
+      "id": "vm-pentestcode-c2-and-trigger-hunt",
+      "kind": "detection",
+      "storySlug": "vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "organization": "Vimm's Lair (PentestCode AI Download Wave)",
+      "canonicalUrl": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Hunts firewall and Zeek logs for TCP 406/408 bot C2 domains/IPs and fixed WebSocket key dGhlIHNhbXBsZSBub25jZQ==, and audits information_schema.TRIGGERS for self-healing persistence.",
+      "limitations": "WebSocket key detection requires full HTTP upgrade inspection or TLS termination; pair with outbound IP/domain blocks on 192.162.199.167, 188.137.246.156, and all four bot domains.",
+      "sources": [
+        {
+          "id": "vm-censys",
+          "title": "Censys ARC Report (Dec 22, 2026): PentestCode AI agent hijacks Vimm's Lair, Ziperto & 3 download sites",
+          "permalink": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack#receipt-vm-censys",
+          "sourceUrl": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+          "sha256": "6be81e7f9bb1ef683f3b22431637df7b66ff8218340c2fc9857cc98b47af40f8"
+        },
+        {
+          "id": "vm-osint",
+          "title": "Passive Dec 23 RIPE RDAP & DNS: 48.102.161.144 PLAY2GO Sweden & target site hosting",
+          "permalink": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack#receipt-vm-osint",
+          "sha256": "f9b29965cb5ec1dd955b976ff6d5208abf9d0915a398c69329c38b145aed8e6f"
+        }
+      ],
+      "artifact": {
+        "id": "vm-hunt-c2-and-triggers",
+        "filename": "hunt-pentestcode-c2-and-db-triggers.sh",
+        "language": "sh",
+        "description": "Search network/firewall logs for PentestCode bot C2 domains, IPs, TCP 406/408 ports, and static WebSocket key, plus read-only MySQL trigger audit command for web admins.",
+        "code": "# 1. Hunt DNS, proxy, and firewall logs for PentestCode C2 domains, IPs, and fixed WebSocket key\nPATTERN='moooooooooooops\\.cv|intelij\\.cv|msicenterservice\\.com|mops\\.to|192\\.162\\.199\\.167|188\\.137\\.246\\.156|48\\.102\\.161\\.144|45\\.91\\.202\\.47|89\\.105\\.213\\.118|196\\.251\\.122\\.57|dGhlIHNhbXBsZSBub25jZQ=='\ngrep -rnE \"$PATTERN\" /var/log/dns/ /var/log/firewall/ /var/log/zeek/ 2>/dev/null \\\n  || echo \"No PentestCode C2 hits found\"\n\n# 2. Web admins: inspect all MySQL/MariaDB databases for unexpected self-healing triggers\n# mysql -e \"SELECT TRIGGER_SCHEMA, TRIGGER_NAME, EVENT_OBJECT_TABLE, ACTION_TIMING FROM information_schema.TRIGGERS;\""
+      }
+    },
+    {
+      "id": "vm-pentestcode-c2-ip-primary",
+      "kind": "indicator",
+      "value": "192.162.199.167",
+      "indicatorType": "ip",
+      "storySlug": "vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "organization": "Vimm's Lair (PentestCode AI Download Wave)",
+      "canonicalUrl": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Primary RuntimeBroker.exe Windows RAT command-and-control server (AS214351 DEAVAU, Germany) answering on TCP 406 (WebSocket) and TCP 408 (HTTP GET /task/) behind moooooooooooops.cv.",
+      "limitations": "The bot also includes 188.137.246.156 (AS211381 Podaon SIA, NL) and Cloudflare-fronted domains intelij.cv and msicenterservice.com; block all four C2 domains and both IPs together.",
+      "sources": [
+        {
+          "id": "vm-censys",
+          "title": "Censys ARC Report (Dec 22, 2026): PentestCode AI agent hijacks Vimm's Lair, Ziperto & 3 download sites",
+          "permalink": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack#receipt-vm-censys",
+          "sourceUrl": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+          "sha256": "6be81e7f9bb1ef683f3b22431637df7b66ff8218340c2fc9857cc98b47af40f8"
+        }
+      ]
+    },
+    {
+      "id": "vm-windows-rat-defender-exclusion-hunt",
+      "kind": "detection",
+      "storySlug": "vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "organization": "Vimm's Lair (PentestCode AI Download Wave)",
+      "canonicalUrl": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Triages Windows endpoints for the exact Defender exclusions (%TEMP%, C:\\ProgramData\\), C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe binary, and four scheduled task names installed by setup-instaler.exe from Vimm's Lair, MyRealGames, Ziperto, and ETS2World.",
+      "limitations": "Because the bot marks itself as a critical Windows process, never terminate it directly on an infected machine without isolating and imaging first; clean OS reinstallation is safest.",
+      "sources": [
+        {
+          "id": "vm-censys",
+          "title": "Censys ARC Report (Dec 22, 2026): PentestCode AI agent hijacks Vimm's Lair, Ziperto & 3 download sites",
+          "permalink": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack#receipt-vm-censys",
+          "sourceUrl": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/",
+          "sha256": "6be81e7f9bb1ef683f3b22431637df7b66ff8218340c2fc9857cc98b47af40f8"
+        }
+      ],
+      "artifact": {
+        "id": "vm-hunt-windows-rat",
+        "filename": "hunt-pentestcode-windows-rat.ps1",
+        "language": "powershell",
+        "description": "Read-only PowerShell triage checking Windows Defender exclusions, RuntimeBroker.exe outside System32, and the four scheduled task names tied to the PentestCode loader/RAT.",
+        "code": "# 1. Inspect Microsoft Defender path exclusions for %TEMP% or C:\\ProgramData\\ tampering\n(Get-MpPreference).ExclusionPath | Where-Object { $_ -match 'Temp|ProgramData' }\n\n# 2. Check for rogue RuntimeBroker.exe under C:\\ProgramData\\Windows\\Microsoft\\\n$rogue = 'C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe'\nif (Test-Path $rogue) {\n  Get-FileHash $rogue -Algorithm SHA256\n} else {\n  Write-Output \"Clean: $rogue not present\"\n}\n\n# 3. Check for the four bot scheduled task names\n$tasks = @('ProgramDataUpdate','ScheduledDef','MicrosoftUpdaterMachineCore','SvcRestartTaskWindowsLogins')\nGet-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $tasks -contains $_.TaskName }"
+      }
+    },
+    {
+      "id": "yd-malware-netcup-ip-primary",
+      "kind": "indicator",
+      "value": "202.61.204.169",
+      "indicatorType": "ip",
+      "storySlug": "yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "organization": "Yodeck",
+      "canonicalUrl": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Primary malware C2 IP published by Yodeck (status.yodeck.com/incident/1160991) and confirmed live on Dec 23 behind lokilokione.de and lokilokitwo.de on netcup GmbH (DE).",
+      "limitations": "Attacker also rotated traffic through Cloudflare-proxied domains (pwnd.click, babykazi.space, l7srv.su, upcheck.cloud); block all 20 domains by hostname in addition to both netcup IPs.",
+      "sources": [
+        {
+          "id": "yd-status",
+          "title": "Yodeck Official Status Incident #1160991 (Dec 20–22, 2026): Cloud breach, 20 malware domains & backup rollback",
+          "permalink": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack#receipt-yd-status",
+          "sourceUrl": "https://status.yodeck.com/incident/1160991",
+          "sha256": "fdb9267524006496eb5249d5d09b1a5ac2127e9045efe4bf0e9ffc474912b26b"
+        },
+        {
+          "id": "yd-osint",
+          "title": "Passive Dec 23 DNS, Certspotter CT (25 hosts) & RDAP: AWS Ireland + live malware domains on netcup GmbH",
+          "permalink": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack#receipt-yd-osint",
+          "sha256": "508cebd9efe0279c1ebb7045cc858818543019af392e4e27ad6602d74128d9c8"
+        }
+      ]
+    },
+    {
+      "id": "yd-player-malware-ioc-hunt",
+      "kind": "detection",
+      "storySlug": "yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "organization": "Yodeck",
+      "canonicalUrl": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Hunts corporate DNS, proxy, and signage-VLAN firewall logs from December 19, 2026 onward for all 20 official Yodeck malware domains and both netcup GmbH IPs still resolving on Dec 23.",
+      "limitations": "Yodeck Players do not store local network history, so detection depends on retaining router, firewall, or recursive DNS logs covering December 19–23 across signage subnets.",
+      "sources": [
+        {
+          "id": "yd-status",
+          "title": "Yodeck Official Status Incident #1160991 (Dec 20–22, 2026): Cloud breach, 20 malware domains & backup rollback",
+          "permalink": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack#receipt-yd-status",
+          "sourceUrl": "https://status.yodeck.com/incident/1160991",
+          "sha256": "fdb9267524006496eb5249d5d09b1a5ac2127e9045efe4bf0e9ffc474912b26b"
+        },
+        {
+          "id": "yd-osint",
+          "title": "Passive Dec 23 DNS, Certspotter CT (25 hosts) & RDAP: AWS Ireland + live malware domains on netcup GmbH",
+          "permalink": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack#receipt-yd-osint",
+          "sha256": "508cebd9efe0279c1ebb7045cc858818543019af392e4e27ad6602d74128d9c8"
+        }
+      ],
+      "artifact": {
+        "id": "yd-hunt-player-iocs",
+        "filename": "hunt-yodeck-malware-iocs.sh",
+        "language": "sh",
+        "description": "Search corporate firewall, DNS resolver, and signage VLAN logs from December 19, 2026 onward for all 20 official Yodeck malware domains and both netcup GmbH IPs.",
+        "code": "# Hunt DNS and firewall logs back to Dec 19, 2026 for all 20 Yodeck malware domains & 2 IPs\nPATTERN='pwnd\\.click|lokiloki(one|two|three|four)\\.de|thelifewillbefine\\.de|crypto-webminer\\.com|easyhash\\.de|dontt?beevils\\.de|evilsbedont\\.de|trust(is)?everything\\.de|trustaproiam\\.de|ethereum-pocket\\.com|dstat\\.(countbot\\.uk|st)|l7srv\\.su|babykazi\\.space|upcheck\\.cloud|202\\.61\\.204\\.169|89\\.58\\.15\\.35'\ngrep -rnE \"$PATTERN\" /var/log/dns/ /var/log/firewall/ /var/log/proxy/ 2>/dev/null \\\n  || echo \"No Yodeck malware indicators found in logs\""
+      }
+    },
+    {
+      "id": "yd-signage-embed-url-audit",
+      "kind": "detection",
+      "storySlug": "yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "organization": "Yodeck",
+      "canonicalUrl": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Identifies unauthorized external requests against secret BI, Grafana, or intranet dashboard embed URLs after Yodeck confirmed account content and third-party connections were exposed.",
+      "limitations": "Requires mapping your corporate WAN office IPs to avoid flagging legitimate remote signage locations; rotate every exposed embed URL and token regardless of log hits.",
+      "sources": [
+        {
+          "id": "yd-status",
+          "title": "Yodeck Official Status Incident #1160991 (Dec 20–22, 2026): Cloud breach, 20 malware domains & backup rollback",
+          "permalink": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack#receipt-yd-status",
+          "sourceUrl": "https://status.yodeck.com/incident/1160991",
+          "sha256": "fdb9267524006496eb5249d5d09b1a5ac2127e9045efe4bf0e9ffc474912b26b"
+        }
+      ],
+      "artifact": {
+        "id": "yd-audit-embed-urls",
+        "filename": "audit-signage-embed-access.sh",
+        "language": "sh",
+        "description": "Flag requests to secret BI/Grafana/dashboard embed URLs or signage service accounts coming from outside your corporate office WAN IP ranges after December 19, 2026.",
+        "code": "# Replace OFFICE_WAN_REGEX with your known public office egress CIDRs/prefixes (RFC 5737 example)\nOFFICE_WAN_REGEX='^(198\\.51\\.100\\.|203\\.0\\.113\\.)'\n# Inspect reverse-proxy JSON logs for signage/embed paths hit from unexpected external IPs\njq -r --arg re \"$OFFICE_WAN_REGEX\" \\\n  'select(.path | test(\"/(embed|public-dashboards|signage)/\"))\n   | select((.client_ip | test($re)) | not)\n   | [.timestamp, .client_ip, .status, .path, .user_agent] | @tsv' \\\n  /var/log/nginx/dashboard-access.jsonl 2>/dev/null || echo \"No off-network embed hits\""
       }
     },
     {

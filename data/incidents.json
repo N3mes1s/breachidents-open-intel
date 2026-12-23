@@ -3,8 +3,74 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 167,
+  "count": 169,
   "incidents": [
+    {
+      "slug": "vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "organization": "Vimm's Lair (PentestCode AI Download Wave)",
+      "title": "Vimm's Lair & 4 download sites: AI agent PentestCode swapped 160,000+ pages for malware",
+      "canonicalUrl": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
+      "incidentDate": "Dec 20–22, 2026",
+      "incidentDateIso": "2026-12-20",
+      "disclosedDate": "Dec 22, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "AI-chained web & CMS RCE",
+        "detail": "SQLi, 7-Zip option injection, WP Rocket CVE-2026-125812 & auth bypass",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "160,000+ download pages across 5 sites, 2 stolen DBs, and 525+ Windows RAT loader hits",
+      "whatHeldShort": "Non-Windows hosts stayed unaffected; Vimm's Lair download-server shells stayed blocked",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T17:32:00.000Z",
+      "modifiedDateValue": "2026-12-23T17:32:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "vm-censys",
+          "label": "Censys ARC Report (Andrew Northern & Mark Ellzey)",
+          "url": "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware",
+          "permalink": "https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack#receipt-vm-censys",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T17:20:45Z",
+          "sha256": "6be81e7f9bb1ef683f3b22431637df7b66ff8218340c2fc9857cc98b47af40f8"
+        }
+      ]
+    },
+    {
+      "slug": "yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "organization": "Yodeck",
+      "title": "Yodeck: file-converter breach pushed malware to cloud digital signage screens",
+      "canonicalUrl": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack",
+      "incidentDate": "Dec 19, 2026",
+      "incidentDateIso": "2026-12-19",
+      "disclosedDate": "Dec 20, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "File-converter upload flaw",
+        "detail": "Crafted file uploaded to file conversion component; exact library/CVE withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Yodeck AWS Ireland cloud, global digital signage Players, customer contact/location data, and third-party tokens",
+      "whatHeldShort": "Payment card numbers and financial details stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T17:30:00.000Z",
+      "modifiedDateValue": "2026-12-23T17:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "yd-status",
+          "label": "Yodeck Official Status Page",
+          "url": "https://status.yodeck.com/incident/1160991",
+          "permalink": "https://breachidents.com/incidents/yodeck-dec-2026-cloud-signage-file-converter-player-hijack#receipt-yd-status",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T17:19:46Z",
+          "sha256": "fdb9267524006496eb5249d5d09b1a5ac2127e9045efe4bf0e9ffc474912b26b"
+        }
+      ]
+    },
     {
       "slug": "khaleej-times-dec-2026-darksword-coruna-news-cdn-ios-campaign",
       "organization": "Khaleej Times (DarkSword News CDN Wave)",
