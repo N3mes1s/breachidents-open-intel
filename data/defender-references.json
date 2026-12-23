@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 119,
+  "count": 120,
   "references": [
     {
       "id": "amd-def-integration-audit",
@@ -63,6 +63,73 @@
         "language": "yaml",
         "description": "Email-gateway detection rule flagging lookalike password-reset or iPrescribe promo-code lures exploiting the December 2026 AdvancedMD outage that fail DMARC alignment.",
         "code": "title: Unaligned AdvancedMD Outage or Password-Reset Phishing Lure\nstatus: production\nlogsource:\n  category: email_gateway\ndetection:\n  outage_lure:\n    subject|contains:\n      - 'AdvancedMD'\n      - 'Patient Portal password'\n      - 'iPrescribe promo'\n      - 'EHR restoration'\n  unaligned_auth:\n    dmarc_result:\n      - 'fail'\n      - 'none'\n    sender_domain|neq: 'advancedmd.com'\n  condition: outage_lure and unaligned_auth\nlevel: high"
+      }
+    },
+    {
+      "id": "iv-def-msft-persistence",
+      "kind": "detection",
+      "storySlug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "organization": "Ivanti",
+      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Microsoft Defender Experts AuditLogs KQL query isolating client secrets and certificates added by an application (not a human user) across the whole Entra tenant, specifically catching Storm-3429's Dec 2028 secrets and Jan 2027 certificates planted on non-Ivanti apps.",
+      "limitations": "Requires Microsoft Entra AuditLogs streaming into Microsoft Sentinel or Log Analytics; verify matches against known legitimate CI/automation principals before revoking credentials.",
+      "sources": [
+        {
+          "id": "iv-msft-blog",
+          "title": "Microsoft Security Blog: Full Storm-3429 Technical Investigation, KQL Hunts & 24-IP IOC Set (Dec 22–23, 2026)",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-msft-blog",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "sha256": "ff41760d74b2bf4c3a6eeab87f26b926e53fa0d30d5c6a0f4eab2a9849b8ab57"
+        }
+      ],
+      "artifact": {
+        "id": "iv-msft-persistence-kql",
+        "filename": "hunt-storm3429-app-added-credentials.kql",
+        "language": "sql",
+        "description": "Microsoft Sentinel KQL query from Microsoft Defender Experts hunting client secrets (Dec 2028) and certificates (Jan 2027) added to any Entra application or service principal by another application rather than a signed-in human user. Detects post-compromise persistence.",
+        "code": "AuditLogs\n| where TimeGenerated >= datetime(2026-12-17T00:00:00Z)\n| where OperationName == \"Add service principal credentials\"\n  or (OperationName startswith \"Update application\"\n      and OperationName contains \"Certificates and secrets management\")\n| extend InitiatingAppId = tostring(InitiatedBy.app.appId),\n         InitiatingAppName = tostring(InitiatedBy.app.displayName),\n         InitiatingSpId = tostring(InitiatedBy.app.servicePrincipalId),\n         InitiatingUser = tostring(InitiatedBy.user.userPrincipalName)\n| where isempty(InitiatingUser)\n  and (isnotempty(InitiatingAppId) or isnotempty(InitiatingSpId))\n| mv-expand Target = TargetResources\n| project TimeGenerated, OperationName, Result, InitiatingAppName,\n          InitiatingAppId, InitiatingSpId,\n          TargetType = tostring(Target.type),\n          TargetName = tostring(Target.displayName),\n          TargetId = tostring(Target.id),\n          ModifiedProps = Target.modifiedProperties, CorrelationId\n| order by TimeGenerated desc"
+      }
+    },
+    {
+      "id": "iv-def-tencent-iocs",
+      "kind": "detection",
+      "storySlug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "organization": "Ivanti",
+      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Complete 24-IP Tencent Cloud (Aceville Pte. Ltd.) Hong Kong indicator list combining Ivanti's 23 advisory IPs with Microsoft Defender Experts' newly published 24th Storm-3429 IP (129.226.120.225).",
+      "limitations": "An IP match alone does not confirm compromise and attackers rotate cloud proxies easily; pair IP blocking with rotating all 30 Ivanti ITSM connector credential types and auditing non-Ivanti Entra applications for added secrets.",
+      "sources": [
+        {
+          "id": "iv-thn",
+          "title": "The Hacker News summary of Ivanti's login-gated Customer Advisory (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+          "sha256": "2643fa53bbcab8e23b5a8108e5713e3687c0d629c36a403cb3cde36a1ef47090"
+        },
+        {
+          "id": "iv-osint",
+          "title": "Passive APNIC RDAP on Ivanti's attacker IPs + DNS/CT audit for ivanti.com & ivanticloud.com",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-osint",
+          "sha256": "d4e203bb9a0ebf3b057fda12d8dece6f577e662a05719e4eef3063fc1306eda2"
+        },
+        {
+          "id": "iv-msft-blog",
+          "title": "Microsoft Security Blog: Full Storm-3429 Technical Investigation, KQL Hunts & 24-IP IOC Set (Dec 22–23, 2026)",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-msft-blog",
+          "sourceUrl": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "sha256": "ff41760d74b2bf4c3a6eeab87f26b926e53fa0d30d5c6a0f4eab2a9849b8ab57"
+        }
+      ],
+      "artifact": {
+        "id": "iv-tencent-ip-block",
+        "filename": "ivanti-dec2026-tencent-iocs.txt",
+        "language": "text",
+        "description": "Complete list of 23 Tencent Cloud / Aceville Pte. Ltd. IPv4 addresses published in Ivanti's customer advisory (updated Dec 20 10:15 AM MT) for Entra Conditional Access and SIEM lookbacks. Limits step 3.",
+        "code": "43.129.162.44\n43.132.115.221\n43.132.131.52\n43.132.192.10\n43.132.193.105\n43.132.198.185\n43.135.15.21\n43.135.19.148\n43.135.41.35\n43.135.87.132\n43.154.207.124\n43.159.193.195\n43.162.132.81\n43.162.133.89\n43.162.217.241\n101.32.72.225\n101.32.76.2\n101.32.202.214\n101.32.207.229\n119.28.10.96\n124.156.107.54\n129.226.67.248\n129.226.120.225\n150.109.104.46"
       }
     },
     {
@@ -1044,40 +1111,7 @@
         "filename": "hunt-ivanti-entra-app-graph-abuse.kql",
         "language": "sql",
         "description": "Microsoft Sentinel KQL query hunting Entra service-principal sign-ins and Microsoft Graph directory/mailbox queries linked to Ivanti ITSM applications from December 17 onward. Detects step 2.",
-        "code": "let PublishedIps = dynamic([\n  \"43.129.162.44\",\"43.132.115.221\",\"43.132.131.52\",\"43.132.192.10\",\n  \"43.132.193.105\",\"43.132.198.185\",\"43.135.15.21\",\"43.135.19.148\",\n  \"43.135.41.35\",\"43.135.87.132\",\"43.154.207.124\",\"43.159.193.195\",\n  \"43.162.132.81\",\"43.162.133.89\",\"43.162.217.241\",\"101.32.72.225\",\n  \"101.32.76.2\",\"101.32.202.214\",\"101.32.207.229\",\"119.28.10.96\",\n  \"124.156.107.54\",\"129.226.67.248\",\"150.109.104.46\"\n]);\nAADServicePrincipalSignInLogs\n| where TimeGenerated >= datetime(2026-12-17T00:00:00Z)\n| where ServicePrincipalName has_any (\"Ivanti\", \"HEAT\", \"Cherwell\", \"Neurons\", \"ITSM\")\n    or IPAddress in (PublishedIps)\n| project TimeGenerated, ServicePrincipalName, AppId, IPAddress,\n    Location = tostring(LocationDetails.countryOrRegion), ResultType, ResultDescription\n| sort by TimeGenerated asc"
-      }
-    },
-    {
-      "id": "iv-def-tencent-iocs",
-      "kind": "detection",
-      "storySlug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
-      "organization": "Ivanti",
-      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
-      "evidence": "observed",
-      "reviewedAt": "2026-12-21",
-      "context": "Ivanti's 23 published Tencent Cloud (Aceville Pte. Ltd.) IPv4 indicators for Entra sign-in lookbacks and outbound/inbound firewall blocking (Ivanti explicitly noted Tencent IPs are never valid product callers).",
-      "limitations": "An IP match alone does not confirm compromise and attackers can shift infrastructure; pair IP blocking with immediate rotation of all 30 Ivanti ITSM integration credential types.",
-      "sources": [
-        {
-          "id": "iv-thn",
-          "title": "The Hacker News summary of Ivanti's login-gated Customer Advisory (Dec 21, 2026)",
-          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-thn",
-          "sourceUrl": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
-          "sha256": "2643fa53bbcab8e23b5a8108e5713e3687c0d629c36a403cb3cde36a1ef47090"
-        },
-        {
-          "id": "iv-osint",
-          "title": "Passive APNIC RDAP on Ivanti's attacker IPs + DNS/CT audit for ivanti.com & ivanticloud.com",
-          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-osint",
-          "sha256": "d4e203bb9a0ebf3b057fda12d8dece6f577e662a05719e4eef3063fc1306eda2"
-        }
-      ],
-      "artifact": {
-        "id": "iv-tencent-ip-block",
-        "filename": "ivanti-dec2026-tencent-iocs.txt",
-        "language": "text",
-        "description": "Complete list of 23 Tencent Cloud / Aceville Pte. Ltd. IPv4 addresses published in Ivanti's customer advisory (updated Dec 20 10:15 AM MT) for Entra Conditional Access and SIEM lookbacks. Limits step 3.",
-        "code": "43.129.162.44\n43.132.115.221\n43.132.131.52\n43.132.192.10\n43.132.193.105\n43.132.198.185\n43.135.15.21\n43.135.19.148\n43.135.41.35\n43.135.87.132\n43.154.207.124\n43.159.193.195\n43.162.132.81\n43.162.133.89\n43.162.217.241\n101.32.72.225\n101.32.76.2\n101.32.202.214\n101.32.207.229\n119.28.10.96\n124.156.107.54\n129.226.67.248\n150.109.104.46"
+        "code": "let PublishedIps = dynamic([\n  \"43.129.162.44\",\"43.132.115.221\",\"43.132.131.52\",\"43.132.192.10\",\n  \"43.132.193.105\",\"43.132.198.185\",\"43.135.15.21\",\"43.135.19.148\",\n  \"43.135.41.35\",\"43.135.87.132\",\"43.154.207.124\",\"43.159.193.195\",\n  \"43.162.132.81\",\"43.162.133.89\",\"43.162.217.241\",\"101.32.72.225\",\n  \"101.32.76.2\",\"101.32.202.214\",\"101.32.207.229\",\"119.28.10.96\",\n  \"124.156.107.54\",\"129.226.67.248\",\"129.226.120.225\",\"150.109.104.46\"\n]);\nAADServicePrincipalSignInLogs\n| where TimeGenerated >= datetime(2026-12-17T00:00:00Z)\n| where ServicePrincipalName has_any (\"Ivanti\", \"HEAT\", \"Cherwell\", \"Neurons\", \"ITSM\")\n    or IPAddress in (PublishedIps)\n| project TimeGenerated, ServicePrincipalName, AppId, IPAddress,\n    Location = tostring(LocationDetails.countryOrRegion), ResultType, ResultDescription\n| sort by TimeGenerated asc"
       }
     },
     {

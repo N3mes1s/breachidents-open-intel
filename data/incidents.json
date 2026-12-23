@@ -6,6 +6,121 @@
   "count": 159,
   "incidents": [
     {
+      "slug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "organization": "Ivanti",
+      "title": "Ivanti Cloud ITSM: Stolen integration credential database used to enter customer Microsoft 365 tenants",
+      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
+      "incidentDate": "Dec 17–23, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Cloud ITSM credential database (withheld)",
+        "detail": "Ivanti claims automated AI tooling (ARTEX) abused product features without a zero-day, but withheld exact entry",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "All 13 Cloud ITSM pods suspended; shared integration credential database; customer Microsoft 365 tenants hit",
+      "whatHeldShort": "75 non-ITSM Ivanti Cloud pods stayed unaffected and untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-21T20:30:00.000Z",
+      "modifiedDateValue": "2026-12-23T05:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "iv-status-api",
+          "label": "Ivanti Cloud Statuspage",
+          "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-status-api",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-21T20:20:28Z",
+          "sha256": "7bd7a858daba0033986086fb91ab35782fbc04626e1b39110bf79705e055c0c0"
+        },
+        {
+          "id": "iv-msft-blog",
+          "label": "Microsoft Security Research & Microsoft Defender Experts",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-msft-blog",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T05:19:07Z",
+          "sha256": "ff41760d74b2bf4c3a6eeab87f26b926e53fa0d30d5c6a0f4eab2a9849b8ab57"
+        },
+        {
+          "id": "iv-msft-storm3429",
+          "label": "Microsoft Threat Intelligence (@MsftSecIntel)",
+          "url": "https://x.com/MsftSecIntel/status/2135135786915807389",
+          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-msft-storm3429",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-22T07:32:03Z",
+          "sha256": "b68235cf97f5c070d3d8043c23d4553e4c1832f41aac7d47d646db9945fe3d10"
+        }
+      ]
+    },
+    {
+      "slug": "pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer",
+      "organization": "Milvus (PyMilvus)",
+      "title": "PyMilvus 3.0.6: Hijacked CI bot shipped credential stealer, then a Python bug stopped exfiltration",
+      "canonicalUrl": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer",
+      "incidentDate": "Dec 22–23, 2026",
+      "incidentDateIso": "2026-12-22",
+      "disclosedDate": "Dec 22, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Hijacked CI merge bot",
+        "detail": "Compromised sre-ci-robot pushed to master and cut v3.0.6; how bot tokens leaked stays undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Tampered pymilvus 3.0.6 on PyPI (~30m) and 3.1.0rc122 on TestPyPI synced to mirrors; AI & cloud stealer crashed before sending",
+      "whatHeldShort": "PyMilvus 3.0.5 and earlier versions stayed untouched; outbound credential uploads were blocked",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-22T14:35:00.000Z",
+      "modifiedDateValue": "2026-12-23T05:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "pm-issue-4037",
+          "label": "GitHub Issue milvus-io/pymilvus#4037 (Upwind Security & Maintainer XuanYang-cn)",
+          "url": "https://github.com/milvus-io/pymilvus/issues/4037",
+          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-issue-4037",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T14:24:40Z",
+          "sha256": "0862fa2020eede6a0fb3fc3feb40fa01841fabef5d0bc7a433da37fe017ef73d"
+        },
+        {
+          "id": "pm-ghsa-dec22",
+          "label": "GitHub Advisory Database (GHSA-3qrm-jmpj-x547)",
+          "url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547",
+          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-ghsa-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T14:22:40Z",
+          "sha256": "958b3a570298f3d424864415541b686d5e644c16f384f243a5eb7da8a0834738"
+        },
+        {
+          "id": "pm-v307-release",
+          "label": "Milvus GitHub Releases (milvus-io/pymilvus v3.0.7)",
+          "url": "https://github.com/milvus-io/pymilvus/releases/tag/v3.0.7",
+          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-v307-release",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T05:20:37Z",
+          "sha256": "63cd700ef66ab85887fa2cd8900716930d82e4917eb7b5fc4a360f1403ed2853"
+        },
+        {
+          "id": "pm-osv-dec22",
+          "label": "OpenSSF Malicious Packages OSV (MAL-2026-22228)",
+          "url": "https://github.com/ossf/malicious-packages/blob/1924ae5b23367b5fb016a5d00c3d040f5868ec06/osv/malicious/pypi/pymilvus/MAL-2026-22228.json",
+          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-osv-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-22T14:24:40Z",
+          "sha256": "0b6817f9f09fbbfb06f36da436099b408b9527dece9def46ddd96635ce1876b3"
+        }
+      ],
+      "advisoryIds": [
+        "GHSA-3qrm-jmpj-x547",
+        "MAL-2026-22228"
+      ]
+    },
+    {
       "slug": "advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
       "organization": "AdvancedMD",
       "title": "AdvancedMD EHR cyberattack: 5-day nationwide shutdown hits 65,000 US practitioners",
@@ -311,61 +426,6 @@
       ]
     },
     {
-      "slug": "pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer",
-      "organization": "Milvus (PyMilvus)",
-      "title": "PyMilvus 3.0.6: Hijacked CI bot shipped credential stealer, then a Python bug stopped exfiltration",
-      "canonicalUrl": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer",
-      "incidentDate": "Dec 22, 2026",
-      "incidentDateIso": "2026-12-22",
-      "disclosedDate": "Dec 22, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Hijacked CI merge bot",
-        "detail": "Compromised sre-ci-robot pushed to master and cut v3.0.6; how bot tokens leaked stays undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Tampered pymilvus 3.0.6 on PyPI (~30m) and 3.1.0rc122 on TestPyPI synced to mirrors; AI & cloud stealer crashed before sending",
-      "whatHeldShort": "PyMilvus 3.0.5 and earlier versions stayed untouched; outbound credential uploads were blocked",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-22T14:35:00.000Z",
-      "modifiedDateValue": "2026-12-22T14:35:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "pm-issue-4037",
-          "label": "GitHub Issue milvus-io/pymilvus#4037 (Upwind Security & Maintainer XuanYang-cn)",
-          "url": "https://github.com/milvus-io/pymilvus/issues/4037",
-          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-issue-4037",
-          "published": "Dec 22, 2026",
-          "savedAt": "2026-12-22T14:24:40Z",
-          "sha256": "0862fa2020eede6a0fb3fc3feb40fa01841fabef5d0bc7a433da37fe017ef73d"
-        },
-        {
-          "id": "pm-ghsa-dec22",
-          "label": "GitHub Advisory Database (GHSA-3qrm-jmpj-x547)",
-          "url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547",
-          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-ghsa-dec22",
-          "published": "Dec 22, 2026",
-          "savedAt": "2026-12-22T14:22:40Z",
-          "sha256": "958b3a570298f3d424864415541b686d5e644c16f384f243a5eb7da8a0834738"
-        },
-        {
-          "id": "pm-osv-dec22",
-          "label": "OpenSSF Malicious Packages OSV (MAL-2026-22228)",
-          "url": "https://github.com/ossf/malicious-packages/blob/1924ae5b23367b5fb016a5d00c3d040f5868ec06/osv/malicious/pypi/pymilvus/MAL-2026-22228.json",
-          "permalink": "https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer#receipt-pm-osv-dec22",
-          "published": "Dec 22, 2026",
-          "savedAt": "2026-12-22T14:24:40Z",
-          "sha256": "0b6817f9f09fbbfb06f36da436099b408b9527dece9def46ddd96635ce1876b3"
-        }
-      ],
-      "advisoryIds": [
-        "GHSA-3qrm-jmpj-x547",
-        "MAL-2026-22228"
-      ]
-    },
-    {
       "slug": "pyxcp-dec-2026-pypi-trusted-publishing-infostealer",
       "organization": "pyxcp",
       "title": "pyxcp: Hijacked maintainer account shipped import-time infostealer through PyPI Trusted Publishing",
@@ -474,48 +534,6 @@
           "published": "Dec 21, 2026",
           "savedAt": "2026-12-22T07:32:03Z",
           "sha256": "4b57e80985806a4ca0fe849ca9e42845f31fc47732305699758f72d12c60161d"
-        }
-      ]
-    },
-    {
-      "slug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
-      "organization": "Ivanti",
-      "title": "Ivanti Cloud ITSM: Stolen integration credential database used to enter customer Microsoft 365 tenants",
-      "canonicalUrl": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
-      "incidentDate": "Dec 17–22, 2026",
-      "incidentDateIso": "2026-12-17",
-      "disclosedDate": "Dec 21, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Cloud ITSM credential database (withheld)",
-        "detail": "Ivanti claims automated AI tooling (ARTEX) abused product features without a zero-day, but withheld exact entry",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "All 13 Cloud ITSM pods suspended; shared integration credential database; customer Microsoft 365 tenants hit",
-      "whatHeldShort": "75 non-ITSM Ivanti Cloud pods stayed unaffected and untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-21T20:30:00.000Z",
-      "modifiedDateValue": "2026-12-22T08:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "iv-status-api",
-          "label": "Ivanti Cloud Statuspage",
-          "url": "https://status.ivanticloud.com/incidents/7s1snlgcr914",
-          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-status-api",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-21T20:20:28Z",
-          "sha256": "7bd7a858daba0033986086fb91ab35782fbc04626e1b39110bf79705e055c0c0"
-        },
-        {
-          "id": "iv-msft-storm3429",
-          "label": "Microsoft Threat Intelligence (@MsftSecIntel)",
-          "url": "https://x.com/MsftSecIntel/status/2135135786915807389",
-          "permalink": "https://breachidents.com/incidents/ivanti-dec-2026-cloud-itsm-credential-database-m365-breach#receipt-iv-msft-storm3429",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-22T07:32:03Z",
-          "sha256": "b68235cf97f5c070d3d8043c23d4553e4c1832f41aac7d47d646db9945fe3d10"
         }
       ]
     },
