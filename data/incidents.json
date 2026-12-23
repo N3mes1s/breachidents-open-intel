@@ -3,8 +3,205 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 161,
+  "count": 165,
   "incidents": [
+    {
+      "slug": "guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards",
+      "organization": "Guitar Center",
+      "title": "Guitar Center: Legacy API key and SSRF proxy expose 4.37M cards",
+      "canonicalUrl": "https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards",
+      "incidentDate": "Nov 27, 2026",
+      "incidentDateIso": "2026-11-27",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Legacy API key + SSRF",
+        "detail": "Embedded API key in legacy cloud app chained with SSRF in a public legacy proxy to query transaction DB",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "2015-2026 e-commerce orders for 4,372,397 people, encrypted PANs, and the card encryption key",
+      "whatHeldShort": "Card security codes stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-23T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "gc-iowa-ag",
+          "label": "Office of the Iowa Attorney General (Guitar Center, Inc. filing)",
+          "url": "https://www.iowaattorneygeneral.gov/media/cms/12162026_Guitar_Center_Inc_7296907E9ABAD.pdf",
+          "permalink": "https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards#receipt-gc-iowa-ag",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "075d6d2829c09778b08f376d75e62bcc6da0adc8eeb99f00d1164d973c3b90ad"
+        }
+      ]
+    },
+    {
+      "slug": "nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+      "organization": "NextGen Healthcare (Mirth Connect)",
+      "title": "NextGen Mirth Connect: CVE-2026-128050 exploited in under 13 hours",
+      "canonicalUrl": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+      "incidentDate": "Dec 2-4, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 1, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Default admin -> script RCE",
+        "detail": "Exposed Mirth/BridgeLink/OIE API with default admin password runs arbitrary channel scripts (CVE-2026-128050)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "RCE through mcservice.exe -> cmd.exe, mirth.properties, AWS/AI API keys, and C2 177.4.12.11:8943",
+      "whatHeldShort": "Mirth Connect 4.7.0, BridgeLink 26.3.1, and OIE 4.6.1 instances with rotated admin passwords held",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-23T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "mc-cisa-icsma",
+          "label": "CISA ICS Medical Advisory ICSMA-26-335-01",
+          "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-cisa-icsma",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "7185aa4a852dd0811e1dac701a7fe8553aec345099f9185604a540f59362e4fe"
+        },
+        {
+          "id": "mc-cve",
+          "label": "MITRE CVE.org API (icscert CNA)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-128050",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-cve",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "4eff1dc42550fc121c58403f41501476af2ede29e2d3a675eccc12f91d933c0e"
+        },
+        {
+          "id": "mc-ghsa",
+          "label": "GitHub Security Advisories API",
+          "url": "https://github.com/advisories/GHSA-j772-rfrg-8g2j",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-ghsa",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "1327bd710076479d713d143598785ecf651eb25b4c7f8479caf3fe67010f4a0d"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-128050",
+        "GHSA-j772-rfrg-8g2j",
+        "CVE-2026-128061",
+        "CVE-2026-128062"
+      ]
+    },
+    {
+      "slug": "promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown",
+      "organization": "PromptLayer",
+      "title": "PromptLayer: GCP breach steals AI keys and shutters company",
+      "canonicalUrl": "https://breachidents.com/incidents/promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown",
+      "incidentDate": "Dec 18-19, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 19, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Integration bug (likely)",
+        "detail": "Likely custom provider integration flaw; exact bug class remains undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Decrypted OpenAI and Anthropic API keys, 50k user/workspace/org records, and 2 prod DB clones",
+      "whatHeldShort": "No DB reads of saved prompts, versions, or datasets appeared on either recovered copy",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-23T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-23T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "pl-report",
+          "label": "PromptLayer Official Security Incident Report",
+          "url": "https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs",
+          "permalink": "https://breachidents.com/incidents/promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown#receipt-pl-report",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "303c00750636388ab33eff29770d7b31020574c02ceb5de6579696ecf6ef8c1f"
+        },
+        {
+          "id": "pl-home",
+          "label": "PromptLayer Official Closure Notice",
+          "url": "https://www.promptlayer.com/",
+          "permalink": "https://breachidents.com/incidents/promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown#receipt-pl-home",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "d0b1b782fd79e6ddaed44b87ecf4a0bad7c75cabae5fcaaef73ec7afaabbe2c5"
+        }
+      ]
+    },
+    {
+      "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+      "organization": "Trellix (HX Endpoint Security)",
+      "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
+      "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+      "incidentDate": "Dec 5-16, 2026",
+      "incidentDateIso": "2026-12-05",
+      "disclosedDate": "Dec 14, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "HX PDF SSRF + auth bypass",
+        "detail": "Unauthenticated PDF SSRF RCE (CVE-2026-13403) and auth-bypass uploads hijack exposed HX EDR consoles",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Full takeover of internet-facing Trellix HX EDR consoles and dropped malicious artifacts",
+      "whatHeldShort": "Internal HX consoles and Security Content 999.108 appliances stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-23T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "tx-cve-13403",
+          "label": "MITRE CVE.org API (Trellix CNA)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-13403",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "5bcc7c4bffbc7cac9272e01a46184a07973285f4d64a3fe50edfa14ba1e15249"
+        },
+        {
+          "id": "tx-cve-107105",
+          "label": "MITRE CVE.org API (Trellix CNA)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-107105",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107105",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "6bd40a8d8eb73f161096292ab57459b1c8c6eaaf11b3ddb1fdd282d8cd1211a5"
+        },
+        {
+          "id": "tx-cve-107101",
+          "label": "MITRE CVE.org API (Trellix CNA)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-107101",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107101",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "cf731b554d2653025cd9de4317819066da11c7137e847469fdd0162a389625b2"
+        },
+        {
+          "id": "tx-enisa-kev",
+          "label": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
+          "url": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T07:34:19Z",
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-13403",
+        "CVE-2026-107105",
+        "CVE-2026-107101"
+      ]
+    },
     {
       "slug": "digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer",
       "organization": "DigiCert",

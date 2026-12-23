@@ -3,8 +3,243 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 38,
+  "count": 45,
   "advisories": [
+    {
+      "id": "CVE-2026-107101",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-107101",
+      "relation": "cve",
+      "latestDateValue": "2026-12-23T07:45:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "organization": "Trellix (HX Endpoint Security)",
+          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
+          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
+          "incidentDate": "Dec 5-16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+          "receiptId": "tx-enisa-kev",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
+          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "date": "Dec 23, 2026"
+        },
+        {
+          "sha256": "cf731b554d2653025cd9de4317819066da11c7137e847469fdd0162a389625b2",
+          "receiptId": "tx-cve-107101",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107101",
+          "sourceName": "MITRE CVE.org API (Trellix CNA)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-107101",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-107105",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-107105",
+      "relation": "cve",
+      "latestDateValue": "2026-12-23T07:45:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "organization": "Trellix (HX Endpoint Security)",
+          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
+          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
+          "incidentDate": "Dec 5-16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+          "receiptId": "tx-enisa-kev",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
+          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "date": "Dec 23, 2026"
+        },
+        {
+          "sha256": "6bd40a8d8eb73f161096292ab57459b1c8c6eaaf11b3ddb1fdd282d8cd1211a5",
+          "receiptId": "tx-cve-107105",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107105",
+          "sourceName": "MITRE CVE.org API (Trellix CNA)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-107105",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-128050",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-128050",
+      "relation": "cve",
+      "latestDateValue": "2026-12-23T07:45:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "organization": "NextGen Healthcare (Mirth Connect)",
+          "companyUrl": "https://breachidents.com/companies/nextgen-healthcare-mirth-connect",
+          "canonicalUrl": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "title": "NextGen Mirth Connect: CVE-2026-128050 exploited in under 13 hours",
+          "incidentDate": "Dec 2-4, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "4eff1dc42550fc121c58403f41501476af2ede29e2d3a675eccc12f91d933c0e",
+          "receiptId": "mc-cve",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-cve",
+          "sourceName": "MITRE CVE.org API (icscert CNA)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-128050",
+          "date": "Dec 1, 2026"
+        },
+        {
+          "sha256": "7185aa4a852dd0811e1dac701a7fe8553aec345099f9185604a540f59362e4fe",
+          "receiptId": "mc-cisa-icsma",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-cisa-icsma",
+          "sourceName": "CISA ICS Medical Advisory ICSMA-26-335-01",
+          "sourceUrl": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+          "date": "Dec 1, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-128061",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-128061",
+      "relation": "cve",
+      "latestDateValue": "2026-12-23T07:45:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "organization": "NextGen Healthcare (Mirth Connect)",
+          "companyUrl": "https://breachidents.com/companies/nextgen-healthcare-mirth-connect",
+          "canonicalUrl": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "title": "NextGen Mirth Connect: CVE-2026-128050 exploited in under 13 hours",
+          "incidentDate": "Dec 2-4, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "7185aa4a852dd0811e1dac701a7fe8553aec345099f9185604a540f59362e4fe",
+          "receiptId": "mc-cisa-icsma",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-cisa-icsma",
+          "sourceName": "CISA ICS Medical Advisory ICSMA-26-335-01",
+          "sourceUrl": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+          "date": "Dec 1, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-128062",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-128062",
+      "relation": "cve",
+      "latestDateValue": "2026-12-23T07:45:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "organization": "NextGen Healthcare (Mirth Connect)",
+          "companyUrl": "https://breachidents.com/companies/nextgen-healthcare-mirth-connect",
+          "canonicalUrl": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "title": "NextGen Mirth Connect: CVE-2026-128050 exploited in under 13 hours",
+          "incidentDate": "Dec 2-4, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "7185aa4a852dd0811e1dac701a7fe8553aec345099f9185604a540f59362e4fe",
+          "receiptId": "mc-cisa-icsma",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-cisa-icsma",
+          "sourceName": "CISA ICS Medical Advisory ICSMA-26-335-01",
+          "sourceUrl": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+          "date": "Dec 1, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-13403",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-13403",
+      "relation": "cve",
+      "latestDateValue": "2026-12-23T07:45:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "organization": "Trellix (HX Endpoint Security)",
+          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
+          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
+          "incidentDate": "Dec 5-16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+          "receiptId": "tx-enisa-kev",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
+          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "date": "Dec 23, 2026"
+        },
+        {
+          "sha256": "5bcc7c4bffbc7cac9272e01a46184a07973285f4d64a3fe50edfa14ba1e15249",
+          "receiptId": "tx-cve-13403",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403",
+          "sourceName": "MITRE CVE.org API (Trellix CNA)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-13403",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-j772-rfrg-8g2j",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-j772-rfrg-8g2j",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-23T07:45:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "organization": "NextGen Healthcare (Mirth Connect)",
+          "companyUrl": "https://breachidents.com/companies/nextgen-healthcare-mirth-connect",
+          "canonicalUrl": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+          "title": "NextGen Mirth Connect: CVE-2026-128050 exploited in under 13 hours",
+          "incidentDate": "Dec 2-4, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "1327bd710076479d713d143598785ecf651eb25b4c7f8479caf3fe67010f4a0d",
+          "receiptId": "mc-ghsa",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-ghsa",
+          "sourceName": "GitHub Security Advisories API",
+          "sourceUrl": "https://github.com/advisories/GHSA-j772-rfrg-8g2j",
+          "date": "Dec 23, 2026"
+        }
+      ]
+    },
     {
       "id": "GHSA-3qrm-jmpj-x547",
       "eligibleStandalone": false,

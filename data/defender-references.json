@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-23",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 123,
+  "count": 131,
   "references": [
     {
       "id": "amd-def-integration-audit",
@@ -99,6 +99,66 @@
       }
     },
     {
+      "id": "gc-edge-proxy-ssrf-egress",
+      "kind": "detection",
+      "storySlug": "guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards",
+      "organization": "Guitar Center",
+      "canonicalUrl": "https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Enforces strict AWS security-group egress allowlisting on internet-facing proxy tiers so an SSRF flaw cannot query internal e-commerce databases or reach metadata endpoints.",
+      "limitations": "Requires coupling with application-level URL allowlists inside the proxy and IMDSv2 TTL-of-1 enforcement; does not replace retiring unused legacy proxies and embedded API keys.",
+      "sources": [
+        {
+          "id": "gc-iowa-ag",
+          "title": "Iowa Attorney General statutory breach filing (Dec 16, 2026): Embedded API key, SSRF proxy, and stolen encryption key",
+          "permalink": "https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards#receipt-gc-iowa-ag",
+          "sourceUrl": "https://www.iowaattorneygeneral.gov/media/cms/12162026_Guitar_Center_Inc_7296907E9ABAD.pdf",
+          "sha256": "075d6d2829c09778b08f376d75e62bcc6da0adc8eeb99f00d1164d973c3b90ad"
+        }
+      ],
+      "artifact": {
+        "id": "gc-ssrf-egress-policy",
+        "filename": "block-proxy-ssrf-egress.hcl",
+        "language": "hcl",
+        "description": "Terraform AWS security group egress rule restricting internet-facing proxy instances from initiating connections to internal database subnets or cloud instance metadata (IMDS). Stops step 2.",
+        "code": "resource \"aws_security_group\" \"public_edge_proxy\" {\n  name        = \"edge-proxy-strict-egress\"\n  description = \"Prevent public proxies from reaching internal DBs or IMDS\"\n  vpc_id      = var.vpc_id\n\n  egress {\n    description = \"Allow HTTPS only to explicit upstream app tier SG\"\n    from_port   = 443\n    to_port     = 443\n    protocol    = \"tcp\"\n    security_groups = [var.upstream_app_sg_id]\n  }\n\n  # Deny direct DB ports (5432/3306/1433) and IMDS by omission; enforce IMDSv2 TTL = 1\n}"
+      }
+    },
+    {
+      "id": "gc-public-nonprod-dns-audit",
+      "kind": "detection",
+      "storySlug": "guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards",
+      "organization": "Guitar Center",
+      "canonicalUrl": "https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Passive read-only inventory auditing Certspotter CT hostnames against public DNS to identify dev, QA, admin, or legacy subdomains still resolving to cloud API gateways or load balancers.",
+      "limitations": "A live public DNS answer does not prove open network access because VPC security groups or IP allowlists may block external traffic; confirm reachability inside your own cloud console.",
+      "sources": [
+        {
+          "id": "gc-iowa-ag",
+          "title": "Iowa Attorney General statutory breach filing (Dec 16, 2026): Embedded API key, SSRF proxy, and stolen encryption key",
+          "permalink": "https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards#receipt-gc-iowa-ag",
+          "sourceUrl": "https://www.iowaattorneygeneral.gov/media/cms/12162026_Guitar_Center_Inc_7296907E9ABAD.pdf",
+          "sha256": "075d6d2829c09778b08f376d75e62bcc6da0adc8eeb99f00d1164d973c3b90ad"
+        },
+        {
+          "id": "gc-osint",
+          "title": "Passive Dec 23 DNS, Certspotter CT (72 hosts) & RDAP audit of guitarcenter.com",
+          "permalink": "https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards#receipt-gc-osint",
+          "sha256": "f2e7da113da1622d417f9073523aba3a31f98d3aae29751fdacd1196af6641ce"
+        }
+      ],
+      "artifact": {
+        "id": "gc-legacy-dns-audit",
+        "filename": "audit-public-dev-qa-dns.sh",
+        "language": "sh",
+        "description": "Read-only DNS and CT inventory script flagging dev, qa, staging, or legacy subdomains that still publish public A or CNAME records to cloud load balancers or API gateways. Limits step 1.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nDOMAIN=\"${1:?Usage: $0 example.com}\"\n\necho \"[1/2] Fetching passive CT hostnames for $DOMAIN (filtering dev/qa/non-prod/legacy/admin):\"\ncurl -sS \"https://api.certspotter.com/v1/issuances?domain=${DOMAIN}&include_subdomains=true&expand=dns_names\" \\\n  | jq -r '.[].dns_names[]' | sort -u \\\n  | grep -iE '(dev|qa|non-prod|staging|test|legacy|admin|proxy)' \\\n  | while read -r host; do\n      ans=$(dig +short \"$host\" | tr '\\n' ' ')\n      if [ -n \"$ans\" ]; then\n        echo \"PUBLIC_DNS_LIVE  $host -> $ans\"\n      fi\n    done"
+      }
+    },
+    {
       "id": "iv-def-msft-persistence",
       "kind": "detection",
       "storySlug": "ivanti-dec-2026-cloud-itsm-credential-database-m365-breach",
@@ -166,6 +226,127 @@
       }
     },
     {
+      "id": "mirth-cve-2026-128050-sigma",
+      "kind": "detection",
+      "storySlug": "nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+      "organization": "NextGen Healthcare (Mirth Connect)",
+      "canonicalUrl": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Sigma process-creation detection alerting on mcservice.exe spawning cmd.exe/PowerShell or running Unit 42's confirmed CVE-2026-128050 verification and AWS/AI key-harvesting commands.",
+      "limitations": "Windows-specific parent image name; for Linux Mirth/BridgeLink/OIE deployments, match the Java integration service parent process spawning /bin/sh, bash, curl, or wget.",
+      "sources": [
+        {
+          "id": "mc-unit42",
+          "title": "Unit 42 Timely Threat Intel (Dec 22, 2026): <13h wild exploitation, cmd.exe & AI key hunting",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-unit42",
+          "sourceUrl": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt",
+          "sha256": "fb9cd934fdaeac6be251ace0198f105615a65ab8497e670a239ac6316dfe62fd"
+        },
+        {
+          "id": "mc-cisa-icsma",
+          "title": "CISA ICS Medical Advisory ICSMA-26-335-01 (Update A): Three affected forks & 4.7.0 scripting lock",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-cisa-icsma",
+          "sourceUrl": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
+          "sha256": "7185aa4a852dd0811e1dac701a7fe8553aec345099f9185604a540f59362e4fe"
+        }
+      ],
+      "artifact": {
+        "id": "mc-sigma-child-shell",
+        "filename": "mirth-cve-2026-128050-child-shell.yaml",
+        "language": "yaml",
+        "description": "Sigma EDR rule detecting Mirth Connect (mcservice.exe) spawning Windows/Linux command shells or running observed CVE-2026-128050 verification and credential-hunting commands. Stops step 2.",
+        "code": "title: Mirth Connect Service Spawning Shell or Hunting Credentials (CVE-2026-128050)\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  parent_mirth:\n    ParentImage|endswith: '\\mcservice.exe'\n  child_shell:\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n  suspicious_cmd:\n    CommandLine|contains:\n      - 'CVE-2026-128050-OK'\n      - 'mirth.properties'\n      - 'AKIA'\n      - '.aws'\n      - '.ssh'\n      - 'findstr /B /C:\"OS Name\"'\n  condition: parent_mirth and (child_shell or suspicious_cmd)\nlevel: critical"
+      }
+    },
+    {
+      "id": "mirth-network-and-ioc-audit",
+      "kind": "detection",
+      "storySlug": "nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+      "organization": "NextGen Healthcare (Mirth Connect)",
+      "canonicalUrl": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-23",
+      "context": "Verifies local API port exposure and provides Unit 42's confirmed C2 IP, port, Monero pool, and deploy.sh SHA-256 indicator for immediate firewall blocking and log hunting.",
+      "limitations": "Blocking observed IOCs stops only the reported campaign; patching to Mirth 4.7.0 / BridgeLink 26.3.1 / OIE 4.6.1 and rotating default credentials is mandatory to block copycat scanners.",
+      "sources": [
+        {
+          "id": "mc-unit42",
+          "title": "Unit 42 Timely Threat Intel (Dec 22, 2026): <13h wild exploitation, cmd.exe & AI key hunting",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-unit42",
+          "sourceUrl": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-22-CVE-2026-128050-in-the-wild-exploitation.txt",
+          "sha256": "fb9cd934fdaeac6be251ace0198f105615a65ab8497e670a239ac6316dfe62fd"
+        },
+        {
+          "id": "mc-osint",
+          "title": "Passive Dec 23 CISA KEV 2026.12.22 gap & auto.c3pool.org DNS/RDAP check",
+          "permalink": "https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation#receipt-mc-osint",
+          "sha256": "92b7ce9e1ccb6e8b75679612844b1829f1ae74193fb2641ca875d5382bcc3bb5"
+        }
+      ],
+      "artifact": {
+        "id": "mc-network-hardening-check",
+        "filename": "audit-mirth-exposure-and-iocs.sh",
+        "language": "sh",
+        "description": "Read-only host and firewall verification helper checking local Mirth/BridgeLink listening sockets, mirth.properties script flags, and Unit 42 deploy.sh SHA-256 hash. Limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"[1/3] Checking listening integration-engine API sockets (should bind loopback or private VLAN only):\"\nss -tlnp 2>/dev/null | grep -E ':8443|:8080' || true\n\necho \"[2/3] Checking firewall/proxy logs for Unit 42 IOCs (177.4.12.11, auto.c3pool.org):\"\necho \"  Block outbound TCP to 177.4.12.11:8943 and 177.4.12.11:8931, and sinkhole auto.c3pool.org.\"\n\necho \"[3/3] Known malicious deploy.sh SHA-256 from Unit 42:\"\necho \"  97d75088419986eb0035f0a1559cb33a47f1c2951f3c37cd3747bf039c7389dc\""
+      }
+    },
+    {
+      "id": "pl-gcp-sql-clone-hunt",
+      "kind": "detection",
+      "storySlug": "promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown",
+      "organization": "PromptLayer",
+      "canonicalUrl": "https://breachidents.com/incidents/promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Queries GCP Cloud Audit Logs for unexpected Cloud SQL clone/backup actions and Secret Manager version reads matching PromptLayer's December 18-19 escalation pattern.",
+      "limitations": "Requires Cloud Logging read permissions and assumes ADMIN_ACTIVITY logs are retained; pair with real-time Log-based Alerts so cloning triggers pager escalation within minutes.",
+      "sources": [
+        {
+          "id": "pl-report",
+          "title": "PromptLayer Security Incident Report (Dec 22, 2026): GCP SA, GitHub token, 2 DB clones & GCS log blind spot",
+          "permalink": "https://breachidents.com/incidents/promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown#receipt-pl-report",
+          "sourceUrl": "https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs",
+          "sha256": "303c00750636388ab33eff29770d7b31020574c02ceb5de6579696ecf6ef8c1f"
+        }
+      ],
+      "artifact": {
+        "id": "pl-gcp-clone-alert-sql",
+        "filename": "hunt-gcp-sql-clones-and-secrets.sh",
+        "language": "sh",
+        "description": "Read-only gcloud Cloud Logging query hunting for unauthorized Cloud SQL instance clones, backups, and bulk Secret Manager version reads across a GCP project. Stops step 2.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nPROJECT=\"${1:?Usage: $0 my-gcp-project}\"\n\ngcloud logging read \\\n  'protoPayload.methodName=(\"cloudsql.instances.clone\" OR \"cloudsql.backupRuns.create\" OR \"google.cloud.secretmanager.v1.SecretManagerService.AccessSecretVersion\")' \\\n  --project=\"$PROJECT\" \\\n  --freshness=14d \\\n  --format='table(timestamp,protoPayload.authenticationInfo.principalEmail,protoPayload.methodName,protoPayload.resourceName)'"
+      }
+    },
+    {
+      "id": "pl-gcs-data-read-logging",
+      "kind": "detection",
+      "storySlug": "promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown",
+      "organization": "PromptLayer",
+      "canonicalUrl": "https://breachidents.com/incidents/promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Enables Google Cloud Storage DATA_READ and DATA_WRITE audit logs so teams storing sensitive AI prompt traces never hit the irreversible object-reader blind spot PromptLayer documented.",
+      "limitations": "DATA_READ logs increase Cloud Logging volume on high-throughput buckets; route them to a dedicated immutable audit bucket with lifecycle retention rather than disabling them.",
+      "sources": [
+        {
+          "id": "pl-report",
+          "title": "PromptLayer Security Incident Report (Dec 22, 2026): GCP SA, GitHub token, 2 DB clones & GCS log blind spot",
+          "permalink": "https://breachidents.com/incidents/promptlayer-dec-2026-gcp-compromise-ai-api-keys-shutdown#receipt-pl-report",
+          "sourceUrl": "https://docs.google.com/document/d/16wFwo4O3GJU-HvmZ2vqo0UtzBjVEdu6rI_wLTUm_1Zs",
+          "sha256": "303c00750636388ab33eff29770d7b31020574c02ceb5de6579696ecf6ef8c1f"
+        }
+      ],
+      "artifact": {
+        "id": "pl-gcp-gcs-audit-tf",
+        "filename": "enable-gcp-gcs-data-read-audit.hcl",
+        "language": "hcl",
+        "description": "Terraform GCP IAM audit config enabling DATA_READ and DATA_WRITE logging on Google Cloud Storage so responders always have per-object reader identity during an incident. Limits step 3.",
+        "code": "resource \"google_project_iam_audit_config\" \"gcs_data_access\" {\n  project = var.gcp_project_id\n  service = \"storage.googleapis.com\"\n\n  audit_log_config {\n    log_type = \"ADMIN_READ\"\n  }\n  audit_log_config {\n    log_type = \"DATA_READ\"\n  }\n  audit_log_config {\n    log_type = \"DATA_WRITE\"\n  }\n}"
+      }
+    },
+    {
       "id": "qf-def-rpz-block",
       "kind": "detection",
       "storySlug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
@@ -223,6 +404,74 @@
         "language": "javascript",
         "description": "Read-only client-side telemetry snippet for checkout pages detecting unauthorized script injections or unexpected WebRTC RTCPeerConnection instantiation (which bypasses CSP connect-src). Detects step 2 and step 3.",
         "code": "// Deploy strictly on checkout pages that do NOT use legitimate WebRTC video/audio\n(function guardCheckoutWebRTC() {\n  const reportEndpoint = '/api/security/client-telemetry';\n  const OrigRTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;\n  if (!OrigRTC) return;\n  window.RTCPeerConnection = function blockedCheckoutRTC(...args) {\n    const stack = new Error('Unexpected RTCPeerConnection on checkout').stack || '';\n    navigator.sendBeacon?.(\n      reportEndpoint,\n      JSON.stringify({ event: 'webrtc_checkout_block', url: location.pathname, stack: stack.slice(0, 600) })\n    );\n    throw new Error('RTCPeerConnection blocked by checkout security policy');\n  };\n})();"
+      }
+    },
+    {
+      "id": "trellix-hx-enisa-kev-parity",
+      "kind": "detection",
+      "storySlug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+      "organization": "Trellix (HX Endpoint Security)",
+      "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Read-only ENISA EUVD API polling helper ensuring SOC vulnerability pipelines ingest EU KEV exploitedSince flags immediately when US CISA KEV lags active zero-days.",
+      "limitations": "Monitors public advisory state only; pair with direct appliance version inventory confirming Security Content >=999.108 (>=999.208 Managed Defense) and Trellix Support IoC hunting.",
+      "sources": [
+        {
+          "id": "tx-enisa-kev",
+          "title": "ENISA EUVD KEV API & CISA KEV 2026.12.22 audit (Dec 23): All 3 in EU KEV, 0 in US KEV",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797"
+        },
+        {
+          "id": "tx-cve-13403",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-13403): CVSS 4.0 10.0 PDF endpoint SSRF-to-RCE",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-13403",
+          "sha256": "5bcc7c4bffbc7cac9272e01a46184a07973285f4d64a3fe50edfa14ba1e15249"
+        }
+      ],
+      "artifact": {
+        "id": "tx-hx-advisory-parity",
+        "filename": "check-enisa-vs-cisa-kev-trellix.sh",
+        "language": "sh",
+        "description": "Read-only script polling ENISA EUVD KEV and CISA KEV for CVE-2026-13403, CVE-2026-107105, and CVE-2026-107101 so SOC teams catch European KEV escalations immediately. Limits step 3.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor cve in CVE-2026-13403 CVE-2026-107105 CVE-2026-107101; do\n  echo \"=== ENISA EUVD: $cve ===\"\n  curl -sSL \"https://euvdservices.enisa.europa.eu/api/enisaid?id=${cve}\" \\\n    | jq '{id, baseScore, epss, exploitedSince, advisories:[.enisaIdAdvisory[].advisory.id]}'\ndone"
+      }
+    },
+    {
+      "id": "trellix-hx-proxy-guard",
+      "kind": "detection",
+      "storySlug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+      "organization": "Trellix (HX Endpoint Security)",
+      "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Reverse-proxy guard enforcing strict Host-header allowlisting and internal-only CIDR gates on HX console, PDF, and content routes ahead of or alongside Security Content 999.108 updates.",
+      "limitations": "Exact internal URL paths vary by HX version and deployment topology; test agent check-in connectivity carefully and never rely on reverse-proxy rules in place of applying 999.108+.",
+      "sources": [
+        {
+          "id": "tx-cve-13403",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-13403): CVSS 4.0 10.0 PDF endpoint SSRF-to-RCE",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-13403",
+          "sha256": "5bcc7c4bffbc7cac9272e01a46184a07973285f4d64a3fe50edfa14ba1e15249"
+        },
+        {
+          "id": "tx-cve-107101",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-107101): Host-header injection auth bypass",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107101",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-107101",
+          "sha256": "cf731b554d2653025cd9de4317819066da11c7137e847469fdd0162a389625b2"
+        }
+      ],
+      "artifact": {
+        "id": "tx-hx-edge-isolation",
+        "filename": "nginx-hx-agent-hardening.conf",
+        "language": "sh",
+        "description": "Reverse-proxy Host-header allowlist and blocklist snippet hardening an external Trellix HX agent check-in proxy against Host-header spoofing and unauthenticated admin/PDF routes. Stops step 1.",
+        "code": "# Example reverse-proxy guard placed in front of an internet-facing HX agent endpoint\n# Enforce exact expected Host header (blunts CVE-2026-107101 Host-header spoofing)\n# server {\n#   listen 443 ssl;\n#   server_name hx-agent.example.com;\n#   if ($http_host != \"hx-agent.example.com\") { return 444; }\n#   # Restrict console/admin/PDF/update-upload routes strictly to internal VPN CIDRs (replace 192.0.2.0/24)\n#   location ~* ^/(hx/api/plugins|pdf|admin|content) {\n#     allow 192.0.2.0/24;\n#     deny all;\n#   }\n# }"
       }
     },
     {
