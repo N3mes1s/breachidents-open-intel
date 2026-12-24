@@ -10,8 +10,8 @@
       "title": "Yotpo e-commerce SaaS, 2026",
       "canonicalUrl": "https://breachidents.com/chains#chain-yotpo-2026-saas-cascade",
       "summary": "Unauthorized access to an internal Yotpo system exposed shopper contact and order data across seven linked stories spanning Yotpo, Barnes & Noble (and Paper Source), Filter by Molly-Mae, Lumene, Ledger, Kmart Australia, and Beyond The Vines while merchant storefronts and payment cards stayed untouched.",
-      "organizationCount": 7,
-      "latestUpdateIso": "2026-12-20",
+      "organizationCount": 8,
+      "latestUpdateIso": "2026-12-24",
       "disclosures": [
         {
           "organization": "Yotpo",
@@ -28,10 +28,10 @@
           "safetyBoundaryText": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
           "unresolvedQuestion": "Initial entry path withheld by vendor",
           "latestMaterialUpdate": {
-            "revisionId": "Rev E",
-            "date": "Dec 20, 2026",
-            "isoDay": "2026-12-20",
-            "summary": "Expanded the Yotpo SaaS supply-chain cascade to seven linked stories by adding Singapore retailer Beyond The Vines as the sixth confirmed downstream brand following its December"
+            "revisionId": "Rev F",
+            "date": "Dec 24, 2026",
+            "isoDay": "2026-12-24",
+            "summary": "Expanded the Yotpo SaaS supply-chain cascade to eight linked stories by adding Casio Computer Co., Ltd. as the seventh confirmed downstream brand following Casio's December 22"
           },
           "receipt": {
             "id": "yt-ceo-notice",
@@ -191,6 +191,31 @@
             "sourceTier": "secondary-receipt",
             "actionLabel": "Inspect archived note",
             "sha256": "cbe398a4cd71666fc0c1c19e218566c6e07460862f74a9e11dfeca293d129be6"
+          }
+        },
+        {
+          "organization": "Casio",
+          "companySlug": "casio",
+          "companyUrl": "https://breachidents.com/companies/casio",
+          "storySlug": "casio-dec-2026-yotpo-1-35m-customer-records-breach",
+          "storyUrl": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 22, 2026",
+          "disclosureDateIso": "2026-12-22",
+          "confirmedImpact": "1,350,867 JP, US, and UK shopper records (emails, names, phone numbers) synced to Yotpo",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Casio core systems, online checkout, and customer payment cards stayed untouched",
+          "unresolvedQuestion": "Per-country breakdown among Japan, the US, and the UK, exact historical date span of synced shopper records, and how attackers entered",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "casio-jp-notice",
+            "label": "Casio Computer Co., Ltd. Corporate Release (casio.co.jp)",
+            "permalink": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
           }
         }
       ]

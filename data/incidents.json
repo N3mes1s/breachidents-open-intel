@@ -3,8 +3,134 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 171,
+  "count": 173,
   "incidents": [
+    {
+      "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "organization": "Yotpo",
+      "title": "Yotpo: Internal-system breach exposes shopper order data across Barnes & Noble, Ledger, Kmart Australia, and more",
+      "canonicalUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
+      "incidentDate": "Dec 10–22, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 10, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized access to an undisclosed Yotpo internal system; entry path still withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
+      "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-15T09:10:00.000Z",
+      "modifiedDateValue": "2026-12-24T07:22:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "yt-ceo-notice",
+          "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:56Z",
+          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
+        },
+        {
+          "id": "yt-rotate-guide",
+          "label": "Yotpo Official Blog",
+          "url": "https://www.yotpo.com/blog/rotate-yotpo-api-keys",
+          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-rotate-guide",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-15T08:39:54Z",
+          "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
+        }
+      ]
+    },
+    {
+      "slug": "beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach",
+      "organization": "Beta Bionics",
+      "title": "Beta Bionics: SEC 8-K confirms corporate IT intrusion & file exfiltration",
+      "canonicalUrl": "https://breachidents.com/incidents/beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach",
+      "incidentDate": "Nov 4 – Dec 23, 2026",
+      "incidentDateIso": "2026-11-04",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized corporate IT access determined Nov 4; exact entry method withheld in 8-K",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Corporate IT systems and exfiltrated files triggering regulatory and individual notices",
+      "whatHeldShort": "iLet medical products, patient safety, manufacturing, and financial systems stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-24T07:20:00.000Z",
+      "modifiedDateValue": "2026-12-24T07:20:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "bbnx-sec-8k",
+          "label": "U.S. SEC EDGAR (Beta Bionics, Inc., CIK 0001674632)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1674632/000117184326008260/f8k_122326.htm",
+          "permalink": "https://breachidents.com/incidents/beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach#receipt-bbnx-sec-8k",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-24T07:12:33Z",
+          "sha256": "1c72d8141032ba0799627171f33524a3537e13796228b267b213b993dbcf3c92"
+        },
+        {
+          "id": "bbnx-sec-index",
+          "label": "U.S. SEC EDGAR Filing Directory",
+          "url": "https://www.sec.gov/Archives/edgar/data/1674632/000117184326008260/index.json",
+          "permalink": "https://breachidents.com/incidents/beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach#receipt-bbnx-sec-index",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-24T07:12:33Z",
+          "sha256": "4fc7bc18ecd949b7d75a8d26eef9e20b448f2d0b5bbe292e41af1e9437a6a2c2"
+        }
+      ]
+    },
+    {
+      "slug": "casio-dec-2026-yotpo-1-35m-customer-records-breach",
+      "organization": "Casio",
+      "title": "Casio: Yotpo breach exposes 1.35M Japan, US, and UK shopper records",
+      "canonicalUrl": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach",
+      "incidentDate": "Dec 10–22, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 22, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Third-party SaaS breach",
+        "detail": "Unauthorized access to Yotpo servers holding synced Casio JP/US/UK store data",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "1,350,867 JP, US, and UK shopper records (emails, names, phone numbers) synced to Yotpo",
+      "whatHeldShort": "Casio core systems, online checkout, and customer payment cards stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-24T07:18:00.000Z",
+      "modifiedDateValue": "2026-12-24T07:18:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "casio-jp-notice",
+          "label": "Casio Computer Co., Ltd. Corporate Release (casio.co.jp)",
+          "url": "https://www.casio.co.jp/release/2026/1222-yotpo",
+          "permalink": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-24T07:14:11Z",
+          "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+        },
+        {
+          "id": "casio-en-notice",
+          "label": "Casio Global Corporate News (world.casio.com)",
+          "url": "https://world.casio.com/news/2026/1222-yotpo",
+          "permalink": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-en-notice",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-24T07:14:11Z",
+          "sha256": "07fe8ca7fbf14bf3650e235ee1f71960ea5caeede2bb18c6cb2945698549a99d"
+        }
+      ]
+    },
     {
       "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
       "organization": "Six Apart (Movable Type)",
@@ -1951,48 +2077,6 @@
           "published": "Dec 14, 2026",
           "savedAt": "2026-12-15T08:39:56Z",
           "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
-        }
-      ]
-    },
-    {
-      "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
-      "organization": "Yotpo",
-      "title": "Yotpo: Internal-system breach exposes shopper order data across Barnes & Noble, Ledger, Kmart Australia, and more",
-      "canonicalUrl": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach",
-      "incidentDate": "Dec 10–20, 2026",
-      "incidentDateIso": "2026-12-10",
-      "disclosedDate": "Dec 10, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Unauthorized access to an undisclosed Yotpo internal system; entry path still withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Yotpo internal system holding merchant shopper names, emails, phone numbers, postal addresses, and order and product details",
-      "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-15T09:10:00.000Z",
-      "modifiedDateValue": "2026-12-20T08:05:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "yt-ceo-notice",
-          "label": "Yotpo Official Blog (Tomer Tagrin, CEO)",
-          "url": "https://www.yotpo.com/blog/notice-of-security-incident",
-          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-ceo-notice",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:39:56Z",
-          "sha256": "fbbc74490cf617646e90e3e2b472b10d7665c03ee80653376591515e46b8de9e"
-        },
-        {
-          "id": "yt-rotate-guide",
-          "label": "Yotpo Official Blog",
-          "url": "https://www.yotpo.com/blog/rotate-yotpo-api-keys",
-          "permalink": "https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#receipt-yt-rotate-guide",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-15T08:39:54Z",
-          "sha256": "fc4a788c6f5a769beb15fd240733c48f8acae4c71540ba11c4dbde0f23ece9c6"
         }
       ]
     },

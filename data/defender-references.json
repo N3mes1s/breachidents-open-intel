@@ -3,8 +3,128 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 147,
+  "count": 151,
   "references": [
+    {
+      "id": "bbnx-dns-saas-inventory-check",
+      "kind": "detection",
+      "storySlug": "beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach",
+      "organization": "Beta Bionics",
+      "canonicalUrl": "https://breachidents.com/incidents/beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-24",
+      "context": "Audits public DMARC/SPF enforcement and TXT domain-verification tokens to uncover SaaS apps requiring SSO, MFA, and DLP coverage during post-incident hardening.",
+      "limitations": "Historical TXT verification strings can persist after a SaaS tool is decommissioned; cross- check every token against identity-provider SAML/OIDC logs before treating it as active.",
+      "sources": [
+        {
+          "id": "bbnx-osint",
+          "title": "Passive Dec 24 DNS & email authentication check for betabionics.com",
+          "permalink": "https://breachidents.com/incidents/beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach#receipt-bbnx-osint",
+          "sha256": "0bf8b30e49846d22c39e7d2a0581f47de9bad867cb3a7f21d7b377302af17708"
+        }
+      ],
+      "artifact": {
+        "id": "bbnx-audit-dns-saas",
+        "filename": "audit-corporate-dns-saas-surface.sh",
+        "language": "sh",
+        "description": "Read-only DNS check listing corporate DMARC, SPF, and third-party SaaS verification TXT records for asset-inventory reconciliation.",
+        "code": "DOMAIN=\"${1:?Usage: $0 domain.com}\"\necho \"=== DMARC ===\"\ndig +short TXT \"_dmarc.$DOMAIN\"\necho \"=== SPF & SaaS TXT Verifications ===\"\ndig +short TXT \"$DOMAIN\" | sort"
+      }
+    },
+    {
+      "id": "bbnx-m365-bulk-egress-hunt",
+      "kind": "detection",
+      "storySlug": "beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach",
+      "organization": "Beta Bionics",
+      "canonicalUrl": "https://breachidents.com/incidents/beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-24",
+      "context": "Detects abnormal hourly bulk file downloads across SharePoint and OneDrive to catch corporate IT file exfiltration early when attackers target document repositories.",
+      "limitations": "Threshold of 100 files/hour requires tuning for engineering, finance, or legal teams running routine sync clients; exclude approved backup and e-discovery service accounts.",
+      "sources": [
+        {
+          "id": "bbnx-sec-8k",
+          "title": "SEC Form 8-K Item 8.01 (Dec 23, 2026): Nov 4 corporate IT intrusion, file exfiltration & untouched iLet products",
+          "permalink": "https://breachidents.com/incidents/beta-bionics-dec-2026-sec-8k-it-file-exfiltration-breach#receipt-bbnx-sec-8k",
+          "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1674632/000117184326008260/f8k_122326.htm",
+          "sha256": "1c72d8141032ba0799627171f33524a3537e13796228b267b213b993dbcf3c92"
+        }
+      ],
+      "artifact": {
+        "id": "bbnx-hunt-m365-egress",
+        "filename": "hunt-m365-bulk-file-exfiltration.kql",
+        "language": "kql",
+        "description": "KQL query for Microsoft Defender / Purview audit logs flagging bulk SharePoint or OneDrive file downloads indicative of corporate IT file exfiltration.",
+        "code": "CloudAppEvents\n| where Timestamp > ago(60d)\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FolderDownloaded\")\n| summarize FilesDownloaded = count(), UniqueFolders = dcount(ObjectId), IPs = make_set(IPAddress, 10)\n    by AccountDisplayName, bin(Timestamp, 1h)\n| where FilesDownloaded >= 100\n| sort by FilesDownloaded desc"
+      }
+    },
+    {
+      "id": "cs-storefront-dmarc-audit",
+      "kind": "detection",
+      "storySlug": "casio-dec-2026-yotpo-1-35m-customer-records-breach",
+      "organization": "Casio",
+      "canonicalUrl": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-24",
+      "context": "Checks live DMARC policy and SPF strictness across multi-region retail domains facing elevated order-phishing waves after a third-party SaaS customer list leak.",
+      "limitations": "DMARC blocks exact-domain spoofing only; defenders should also monitor newly registered lookalike domains and SMS phishing channels targeting exposed phone numbers.",
+      "sources": [
+        {
+          "id": "casio-osint",
+          "title": "Passive Dec 24 DNS & RDAP posture for casio.com, world.casio.com & casio.co.uk",
+          "permalink": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-osint",
+          "sha256": "1601de6fb3a2f7de5696dd67fe2aee5a13bff04358d59d47a14c7a81cb1e6a69"
+        },
+        {
+          "id": "casio-jp-notice",
+          "title": "Casio Japanese Corporate Release (Dec 22, 2026): 1,350,867 JP/US/UK records, Dec 14 notice & Dec 17 PPC report",
+          "permalink": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice",
+          "sourceUrl": "https://www.casio.co.jp/release/2026/1222-yotpo/",
+          "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+        }
+      ],
+      "artifact": {
+        "id": "cs-check-dmarc-posture",
+        "filename": "check-storefront-dmarc-spf.sh",
+        "language": "sh",
+        "description": "Verify live DMARC and SPF enforcement across regional e-commerce domains before sending large-scale third-party breach notifications.",
+        "code": "# Check DMARC and SPF records for each regional brand domain\nfor domain in \"$@\"; do\n  echo \"=== $domain ===\"\n  dig +short TXT \"_dmarc.$domain\"\n  dig +short TXT \"$domain\" | grep -i 'v=spf1'\ndone"
+      }
+    },
+    {
+      "id": "cs-yotpo-storefront-audit",
+      "kind": "detection",
+      "storySlug": "casio-dec-2026-yotpo-1-35m-customer-records-breach",
+      "organization": "Casio",
+      "canonicalUrl": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-24",
+      "context": "Locates active Yotpo review widgets, API keys, and regional storefront sync webhooks so multi-country brands can verify complete precautionary suspension and secret rotation.",
+      "limitations": "Tag-manager injections (GTM) or SaaS platform app-store plugins configured solely in admin UIs will not appear in git repositories and must be audited in each storefront console.",
+      "sources": [
+        {
+          "id": "casio-en-notice",
+          "title": "Casio Global English Notice (Dec 22, 2026): JP/US/UK online stores, Yotpo suspension & phishing warning",
+          "permalink": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-en-notice",
+          "sourceUrl": "https://world.casio.com/news/2026/1222-yotpo/",
+          "sha256": "07fe8ca7fbf14bf3650e235ee1f71960ea5caeede2bb18c6cb2945698549a99d"
+        },
+        {
+          "id": "casio-jp-notice",
+          "title": "Casio Japanese Corporate Release (Dec 22, 2026): 1,350,867 JP/US/UK records, Dec 14 notice & Dec 17 PPC report",
+          "permalink": "https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice",
+          "sourceUrl": "https://www.casio.co.jp/release/2026/1222-yotpo/",
+          "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+        }
+      ],
+      "artifact": {
+        "id": "cs-audit-yotpo-sync",
+        "filename": "audit-yotpo-storefront-integrations.sh",
+        "language": "sh",
+        "description": "Scan storefront repositories and deployment manifests for remaining Yotpo widget URLs, API keys, or customer-PII export webhooks across regional sites.",
+        "code": "# Search e-commerce repos and configs for active Yotpo endpoints or API keys\nREPO_DIR=\"${1:-.}\"\ngrep -rnEi 'yotpo\\.com|YOTPO_APP_KEY|YOTPO_SECRET|staticw2\\.yotpo|api\\.yotpo' \"$REPO_DIR\" \\\n  --exclude-dir=node_modules --exclude-dir=.git \\\n  || echo \"No active Yotpo references found in $REPO_DIR\""
+      }
+    },
     {
       "id": "amd-def-integration-audit",
       "kind": "detection",
