@@ -1,10 +1,165 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-23",
+  "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 169,
+  "count": 171,
   "incidents": [
+    {
+      "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+      "organization": "Six Apart (Movable Type)",
+      "title": "Six Apart Movable Type: active mt-wizard.cgi RCE & Data API leak hit CISA KEV",
+      "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+      "incidentDate": "Dec 1 – Dec 22, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 1, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "mt-wizard.cgi command RCE",
+        "detail": "CVE-2026-125615 (CVSS 9.8) & CVE-2026-144980 Data API leak",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Unauthenticated OS command execution on mt-wizard.cgi, PowerCMS servers, and hidden Data API records",
+      "whatHeldShort": "Movable Type 9.3.3 and Movable Type Cloud Edition stayed protected; deleted mt-wizard.cgi hosts stayed immune",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T20:30:00.000Z",
+      "modifiedDateValue": "2026-12-23T20:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 7,
+      "primarySources": [
+        {
+          "id": "mt-cve-125615",
+          "label": "MITRE CVE.org API (JPCERT CNA & CISA-ADP)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-125615",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-125615",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "sha256": "237f813debd968eaa723e52d9e3adb6583ede1cb24ae19941195f70906875641"
+        },
+        {
+          "id": "mt-cve-144980",
+          "label": "MITRE CVE.org API (JPCERT CNA & CISA-ADP)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-144980",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-144980",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "sha256": "03ef0c92d389d5e8c05d13def83ead7dcd451a2976c5f76c02180c64a0e753fe"
+        },
+        {
+          "id": "mt-sixapart-932",
+          "label": "Six Apart MovableType.org Security Advisory",
+          "url": "https://movabletype.org/news/2026/12/mt-932-released.html",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-932",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-23T20:20:26Z",
+          "sha256": "31e2cad6db4fc27eb8500703a515136c48d9d514d1ad961da73fcfd2bfa265c7"
+        },
+        {
+          "id": "mt-sixapart-933",
+          "label": "Six Apart MovableType.org Security Advisory",
+          "url": "https://movabletype.org/news/2026/12/mt-933-released.html",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-933",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T20:20:26Z",
+          "sha256": "295f81df75a593c512f4f79de63170e850a8aec8f2cab4b9d3ff69a0524bffe7"
+        },
+        {
+          "id": "mt-jvn-73624238",
+          "label": "JPCERT/CC & IPA Japan Vulnerability Notes (JVN)",
+          "url": "https://jvn.jp/en/jp/JVN73624238",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-73624238",
+          "published": "Dec 1, 2026",
+          "savedAt": "2026-12-23T20:20:30Z",
+          "sha256": "ad2e318b3df04c551b92980820e87e8b91fb0080709d984a500f2fe80f3b678e"
+        },
+        {
+          "id": "mt-jvn-87281170",
+          "label": "JPCERT/CC & IPA Japan Vulnerability Notes (JVN)",
+          "url": "https://jvn.jp/en/jp/JVN87281170",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-87281170",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T20:20:30Z",
+          "sha256": "309d57dea7b8bf5bc5fcf9d62d14a0c0c121e36dcde2d7143cc0d074e05e3c10"
+        },
+        {
+          "id": "mt-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cisa-kev",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:18:29Z",
+          "sha256": "079a26fce0410b056fad360a12d15b92057181d9460fbbbc958d6cf87f175bd1"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ]
+    },
+    {
+      "slug": "quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+      "organization": "Quantum (CatDV Server)",
+      "title": "Quantum CatDV Server: zero-day admin creation & SQLi hit CISA KEV with 72h deadline",
+      "canonicalUrl": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+      "incidentDate": "Dec 2026",
+      "incidentDateIso": "2026-12-21",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Missing auth admin creation",
+        "detail": "CVE-2026-156441 creates unauthenticated CatDV admin accounts (<10.8.1)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Unauthenticated CatDV administrator accounts, authenticated SQL access, and media asset metadata",
+      "whatHeldShort": "CatDV Server 10.8.1 and isolated internal instances stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T20:28:00.000Z",
+      "modifiedDateValue": "2026-12-23T20:28:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "qc-cve-156441",
+          "label": "MITRE CVE.org API (MITRE CNA & CISA-ADP)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156441",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156441",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "sha256": "c70d5b7a39df78a0c6f0aa3e674bdb99a4f577c033a40ba4178d8f749a471ae3"
+        },
+        {
+          "id": "qc-cve-156442",
+          "label": "MITRE CVE.org API (MITRE CNA & CISA-ADP)",
+          "url": "https://www.cve.org/CVERecord?id=CVE-2026-156442",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156442",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "sha256": "790f1b5fc0112a8a3be073a2e063a5ee4d2b49757228fb8614c39251626b79c6"
+        },
+        {
+          "id": "qc-cisa-kev",
+          "label": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cisa-kev",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:18:29Z",
+          "sha256": "2f466a7edb73453b799292f029754ff511b6cc0b0afe892c2280c3faa345ec46"
+        },
+        {
+          "id": "qc-quantum-bulletin",
+          "label": "Quantum Security Bulletins",
+          "url": "https://www.quantum.com/en/service-support/security-bulletins",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-quantum-bulletin",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-23T20:20:28Z",
+          "sha256": "6d2ed700443cf9b1823fc59d344f810ff65cf52e19bfa42e6d58f2e188b0072f"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ]
+    },
     {
       "slug": "vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
       "organization": "Vimm's Lair (PentestCode AI Download Wave)",

@@ -1,6 +1,6 @@
 # Company Breach Dossiers Index
 
-Snapshot date (UTC): `2026-12-23` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
+Snapshot date (UTC): `2026-12-24` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
 
 | Company | Stories | Primary Sources | Latest Incident | Dossier & Latest Investigation |
 | --- | ---: | ---: | --- | --- |
@@ -9,6 +9,7 @@ Snapshot date (UTC): `2026-12-23` | Full directory: [breachidents.com/companies]
 | [Coinbase](https://breachidents.com/companies/coinbase) | 2 | 2 | 2026-10-19 | [Vendor brief](https://breachidents.com/companies/coinbase) / [Story](https://breachidents.com/incidents/coinbase-dec-2026-au10tix-kyc-identity-breach) |
 | [Milvus (PyMilvus)](https://breachidents.com/companies/milvus-pymilvus) | 1 | 4 | 2026-12-22 | [Vendor brief](https://breachidents.com/companies/milvus-pymilvus) / [Story](https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer) |
 | [Click (ClickDimensions)](https://breachidents.com/companies/click-clickdimensions) | 1 | 1 | 2026-12-21 | [Vendor brief](https://breachidents.com/companies/click-clickdimensions) / [Story](https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach) |
+| [Quantum (CatDV Server)](https://breachidents.com/companies/quantum-catdv-server) | 1 | 4 | 2026-12-21 | [Vendor brief](https://breachidents.com/companies/quantum-catdv-server) / [Story](https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev) |
 | [DexFi](https://breachidents.com/companies/dexfi) | 1 | 1 | 2026-12-20 | [Vendor brief](https://breachidents.com/companies/dexfi) / [Story](https://breachidents.com/incidents/dexfi-dec-2026-safe-multisig-beacon-upgrade-lp-drain) |
 | [Vimm's Lair (PentestCode AI Download Wave)](https://breachidents.com/companies/vimm-s-lair-pentestcode-ai-download-wave) | 1 | 1 | 2026-12-20 | [Vendor brief](https://breachidents.com/companies/vimm-s-lair-pentestcode-ai-download-wave) / [Story](https://breachidents.com/incidents/vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack) |
 | [Dicker Data](https://breachidents.com/companies/dicker-data) | 1 | 3 | 2026-12-19 | [Vendor brief](https://breachidents.com/companies/dicker-data) / [Story](https://breachidents.com/incidents/dicker-data-dec-2026-microsoft-csp-tap-gdap-breach) |
@@ -92,6 +93,7 @@ Snapshot date (UTC): `2026-12-23` | Full directory: [breachidents.com/companies]
 | [G.SKILL](https://breachidents.com/companies/g-skill) | 1 | 0 | 2026-12-01 | [Vendor brief](https://breachidents.com/companies/g-skill) / [Story](https://breachidents.com/incidents/gskill-dec-2026-hijacked-downloads-twake-hijackloader) |
 | [Monash IVF](https://breachidents.com/companies/monash-ivf) | 1 | 1 | 2026-12-01 | [Vendor brief](https://breachidents.com/companies/monash-ivf) / [Story](https://breachidents.com/incidents/monash-ivf-dec-2026-dual-pathway-patient-breach) |
 | [NextGen Healthcare (Mirth Connect)](https://breachidents.com/companies/nextgen-healthcare-mirth-connect) | 1 | 3 | 2026-12-01 | [Vendor brief](https://breachidents.com/companies/nextgen-healthcare-mirth-connect) / [Story](https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation) |
+| [Six Apart (Movable Type)](https://breachidents.com/companies/six-apart-movable-type) | 1 | 7 | 2026-12-01 | [Vendor brief](https://breachidents.com/companies/six-apart-movable-type) / [Story](https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev) |
 | [Transavia](https://breachidents.com/companies/transavia) | 1 | 1 | 2026-12-01 | [Vendor brief](https://breachidents.com/companies/transavia) / [Story](https://breachidents.com/incidents/transavia-dec-2026-deployteq-boarding-pass-outage) |
 | [Fortra (Cobalt Strike)](https://breachidents.com/companies/fortra-cobalt-strike) | 1 | 1 | 2026-11-30 | [Vendor brief](https://breachidents.com/companies/fortra-cobalt-strike) / [Story](https://breachidents.com/incidents/fortra-cobalt-strike-nov-2026-ai-driven-license-revocation) |
 | [Redsys](https://breachidents.com/companies/redsys) | 1 | 1 | 2026-11-30 | [Vendor brief](https://breachidents.com/companies/redsys) / [Story](https://breachidents.com/incidents/redsys-nov-2026-ecommerce-gateway-500k-cards-cvv) |

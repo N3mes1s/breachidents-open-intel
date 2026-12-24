@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-23",
+  "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 143,
+  "count": 147,
   "references": [
     {
       "id": "amd-def-integration-audit",
@@ -495,6 +495,74 @@
       }
     },
     {
+      "id": "qc-catdv-proxy-sqli-hunt",
+      "kind": "detection",
+      "storySlug": "quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+      "organization": "Quantum (CatDV Server)",
+      "canonicalUrl": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Searches DMZ Apache, Nginx, and CatDV Server logs for unauthenticated account creation requests and chained CVE-2026-156442 SQL injection probes per BOD 26-04 forensic triage.",
+      "limitations": "Requires retained HTTP access logs covering December 2026; encrypted direct-to-CatDV traffic without reverse-proxy logging must be audited directly inside CatDV application and DB logs.",
+      "sources": [
+        {
+          "id": "qc-cve-156442",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-156442): CVSS 7.7 Scope Changed SQL injection + CISA SSVC active",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156442",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-156442",
+          "sha256": "790f1b5fc0112a8a3be073a2e063a5ee4d2b49757228fb8614c39251626b79c6"
+        },
+        {
+          "id": "qc-cisa-kev",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): 72-hour Dec 26 deadline & mandatory forensic triage",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cisa-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+          "sha256": "2f466a7edb73453b799292f029754ff511b6cc0b0afe892c2280c3faa345ec46"
+        }
+      ],
+      "artifact": {
+        "id": "qc-hunt-catdv-proxy-logs",
+        "filename": "hunt-catdv-cve-2026-156441-logs.sh",
+        "language": "sh",
+        "description": "Search DMZ Apache/Nginx reverse-proxy and CatDV Server logs from December 1, 2026 onward for unauthenticated account-creation POSTs and SQL injection strings.",
+        "code": "# Hunt DMZ reverse-proxy and CatDV logs for account-creation calls and SQLi indicators\ngrep -rnEi '(POST|PUT).*(user|account|admin|register)|UNION(\\+|%20| )SELECT|INFORMATION_SCHEMA|INTO(\\+|%20| )OUTFILE|SLEEP\\(' \\\n  /var/log/apache2/ /var/log/nginx/ /var/log/catdv/ 2>/dev/null \\\n  || echo \"No CatDV CVE-2026-156441 / CVE-2026-156442 log hits found\""
+      }
+    },
+    {
+      "id": "qc-catdv-rogue-admin-sql-audit",
+      "kind": "detection",
+      "storySlug": "quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+      "organization": "Quantum (CatDV Server)",
+      "canonicalUrl": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Inventories CatDV Server backing database accounts to catch unauthorized administrator logins planted by CVE-2026-156441 before upgrading to CatDV Server 10.8.1.",
+      "limitations": "Exact table and column names vary across CatDV Server major releases (7/9/10); inspect SHOW TABLES output first and cross-check every recent account against IT onboarding records.",
+      "sources": [
+        {
+          "id": "qc-cve-156441",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-156441): CVSS 9.1 unauthenticated admin creation + CISA SSVC active",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156441",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-156441",
+          "sha256": "c70d5b7a39df78a0c6f0aa3e674bdb99a4f577c033a40ba4178d8f749a471ae3"
+        },
+        {
+          "id": "qc-cisa-kev",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): 72-hour Dec 26 deadline & mandatory forensic triage",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cisa-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+          "sha256": "2f466a7edb73453b799292f029754ff511b6cc0b0afe892c2280c3faa345ec46"
+        }
+      ],
+      "artifact": {
+        "id": "qc-audit-catdv-admins",
+        "filename": "audit-catdv-rogue-admins.sql",
+        "language": "sql",
+        "description": "Read-only SQL inventory for CatDV Server backing databases to list all user accounts, administrator roles, and recently created logins during BOD 26-04 forensic triage.",
+        "code": "-- Inspect CatDV Server backing database schema for user/admin tables (adapt table name to your CatDV version)\nSHOW TABLES LIKE '%user%';\n\n-- List all accounts with creation/modification metadata and elevated role flags\n-- Replace catdv_users / column names with the exact table reported above\nSELECT id, name, role, notes, created_at, updated_at\nFROM catdv_users\nORDER BY id DESC\nLIMIT 50;"
+      }
+    },
+    {
       "id": "qf-def-rpz-block",
       "kind": "detection",
       "storySlug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
@@ -688,6 +756,81 @@
           "sha256": "39d3958acfbd66730a0de1ddf4beb5dab7b8171a0c5b6f4d27b89c771df9aeda"
         }
       ]
+    },
+    {
+      "id": "mt-cgi-leftover-and-webshell-audit",
+      "kind": "detection",
+      "storySlug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+      "organization": "Six Apart (Movable Type)",
+      "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Locates leftover mt-wizard.cgi scripts across Movable Type and PowerCMS directories and flags recently modified CGI/Perl/PHP files for BOD 26-04 post-exploitation forensic triage.",
+      "limitations": "File modification timestamps can be altered by attackers (timestomping); compare full file hashes against clean Six Apart release tarballs on any host showing non-404 mt-wizard.cgi hits.",
+      "sources": [
+        {
+          "id": "mt-sixapart-932",
+          "title": "Six Apart Official Release (Dec 1, 2026): Movable Type 9.3.2 / 9.0.12 / 8.8.8 & mt-wizard.cgi removal",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-932",
+          "sourceUrl": "https://movabletype.org/news/2026/12/mt-932-released.html",
+          "sha256": "31e2cad6db4fc27eb8500703a515136c48d9d514d1ad961da73fcfd2bfa265c7"
+        },
+        {
+          "id": "mt-cisa-kev",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): Both Movable Type CVEs due Dec 26 under BOD 26-04",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cisa-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+          "sha256": "079a26fce0410b056fad360a12d15b92057181d9460fbbbc958d6cf87f175bd1"
+        }
+      ],
+      "artifact": {
+        "id": "mt-audit-cgi-webshells",
+        "filename": "audit-movabletype-cgi-integrity.sh",
+        "language": "sh",
+        "description": "Locate leftover mt-wizard.cgi binaries and recently modified CGI/Perl/PHP files inside Movable Type or PowerCMS web directories during BOD 26-04 forensic triage.",
+        "code": "# Set MT_ROOT to your Movable Type or PowerCMS installation directory\nMT_ROOT=\"${1:-/var/www/html/mt}\"\n\n# 1. Check whether leftover mt-wizard.cgi still exists on disk\nfind \"$MT_ROOT\" -name 'mt-wizard.cgi' -ls 2>/dev/null\n\n# 2. List CGI, Perl, or PHP files modified within the last 35 days for manual review\nfind \"$MT_ROOT\" -type f \\( -name '*.cgi' -o -name '*.pl' -o -name '*.pm' -o -name '*.php' \\) \\\n  -mtime -35 -printf '%TY-%Tm-%Td %TH:%TM %u:%g %p\\n' 2>/dev/null | sort -r"
+      }
+    },
+    {
+      "id": "mt-wizard-and-data-api-log-hunt",
+      "kind": "detection",
+      "storySlug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+      "organization": "Six Apart (Movable Type)",
+      "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-23",
+      "context": "Hunts Apache and Nginx access logs for non-404 mt-wizard.cgi exploitation (CVE-2026-125615) and unauthenticated mt-data-api.cgi list scraping (CVE-2026-144980) ahead of CISA's Dec 26 BOD 26-04 deadline.",
+      "limitations": "Relies on retained web-server access logs since late November 2026; legitimate CMS integrations using Data API will appear in IP frequency counts and must be separated from external scrapers.",
+      "sources": [
+        {
+          "id": "mt-cve-125615",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-125615): CVSS 9.8 mt-wizard.cgi OS command injection + PowerCMS scope",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-125615",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-125615",
+          "sha256": "237f813debd968eaa723e52d9e3adb6583ede1cb24ae19941195f70906875641"
+        },
+        {
+          "id": "mt-cve-144980",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-144980): CVSS 4.0 8.7 observable discrepancy + CISA SSVC active",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-144980",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-144980",
+          "sha256": "03ef0c92d389d5e8c05d13def83ead7dcd451a2976c5f76c02180c64a0e753fe"
+        },
+        {
+          "id": "mt-cisa-kev",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): Both Movable Type CVEs due Dec 26 under BOD 26-04",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cisa-kev",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+          "sha256": "079a26fce0410b056fad360a12d15b92057181d9460fbbbc958d6cf87f175bd1"
+        }
+      ],
+      "artifact": {
+        "id": "mt-hunt-cgi-access-logs",
+        "filename": "hunt-movabletype-kev-logs.sh",
+        "language": "sh",
+        "description": "Search Apache/Nginx access logs from November 20, 2026 onward for external hits against mt-wizard.cgi (CVE-2026-125615) and anomalous mt-data-api.cgi list queries (CVE-2026-144980).",
+        "code": "# 1. Flag any HTTP request targeting mt-wizard.cgi (especially non-404 responses)\ngrep -rnE 'mt-wizard\\.cgi' /var/log/apache2/ /var/log/nginx/ 2>/dev/null \\\n  | grep -v ' 404 ' || echo \"No non-404 mt-wizard.cgi hits found\"\n\n# 2. Inspect mt-data-api.cgi list endpoint traffic volume by client IP\ngrep -rhE 'mt-data-api\\.cgi/.*/(entries|assets|users|sites|blogs|contentData)' \\\n  /var/log/apache2/ /var/log/nginx/ 2>/dev/null \\\n  | awk '{print $1}' | sort | uniq -c | sort -nr | head -n 20"
+      }
     },
     {
       "id": "trellix-hx-enisa-kev-parity",

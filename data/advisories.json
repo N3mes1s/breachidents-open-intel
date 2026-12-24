@@ -1,10 +1,274 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-23",
+  "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 16,
+  "count": 20,
   "advisories": [
+    {
+      "id": "CVE-2026-125615",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-125615",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-125615: Six Apart (Movable Type) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 3.0 9.8 / CVSS 4.0 9.3 Critical unauthenticated OS command injection (CWE-78, JVN#73624238, JPCERT-AT-2026-0036) in mt-wizard.cgi affecting all Movable Type releases back to EOL 3.3 plus Alfasado PowerCMS (5.x–7.x); added to CISA KEV 2026.12.23 with a December 26, 2026 deadline and mandatory BOD 26-04 forensic triage.",
+      "latestDateValue": "2026-12-23T20:30:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "organization": "Six Apart (Movable Type)",
+          "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "title": "Six Apart Movable Type: active mt-wizard.cgi RCE & Data API leak hit CISA KEV",
+          "incidentDate": "Dec 1 – Dec 22, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "079a26fce0410b056fad360a12d15b92057181d9460fbbbc958d6cf87f175bd1",
+          "receiptId": "mt-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cisa-kev",
+          "organization": "Six Apart (Movable Type)",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): Both Movable Type CVEs due Dec 26 under BOD 26-04",
+          "sourceName": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:18:29Z",
+          "shows": "Confirms CISA added both CVE-2026-125615 (forensicTriage=Yes) and CVE-2026-144980 (forensicTriage=No) to KEV catalog 2026.12.23 on December 23 with a three-day December 26 remediation deadline under BOD 26-04.",
+          "leavesOut": "Victim counts or malware families deployed after mt-wizard.cgi command execution."
+        },
+        {
+          "sha256": "237f813debd968eaa723e52d9e3adb6583ede1cb24ae19941195f70906875641",
+          "receiptId": "mt-cve-125615",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-125615",
+          "organization": "Six Apart (Movable Type)",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-125615): CVSS 9.8 mt-wizard.cgi OS command injection + PowerCMS scope",
+          "sourceName": "MITRE CVE.org API (JPCERT CNA & CISA-ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-125615",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "shows": "Confirms CVE-2026-125615 (CVSS 3.0 9.8 / CVSS 4.0 9.3 Critical, CWE-78) hits both Six Apart Movable Type (fixed in 9.3.2 / 9.0.12 / 8.8.8) and Alfasado PowerCMS (5.00–5.44, 6.00–6.84, 7.00–7.2), with CISA-ADP SSVC Exploitation=active, Automatable=yes, and Technical Impact=total.",
+          "leavesOut": "Exact HTTP parameter parsed unsafely inside mt-wizard.cgi and compromised host counts."
+        },
+        {
+          "sha256": "31e2cad6db4fc27eb8500703a515136c48d9d514d1ad961da73fcfd2bfa265c7",
+          "receiptId": "mt-sixapart-932",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-932",
+          "organization": "Six Apart (Movable Type)",
+          "title": "Six Apart Official Release (Dec 1, 2026): Movable Type 9.3.2 / 9.0.12 / 8.8.8 & mt-wizard.cgi removal",
+          "sourceName": "Six Apart MovableType.org Security Advisory",
+          "sourceUrl": "https://movabletype.org/news/2026/12/mt-932-released.html",
+          "date": "Dec 1, 2026",
+          "savedAt": "2026-12-23T20:20:26Z",
+          "shows": "Establishes Six Apart's official vendor confirmation of CVE-2026-125615 (MTC-31923), its extraordinary legacy reach back to EOL Movable Type 3.3, and the clean post-install deletion mitigation for mt-wizard.cgi.",
+          "leavesOut": "Whether active attackers chained mt-wizard.cgi with specific webshell families."
+        },
+        {
+          "sha256": "ad2e318b3df04c551b92980820e87e8b91fb0080709d984a500f2fe80f3b678e",
+          "receiptId": "mt-jvn-73624238",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-73624238",
+          "organization": "Six Apart (Movable Type)",
+          "title": "JPCERT/CC JVN#73624238 (Dec 1, 2026): Observed wild exploitation of CVE-2026-125615 & Cloud fix",
+          "sourceName": "JPCERT/CC & IPA Japan Vulnerability Notes (JVN)",
+          "sourceUrl": "https://jvn.jp/en/jp/JVN73624238",
+          "date": "Dec 1, 2026",
+          "savedAt": "2026-12-23T20:20:30Z",
+          "shows": "Provides independent Japanese national CERT (JPCERT/CC & IPA) corroboration of active exploitation on CVE-2026-125615, exact affected Premium 2.19 and earlier versions, and Dec 1 Cloud Edition remediation.",
+          "leavesOut": "Specific attacker IPs or payloads captured in Japan."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Exact HTTP parameter parsed unsafely inside mt-wizard.cgi and compromised host counts.",
+        "Whether active attackers chained mt-wizard.cgi with specific webshell families.",
+        "Specific attacker IPs or payloads captured in Japan.",
+        "Victim counts or malware families deployed after mt-wizard.cgi command execution."
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-144980",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-144980: Six Apart (Movable Type) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 4.0 8.7 / CVSS 3.0 7.5 High observable discrepancy vulnerability (CWE-203, JVN#87281170, JPCERT-AT-2026-0042) in Movable Type Data API list endpoints (mt-data-api.cgi) exposing hidden sensitive data across all versions back to EOL 5.1; fixed Dec 22 in 9.3.3 / 9.0.13 / 8.8.9 and added to CISA KEV 2026.12.23 (due December 26, 2026).",
+      "latestDateValue": "2026-12-23T20:30:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "organization": "Six Apart (Movable Type)",
+          "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "title": "Six Apart Movable Type: active mt-wizard.cgi RCE & Data API leak hit CISA KEV",
+          "incidentDate": "Dec 1 – Dec 22, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "03ef0c92d389d5e8c05d13def83ead7dcd451a2976c5f76c02180c64a0e753fe",
+          "receiptId": "mt-cve-144980",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-144980",
+          "organization": "Six Apart (Movable Type)",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-144980): CVSS 4.0 8.7 observable discrepancy + CISA SSVC active",
+          "sourceName": "MITRE CVE.org API (JPCERT CNA & CISA-ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-144980",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "shows": "Documents CVE-2026-144980 (CWE-203, CVSS 4.0 8.7 / CVSS 3.0 7.5 High) fixed in Movable Type 9.3.3 / 9.0.13 / 8.8.9 and enriched by CISA-ADP with Exploitation=active and Automatable=yes within 13 hours of MITRE publication on Dec 23.",
+          "leavesOut": "Specific Data API fields disclosed in observed exploitation."
+        },
+        {
+          "sha256": "079a26fce0410b056fad360a12d15b92057181d9460fbbbc958d6cf87f175bd1",
+          "receiptId": "mt-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cisa-kev",
+          "organization": "Six Apart (Movable Type)",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): Both Movable Type CVEs due Dec 26 under BOD 26-04",
+          "sourceName": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125615",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:18:29Z",
+          "shows": "Confirms CISA added both CVE-2026-125615 (forensicTriage=Yes) and CVE-2026-144980 (forensicTriage=No) to KEV catalog 2026.12.23 on December 23 with a three-day December 26 remediation deadline under BOD 26-04.",
+          "leavesOut": "Victim counts or malware families deployed after mt-wizard.cgi command execution."
+        },
+        {
+          "sha256": "295f81df75a593c512f4f79de63170e850a8aec8f2cab4b9d3ff69a0524bffe7",
+          "receiptId": "mt-sixapart-933",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-933",
+          "organization": "Six Apart (Movable Type)",
+          "title": "Six Apart Official Release (Dec 22, 2026): Movable Type 9.3.3 / 9.0.13 / 8.8.9 & companion RCEs",
+          "sourceName": "Six Apart MovableType.org Security Advisory",
+          "sourceUrl": "https://movabletype.org/news/2026/12/mt-933-released.html",
+          "date": "Dec 22, 2026",
+          "savedAt": "2026-12-23T20:20:26Z",
+          "shows": "Documents Six Apart's December 22 security release fixing CVE-2026-144980 (MTC-31924 / MTC-32016) alongside unauthenticated Listing Framework RCE (CVE-2026-139968), Content Field SQLi (CVE-2026-154040), and password-reset email injection (CVE-2026-150519).",
+          "leavesOut": "Exploitation telemetry breakdown between Japanese and global installations."
+        },
+        {
+          "sha256": "309d57dea7b8bf5bc5fcf9d62d14a0c0c121e36dcde2d7143cc0d074e05e3c10",
+          "receiptId": "mt-jvn-87281170",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-87281170",
+          "organization": "Six Apart (Movable Type)",
+          "title": "JPCERT/CC JVN#87281170 (Dec 22, 2026): Observed wild exploitation of CVE-2026-144980 & Cloud fix",
+          "sourceName": "JPCERT/CC & IPA Japan Vulnerability Notes (JVN)",
+          "sourceUrl": "https://jvn.jp/en/jp/JVN87281170",
+          "date": "Dec 22, 2026",
+          "savedAt": "2026-12-23T20:20:30Z",
+          "shows": "Provides independent JPCERT/CC national CERT confirmation of live exploitation against CVE-2026-144980 (reported by kta1kri), documents the companion CVSS 9.8 unauthenticated Perl RCE (CVE-2026-139968), and confirms Dec 22 Cloud Edition patching.",
+          "leavesOut": "Whether attackers have already begun chaining CVE-2026-144980 with CVE-2026-139968 in the wild."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Specific Data API fields disclosed in observed exploitation.",
+        "Exploitation telemetry breakdown between Japanese and global installations.",
+        "Whether attackers have already begun chaining CVE-2026-144980 with CVE-2026-139968 in the wild.",
+        "Victim counts or malware families deployed after mt-wizard.cgi command execution."
+      ]
+    },
+    {
+      "id": "CVE-2026-156441",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-156441",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-156441: Quantum (CatDV Server) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 3.1 9.1 Critical missing authentication flaw (CWE-306, CISA SSVC Automatable=yes, Technical Impact=total) in Quantum CatDV Server before 10.8.1 allowing unauthenticated remote creation of administrator user accounts; added to CISA KEV 2026.12.23 with a December 26, 2026 deadline and mandatory BOD 26-04 forensic triage.",
+      "latestDateValue": "2026-12-23T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+          "organization": "Quantum (CatDV Server)",
+          "canonicalUrl": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+          "title": "Quantum CatDV Server: zero-day admin creation & SQLi hit CISA KEV with 72h deadline",
+          "incidentDate": "Dec 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "2f466a7edb73453b799292f029754ff511b6cc0b0afe892c2280c3faa345ec46",
+          "receiptId": "qc-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cisa-kev",
+          "organization": "Quantum (CatDV Server)",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): 72-hour Dec 26 deadline & mandatory forensic triage",
+          "sourceName": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:18:29Z",
+          "shows": "Proves CISA added both CVE-2026-156441 and CVE-2026-156442 to KEV catalog 2026.12.23 on December 23 with a three-day December 26 BOD 26-04 due date and mandatory forensic triage on both vulnerabilities.",
+          "leavesOut": "Victim sector distribution or threat-actor attribution behind the December 2026 exploitation."
+        },
+        {
+          "sha256": "c70d5b7a39df78a0c6f0aa3e674bdb99a4f577c033a40ba4178d8f749a471ae3",
+          "receiptId": "qc-cve-156441",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156441",
+          "organization": "Quantum (CatDV Server)",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-156441): CVSS 9.1 unauthenticated admin creation + CISA SSVC active",
+          "sourceName": "MITRE CVE.org API (MITRE CNA & CISA-ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-156441",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "shows": "Confirms CVE-2026-156441 (CVSS 3.1 9.1 Critical, CWE-306) allows unauthenticated remote administrator account creation on CatDV Server before 10.8.1, confirms December 2026 in-the-wild exploitation, and carries CISA-ADP SSVC Exploitation=active, Automatable=yes, and Technical Impact=total updated Dec 23 at 18:43 UTC.",
+          "leavesOut": "Exact HTTP endpoint or API call exploited to create administrator accounts and customer victim counts beyond Quantum's bulletin."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Exact HTTP endpoint or API call exploited to create administrator accounts and customer victim counts beyond Quantum's bulletin.",
+        "Victim sector distribution or threat-actor attribution behind the December 2026 exploitation."
+      ]
+    },
+    {
+      "id": "CVE-2026-156442",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-156442",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-156442: Quantum (CatDV Server) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 3.1 7.7 High Scope Changed SQL injection vulnerability (CWE-89, CISA SSVC Technical Impact=total) in Quantum CatDV Server before 10.8.1 allowing privileged authenticated users to execute SQL commands over the network; added to CISA KEV 2026.12.23 with a December 26, 2026 deadline and mandatory BOD 26-04 forensic triage.",
+      "latestDateValue": "2026-12-23T20:28:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+          "organization": "Quantum (CatDV Server)",
+          "canonicalUrl": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev",
+          "title": "Quantum CatDV Server: zero-day admin creation & SQLi hit CISA KEV with 72h deadline",
+          "incidentDate": "Dec 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "2f466a7edb73453b799292f029754ff511b6cc0b0afe892c2280c3faa345ec46",
+          "receiptId": "qc-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cisa-kev",
+          "organization": "Quantum (CatDV Server)",
+          "title": "CISA KEV Catalog 2026.12.23 (Dec 23, 2026): 72-hour Dec 26 deadline & mandatory forensic triage",
+          "sourceName": "CISA Known Exploited Vulnerabilities (KEV) Catalog",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:18:29Z",
+          "shows": "Proves CISA added both CVE-2026-156441 and CVE-2026-156442 to KEV catalog 2026.12.23 on December 23 with a three-day December 26 BOD 26-04 due date and mandatory forensic triage on both vulnerabilities.",
+          "leavesOut": "Victim sector distribution or threat-actor attribution behind the December 2026 exploitation."
+        },
+        {
+          "sha256": "790f1b5fc0112a8a3be073a2e063a5ee4d2b49757228fb8614c39251626b79c6",
+          "receiptId": "qc-cve-156442",
+          "permalink": "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156442",
+          "organization": "Quantum (CatDV Server)",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-156442): CVSS 7.7 Scope Changed SQL injection + CISA SSVC active",
+          "sourceName": "MITRE CVE.org API (MITRE CNA & CISA-ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-156442",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-23T20:19:33Z",
+          "shows": "Documents CVE-2026-156442 (CVSS 3.1 7.7 High, Scope Changed, CWE-89) affecting CatDV Server prior to 10.8.1 with confirmed December 2026 in-the-wild exploitation and CISA-ADP SSVC Exploitation=active and Technical Impact=total.",
+          "leavesOut": "The exact SQL query parameter or API route vulnerable to injection."
+        }
+      ],
+      "unresolvedQuestions": [
+        "The exact SQL query parameter or API route vulnerable to injection.",
+        "Victim sector distribution or threat-actor attribution behind the December 2026 exploitation."
+      ]
+    },
     {
       "id": "CVE-2026-145459",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-145459",
