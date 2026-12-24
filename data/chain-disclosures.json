@@ -10,7 +10,7 @@
       "title": "Yotpo e-commerce SaaS, 2026",
       "canonicalUrl": "https://breachidents.com/chains#chain-yotpo-2026-saas-cascade",
       "summary": "Unauthorized access to an internal Yotpo system exposed shopper contact and order data across seven linked stories spanning Yotpo, Barnes & Noble (and Paper Source), Filter by Molly-Mae, Lumene, Ledger, Kmart Australia, and Beyond The Vines while merchant storefronts and payment cards stayed untouched.",
-      "organizationCount": 8,
+      "organizationCount": 9,
       "latestUpdateIso": "2026-12-24",
       "disclosures": [
         {
@@ -28,10 +28,10 @@
           "safetyBoundaryText": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
           "unresolvedQuestion": "Initial entry path withheld by vendor",
           "latestMaterialUpdate": {
-            "revisionId": "Rev F",
+            "revisionId": "Rev G",
             "date": "Dec 24, 2026",
             "isoDay": "2026-12-24",
-            "summary": "Expanded the Yotpo SaaS supply-chain cascade to eight linked stories by adding Casio Computer Co., Ltd. as the seventh confirmed downstream brand following Casio's December 22"
+            "summary": "Expanded the Yotpo SaaS supply-chain cascade to nine linked stories by adding IKEA (Ingka Group / IKEA Belgium) as the eighth confirmed downstream brand following December 21"
           },
           "receipt": {
             "id": "yt-ceo-notice",
@@ -191,6 +191,31 @@
             "sourceTier": "secondary-receipt",
             "actionLabel": "Inspect archived note",
             "sha256": "cbe398a4cd71666fc0c1c19e218566c6e07460862f74a9e11dfeca293d129be6"
+          }
+        },
+        {
+          "organization": "IKEA",
+          "companySlug": "ikea",
+          "companyUrl": "https://breachidents.com/companies/ikea",
+          "storySlug": "ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 21, 2026",
+          "disclosureDateIso": "2026-12-21",
+          "confirmedImpact": "Names, nicknames, and email addresses of ~935,000 Belgian IKEA Family reviewers (pre-Sep 2024)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Customer bank card details and IKEA core storefronts stayed unaffected",
+          "unresolvedQuestion": "Global aggregate customer headcount across all 31 Ingka Group markets.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "ikea-ingka",
+            "label": "Ingka Group Official Newsroom (ingka.com)",
+            "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-ingka",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "fe81cdccbd319e5997c55877db03a083ed8582f026fd6e982c31dcf08ce33511"
           }
         },
         {

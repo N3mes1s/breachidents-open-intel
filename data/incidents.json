@@ -3,8 +3,92 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 173,
+  "count": 175,
   "incidents": [
+    {
+      "slug": "kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach",
+      "organization": "KFC Japan",
+      "title": "KFC Japan: External cloud analytics breach puts 17.45M app & prepaid PIN records at risk",
+      "canonicalUrl": "https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach",
+      "incidentDate": "Dec 18–23, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized access to unnamed external cloud data-analytics vendor (Dec 18)",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Up to 17.45M app member records (including KFC Card numbers + PINs) & employee PII in analytics",
+      "whatHeldShort": "Credit cards, login passwords, and mobile ordering stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-24T07:38:00.000Z",
+      "modifiedDateValue": "2026-12-24T07:38:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "kfc-jp-notice",
+          "label": "Kentucky Fried Chicken Japan Ltd. (kfc.co.jp)",
+          "url": "https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP",
+          "permalink": "https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach#receipt-kfc-jp-notice",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-24T07:31:51Z",
+          "sha256": "76246788b93b043365e4d2557043bb4f8294e9c6ee04073df2975a1e1b0cd610"
+        }
+      ]
+    },
+    {
+      "slug": "ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+      "organization": "IKEA",
+      "title": "IKEA: Yotpo breach exposes 935,000 Belgian shopper review records",
+      "canonicalUrl": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+      "incidentDate": "Dec 10–22, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Third-party SaaS breach",
+        "detail": "Unauthorized download from Yotpo internal systems holding IKEA review records",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Names, nicknames, and email addresses of ~935,000 Belgian IKEA Family reviewers (pre-Sep 2024)",
+      "whatHeldShort": "Customer bank card details and IKEA core storefronts stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-24T07:36:00.000Z",
+      "modifiedDateValue": "2026-12-24T07:36:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ikea-ingka",
+          "label": "Ingka Group Official Newsroom (ingka.com)",
+          "url": "https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo",
+          "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-ingka",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-24T07:39:13Z",
+          "sha256": "fe81cdccbd319e5997c55877db03a083ed8582f026fd6e982c31dcf08ce33511"
+        },
+        {
+          "id": "ikea-au-notice",
+          "label": "IKEA Australia Corporate News (ikea.com)",
+          "url": "https://www.ikea.com/au/en/newsroom/corporate-news/yotpo-data-security-incident-and-ikea-australia-pub7c4d0a10",
+          "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-au-notice",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-24T07:39:13Z",
+          "sha256": "c6ca5f7a433b5dd4fb28c33f8975d1498cbc012a1f196dc102162cd7194956e2"
+        },
+        {
+          "id": "ikea-nl-notice",
+          "label": "IKEA Netherlands Customer Service (ikea.com)",
+          "url": "https://www.ikea.com/nl/nl/customer-service/belangrijke-informatie-over-een-datalek-bij-onze-dienstverlener-yotpo-pubcca33470",
+          "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-nl-notice",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-24T07:39:14Z",
+          "sha256": "011d53b9ebc58f33aaf1585192c178ff9d8ed0b1fc933312667a60253332eb86"
+        }
+      ]
+    },
     {
       "slug": "yotpo-dec-2026-internal-system-merchant-customer-breach",
       "organization": "Yotpo",
@@ -23,7 +107,7 @@
       "whatHeldShort": "Yotpo live platform stayed online; merchant storefronts, passwords, and payment cards untouched",
       "safetyBoundaryConfirmed": true,
       "publishedAt": "2026-12-15T09:10:00.000Z",
-      "modifiedDateValue": "2026-12-24T07:22:00.000Z",
+      "modifiedDateValue": "2026-12-24T07:36:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 2,
       "primarySources": [

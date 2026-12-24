@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 151,
+  "count": 155,
   "references": [
     {
       "id": "bbnx-dns-saas-inventory-check",
@@ -123,6 +123,126 @@
         "language": "sh",
         "description": "Scan storefront repositories and deployment manifests for remaining Yotpo widget URLs, API keys, or customer-PII export webhooks across regional sites.",
         "code": "# Search e-commerce repos and configs for active Yotpo endpoints or API keys\nREPO_DIR=\"${1:-.}\"\ngrep -rnEi 'yotpo\\.com|YOTPO_APP_KEY|YOTPO_SECRET|staticw2\\.yotpo|api\\.yotpo' \"$REPO_DIR\" \\\n  --exclude-dir=node_modules --exclude-dir=.git \\\n  || echo \"No active Yotpo references found in $REPO_DIR\""
+      }
+    },
+    {
+      "id": "ik-brand-dmarc-check",
+      "kind": "detection",
+      "storySlug": "ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+      "organization": "IKEA",
+      "canonicalUrl": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-24",
+      "context": "Confirms strict DMARC p=reject and SPF -all enforcement across primary retail domains to block exact-domain spoofing after customer email leaks.",
+      "limitations": "Does not prevent lookalike domain registrations or SMS smishing campaigns; pair with domain lookalike monitoring.",
+      "sources": [
+        {
+          "id": "ikea-osint",
+          "title": "Passive Dec 24 DNS & DMARC check for ikea.com",
+          "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-osint",
+          "sha256": "ea8212e8ac9a28a91d950f31730bbd471cff56a61e92259ebeff7e895a9c3acd"
+        }
+      ],
+      "artifact": {
+        "id": "ik-hunt-lookalike-mail",
+        "filename": "check-brand-dmarc-alignment.sh",
+        "language": "sh",
+        "description": "Verify DMARC p=reject and strict SPF -all enforcement across regional retail domains.",
+        "code": "for d in \"$@\"; do\n  echo \"=== $d ===\"\n  dig +short TXT \"_dmarc.$d\"\n  dig +short TXT \"$d\" | grep -i 'v=spf1'\ndone"
+      }
+    },
+    {
+      "id": "ik-review-vendor-retention-audit",
+      "kind": "detection",
+      "storySlug": "ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+      "organization": "IKEA",
+      "canonicalUrl": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-24",
+      "context": "Locates active or legacy product-review SaaS integrations so retailers can enforce customer PII retention limits and purge pre-2025 export tables.",
+      "limitations": "Historical SaaS tenants disconnected from current git repos still require vendor-side DPA deletion verification even after code references are removed.",
+      "sources": [
+        {
+          "id": "ikea-ingka",
+          "title": "Ingka Group Official Corporate Statement (Dec 16–17, 2026): Confirmed Yotpo breach across IKEA.com",
+          "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-ingka",
+          "sourceUrl": "https://www.ingka.com/newsroom/corporate-statements/third-party-data-security-incident-yotpo/",
+          "sha256": "fe81cdccbd319e5997c55877db03a083ed8582f026fd6e982c31dcf08ce33511"
+        },
+        {
+          "id": "ikea-au-notice",
+          "title": "IKEA Australia Official Notice (Dec 21, 2026): Pre-2025 reviewer downloads & untouched IKEA systems",
+          "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-au-notice",
+          "sourceUrl": "https://www.ikea.com/au/en/newsroom/corporate-news/yotpo-data-security-incident-and-ikea-australia-pub7c4d0a10/",
+          "sha256": "c6ca5f7a433b5dd4fb28c33f8975d1498cbc012a1f196dc102162cd7194956e2"
+        },
+        {
+          "id": "ikea-nl-notice",
+          "title": "IKEA Netherlands Customer Notice (Dec 2026): Reviewed-product order data & Dutch DPA filing",
+          "permalink": "https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach#receipt-ikea-nl-notice",
+          "sourceUrl": "https://www.ikea.com/nl/nl/customer-service/belangrijke-informatie-over-een-datalek-bij-onze-dienstverlener-yotpo-pubcca33470/",
+          "sha256": "011d53b9ebc58f33aaf1585192c178ff9d8ed0b1fc933312667a60253332eb86"
+        }
+      ],
+      "artifact": {
+        "id": "ik-audit-saas-retention",
+        "filename": "audit-saas-review-retention.sh",
+        "language": "sh",
+        "description": "Search analytics and storefront integration configs for long-lived third-party review exports missing explicit retention or deletion controls.",
+        "code": "# Flag storefront connectors exporting customer email/name fields to review SaaS vendors\nREPO_DIR=\"${1:-.}\"\ngrep -rnEi 'yotpo|bazaarvoice|trustpilot|reviews\\.io' \"$REPO_DIR\" \\\n  --exclude-dir=node_modules --exclude-dir=.git \\\n  || echo \"No review-vendor integration strings found in $REPO_DIR\""
+      }
+    },
+    {
+      "id": "kfc-analytics-pin-schema-audit",
+      "kind": "detection",
+      "storySlug": "kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach",
+      "organization": "KFC Japan",
+      "canonicalUrl": "https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-24",
+      "context": "Identifies unmasked prepaid card numbers, PINs, and credential fields accidentally synced into external cloud BI or analytics warehouses so teams can strip or tokenize them.",
+      "limitations": "Column-name regex checks can miss obfuscated or Japanese-transliterated field names (such as ansho_bango); pair with DLP content classifiers on sampled rows.",
+      "sources": [
+        {
+          "id": "kfc-jp-notice",
+          "title": "KFC Japan Official Notice (Dec 23, 2026): External cloud analytics breach, 17.45M scope & KFC Card PINs",
+          "permalink": "https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach#receipt-kfc-jp-notice",
+          "sourceUrl": "https://www.kfc.co.jp/notices/5fVyQ8CSOOJSgO4T7r2qVP",
+          "sha256": "76246788b93b043365e4d2557043bb4f8294e9c6ee04073df2975a1e1b0cd610"
+        }
+      ],
+      "artifact": {
+        "id": "kfc-audit-etl-secrets",
+        "filename": "audit-analytics-etl-sensitive-columns.sql",
+        "language": "sql",
+        "description": "Read-only SQL inventory for cloud data warehouses (BigQuery/Snowflake/Postgres) flagging unmasked PIN, prepaid card, CVV, or token columns replicated into analytics schemas.",
+        "code": "-- Scan analytics warehouse column metadata for sensitive payment/PIN fields\nSELECT table_schema, table_name, column_name, data_type\nFROM information_schema.columns\nWHERE LOWER(column_name) ~ '(pin|card_num|prepaid|cvv|pass|secret|token|ssn|mynumber)'\n  AND table_schema NOT IN ('pg_catalog', 'information_schema')\nORDER BY table_schema, table_name;"
+      }
+    },
+    {
+      "id": "kfc-dmarc-presence-check",
+      "kind": "detection",
+      "storySlug": "kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach",
+      "organization": "KFC Japan",
+      "canonicalUrl": "https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-24",
+      "context": "Catches missing _dmarc TXT records on high-volume consumer domains before post-breach phishing waves target leaked customer email lists.",
+      "limitations": "Confirms record existence only; verify policy is set to p=reject with strict SPF/DKIM alignment rather than monitoring-only p=none.",
+      "sources": [
+        {
+          "id": "kfc-osint",
+          "title": "Passive Dec 24 DNS & RDAP check for kfc.co.jp & www.kfc.co.jp",
+          "permalink": "https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach#receipt-kfc-osint",
+          "sha256": "4fa68634c39633f59192c1edfbe5ad3d64e145e61b1aeeba28c3d032e8f19139"
+        }
+      ],
+      "artifact": {
+        "id": "kfc-check-dmarc",
+        "filename": "verify-dmarc-present.sh",
+        "language": "sh",
+        "description": "Verify that every customer-facing brand domain publishes an enforcing DMARC record.",
+        "code": "DOMAIN=\"${1:?Usage: $0 domain.tld}\"\nDMARC=$(dig +short TXT \"_dmarc.$DOMAIN\")\nif [ -z \"$DMARC\" ]; then\n  echo \"FAIL: Missing _dmarc.$DOMAIN record\"\n  exit 1\nfi\necho \"DMARC ($DOMAIN): $DMARC\""
       }
     },
     {

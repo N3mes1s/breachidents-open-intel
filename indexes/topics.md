@@ -5,7 +5,7 @@ Snapshot date (UTC): `2026-12-24` | Full directory: [breachidents.com/topics](ht
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
 | [Vector withheld](https://breachidents.com/topics/vector-withheld) | 47 | 0 | 47 | [Yotpo](https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach) |
-| [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 36 | 31 | 5 | [Casio](https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach) |
+| [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 31 | 21 | 9 | [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 27 | 25 | 2 | [Six Apart (Movable Type)](https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 15 | 11 | 4 | [Guitar Center](https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards) |
