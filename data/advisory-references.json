@@ -3,14 +3,14 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 49,
+  "count": 50,
   "advisories": [
     {
       "id": "CVE-2026-125615",
       "eligibleStandalone": true,
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-125615",
       "relation": "cisa-kev",
-      "latestDateValue": "2026-12-23T20:30:00.000Z",
+      "latestDateValue": "2026-12-24T13:22:00.000Z",
       "uniquePrimaryCount": 4,
       "stories": [
         {
@@ -18,8 +18,8 @@
           "organization": "Six Apart (Movable Type)",
           "companyUrl": "https://breachidents.com/companies/six-apart-movable-type",
           "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
-          "title": "Six Apart Movable Type: active mt-wizard.cgi RCE & Data API leak hit CISA KEV",
-          "incidentDate": "Dec 1 – Dec 22, 2026",
+          "title": "Six Apart Movable Type: three active flaws including CVSS 9.8 Perl RCE hit CISA KEV & JPCERT",
+          "incidentDate": "Dec 1 – Dec 24, 2026",
           "evidence": "confirmed"
         }
       ],
@@ -59,11 +59,11 @@
       ]
     },
     {
-      "id": "CVE-2026-144980",
+      "id": "CVE-2026-139968",
       "eligibleStandalone": true,
-      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-144980",
-      "relation": "cisa-kev",
-      "latestDateValue": "2026-12-23T20:30:00.000Z",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-139968",
+      "relation": "cve",
+      "latestDateValue": "2026-12-24T13:22:00.000Z",
       "uniquePrimaryCount": 4,
       "stories": [
         {
@@ -71,8 +71,61 @@
           "organization": "Six Apart (Movable Type)",
           "companyUrl": "https://breachidents.com/companies/six-apart-movable-type",
           "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
-          "title": "Six Apart Movable Type: active mt-wizard.cgi RCE & Data API leak hit CISA KEV",
-          "incidentDate": "Dec 1 – Dec 22, 2026",
+          "title": "Six Apart Movable Type: three active flaws including CVSS 9.8 Perl RCE hit CISA KEV & JPCERT",
+          "incidentDate": "Dec 1 – Dec 24, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "28484dba9af07eb7369b425d2c12c1278b47a550b30a0478ae95142ec404d3c7",
+          "receiptId": "mt-jvn-87281170-dec24",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-87281170-dec24",
+          "sourceName": "JPCERT/CC & IPA Japan Vulnerability Notes (JVN)",
+          "sourceUrl": "https://jvn.jp/en/jp/JVN87281170/index.html",
+          "date": "Dec 24, 2026"
+        },
+        {
+          "sha256": "8fc4482c4faea0dde5fbe3a83f3d4ef719d10f824ba48fbeb64ac5b417bb2c1f",
+          "receiptId": "mt-jpcert-at260042",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jpcert-at260042",
+          "sourceName": "JPCERT Coordination Center (JPCERT/CC)",
+          "sourceUrl": "https://www.jpcert.or.jp/at/2026/at260042.html",
+          "date": "Dec 24, 2026"
+        },
+        {
+          "sha256": "9626bad33a5a62425cbbf6488413ab2dff02fef9b5cd9ddf09e379d3063b8d5b",
+          "receiptId": "mt-sixapart-jp-dec24",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-jp-dec24",
+          "sourceName": "Six Apart Japan Movable Type News",
+          "sourceUrl": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+          "date": "Dec 24, 2026"
+        },
+        {
+          "sha256": "af370e3c767c13947913f6cef901eada498c825930c79216587c888833aba21e",
+          "receiptId": "mt-cve-139968",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-139968",
+          "sourceName": "MITRE CVE.org API (JPCERT CNA & CISA-ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-139968",
+          "date": "Dec 23, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-144980",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-24T13:22:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "organization": "Six Apart (Movable Type)",
+          "companyUrl": "https://breachidents.com/companies/six-apart-movable-type",
+          "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "title": "Six Apart Movable Type: three active flaws including CVSS 9.8 Perl RCE hit CISA KEV & JPCERT",
+          "incidentDate": "Dec 1 – Dec 24, 2026",
           "evidence": "confirmed"
         }
       ],

@@ -3,23 +3,23 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 20,
+  "count": 21,
   "advisories": [
     {
       "id": "CVE-2026-125615",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-125615",
       "relation": "cisa-kev",
       "headline": "CVE-2026-125615: Six Apart (Movable Type) security advisory and archived disclosures",
-      "deck": "Actively exploited CVSS 3.0 9.8 / CVSS 4.0 9.3 Critical unauthenticated OS command injection (CWE-78, JVN#73624238, JPCERT-AT-2026-0036) in mt-wizard.cgi affecting all Movable Type releases back to EOL 3.3 plus Alfasado PowerCMS (5.x–7.x); added to CISA KEV 2026.12.23 with a December 26, 2026 deadline and mandatory BOD 26-04 forensic triage.",
-      "latestDateValue": "2026-12-23T20:30:00.000Z",
+      "deck": "Actively exploited CVSS 3.0 9.8 / CVSS 4.0 9.3 Critical unauthenticated OS command injection (CWE-78, JVN#73624238, JPCERT-AT-2026-0036) in mt-wizard.cgi affecting all Movable Type releases back to EOL 3.3 plus Alfasado PowerCMS (5.x-7.x); added to CISA KEV 2026.12.23 with a December 26, 2026 deadline and mandatory BOD 26-04 forensic triage.",
+      "latestDateValue": "2026-12-24T13:22:00.000Z",
       "uniquePrimaryCount": 4,
       "stories": [
         {
           "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
           "organization": "Six Apart (Movable Type)",
           "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
-          "title": "Six Apart Movable Type: active mt-wizard.cgi RCE & Data API leak hit CISA KEV",
-          "incidentDate": "Dec 1 – Dec 22, 2026",
+          "title": "Six Apart Movable Type: three active flaws including CVSS 9.8 Perl RCE hit CISA KEV & JPCERT",
+          "incidentDate": "Dec 1 – Dec 24, 2026",
           "relation": "cve",
           "evidence": "confirmed"
         }
@@ -86,20 +86,100 @@
       ]
     },
     {
-      "id": "CVE-2026-144980",
-      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-144980",
-      "relation": "cisa-kev",
-      "headline": "CVE-2026-144980: Six Apart (Movable Type) security advisory and archived disclosures",
-      "deck": "Actively exploited CVSS 4.0 8.7 / CVSS 3.0 7.5 High observable discrepancy vulnerability (CWE-203, JVN#87281170, JPCERT-AT-2026-0042) in Movable Type Data API list endpoints (mt-data-api.cgi) exposing hidden sensitive data across all versions back to EOL 5.1; fixed Dec 22 in 9.3.3 / 9.0.13 / 8.8.9 and added to CISA KEV 2026.12.23 (due December 26, 2026).",
-      "latestDateValue": "2026-12-23T20:30:00.000Z",
+      "id": "CVE-2026-139968",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-139968",
+      "relation": "cve",
+      "headline": "CVE-2026-139968: Six Apart (Movable Type) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 3.0 9.8 / CVSS 4.0 9.3 Critical unauthenticated Perl code injection (CWE-94, MTC-32015, JVN#87281170, JPCERT-AT-2026-0042) in Movable Type's Listing Framework affecting all versions back to EOL 5.1 (fixed Dec 22 in 9.3.3 / 9.0.13 / 8.8.9); confirmed exploited in the wild by Six Apart Japan and JPCERT/CC on December 24 at 15:00 JST (not yet in CISA KEV as of Dec 24 13:15 UTC).",
+      "latestDateValue": "2026-12-24T13:22:00.000Z",
       "uniquePrimaryCount": 4,
       "stories": [
         {
           "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
           "organization": "Six Apart (Movable Type)",
           "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
-          "title": "Six Apart Movable Type: active mt-wizard.cgi RCE & Data API leak hit CISA KEV",
-          "incidentDate": "Dec 1 – Dec 22, 2026",
+          "title": "Six Apart Movable Type: three active flaws including CVSS 9.8 Perl RCE hit CISA KEV & JPCERT",
+          "incidentDate": "Dec 1 – Dec 24, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "28484dba9af07eb7369b425d2c12c1278b47a550b30a0478ae95142ec404d3c7",
+          "receiptId": "mt-jvn-87281170-dec24",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-87281170-dec24",
+          "organization": "Six Apart (Movable Type)",
+          "title": "JVN#87281170 English Update (Dec 24, 2026): Observed wild exploitation of CVE-2026-139968 & CVE-2026-144980",
+          "sourceName": "JPCERT/CC & IPA Japan Vulnerability Notes (JVN)",
+          "sourceUrl": "https://jvn.jp/en/jp/JVN87281170/index.html",
+          "date": "Dec 24, 2026",
+          "savedAt": "2026-12-24T13:16:32Z",
+          "shows": "Documents the official English JVN#87281170 revision published December 24 confirming active in-the-wild exploitation of both CVE-2026-139968 (CVSS 9.8 Perl RCE) and CVE-2026-144980.",
+          "leavesOut": "Whether CISA has scheduled CVE-2026-139968 for its next KEV catalog drop."
+        },
+        {
+          "sha256": "8fc4482c4faea0dde5fbe3a83f3d4ef719d10f824ba48fbeb64ac5b417bb2c1f",
+          "receiptId": "mt-jpcert-at260042",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jpcert-at260042",
+          "organization": "Six Apart (Movable Type)",
+          "title": "JPCERT-AT-2026-0042 (Updated Dec 24, 2026): National CERT alert confirming wild CVE-2026-139968 attacks",
+          "sourceName": "JPCERT Coordination Center (JPCERT/CC)",
+          "sourceUrl": "https://www.jpcert.or.jp/at/2026/at260042.html",
+          "date": "Dec 24, 2026",
+          "savedAt": "2026-12-24T13:16:31Z",
+          "shows": "Provides independent Japanese national CERT (JPCERT/CC) confirmation on December 24 that live attacks are exploiting CVE-2026-139968 alongside CVE-2026-144980, and warns that disabling the Data API solely inside the Admin Panel still leaves authenticated system admins able to reach it.",
+          "leavesOut": "Network IOCs or exploit payloads captured in JPCERT/CC telemetry."
+        },
+        {
+          "sha256": "9626bad33a5a62425cbbf6488413ab2dff02fef9b5cd9ddf09e379d3063b8d5b",
+          "receiptId": "mt-sixapart-jp-dec24",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-jp-dec24",
+          "organization": "Six Apart (Movable Type)",
+          "title": "Six Apart Japan Advisory Update (Dec 24 15:00 JST): Active CVE-2026-139968 attacks & Cloud victim contact",
+          "sourceName": "Six Apart Japan Movable Type News",
+          "sourceUrl": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+          "date": "Dec 24, 2026",
+          "savedAt": "2026-12-24T13:17:19Z",
+          "shows": "Confirms directly from Six Apart Japan that CVE-2026-139968 is now actively exploited in the wild (added Dec 24 at 15:00 JST / 06:00 UTC) and reveals that Movable Type Cloud Edition customers suspected of having been targeted were individually notified, while SaaS MovableType.net stayed unaffected.",
+          "leavesOut": "Number of Cloud Edition tenants individually notified or specific attack payloads."
+        },
+        {
+          "sha256": "af370e3c767c13947913f6cef901eada498c825930c79216587c888833aba21e",
+          "receiptId": "mt-cve-139968",
+          "permalink": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-139968",
+          "organization": "Six Apart (Movable Type)",
+          "title": "MITRE CVE 5.2 JSON (CVE-2026-139968): CVSS 9.8 unauthenticated Listing Framework Perl RCE",
+          "sourceName": "MITRE CVE.org API (JPCERT CNA & CISA-ADP)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-139968",
+          "date": "Dec 23, 2026",
+          "savedAt": "2026-12-24T13:16:28Z",
+          "shows": "Verifies CVE-2026-139968 (CWE-94, CVSS 3.0 9.8 / CVSS 4.0 9.3 Critical) with CISA-ADP SSVC Automatable=yes and Technical Impact=total, fixed in Movable Type 9.3.3 / 9.0.13 / 8.8.9.",
+          "leavesOut": "Dec 24 active exploitation status (CISA-ADP SSVC was timestamped Dec 23 17:09 UTC prior to Six Apart Japan's Dec 24 06:00 UTC update)."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Dec 24 active exploitation status (CISA-ADP SSVC was timestamped Dec 23 17:09 UTC prior to Six Apart Japan's Dec 24 06:00 UTC update).",
+        "Number of Cloud Edition tenants individually notified or specific attack payloads.",
+        "Network IOCs or exploit payloads captured in JPCERT/CC telemetry.",
+        "Whether CISA has scheduled CVE-2026-139968 for its next KEV catalog drop."
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-144980",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-144980: Six Apart (Movable Type) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS 4.0 8.7 / CVSS 3.0 7.5 High observable discrepancy vulnerability (CWE-203, JVN#87281170, JPCERT-AT-2026-0042) in Movable Type Data API list endpoints (mt-data-api.cgi) exposing hidden sensitive data across all versions back to EOL 5.1; fixed Dec 22 in 9.3.3 / 9.0.13 / 8.8.9 and added to CISA KEV 2026.12.23 (due December 26, 2026).",
+      "latestDateValue": "2026-12-24T13:22:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "organization": "Six Apart (Movable Type)",
+          "canonicalUrl": "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev",
+          "title": "Six Apart Movable Type: three active flaws including CVSS 9.8 Perl RCE hit CISA KEV & JPCERT",
+          "incidentDate": "Dec 1 – Dec 24, 2026",
           "relation": "cve",
           "evidence": "confirmed"
         }

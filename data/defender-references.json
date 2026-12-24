@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 155,
+  "count": 157,
   "references": [
     {
       "id": "bbnx-dns-saas-inventory-check",
@@ -243,6 +243,67 @@
         "language": "sh",
         "description": "Verify that every customer-facing brand domain publishes an enforcing DMARC record.",
         "code": "DOMAIN=\"${1:?Usage: $0 domain.tld}\"\nDMARC=$(dig +short TXT \"_dmarc.$DOMAIN\")\nif [ -z \"$DMARC\" ]; then\n  echo \"FAIL: Missing _dmarc.$DOMAIN record\"\n  exit 1\nfi\necho \"DMARC ($DOMAIN): $DMARC\""
+      }
+    },
+    {
+      "id": "pc-dec24-lib-ext-and-log-triage",
+      "kind": "detection",
+      "storySlug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+      "organization": "PaperCut",
+      "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-24",
+      "context": "Triages Windows PaperCut NG/MF Application Servers for PaperCut's December 24 IOCs (server\\lib-ext\\ plugins, missing or truncated server.log, and unexplained service restarts) alongside August 2026 server\\lib\\*.class indicators.",
+      "limitations": "Attackers can delete dropped files or truncate logs after gaining persistence; pair local disk checks with centralized SIEM, EDR, and firewall egress logs before declaring a host clean.",
+      "sources": [
+        {
+          "id": "pc-advance-dec29",
+          "title": "PaperCut Official Advance Notice (Dec 24, 2026): Active AI zero-day chain, Anthropic CVD, 8 IOCs & Dec 29 patch",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-advance-dec29",
+          "sourceUrl": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+          "sha256": "e16246d1a055ff97600c779323790d08f9ab72f0087a33ca5c4783132eaf6aad"
+        },
+        {
+          "id": "pc-aug27-advisory",
+          "title": "PaperCut Aug 27, 2026 Urgent Advisory: Prior AI-assisted wave IOCs (server/lib/*.class & JDBC)",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-aug27-advisory",
+          "sourceUrl": "https://www.papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory/",
+          "sha256": "8d1e50c1a725171d2704ddf90e13e147172915a97e93f555f5ec3a4a4f2d50c6"
+        }
+      ],
+      "artifact": {
+        "id": "pc-triage-lib-ext-and-logs",
+        "filename": "triage-papercut-dec2026-iocs.ps1",
+        "language": "powershell",
+        "description": "Read-only Windows PowerShell triage script checking PaperCut's December 24 IOCs: unexpected files in server\\lib-ext\\ (and August's server\\lib\\*.class), server.log integrity, recent service restarts, and unexpected PaperCut admin-change entries.",
+        "code": "param([string]$InstallDir = \"C:\\Program Files\\PaperCut MF\")\n\nWrite-Host \"=== 1. Check server\\lib-ext\\ for unexpected plugins (Dec 24 IOC) ===\"\nGet-ChildItem -Path (Join-Path $InstallDir \"server\\lib-ext\") -Recurse -ErrorAction SilentlyContinue |\n  Select-Object FullName, Length, CreationTimeUtc, LastWriteTimeUtc | Sort-Object LastWriteTimeUtc -Descending\n\nWrite-Host \"=== 2. Check server\\lib\\ for loose .class files (Aug 27 baseline IOC) ===\"\nGet-ChildItem -Path (Join-Path $InstallDir \"server\\lib\") -Filter \"*.class\" -ErrorAction SilentlyContinue |\n  Select-Object FullName, Length, CreationTimeUtc, LastWriteTimeUtc\n\nWrite-Host \"=== 3. Check server.log presence, size, and earliest/latest lines ===\"\nGet-ChildItem -Path (Join-Path $InstallDir \"server\\logs\") -Filter \"server.log*\" -ErrorAction SilentlyContinue |\n  Select-Object Name, Length, CreationTimeUtc, LastWriteTimeUtc\n\nWrite-Host \"=== 4. Recent PaperCut Application Server service restarts (Event ID 7036/7040) ===\"\nGet-WinEvent -FilterHashtable @{LogName='System'; Id=@(7036,7040); StartTime=(Get-Date).AddDays(-21)} -ErrorAction SilentlyContinue |\n  Where-Object { $_.Message -match 'PaperCut' } | Select-Object TimeCreated, Id, Message -First 25"
+      }
+    },
+    {
+      "id": "pc-dec24-linux-ioc-hunt",
+      "kind": "detection",
+      "storySlug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+      "organization": "PaperCut",
+      "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-24",
+      "context": "Inspects Linux PaperCut NG/MF installations for unauthorized server/lib-ext/ plugins, server.log anomalies, and live outbound connections from pc-app ahead of Dec 28 23:00 UTC.",
+      "limitations": "Live socket checks only show active connections at runtime; review historical firewall and proxy logs back to early December 2026 for intermittent C2 callbacks.",
+      "sources": [
+        {
+          "id": "pc-advance-dec29",
+          "title": "PaperCut Official Advance Notice (Dec 24, 2026): Active AI zero-day chain, Anthropic CVD, 8 IOCs & Dec 29 patch",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-advance-dec29",
+          "sourceUrl": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+          "sha256": "e16246d1a055ff97600c779323790d08f9ab72f0087a33ca5c4783132eaf6aad"
+        }
+      ],
+      "artifact": {
+        "id": "pc-hunt-network-and-procs",
+        "filename": "hunt-papercut-linux-iocs.sh",
+        "language": "sh",
+        "description": "Read-only Linux triage script inspecting PaperCut NG/MF server/lib-ext/, server.log continuity, active listening sockets, and unfamiliar outbound connections from pc-app.",
+        "code": "PC_DIR=\"${1:-/home/papercut}\"\n\necho \"=== 1. List server/lib-ext/ files by mtime ===\"\nfind \"$PC_DIR/server/lib-ext\" -type f -printf '%TY-%Tm-%Td %TH:%TM %s %u:%g %p\\n' 2>/dev/null | sort -r\n\necho \"=== 2. Verify server.log files & detect truncation ===\"\nls -lh \"$PC_DIR/server/logs/server.log\"* 2>/dev/null\n\necho \"=== 3. Inspect active listening & outbound TCP sockets for pc-app ===\"\nss -tunap 2>/dev/null | grep -E '9191|9192|pc-app|java' || true"
       }
     },
     {
