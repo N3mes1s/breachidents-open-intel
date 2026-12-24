@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-24` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 47 | 0 | 47 | [Yotpo](https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 48 | 0 | 48 | [Canadian Blood Services](https://breachidents.com/incidents/canadian-blood-services-dec-2026-network-cyberattack-outage) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 31 | 21 | 9 | [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 28 | 25 | 3 | [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |

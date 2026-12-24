@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-24",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 157,
+  "count": 158,
   "references": [
     {
       "id": "bbnx-dns-saas-inventory-check",
@@ -56,6 +56,32 @@
         "language": "kql",
         "description": "KQL query for Microsoft Defender / Purview audit logs flagging bulk SharePoint or OneDrive file downloads indicative of corporate IT file exfiltration.",
         "code": "CloudAppEvents\n| where Timestamp > ago(60d)\n| where ActionType in (\"FileDownloaded\", \"FileSyncDownloadedFull\", \"FolderDownloaded\")\n| summarize FilesDownloaded = count(), UniqueFolders = dcount(ObjectId), IPs = make_set(IPAddress, 10)\n    by AccountDisplayName, bin(Timestamp, 1h)\n| where FilesDownloaded >= 100\n| sort by FilesDownloaded desc"
+      }
+    },
+    {
+      "id": "cbs-dns-failover-and-dmarc-audit",
+      "kind": "detection",
+      "storySlug": "canadian-blood-services-dec-2026-network-cyberattack-outage",
+      "organization": "Canadian Blood Services",
+      "canonicalUrl": "https://breachidents.com/incidents/canadian-blood-services-dec-2026-network-cyberattack-outage",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-24",
+      "context": "Monitors live maintenance DNS failover status on www.blood.ca and myaccount.blood.ca and flags partial DMARC enforcement (pct=70) during an active national healthcare outage.",
+      "limitations": "DNS CNAME return alone does not confirm full internal IT remediation or rule out donor data exposure; track at.blood.ca/updates/ for official forensic closure.",
+      "sources": [
+        {
+          "id": "cbs-osint-dec24",
+          "title": "Passive Dec 24 DNS, CT & ARIN RDAP check for blood.ca, www.blood.ca, myaccount.blood.ca & at.blood.ca",
+          "permalink": "https://breachidents.com/incidents/canadian-blood-services-dec-2026-network-cyberattack-outage#receipt-cbs-osint-dec24",
+          "sha256": "8a56048af9763b85f05c7621f1e678c4dce668ce6763c45d0988e7cdb4c49d78"
+        }
+      ],
+      "artifact": {
+        "id": "cbs-dns-dmarc-check",
+        "filename": "check-bloodca-failover-and-dmarc.sh",
+        "language": "sh",
+        "description": "Read-only DNS monitor tracking when www.blood.ca and myaccount.blood.ca leave maintenance.app.blood.ca and checking whether _dmarc.blood.ca upgrades to p=reject pct=100.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== Portal CNAMEs ===\"\ndig +short CNAME www.blood.ca myaccount.blood.ca at.blood.ca\necho \"=== DMARC Policy ===\"\ndig +short TXT _dmarc.blood.ca"
       }
     },
     {
