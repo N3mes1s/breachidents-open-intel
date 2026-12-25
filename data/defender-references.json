@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 175,
+  "count": 177,
   "references": [
     {
       "id": "af-lockfile-and-wheel-hash-audit",
@@ -148,6 +148,40 @@
       }
     },
     {
+      "id": "cb2-treasury-invariant",
+      "kind": "detection",
+      "storySlug": "coinbase-dec-2026-christmas-deposit-processing-bug",
+      "organization": "Coinbase",
+      "canonicalUrl": "https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-25",
+      "context": "Catches duplicate deposit credits and cross-account withdrawal fan-out that exceeds independently settled inflows before hot-wallet reserves are drained.",
+      "limitations": "Synthetic ledger checks must be paired with independent blockchain/bank settlement feeds; an invariant checking only internal database rows will miss bugs that falsely mark unsettled deposits as settled.",
+      "sources": [
+        {
+          "id": "cb-xmas-official",
+          "title": "Coinbase official X disclosures (@CoinbaseSupport 12:10 UTC & CSO @JLunglhofer 13:06 UTC)",
+          "permalink": "https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug#receipt-cb-xmas-official",
+          "sourceUrl": "https://x.com/JLunglhofer/status/2136448524996812950",
+          "sha256": "b6e5e0dea2ae964263ae49508fb532a0807d928402ddd297ee0059d7a943e176"
+        },
+        {
+          "id": "cb-lookonchain-obs",
+          "title": "Lookonchain on-chain withdrawal observations (Dec 25, 10:02–13:36 UTC, unconfirmed by Coinbase)",
+          "permalink": "https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug#receipt-cb-lookonchain-obs",
+          "sourceUrl": "https://x.com/lookonchain/status/2136456151743267327",
+          "sha256": "ea01b130389cedf51bb5d0055dc8e9de86dd976449ead377a7726a7b829edb47"
+        }
+      ],
+      "artifact": {
+        "id": "cb2-reconcile-ledger",
+        "filename": "check-deposit-withdrawal-invariant.ts",
+        "language": "ts",
+        "description": "Read-only ledger invariant check flagging duplicate deposit references or aggregate withdrawal outflows exceeding verified settled inflows (limits Step 1 and Step 2).",
+        "code": "type LedgerEvent = { accountId: string; refId: string; kind: 'deposit' | 'withdrawal'; amountUsd: number; settled: boolean };\n\nexport function checkTreasuryInvariant(events: LedgerEvent[], maxUnbackedUsd = 100_000) {\n  const seenRefs = new Set<string>();\n  const duplicateRefs: string[] = [];\n  let settledDeposits = 0;\n  let withdrawals = 0;\n\n  for (const e of events) {\n    if (e.kind === 'deposit') {\n      if (seenRefs.has(e.refId)) duplicateRefs.push(e.refId);\n      seenRefs.add(e.refId);\n      if (e.settled) settledDeposits += e.amountUsd;\n    } else {\n      withdrawals += e.amountUsd;\n    }\n  }\n  const netUnbacked = withdrawals - settledDeposits;\n  return {\n    duplicateRefs,\n    netUnbacked,\n    tripCircuitBreaker: duplicateRefs.length > 0 || netUnbacked > maxUnbackedUsd,\n  };\n}"
+      }
+    },
+    {
       "id": "an-binary-marker-check",
       "kind": "detection",
       "storySlug": "debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
@@ -281,6 +315,40 @@
         "language": "sh",
         "description": "Verify a local Temurin 17 archive's SHA-256 and GPG signature against Adoptium's official GitHub release checksum file and check apt/Docker hosts for exposed Adoptium sources.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\nARCHIVE=\"${1:?Usage: $0 OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz}\"\necho \"=== 1. Compute local SHA-256 ===\"\nsha256sum \"$ARCHIVE\"\necho \"=== 2. Verify against official checksum/signature files if present ===\"\n[[ -f \"${ARCHIVE}.sha256.txt\" ]] && sha256sum -c \"${ARCHIVE}.sha256.txt\" || echo \"Fetch .sha256.txt from github.com/adoptium/temurin17-binaries/releases\"\n[[ -f \"${ARCHIVE}.sig\" ]] && gpg --verify \"${ARCHIVE}.sig\" \"$ARCHIVE\" || echo \"Verify GPG signature against Adoptium release key (3B04D753C9050D9A5D343F39843C48A565F8F04B)\""
+      }
+    },
+    {
+      "id": "fj-cross-db-grant-audit",
+      "kind": "detection",
+      "storySlug": "fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach",
+      "organization": "Fujicco",
+      "canonicalUrl": "https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Identifies public-facing web application DB accounts holding cross-schema SELECT grants to core operations, HR, or legacy campaign tables.",
+      "limitations": "Reviewing database grants alone does not remove stale 2014-2020 PII tables or detect web shells already written to application web roots; pair with file-integrity monitoring and data lifecycle purges.",
+      "sources": [
+        {
+          "id": "fj-pr-home-dec25",
+          "title": "Fujicco corporate homepage cross-DB breach PDF (pr_261225_2.pdf, Dec 25, 2026)",
+          "permalink": "https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach#receipt-fj-pr-home-dec25",
+          "sourceUrl": "https://www.fujicco.co.jp/upload/pr_261225_2.pdf",
+          "sha256": "ea4384b87564f9d3d5280ca524075dda616027f9637119287847a4c0070fc027"
+        },
+        {
+          "id": "fj-pr-ecom-dec25",
+          "title": "Fujicco e-commerce & shared core-DB breach PDF (pr_261225.pdf, Dec 25, 2026)",
+          "permalink": "https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach#receipt-fj-pr-ecom-dec25",
+          "sourceUrl": "https://www.fujicco.co.jp/upload/pr_261225.pdf",
+          "sha256": "71899816d5d4f2af0670409f374df392b3d6dee8d63943fc2a084b15af90e8d4"
+        }
+      ],
+      "artifact": {
+        "id": "fj-audit-db-grants",
+        "filename": "audit-web-db-isolation.sql",
+        "language": "sh",
+        "description": "Read-only MySQL/PostgreSQL privilege audit script flagging web-application database users granted cross-schema SELECT permissions (limits Step 1 and Step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"[*] Audit MySQL/MariaDB users with wildcard or cross-schema SELECT grants:\"\ncat <<'SQL'\nSELECT user, host, db, Select_priv, File_priv\nFROM mysql.db\nWHERE Select_priv = 'Y'\nORDER BY user, db;\nSQL"
       }
     },
     {

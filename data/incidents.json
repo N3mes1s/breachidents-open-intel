@@ -3,8 +3,83 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 186,
+  "count": 188,
   "incidents": [
+    {
+      "slug": "fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach",
+      "organization": "Fujicco",
+      "title": "Fujicco discloses two December breaches leaking 2.43M shared-DB records and 91k site profiles",
+      "canonicalUrl": "https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach",
+      "incidentDate": "Dec 14 – Dec 22, 2026",
+      "incidentDateIso": "2026-12-14",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Two web flaws withheld",
+        "detail": "Malicious file on e-commerce server (Dec 20) and homepage vulnerability (Dec 14); entry causes withheld.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Shared e-commerce/core-business DB (2,434,597 records, 150 card lookups) and cross-DB homepage tables (91,611+ profiles & employee exam passwords)",
+      "whatHeldShort": "Bank account records and core payment processing stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T21:05:00.000Z",
+      "modifiedDateValue": "2026-12-25T21:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "fj-pr-ecom-dec25",
+          "label": "Fujicco Co., Ltd.",
+          "url": "https://www.fujicco.co.jp/upload/pr_261225.pdf",
+          "permalink": "https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach#receipt-fj-pr-ecom-dec25",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T20:51:05Z",
+          "sha256": "71899816d5d4f2af0670409f374df392b3d6dee8d63943fc2a084b15af90e8d4"
+        },
+        {
+          "id": "fj-pr-home-dec25",
+          "label": "Fujicco Co., Ltd.",
+          "url": "https://www.fujicco.co.jp/upload/pr_261225_2.pdf",
+          "permalink": "https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach#receipt-fj-pr-home-dec25",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T20:51:05Z",
+          "sha256": "ea4384b87564f9d3d5280ca524075dda616027f9637119287847a4c0070fc027"
+        }
+      ]
+    },
+    {
+      "slug": "coinbase-dec-2026-christmas-deposit-processing-bug",
+      "organization": "Coinbase",
+      "title": "Coinbase patches Christmas Day deposit processing bug after corporate cash theft",
+      "canonicalUrl": "https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug",
+      "incidentDate": "Dec 25, 2026",
+      "incidentDateIso": "2026-12-25",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Deposit bug (undetailed)",
+        "detail": "Confirmed deposit processing bug exploited for corporate cash; technical flaw remains withheld.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Coinbase deposit-crediting logic and corporate cash balance (zero system or customer account access)",
+      "whatHeldShort": "Customer funds, accounts, and core Coinbase systems stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T21:00:00.000Z",
+      "modifiedDateValue": "2026-12-25T21:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "cb-xmas-official",
+          "label": "Coinbase CSO & Coinbase Support on X",
+          "url": "https://x.com/JLunglhofer/status/2136448524996812950",
+          "permalink": "https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug#receipt-cb-xmas-official",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T20:52:11Z",
+          "sha256": "b6e5e0dea2ae964263ae49508fb532a0807d928402ddd297ee0059d7a943e176"
+        }
+      ]
+    },
     {
       "slug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
       "organization": "CAREL (boss HVAC/R Supervisors)",
