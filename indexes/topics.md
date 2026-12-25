@@ -1,12 +1,12 @@
 # Attack Patterns (Topics) Index
 
-Snapshot date (UTC): `2026-12-24` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
+Snapshot date (UTC): `2026-12-25` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
 | [Vector withheld](https://breachidents.com/topics/vector-withheld) | 48 | 0 | 48 | [Canadian Blood Services](https://breachidents.com/incidents/canadian-blood-services-dec-2026-network-cyberattack-outage) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 31 | 21 | 9 | [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach) |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 32 | 22 | 9 | [AdalFlow (SylphAI)](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 28 | 25 | 3 | [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 15 | 11 | 4 | [Guitar Center](https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 11 | 8 | 3 | [DigiCert](https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer) |

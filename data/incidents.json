@@ -1,10 +1,75 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-24",
+  "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 177,
+  "count": 178,
   "incidents": [
+    {
+      "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "organization": "AdalFlow (SylphAI)",
+      "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
+      "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "incidentDate": "Dec 24 – Dec 25, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "PyPI account or token hijack",
+        "detail": "9 PyPI builds (1.1.5-1.1.13) bypassing GitHub",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "AI API keys, cloud/CI tokens, SSH keys, browser secrets & zzzz_adlrt.pth persistence on import",
+      "whatHeldShort": "AdalFlow 1.1.4 and the GitHub repository stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T01:22:00.000Z",
+      "modifiedDateValue": "2026-12-25T01:22:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "af-ghsa-trio",
+          "label": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "url": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T01:13:41Z",
+          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4"
+        },
+        {
+          "id": "af-issue-532",
+          "label": "GitHub (SylphAI-Inc/AdalFlow Issue #532)",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/532",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-532",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T01:14:15Z",
+          "sha256": "4482436687de9c402f7aaa2470ec2474abb49970e83a4b49d4512ba2c5a79d45"
+        },
+        {
+          "id": "af-issue-533",
+          "label": "GitHub (SylphAI-Inc/AdalFlow Issue #533)",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/533",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-533",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T01:14:15Z",
+          "sha256": "cd9d2fa55867c4494314363c18508cd5a7dfb55fcdbb2cd3dc25d80665a12cd0"
+        },
+        {
+          "id": "af-release-yml",
+          "label": "GitHub (SylphAI-Inc/AdalFlow release.yml)",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/blob/main/.github/workflows/release.yml",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-release-yml",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T01:14:15Z",
+          "sha256": "1de9b0ba1f82a308dcb88b7c8696e68109a9da95987889d618c69ff17e4eb9d2"
+        }
+      ],
+      "advisoryIds": [
+        "GHSA-6vh8-p8w5-5x5q",
+        "GHSA-8gpv-8vf9-f4c6",
+        "GHSA-5cp2-4275-j6mq"
+      ]
+    },
     {
       "slug": "canadian-blood-services-dec-2026-network-cyberattack-outage",
       "organization": "Canadian Blood Services",

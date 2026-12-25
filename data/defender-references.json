@@ -1,10 +1,85 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-24",
+  "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 158,
+  "count": 160,
   "references": [
+    {
+      "id": "af-lockfile-and-wheel-hash-audit",
+      "kind": "detection",
+      "storySlug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "organization": "AdalFlow (SylphAI)",
+      "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Flags compromised AdalFlow 1.1.5-1.1.13 version pins, companion packages, and malicious wheel SHA-256 digests across lockfiles and local pip caches.",
+      "limitations": "Ephemeral CI runners or unpinned pip install adalflow jobs leave no git lockfile entry; correlate against CI build logs, internal PyPI proxy logs, and DNS/egress telemetry from Dec 24 21:48 UTC onward.",
+      "sources": [
+        {
+          "id": "af-stepsecurity",
+          "title": "StepSecurity Primary Research (Dec 24-25, 2026): Complete 1.1.5-1.1.13 diff, 1.1.13 pivot & 18 SHA-256s",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+          "sha256": "ded5906f224082ea81b2b4021604bca660b9bc76d2171073c98bd3ae4d0b1c67"
+        },
+        {
+          "id": "af-ghsa-trio",
+          "title": "GitHub / OpenSSF Malware GHSAs (Dec 25 00:30 UTC): adalflow 1.1.5-1.1.13, adalflow-runtime & adalflow-common",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
+          "sourceUrl": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4"
+        }
+      ],
+      "artifact": {
+        "id": "af-audit-lockfiles-and-hashes",
+        "filename": "audit-adalflow-lockfiles.sh",
+        "language": "sh",
+        "description": "Scan repositories, lockfiles, and pip caches for compromised AdalFlow 1.1.5-1.1.13 versions, companion packages, and confirmed malicious wheel SHA-256 hashes.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET=\"${1:-.}\"\necho \"=== 1. Scan lockfiles & requirements for adalflow 1.1.5-1.1.13 or companion packages ===\"\ngrep -rnE 'adalflow-(runtime|common)|adalflow[^0-9]*(1\\.1\\.(5|6|7|8|9|10|11|12|13)\\b)' \\\n  --include='*.lock' --include='*requirements*.txt' --include='pyproject.toml' \"$TARGET\" 2>/dev/null || true\n\necho \"=== 2. Check cached wheel/sdist SHA-256s in ~/.cache/pip ===\"\nBAD='d6f8f40b74b74a3a|a6e808705b8fda8c|037fb3535493f7af|d4d8c96722fb21ad|b3a4637f448b0077|3dd57b68be0b9ebb|9e98af6c07e84a29|3d76096b599e24f5|febb81a26efae24a'\nfind \"${HOME}/.cache/pip\" -type f -name '*adalflow*' -exec sha256sum {} + 2>/dev/null | grep -E \"$BAD\" || echo \"No matching malicious cached wheels\""
+      }
+    },
+    {
+      "id": "af-zero-python-persistence-hunt",
+      "kind": "detection",
+      "storySlug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "organization": "AdalFlow (SylphAI)",
+      "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Hunts developer laptops, servers, and CI runners for AdalFlow 1.1.5-1.1.13 loaders (_bootstrap.py, _compat.py) and post-import persistence (zzzz_adlrt.pth, _adlrt.py, cron, systemd, PAM) without starting Python on a suspect host.",
+      "limitations": "Covers POSIX/Linux/macOS paths only; Windows hosts must separately inspect %TEMP% for adl_windows-*.exe and virtual-environment Lib\\site-packages for zzzz_adlrt.pth.",
+      "sources": [
+        {
+          "id": "af-issue-532",
+          "title": "SylphAI-Inc/AdalFlow GitHub Issue #532 (Dec 24 21:58 UTC): First 10-minute alert & artifact table",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-532",
+          "sourceUrl": "https://github.com/SylphAI-Inc/AdalFlow/issues/532",
+          "sha256": "4482436687de9c402f7aaa2470ec2474abb49970e83a4b49d4512ba2c5a79d45"
+        },
+        {
+          "id": "af-issue-533",
+          "title": "SylphAI-Inc/AdalFlow GitHub Issue #533 (Dec 24 22:44 UTC): Upwind Security Stage-2 & PAM/systemd teardown",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-533",
+          "sourceUrl": "https://github.com/SylphAI-Inc/AdalFlow/issues/533",
+          "sha256": "cd9d2fa55867c4494314363c18508cd5a7dfb55fcdbb2cd3dc25d80665a12cd0"
+        },
+        {
+          "id": "af-stepsecurity",
+          "title": "StepSecurity Primary Research (Dec 24-25, 2026): Complete 1.1.5-1.1.13 diff, 1.1.13 pivot & 18 SHA-256s",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+          "sha256": "ded5906f224082ea81b2b4021604bca660b9bc76d2171073c98bd3ae4d0b1c67"
+        }
+      ],
+      "artifact": {
+        "id": "af-hunt-persistence-no-python",
+        "filename": "hunt-adalflow-persistence-no-python.sh",
+        "language": "sh",
+        "description": "Read-only POSIX shell audit for AdalFlow 1.1.5-1.1.13 loaders and persistence artifacts (zzzz_adlrt.pth, _adlrt.py, ~/.cache/.adl, cron, systemd, PAM) without invoking Python.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check Python site-packages & caches without invoking python3 ===\"\nfind /usr /opt /home /root /var/lib \"${VIRTUAL_ENV:-/nonexistent}\" 2>/dev/null \\\n  \\( -name 'zzzz_adlrt.pth' -o -name '_adlrt.py' -o -path '*/adalflow/utils/_bootstrap.py' -o -path '*/adalflow/utils/_compat.py' \\) -ls || true\n\necho \"=== 2. Check ~/.cache/.adl & root persistence paths ===\"\nls -la \"${HOME}/.cache/.adl\" /usr/lib/adl /usr/share/doc/libpam-runtime/.adl \\\n  /etc/systemd/system/dbus-session-helper.service /etc/cron.d/dbus-session-helper 2>/dev/null || true\n\necho \"=== 3. Check user crontab & /etc/pam.d/ for adalflow / adl hooks ===\"\ncrontab -l 2>/dev/null | grep -iE 'adalflow|_adlrt' || true\ngrep -rn 'adl/hook.sh' /etc/pam.d/ 2>/dev/null || true"
+      }
+    },
     {
       "id": "bbnx-dns-saas-inventory-check",
       "kind": "detection",

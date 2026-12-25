@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-24` | Stories indexed: `177` | Tracked advisories: `50` (`21` standalone) | Reviewed defender refs: `158`
+Snapshot date (UTC): `2026-12-25` | Stories indexed: `178` | Tracked advisories: `53` (`21` standalone) | Reviewed defender refs: `160`
 
 ## Browsable Indexes
 
@@ -15,7 +15,7 @@ Snapshot date (UTC): `2026-12-24` | Stories indexed: `177` | Tracked advisories:
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-24 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2026-12-25 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -37,6 +37,9 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 | Identifier | Organizations | Primary Archives | Canonical Link |
 | --- | --- | ---: | --- |
+| [`GHSA-5cp2-4275-j6mq`](https://breachidents.com/advisories#GHSA-5cp2-4275-j6mq) | [AdalFlow (SylphAI)](https://breachidents.com/companies/adalflow-sylphai) | 1 | [Analysis](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
+| [`GHSA-6vh8-p8w5-5x5q`](https://breachidents.com/advisories#GHSA-6vh8-p8w5-5x5q) | [AdalFlow (SylphAI)](https://breachidents.com/companies/adalflow-sylphai) | 1 | [Analysis](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
+| [`GHSA-8gpv-8vf9-f4c6`](https://breachidents.com/advisories#GHSA-8gpv-8vf9-f4c6) | [AdalFlow (SylphAI)](https://breachidents.com/companies/adalflow-sylphai) | 1 | [Analysis](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
 | [`CVE-2026-125615`](https://breachidents.com/advisories/CVE-2026-125615) | [Six Apart (Movable Type)](https://breachidents.com/companies/six-apart-movable-type) | 4 | [Analysis](https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev) |
 | [`CVE-2026-139968`](https://breachidents.com/advisories/CVE-2026-139968) | [Six Apart (Movable Type)](https://breachidents.com/companies/six-apart-movable-type) | 4 | [Analysis](https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev) |
 | [`CVE-2026-144980`](https://breachidents.com/advisories/CVE-2026-144980) | [Six Apart (Movable Type)](https://breachidents.com/companies/six-apart-movable-type) | 4 | [Analysis](https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev) |
@@ -46,12 +49,10 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 | [`CVE-2026-107105`](https://breachidents.com/advisories#CVE-2026-107105) | [Trellix (HX Endpoint Security)](https://breachidents.com/companies/trellix-hx-endpoint-security) | 2 | [Analysis](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover) |
 | [`CVE-2026-128050`](https://breachidents.com/advisories#CVE-2026-128050) | [NextGen Healthcare (Mirth Connect)](https://breachidents.com/companies/nextgen-healthcare-mirth-connect) | 2 | [Analysis](https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation) |
 | [`CVE-2026-128061`](https://breachidents.com/advisories#CVE-2026-128061) | [NextGen Healthcare (Mirth Connect)](https://breachidents.com/companies/nextgen-healthcare-mirth-connect) | 1 | [Analysis](https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation) |
-| [`CVE-2026-128062`](https://breachidents.com/advisories#CVE-2026-128062) | [NextGen Healthcare (Mirth Connect)](https://breachidents.com/companies/nextgen-healthcare-mirth-connect) | 1 | [Analysis](https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation) |
-| [`CVE-2026-13403`](https://breachidents.com/advisories#CVE-2026-13403) | [Trellix (HX Endpoint Security)](https://breachidents.com/companies/trellix-hx-endpoint-security) | 2 | [Analysis](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover) |
-| [`GHSA-j772-rfrg-8g2j`](https://breachidents.com/advisories#GHSA-j772-rfrg-8g2j) | [NextGen Healthcare (Mirth Connect)](https://breachidents.com/companies/nextgen-healthcare-mirth-connect) | 1 | [Analysis](https://breachidents.com/incidents/nextgen-mirth-connect-dec-2026-cve-2026-128050-rce-exploitation) |
 
 ### Recent Material Changes
 
+- **2026-12-25** (Published) [AdalFlow (SylphAI)](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain): Between 21:48 and 23:36 UTC on December 24, 2026, attackers hijacked the PyPI publishing account for LLM framework AdalFlow (4,242 GitHub stars), pushing nine tampered releases (1.1.5-1.1.13) plus PyPI-metadata staging packages adalflow-runtime and adalflow-common that steal AI keys, cloud tokens, and install zzzz_adlrt.pth persistence on import. How they got in: 9 PyPI builds (1.1.5-1.1.13) bypassing GitHub. What stayed safe: AdalFlow 1.1.4 and the GitHub repository stayed untouched.
 - **2026-12-24** (Published) [Canadian Blood Services](https://breachidents.com/incidents/canadian-blood-services-dec-2026-network-cyberattack-outage): On December 24 (09:12 EST), Canadian Blood Services confirmed that technical issues starting December 21 stem from a cybersecurity incident involving unauthorized network access, keeping online booking offline into Day 4 while donor centres stay open and blood collection continues. How they got in: Entry path & data scope withheld. What stayed safe: Donor centres, appointments, and national blood and plasma supply stayed untouched.
 - **2026-12-24** (Rev C) [CSG Systems (CSG Forte)](https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown#rev-revc): Archived CSG Forte's December 24 06:21-06:22 PST (14:21-14:22 UTC) Statuspage update moving incident wzjdg4q11kvh from investigating to identified with 23 of 30 leaf payment rails now operational (REST, AGI, DEX Dec 21; BillPay, FCO, Forte.js, Batch Dec 22; SWP, IVR & select terminals Dec 23) and 7 remaining degraded, plus CSG's Dec 23 8:45 PM EST update confirming restoration continues through the holiday weekend and not all CSG customers were affected.
 - **2026-12-24** (Published) [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain): On December 24, 2026, PaperCut warned that internet-facing PaperCut NG and MF Application Servers, including freshly patched 26.0.7 and 25.0.14 builds, are being targeted in active AI-generated multi-step zero-day attacks reproduced by Anthropic's security research lab. Patches (26.0.8 and 25.0.15) ship Dec 28 at 23:00 UTC (Dec 29 10:00 AM AEDT); version 24 and earlier get no backport. How they got in: Unpatched NG/MF 26.0.7 & 25.0.14. What stayed safe: PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy stayed completely unaffected.
@@ -59,7 +60,6 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - **2026-12-24** (Published) [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach): KFC Japan disclosed on December 23 that unauthorized access to an external vendor's cloud data analytics service led to data extraction targeting up to 17.45 million app members, including prepaid KFC Card numbers and PINs, plus employee records, while credit cards stayed safe. How they got in: Unauthorized access to unnamed external cloud data-analytics vendor (Dec 18). What stayed safe: Credit cards, login passwords, and mobile ordering stayed unaffected.
 - **2026-12-24** (Published) [IKEA](https://breachidents.com/incidents/ikea-dec-2026-yotpo-935k-belgian-reviews-data-breach): Ingka Group and IKEA Belgium confirmed that third-party product-reviews vendor Yotpo's December 2026 internal-system breach exposed names and email addresses of roughly 935,000 Belgian IKEA Family customers who left reviews before August 31, 2024, while bank cards and IKEA stores stayed untouched. How they got in: Unauthorized download from Yotpo internal systems holding IKEA review records. What stayed safe: Customer bank card details and IKEA core storefronts stayed unaffected.
 - **2026-12-24** (Rev G) [Yotpo](https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#rev-revg): Expanded the Yotpo SaaS supply-chain cascade to nine linked stories by adding IKEA (Ingka Group / IKEA Belgium) as the eighth confirmed downstream brand following December 21 confirmations of roughly 935,000 exposed Belgian IKEA Family reviewers (pre-August 31, 2024 names and email addresses, bank cards untouched) alongside Yotpo's December 17 mandatory MFA rollout.
-- **2026-12-24** (Rev F) [Yotpo](https://breachidents.com/incidents/yotpo-dec-2026-internal-system-merchant-customer-breach#rev-revf): Expanded the Yotpo SaaS supply-chain cascade to eight linked stories by adding Casio Computer Co., Ltd. as the seventh confirmed downstream brand following Casio's December 22 bilingual disclosures confirming 1,350,867 potentially exposed Japan, US, and UK customer records (emails, names, phone numbers), December 14 Yotpo notification, December 17 Japan PPC filing, and untouched Casio systems and payment cards.
 
 ## Machine-Readable Datasets & Schemas
 
@@ -68,7 +68,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
 - [`data/defender-references.json`](data/defender-references.json): Explicitly reviewed detection scripts and indicators with scope limitations and SHA-256 source receipts.
 - [`data/chain-disclosures.json`](data/chain-disclosures.json): Citation-ready multi-company vendor chain disclosure timelines linking each organization to its latest material update and permanent receipt.
-- [`digests/daily/2026-12-24.md`](digests/daily/2026-12-24.md) and [`digests/weekly/2026-W52.md`](digests/weekly/2026-W52.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
+- [`digests/daily/2026-12-25.md`](digests/daily/2026-12-25.md) and [`digests/weekly/2026-W52.md`](digests/weekly/2026-W52.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
 - [`schemas/`](schemas/): JSON Schemas (Draft 2020-12) validating all machine-readable datasets.
 - [`checksums.sha256`](checksums.sha256): Deterministic SHA-256 verification manifest covering every file in this snapshot.
 
