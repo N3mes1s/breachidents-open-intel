@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 185,
+  "count": 186,
   "incidents": [
+    {
+      "slug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+      "organization": "CAREL (boss HVAC/R Supervisors)",
+      "title": "CAREL boss predictable service credentials (CVE-2026-149358) exploited in HVAC and refrigeration",
+      "canonicalUrl": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+      "incidentDate": "Nov – Dec 2026",
+      "incidentDateIso": "2026-11-01",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Predictable admin creds",
+        "detail": "Built-in privileged service account uses predictable credentials on boss 1.x web UI (port 8443).",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Full supervisor admin control, HVAC/R set points, schedules, alarms, and unexpected code execution",
+      "whatHeldShort": "CAREL boss software release 2.x stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T16:25:00.000Z",
+      "modifiedDateValue": "2026-12-25T16:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "carel-adv-26073",
+          "label": "CAREL Information & Cyber Security",
+          "url": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-25T16:15:16Z",
+          "sha256": "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1"
+        },
+        {
+          "id": "carel-csirt-ita",
+          "label": "ACN / CSIRT Italia",
+          "url": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-csirt-ita",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-25T16:15:16Z",
+          "sha256": "d0c3499a2d160bd062cf26ade558475ac496b8be8da99416613a20bcbf55e50a"
+        },
+        {
+          "id": "carel-certfr-1750",
+          "label": "CERT-FR / ANSSI",
+          "url": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1750",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-certfr-1750",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-25T16:14:52Z",
+          "sha256": "34d424ba35a568f1543878166d8c136f9d347c2d2817a2ed28c5405b8c16fe9d"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-149358"
+      ]
+    },
     {
       "slug": "japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach",
       "organization": "Japan Digital Agency (Mynaportal)",

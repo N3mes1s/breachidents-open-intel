@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 173,
+  "count": 175,
   "references": [
     {
       "id": "af-lockfile-and-wheel-hash-audit",
@@ -78,6 +78,73 @@
         "language": "sh",
         "description": "Read-only POSIX shell audit for AdalFlow 1.1.5-1.1.13 loaders and persistence artifacts (zzzz_adlrt.pth, _adlrt.py, ~/.cache/.adl, cron, systemd, PAM) without invoking Python.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check Python site-packages & caches without invoking python3 ===\"\nfind /usr /opt /home /root /var/lib \"${VIRTUAL_ENV:-/nonexistent}\" 2>/dev/null \\\n  \\( -name 'zzzz_adlrt.pth' -o -name '_adlrt.py' -o -path '*/adalflow/utils/_bootstrap.py' -o -path '*/adalflow/utils/_compat.py' \\) -ls || true\n\necho \"=== 2. Check ~/.cache/.adl & root persistence paths ===\"\nls -la \"${HOME}/.cache/.adl\" /usr/lib/adl /usr/share/doc/libpam-runtime/.adl \\\n  /etc/systemd/system/dbus-session-helper.service /etc/cron.d/dbus-session-helper 2>/dev/null || true\n\necho \"=== 3. Check user crontab & /etc/pam.d/ for adalflow / adl hooks ===\"\ncrontab -l 2>/dev/null | grep -iE 'adalflow|_adlrt' || true\ngrep -rn 'adl/hook.sh' /etc/pam.d/ 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "cb-8443-perimeter-hunt",
+      "kind": "detection",
+      "storySlug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+      "organization": "CAREL (boss HVAC/R Supervisors)",
+      "canonicalUrl": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Detects unauthorized internet or office-network traffic reaching TCP/8443 management ports on CAREL boss 1.x HVAC/R supervisors.",
+      "limitations": "Firewall log hunting misses compromises arriving through an already-compromised VPN jump host or site cellular router outside central logging; pair with device log exports and firmware verification.",
+      "sources": [
+        {
+          "id": "carel-adv-26073",
+          "title": "CAREL Official Cyber Security Advisory 26073 (v1.1, Dec 21-22, 2026)",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
+          "sourceUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+          "sha256": "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1"
+        },
+        {
+          "id": "carel-certfr-1750",
+          "title": "CERT-FR / ANSSI Advisory CERTFR-2026-AVI-1750 (Dec 22, 2026)",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-certfr-1750",
+          "sourceUrl": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1750/",
+          "sha256": "34d424ba35a568f1543878166d8c136f9d347c2d2817a2ed28c5405b8c16fe9d"
+        }
+      ],
+      "artifact": {
+        "id": "cb-hunt-8443-logs",
+        "filename": "hunt-carel-8443-exposure.sh",
+        "language": "sh",
+        "description": "Read-only firewall/NetFlow log hunter surfacing external or non-OT-VLAN connections to TCP port 8443 on internal CAREL boss supervisor subnets (limits Step 1 and Step 3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nFW_LOG=\"${1:-/var/log/firewall.log}\"\nOT_PREFIX=\"${2:-10.20.}\"\necho \"[*] Hunting non-OT connections to TCP/8443 (CAREL boss 1.x web admin):\"\ngrep -E 'DPT=8443|:8443\\b' \"$FW_LOG\" | grep -vE \"SRC=${OT_PREFIX}\" | head -n 50 || true"
+      }
+    },
+    {
+      "id": "cb-firmware-inventory-audit",
+      "kind": "detection",
+      "storySlug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+      "organization": "CAREL (boss HVAC/R Supervisors)",
+      "canonicalUrl": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-25",
+      "context": "Flags pre-SP 1.15.0 CAREL boss, boss one, and boss micro controllers plus boss mini units lacking hotfix 20260501 without relying on NVD or CISA KEV scanner signatures.",
+      "limitations": "Depends on accurate site CMDB version data; confirm the exact hotfix identifier directly in each supervisor's web interface or with your CAREL maintenance provider.",
+      "sources": [
+        {
+          "id": "carel-adv-26073",
+          "title": "CAREL Official Cyber Security Advisory 26073 (v1.1, Dec 21-22, 2026)",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
+          "sourceUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+          "sha256": "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1"
+        },
+        {
+          "id": "carel-catalog-osint",
+          "title": "Passive CVE catalog blind-spot check (NVD, MITRE) and carel.com DNS audit",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-catalog-osint",
+          "sha256": "82f15059e578c7a416dfe368c84c47f2f59270476164851f66670008fd9a8a52"
+        }
+      ],
+      "artifact": {
+        "id": "cb-audit-ot-inventory",
+        "filename": "check-carel-boss-versions.py",
+        "language": "sh",
+        "description": "Read-only CSV inventory checker flagging CAREL boss, boss one, boss micro (< 1.15.0) and boss mini (< 1.15.0-hotfix-20260501) units vulnerable to CVE-2026-149358 (limits Step 3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# Input CSV format: site,model,version,internet_exposed\nCSV=\"${1:-carel-inventory.csv}\"\nawk -F',' 'NR>1 {\n  m=tolower($2); v=$3;\n  if (v ~ /^2\\./) next;\n  if (m ~ /mini/ && v !~ /20260501/ && v !~ /^1\\.(1[6-9]|[2-9][0-9])/) print \"VULN boss-mini:\", $0;\n  else if (m !~ /mini/ && v ~ /^1\\.([0-9]|1[0-4])\\./) print \"VULN boss-1.x:\", $0;\n}' \"$CSV\""
       }
     },
     {

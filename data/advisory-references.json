@@ -3,8 +3,53 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 56,
+  "count": 57,
   "advisories": [
+    {
+      "id": "CVE-2026-149358",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-149358",
+      "relation": "cve",
+      "latestDateValue": "2026-12-25T16:25:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+          "organization": "CAREL (boss HVAC/R Supervisors)",
+          "companyUrl": "https://breachidents.com/companies/carel-boss-hvac-r-supervisors",
+          "canonicalUrl": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+          "title": "CAREL boss predictable service credentials (CVE-2026-149358) exploited in HVAC and refrigeration",
+          "incidentDate": "Nov – Dec 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "34d424ba35a568f1543878166d8c136f9d347c2d2817a2ed28c5405b8c16fe9d",
+          "receiptId": "carel-certfr-1750",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-certfr-1750",
+          "sourceName": "CERT-FR / ANSSI",
+          "sourceUrl": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1750",
+          "date": "Dec 22, 2026"
+        },
+        {
+          "sha256": "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1",
+          "receiptId": "carel-adv-26073",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
+          "sourceName": "CAREL Information & Cyber Security",
+          "sourceUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+          "date": "Dec 21, 2026"
+        },
+        {
+          "sha256": "d0c3499a2d160bd062cf26ade558475ac496b8be8da99416613a20bcbf55e50a",
+          "receiptId": "carel-csirt-ita",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-csirt-ita",
+          "sourceName": "ACN / CSIRT Italia",
+          "sourceUrl": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
+          "date": "Dec 21, 2026"
+        }
+      ]
+    },
     {
       "id": "GHSA-5cp2-4275-j6mq",
       "eligibleStandalone": false,
