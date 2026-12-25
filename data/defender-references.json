@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 169,
+  "count": 173,
   "references": [
     {
       "id": "af-lockfile-and-wheel-hash-audit",
@@ -217,6 +217,59 @@
       }
     },
     {
+      "id": "jda-dmarc-parity-audit",
+      "kind": "detection",
+      "storySlug": "japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach",
+      "organization": "Japan Digital Agency (Mynaportal)",
+      "canonicalUrl": "https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-25",
+      "context": "Detects policy drift where a portal domain enforces DMARC quarantine or reject while the agency press domain remains on monitoring-only p=none.",
+      "limitations": "DNS checks verify published policy only; review DMARC aggregate reports (RUA) before enforcing p=reject to avoid disrupting legitimate mailers.",
+      "sources": [
+        {
+          "id": "jda-osint-dns-ct",
+          "title": "Passive DNS, Certspotter CT, and RDAP audit of myna.go.jp and digital.go.jp",
+          "permalink": "https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach#receipt-jda-osint-dns-ct",
+          "sha256": "d6aac9f92ea0099aba75f85acd33f799d0c73a6b0c57f6daf44ca98a19d1abf2"
+        }
+      ],
+      "artifact": {
+        "id": "jda-check-gov-dmarc",
+        "filename": "audit-agency-dmarc-parity.sh",
+        "language": "sh",
+        "description": "Read-only DNS verifier checking DMARC enforcement parity across both citizen portal and agency announcement domains (limits Step 3 phishing risk).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in \"$@\"; do\n  echo \"=== $d ===\"\n  dig +tcp +short TXT \"_dmarc.$d\" || true\n  dig +tcp +short TXT \"$d\" | grep -i \"v=spf1\" || true\ndone"
+      }
+    },
+    {
+      "id": "jda-draft-enum-hunter",
+      "kind": "detection",
+      "storySlug": "japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach",
+      "organization": "Japan Digital Agency (Mynaportal)",
+      "canonicalUrl": "https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Flags client IPs generating mixed 200 and 4xx/5xx error bursts against temporary draft or application-resume routes, matching error-driven intrusion detection.",
+      "limitations": "Low-and-slow enumeration distributed across residential proxies can stay below per-IP thresholds; correlate by session token, ASN, and distinct draft-ID cardinality in SIEM.",
+      "sources": [
+        {
+          "id": "jda-press-dec25",
+          "title": "Japan Digital Agency official breach disclosure (Press Release 20261225_01)",
+          "permalink": "https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach#receipt-jda-press-dec25",
+          "sourceUrl": "https://www.digital.go.jp/press/20261225_01",
+          "sha256": "3c3e4aca22d9e1598cd9104078fb2e2ec9997706f3d92fcc47f785d83c8d683b"
+        }
+      ],
+      "artifact": {
+        "id": "jda-hunt-draft-enum",
+        "filename": "hunt-draft-enumeration-spikes.sh",
+        "language": "sh",
+        "description": "Read-only web/API log hunter flagging high-volume access and error bursts against draft-save or application-resume endpoints (limits Step 1 and Step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nACCESS_LOG=\"${1:-/var/log/gateway/access.log}\"\necho \"[*] Top client IPs hitting draft/resume endpoints with mixed 200 and 4xx/5xx errors:\"\nawk '/draft|resume|temp-app|e-oss/ { ip=$1; code=$9; total[ip]++; if (code ~ /^(4|5)/) err[ip]++; if (code == 200) ok[ip]++ }\n     END { for (ip in total) if (total[ip] >= 50 && err[ip] >= 10) printf \"%-18s total=%d ok=%d err=%d\\n\", ip, total[ip], ok[ip]+0, err[ip]+0 }' \"$ACCESS_LOG\" | sort -k2 -nr | head -n 30"
+      }
+    },
+    {
       "id": "pl-chatsdk-loader-hunt",
       "kind": "detection",
       "storySlug": "partyline-dec-2026-webrtc-payment-skimmer-300-portals",
@@ -288,6 +341,59 @@
         "language": "sh",
         "description": "Verify remote or local checkout JavaScript library size, SHA-256 hash, and S3 custom metadata headers against confirmed PartyLine infected digests without executing the script.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\nURL=\"${1:?Usage: $0 https://your-checkout-cdn/path/jquery.min.js}\"\necho \"=== 1. Inspect HTTP status, Content-Length, Last-Modified & x-amz-meta headers ===\"\ncurl -sSI \"$URL\" | grep -iE '^(HTTP/|content-length:|last-modified:|x-amz-meta|etag:)' || true\n\necho \"=== 2. Compute SHA-256 & flag known PartyLine infected hashes ===\"\nHASH=\"$(curl -fsSL \"$URL\" | sha256sum | awk '{print $1}')\"\necho \"SHA-256: $HASH\"\necho \"$HASH\" | grep -qE '^(6eb26be78a5dbf7c|e62495e1e7195c1d|fd31f49c37ee628e|adb120c7f4d0e5c6|2770dcd770fa9496|b277973f676bf7b0|8c5dd3705afa36a9|c502f58420705505|1f170f6c87a6ec28)' \\\n  && echo \"ALERT: Matches confirmed PartyLine ChatSDK loader hash!\" \\\n  || echo \"No direct match to listed PartyLine hashes (still verify against known-good SRI)\""
+      }
+    },
+    {
+      "id": "ss-dmarc-origin-check",
+      "kind": "detection",
+      "storySlug": "second-street-dec-2026-checkout-logs-54k-payment-cards-breach",
+      "organization": "2nd STREET (2nd RETAILING)",
+      "canonicalUrl": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-25",
+      "context": "Surfaces direct-origin DNS records bypassing CDN WAF edges and flags monitoring-only DMARC policies across customer and breach-notification domains.",
+      "limitations": "DNS inspection alone cannot confirm whether origin firewalls restrict direct IP access; test origin allowlists from an authorized external host.",
+      "sources": [
+        {
+          "id": "ss-osint-dns-ct",
+          "title": "Passive DNS, Certspotter CT, and APNIC RDAP audit of 2nd STREET and GEO domains",
+          "permalink": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach#receipt-ss-osint-dns-ct",
+          "sha256": "12043ce883a1dd1d42b0571da450fea68e0f50a4ebfceb4dc18bacca3bdd0ebd"
+        }
+      ],
+      "artifact": {
+        "id": "ss-audit-dmarc-origin",
+        "filename": "check-dmarc-and-origin-exposure.sh",
+        "language": "sh",
+        "description": "Read-only DNS audit verifying DMARC enforcement and detecting split CDN vs direct origin IP routing across storefront and support domains (limits Step 3 and phishing risk).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in \"$@\"; do\n  echo \"=== $d ===\"\n  echo -n \"A/CNAME: \"; dig +tcp +short A \"$d\" | tr '\\n' ' '; echo\n  echo -n \"SPF:     \"; dig +tcp +short TXT \"$d\" | grep -i \"v=spf1\" || echo \"MISSING\"\n  echo -n \"DMARC:   \"; dig +tcp +short TXT \"_dmarc.$d\" || echo \"MISSING\"\ndone"
+      }
+    },
+    {
+      "id": "ss-pci-log-audit",
+      "kind": "detection",
+      "storySlug": "second-street-dec-2026-checkout-logs-54k-payment-cards-breach",
+      "organization": "2nd STREET (2nd RETAILING)",
+      "canonicalUrl": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Detects raw checkout cardholder parameters or unmasked 16-digit sequences leaking into local web, proxy, or application log files before attackers can harvest historical archives.",
+      "limitations": "Regex matching catches plaintext logs only; inspect JSON-serialized request dumps, APM traces, and compressed object-storage archives separately, and migrate to hosted payment fields so raw cards never enter application memory.",
+      "sources": [
+        {
+          "id": "ss-report2-dec25",
+          "title": "2nd RETAILING Report 2 confirming 54,059 cards leaked from 6-month system logs (Notice 82784)",
+          "permalink": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach#receipt-ss-report2-dec25",
+          "sourceUrl": "https://2nd-rtl.com/news/82784/",
+          "sha256": "03b89e7256b2efa54d7b583edd40d4a0b0f41af9cebccea1f1a19ae55947018c"
+        }
+      ],
+      "artifact": {
+        "id": "ss-scan-logs-pci",
+        "filename": "audit-checkout-logs-pci.sh",
+        "language": "sh",
+        "description": "Read-only local log scanner checking application and reverse-proxy logs for accidental raw credit card numbers (16-digit PAN) or CVV parameter logging (limits Step 4).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_DIR=\"${1:-/var/log/nginx}\"\necho \"[*] Scanning $LOG_DIR for accidental CVV/card parameter names...\"\ngrep -RniE '(security_code|cvv|cvc|card_number|card_no|credit_card|pan)=[^&\\s\"]+' \"$LOG_DIR\" | head -n 50 || true\necho \"[*] Scanning for unmasked 16-digit sequences near checkout paths...\"\ngrep -RniE 'checkout|order|payment' \"$LOG_DIR\" | grep -E '\\b[3-6][0-9]{3}[- ]?[0-9]{4}[- ]?[0-9]{4}[- ]?[0-9]{4}\\b' | head -n 50 || true"
       }
     },
     {

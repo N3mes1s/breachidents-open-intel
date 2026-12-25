@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-25` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 50 | 0 | 50 | [Click (ClickDimensions)](https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 52 | 0 | 52 | [Japan Digital Agency (Mynaportal)](https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [AdalFlow (SylphAI)](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 28 | 25 | 3 | [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |

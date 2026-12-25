@@ -3,8 +3,101 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 183,
+  "count": 185,
   "incidents": [
+    {
+      "slug": "japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach",
+      "organization": "Japan Digital Agency (Mynaportal)",
+      "title": "Japan Digital Agency breach hits Mynaportal application drafts for 300,000 citizens",
+      "canonicalUrl": "https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach",
+      "incidentDate": "Dec 19, 2026",
+      "incidentDateIso": "2026-12-19",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Agency detected multiple errors on Dec 19 and blocked external access; root cause remains under investigation.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Interrupted local-government e-application and corporate one-stop drafts (~300,000 people, 9,000 My Numbers, 11,000 bank numbers)",
+      "whatHeldShort": "Core Mynaportal lookups, My Number Cards, JPKI, public-fund accounts, and health cards stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T10:35:00.000Z",
+      "modifiedDateValue": "2026-12-25T10:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "jda-press-dec25",
+          "label": "Digital Agency, Government of Japan",
+          "url": "https://www.digital.go.jp/press/20261225_01",
+          "permalink": "https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach#receipt-jda-press-dec25",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T10:16:28Z",
+          "sha256": "3c3e4aca22d9e1598cd9104078fb2e2ec9997706f3d92fcc47f785d83c8d683b"
+        },
+        {
+          "id": "jda-faq-dec25",
+          "label": "Digital Agency, Government of Japan",
+          "url": "https://www.digital.go.jp/press/20261225_01/FAQ",
+          "permalink": "https://breachidents.com/incidents/japan-digital-agency-dec-2026-mynaportal-e-application-300k-breach#receipt-jda-faq-dec25",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T10:17:36Z",
+          "sha256": "903c0e44dd69c616f404f9a8a94d379e72447d52d13a72c9abb04939d2039416"
+        }
+      ]
+    },
+    {
+      "slug": "second-street-dec-2026-checkout-logs-54k-payment-cards-breach",
+      "organization": "2nd STREET (2nd RETAILING)",
+      "title": "2nd STREET checkout logs exposed 54,059 full payment cards and CVVs in a second intrusion",
+      "canonicalUrl": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach",
+      "incidentDate": "Dec 18 – Dec 21, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Two distinct intrusions hit 2nd STREET on Dec 18 and Dec 21; both entry vectors remain under investigation.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Six-month 2nd STREET EC checkout system logs (full PAN, CVV, expiry, shipping PII) and 253 Wave 1 login profiles",
+      "whatHeldShort": "Physical 2nd STREET and GEO retail stores stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T10:30:00.000Z",
+      "modifiedDateValue": "2026-12-25T10:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ss-wave1-dec21",
+          "label": "2nd RETAILING News",
+          "url": "https://2nd-rtl.com/news/82670",
+          "permalink": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach#receipt-ss-wave1-dec21",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-25T10:18:30Z",
+          "sha256": "1da37770d5038bb9e7114334a7ad2004385222d8ab39cb7c15d438dce904628e"
+        },
+        {
+          "id": "ss-report1-dec23",
+          "label": "2nd RETAILING News",
+          "url": "https://2nd-rtl.com/news/82753",
+          "permalink": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach#receipt-ss-report1-dec23",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-25T10:16:26Z",
+          "sha256": "16339a84cd2dcc74611ba2b4a7957a048a3a85337919962f89ebefd12690c47a"
+        },
+        {
+          "id": "ss-report2-dec25",
+          "label": "2nd RETAILING News",
+          "url": "https://2nd-rtl.com/news/82784",
+          "permalink": "https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach#receipt-ss-report2-dec25",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T10:16:27Z",
+          "sha256": "03b89e7256b2efa54d7b583edd40d4a0b0f41af9cebccea1f1a19ae55947018c"
+        }
+      ]
+    },
     {
       "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
       "organization": "AdalFlow (SylphAI)",
