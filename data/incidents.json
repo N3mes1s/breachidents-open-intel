@@ -3,8 +3,201 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 181,
+  "count": 183,
   "incidents": [
+    {
+      "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "organization": "AdalFlow (SylphAI)",
+      "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
+      "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+      "incidentDate": "Dec 24 – Dec 25, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "PyPI account or token hijack",
+        "detail": "9 PyPI builds (1.1.5-1.1.13) bypassing GitHub",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "AI API keys, cloud/CI tokens, SSH keys, browser secrets & zzzz_adlrt.pth persistence on import",
+      "whatHeldShort": "AdalFlow 1.1.4 and the GitHub repository stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T01:22:00.000Z",
+      "modifiedDateValue": "2026-12-25T07:43:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 5,
+      "primarySources": [
+        {
+          "id": "af-ghsa-siblings",
+          "label": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "url": "https://github.com/advisories/GHSA-xqr4-x5vq-w8ph",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-siblings",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T07:32:00Z",
+          "sha256": "e4d5a3fc181b0f2e5da76830754129bcfb9e0db7e5622a2ea4ba3ab72f375486"
+        },
+        {
+          "id": "af-ghsa-trio",
+          "label": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "url": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T01:13:41Z",
+          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4"
+        },
+        {
+          "id": "af-issue-532",
+          "label": "GitHub (SylphAI-Inc/AdalFlow Issue #532)",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/532",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-532",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T01:14:15Z",
+          "sha256": "4482436687de9c402f7aaa2470ec2474abb49970e83a4b49d4512ba2c5a79d45"
+        },
+        {
+          "id": "af-issue-533",
+          "label": "GitHub (SylphAI-Inc/AdalFlow Issue #533)",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/533",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-533",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T01:14:15Z",
+          "sha256": "cd9d2fa55867c4494314363c18508cd5a7dfb55fcdbb2cd3dc25d80665a12cd0"
+        },
+        {
+          "id": "af-release-yml",
+          "label": "GitHub (SylphAI-Inc/AdalFlow release.yml)",
+          "url": "https://github.com/SylphAI-Inc/AdalFlow/blob/main/.github/workflows/release.yml",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-release-yml",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T01:14:15Z",
+          "sha256": "1de9b0ba1f82a308dcb88b7c8696e68109a9da95987889d618c69ff17e4eb9d2"
+        }
+      ],
+      "advisoryIds": [
+        "GHSA-6vh8-p8w5-5x5q",
+        "GHSA-8gpv-8vf9-f4c6",
+        "GHSA-5cp2-4275-j6mq",
+        "GHSA-xqr4-x5vq-w8ph",
+        "GHSA-974j-w63w-4x45"
+      ]
+    },
+    {
+      "slug": "click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "organization": "Click (ClickDimensions)",
+      "title": "Click (ClickDimensions): Platform shut down as stolen Entra app secrets hit 18 tenants",
+      "canonicalUrl": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
+      "incidentDate": "Dec 21, 2026",
+      "incidentDateIso": "2026-12-21",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Upstream secret source withheld",
+        "detail": "Click shut down its platform for unusual activity while withholding how customer Entra ID secrets were obtained",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "77 of 89 global Click services shut down; customer Entra ID app secrets abused across 18 tenants for Dataverse, ARM, and Graph tokens",
+      "whatHeldShort": "Huntress revoked abused secrets in monitored tenants; Click has not yet confirmed unaffected scope",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-22T08:00:00.000Z",
+      "modifiedDateValue": "2026-12-25T07:42:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "click-status",
+          "label": "Click (ClickDimensions) Statuspage",
+          "url": "https://status.clickdimensions.com/",
+          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-status",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-22T07:31:49Z",
+          "sha256": "f0629e1917bc4dea7fe9f105ef61bfbc0445b9e05ee57d8838bc78b992526a79"
+        },
+        {
+          "id": "click-status-dec24",
+          "label": "Click (ClickDimensions) Statuspage",
+          "url": "https://status.clickdimensions.com/incidents/ssjkfrq1f1h4",
+          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-status-dec24",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:32:00Z",
+          "sha256": "6ab79b6561df9f58f4b9238929b565cdcec1c8dce9e52cdea4102f30c4e5e77c"
+        }
+      ]
+    },
+    {
+      "slug": "walletconnect-dec-2026-internal-systems-pay-dashboard-breach",
+      "organization": "WalletConnect (Reown)",
+      "title": "WalletConnect internal systems breach exposes Pay details and dashboard project IDs",
+      "canonicalUrl": "https://breachidents.com/incidents/walletconnect-dec-2026-internal-systems-pay-dashboard-breach",
+      "incidentDate": "Dec 21 – Dec 22, 2026",
+      "incidentDateIso": "2026-12-21",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Internal system entry withheld",
+        "detail": "Specific service, credential, or CVE withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "WalletConnect Pay user details, dashboard contact info & WalletConnect/Reown project IDs",
+      "whatHeldShort": "WalletConnect Network connectivity, signing, and user private keys stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T07:41:00.000Z",
+      "modifiedDateValue": "2026-12-25T07:41:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "wc-x-thread",
+          "label": "WalletConnect (@WalletConnect)",
+          "url": "https://x.com/WalletConnect/status/2136175101548884334",
+          "permalink": "https://breachidents.com/incidents/walletconnect-dec-2026-internal-systems-pay-dashboard-breach#receipt-wc-x-thread",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:34:23Z",
+          "sha256": "fcc2b14adb2b13c9a4a17976d87079fb7627373dfda61e6852f8e16c58eca8cb"
+        }
+      ]
+    },
+    {
+      "slug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "organization": "ZeroTier",
+      "title": "ZeroTier control-plane breach exposes MFA setup and risks hosted network controller keys",
+      "canonicalUrl": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "incidentDate": "Dec 18 – Dec 22, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Control-plane intrusion vector withheld",
+        "detail": "ZeroTier patched vulnerabilities without naming CVE",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal network, databases, limited billing, potential code repos & hosted controller keys",
+      "whatHeldShort": "ZeroTier overlay traffic and post-notice networks stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T07:40:00.000Z",
+      "modifiedDateValue": "2026-12-25T07:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "zt-status-peauztb",
+          "label": "ZeroTier System Status",
+          "url": "https://status.zerotier.com/api/posts/PEAUZTB",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-peauztb",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T07:35:46Z",
+          "sha256": "345af0cb374c06b0f4c21a25b2ac6b49b2030256589ae3fba3daf0d08b94ba89"
+        },
+        {
+          "id": "zt-status-services",
+          "label": "ZeroTier System Status API",
+          "url": "https://status.zerotier.com/api/data",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-services",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T07:34:53Z",
+          "sha256": "edc2086d042d0de073e437ee1604e0eb54e76c399ca12a896a951d867dfe52f5"
+        }
+      ]
+    },
     {
       "slug": "debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
       "organization": "Debian & Ubuntu (anacron)",
@@ -177,71 +370,6 @@
           "savedAt": "2026-12-25T04:16:13Z",
           "sha256": "5c72b4e290c529b26baf8633211d4b69a2ffa68c6814abf0144bcfe12c386ddd"
         }
-      ]
-    },
-    {
-      "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-      "organization": "AdalFlow (SylphAI)",
-      "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
-      "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-      "incidentDate": "Dec 24 – Dec 25, 2026",
-      "incidentDateIso": "2026-12-24",
-      "disclosedDate": "Dec 24, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "PyPI account or token hijack",
-        "detail": "9 PyPI builds (1.1.5-1.1.13) bypassing GitHub",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "AI API keys, cloud/CI tokens, SSH keys, browser secrets & zzzz_adlrt.pth persistence on import",
-      "whatHeldShort": "AdalFlow 1.1.4 and the GitHub repository stayed untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-25T01:22:00.000Z",
-      "modifiedDateValue": "2026-12-25T01:22:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 4,
-      "primarySources": [
-        {
-          "id": "af-ghsa-trio",
-          "label": "GitHub Advisory Database & OpenSSF Malicious Packages",
-          "url": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
-          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
-          "published": "Dec 25, 2026",
-          "savedAt": "2026-12-25T01:13:41Z",
-          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4"
-        },
-        {
-          "id": "af-issue-532",
-          "label": "GitHub (SylphAI-Inc/AdalFlow Issue #532)",
-          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/532",
-          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-532",
-          "published": "Dec 24, 2026",
-          "savedAt": "2026-12-25T01:14:15Z",
-          "sha256": "4482436687de9c402f7aaa2470ec2474abb49970e83a4b49d4512ba2c5a79d45"
-        },
-        {
-          "id": "af-issue-533",
-          "label": "GitHub (SylphAI-Inc/AdalFlow Issue #533)",
-          "url": "https://github.com/SylphAI-Inc/AdalFlow/issues/533",
-          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-issue-533",
-          "published": "Dec 24, 2026",
-          "savedAt": "2026-12-25T01:14:15Z",
-          "sha256": "cd9d2fa55867c4494314363c18508cd5a7dfb55fcdbb2cd3dc25d80665a12cd0"
-        },
-        {
-          "id": "af-release-yml",
-          "label": "GitHub (SylphAI-Inc/AdalFlow release.yml)",
-          "url": "https://github.com/SylphAI-Inc/AdalFlow/blob/main/.github/workflows/release.yml",
-          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-release-yml",
-          "published": "Dec 25, 2026",
-          "savedAt": "2026-12-25T01:14:15Z",
-          "sha256": "1de9b0ba1f82a308dcb88b7c8696e68109a9da95987889d618c69ff17e4eb9d2"
-        }
-      ],
-      "advisoryIds": [
-        "GHSA-6vh8-p8w5-5x5q",
-        "GHSA-8gpv-8vf9-f4c6",
-        "GHSA-5cp2-4275-j6mq"
       ]
     },
     {
@@ -1709,39 +1837,6 @@
       "advisoryIds": [
         "GHSA-gqqj-m359-r25p",
         "MAL-2026-22224"
-      ]
-    },
-    {
-      "slug": "click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
-      "organization": "Click (ClickDimensions)",
-      "title": "Click (ClickDimensions): Platform shut down as stolen Entra app secrets hit 18 tenants",
-      "canonicalUrl": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach",
-      "incidentDate": "Dec 21, 2026",
-      "incidentDateIso": "2026-12-21",
-      "disclosedDate": "Dec 21, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Upstream secret source withheld",
-        "detail": "Click shut down its platform for unusual activity while withholding how customer Entra ID secrets were obtained",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "77 of 89 global Click services shut down; customer Entra ID app secrets abused across 18 tenants for Dataverse, ARM, and Graph tokens",
-      "whatHeldShort": "Huntress revoked abused secrets in monitored tenants; Click has not yet confirmed unaffected scope",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-22T08:00:00.000Z",
-      "modifiedDateValue": "2026-12-22T08:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "click-status",
-          "label": "Click (ClickDimensions) Statuspage",
-          "url": "https://status.clickdimensions.com/",
-          "permalink": "https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#receipt-click-status",
-          "published": "Dec 21, 2026",
-          "savedAt": "2026-12-22T07:31:49Z",
-          "sha256": "f0629e1917bc4dea7fe9f105ef61bfbc0445b9e05ee57d8838bc78b992526a79"
-        }
       ]
     },
     {

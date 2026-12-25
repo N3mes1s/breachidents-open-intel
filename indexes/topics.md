@@ -4,9 +4,9 @@ Snapshot date (UTC): `2026-12-25` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 48 | 0 | 48 | [Canadian Blood Services](https://breachidents.com/incidents/canadian-blood-services-dec-2026-network-cyberattack-outage) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 50 | 0 | 50 | [Click (ClickDimensions)](https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [AdalFlow (SylphAI)](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 28 | 25 | 3 | [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 15 | 11 | 4 | [Guitar Center](https://breachidents.com/incidents/guitar-center-dec-2026-legacy-api-key-ssrf-4m-payment-cards) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 12 | 8 | 4 | [PartyLine (WebRTC Payment Skimmer)](https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals) |

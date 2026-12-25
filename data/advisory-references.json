@@ -3,8 +3,153 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 54,
+  "count": 56,
   "advisories": [
+    {
+      "id": "GHSA-5cp2-4275-j6mq",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-5cp2-4275-j6mq",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-25T07:43:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "organization": "AdalFlow (SylphAI)",
+          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
+          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
+          "incidentDate": "Dec 24 – Dec 25, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4",
+          "receiptId": "af-ghsa-trio",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
+          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "sourceUrl": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "date": "Dec 25, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-6vh8-p8w5-5x5q",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-6vh8-p8w5-5x5q",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-25T07:43:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "organization": "AdalFlow (SylphAI)",
+          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
+          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
+          "incidentDate": "Dec 24 – Dec 25, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4",
+          "receiptId": "af-ghsa-trio",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
+          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "sourceUrl": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "date": "Dec 25, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-8gpv-8vf9-f4c6",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-8gpv-8vf9-f4c6",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-25T07:43:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "organization": "AdalFlow (SylphAI)",
+          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
+          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
+          "incidentDate": "Dec 24 – Dec 25, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4",
+          "receiptId": "af-ghsa-trio",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
+          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "sourceUrl": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
+          "date": "Dec 25, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-974j-w63w-4x45",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-974j-w63w-4x45",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-25T07:43:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "organization": "AdalFlow (SylphAI)",
+          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
+          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
+          "incidentDate": "Dec 24 – Dec 25, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "e4d5a3fc181b0f2e5da76830754129bcfb9e0db7e5622a2ea4ba3ab72f375486",
+          "receiptId": "af-ghsa-siblings",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-siblings",
+          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "sourceUrl": "https://github.com/advisories/GHSA-xqr4-x5vq-w8ph",
+          "date": "Dec 25, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-xqr4-x5vq-w8ph",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-xqr4-x5vq-w8ph",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-25T07:43:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "organization": "AdalFlow (SylphAI)",
+          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
+          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
+          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
+          "incidentDate": "Dec 24 – Dec 25, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "e4d5a3fc181b0f2e5da76830754129bcfb9e0db7e5622a2ea4ba3ab72f375486",
+          "receiptId": "af-ghsa-siblings",
+          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-siblings",
+          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
+          "sourceUrl": "https://github.com/advisories/GHSA-xqr4-x5vq-w8ph",
+          "date": "Dec 25, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-159651",
       "eligibleStandalone": false,
@@ -47,93 +192,6 @@
           "sourceName": "Debian Security Tracker",
           "sourceUrl": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
           "date": "Dec 24, 2026"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-5cp2-4275-j6mq",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#GHSA-5cp2-4275-j6mq",
-      "relation": "ghsa",
-      "latestDateValue": "2026-12-25T01:22:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-          "organization": "AdalFlow (SylphAI)",
-          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
-          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
-          "incidentDate": "Dec 24 – Dec 25, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4",
-          "receiptId": "af-ghsa-trio",
-          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
-          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
-          "sourceUrl": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
-          "date": "Dec 25, 2026"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-6vh8-p8w5-5x5q",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#GHSA-6vh8-p8w5-5x5q",
-      "relation": "ghsa",
-      "latestDateValue": "2026-12-25T01:22:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-          "organization": "AdalFlow (SylphAI)",
-          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
-          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
-          "incidentDate": "Dec 24 – Dec 25, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4",
-          "receiptId": "af-ghsa-trio",
-          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
-          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
-          "sourceUrl": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
-          "date": "Dec 25, 2026"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-8gpv-8vf9-f4c6",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#GHSA-8gpv-8vf9-f4c6",
-      "relation": "ghsa",
-      "latestDateValue": "2026-12-25T01:22:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-          "organization": "AdalFlow (SylphAI)",
-          "companyUrl": "https://breachidents.com/companies/adalflow-sylphai",
-          "canonicalUrl": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
-          "title": "AdalFlow PyPI hijack: 9 backdoored releases steal AI keys and plant .pth persistence",
-          "incidentDate": "Dec 24 – Dec 25, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "74fb41dbd184eef2188f61cd6930af047b1c5e3af3cd590c49486e6a376c1df4",
-          "receiptId": "af-ghsa-trio",
-          "permalink": "https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#receipt-af-ghsa-trio",
-          "sourceName": "GitHub Advisory Database & OpenSSF Malicious Packages",
-          "sourceUrl": "https://github.com/advisories/GHSA-6vh8-p8w5-5x5q",
-          "date": "Dec 25, 2026"
         }
       ]
     },
