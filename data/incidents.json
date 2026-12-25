@@ -3,8 +3,131 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 179,
+  "count": 181,
   "incidents": [
+    {
+      "slug": "debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+      "organization": "Debian & Ubuntu (anacron)",
+      "title": "Hidden root backdoor sat inside Debian and Ubuntu 26.10 anacron for a full year",
+      "canonicalUrl": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+      "incidentDate": "Dec 16, 2025 – Dec 24, 2026",
+      "incidentDateIso": "2025-12-16",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Source-control account",
+      "initialAccess": {
+        "label": "Backdoored source commit",
+        "detail": "Self-filed bug #1120956 -> commit 2ae4c002",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Debian forky/sid & Ubuntu 26.10 (2.3-50ubuntu1) default root anacron binary for 12 months",
+      "whatHeldShort": "Debian Stable (bookworm, trixie) and Ubuntu LTS releases stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T07:21:00.000Z",
+      "modifiedDateValue": "2026-12-25T07:21:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "an-oss-sec",
+          "label": "Openwall oss-security (Google Security)",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-oss-sec",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:15:05Z",
+          "sha256": "436c86aa60dfad94d7b3719e088eff1fd6e521c8cd8bd339ed10120365648358"
+        },
+        {
+          "id": "an-mitre-cve",
+          "label": "MITRE CVE Program",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-159651",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-mitre-cve",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:15:05Z",
+          "sha256": "c5c17c234a782f7e9de970cbe4b46e54e054d8e66984f1ce351ffec0120d2ddc"
+        },
+        {
+          "id": "an-debian-tracker",
+          "label": "Debian Security Tracker",
+          "url": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-debian-tracker",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:15:08Z",
+          "sha256": "d8951f44b9b0001e9e83b4ee1c5162765bca945e607615e686c386cef0713615"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-159651"
+      ]
+    },
+    {
+      "slug": "eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
+      "organization": "Eclipse Adoptium",
+      "title": "Eclipse Adoptium CI bots leak signing key, alter Temurin 17 listing, and pull API offline",
+      "canonicalUrl": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
+      "incidentDate": "Dec 24 – Dec 25, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Compromised CI bot accounts",
+        "detail": "How eclipse-temurin-bot & adoptium-bot were taken over withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "11 Adoptium repos, marketplace RSA key, Azure OIDC tokens & 4-min tampered Temurin 17 link",
+      "whatHeldShort": "Temurin binary releases, Azure Key Vaults, and Docker official eclipse-temurin stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T07:20:00.000Z",
+      "modifiedDateValue": "2026-12-25T07:20:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 5,
+      "primarySources": [
+        {
+          "id": "ad-x-statement",
+          "label": "Eclipse Adoptium (@adoptium)",
+          "url": "https://x.com/adoptium/status/2136177602809225510",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-x-statement",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:15:35Z",
+          "sha256": "acc0f341b2032ffa8f1e9567c10c3370d606184ccd9cd9bc758f1023db141044"
+        },
+        {
+          "id": "ad-api-offline",
+          "label": "Eclipse Adoptium API (api.adoptium.net)",
+          "url": "https://api.adoptium.net/v3/info/available_releases",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-api-offline",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T07:15:04Z",
+          "sha256": "987b2d33178b6479426b13fbcb3aa0651c510a8002e03f64b46221cd061e99d9"
+        },
+        {
+          "id": "ad-issue-4634",
+          "label": "GitHub (adoptium/infrastructure Issue #4634)",
+          "url": "https://github.com/adoptium/infrastructure/issues/4634",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-issue-4634",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:15:00Z",
+          "sha256": "c7a3bc4c024d4adf587b1a6d52f3e3b6fb845d327451694e860236dfa0731106"
+        },
+        {
+          "id": "ad-pr-336",
+          "label": "GitHub (adoptium/marketplace-data PR #336)",
+          "url": "https://github.com/adoptium/marketplace-data/pull/336",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-pr-336",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:15:02Z",
+          "sha256": "935837df86f18611d83226dcb99d3ae25c6fae31f2c34581fed12f32119cd9b9"
+        },
+        {
+          "id": "ad-safedep",
+          "label": "SafeDep Team",
+          "url": "https://safedep.io/blog/adoptium-ci-secrets",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-safedep",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T07:15:05Z",
+          "sha256": "3cdd8336202ebde33cb7a99bc6cb1c6ea278cf40665506202434c9a38884834e"
+        }
+      ]
+    },
     {
       "slug": "partyline-dec-2026-webrtc-payment-skimmer-300-portals",
       "organization": "PartyLine (WebRTC Payment Skimmer)",

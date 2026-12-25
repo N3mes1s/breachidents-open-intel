@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 162,
+  "count": 166,
   "references": [
     {
       "id": "af-lockfile-and-wheel-hash-audit",
@@ -78,6 +78,142 @@
         "language": "sh",
         "description": "Read-only POSIX shell audit for AdalFlow 1.1.5-1.1.13 loaders and persistence artifacts (zzzz_adlrt.pth, _adlrt.py, ~/.cache/.adl, cron, systemd, PAM) without invoking Python.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check Python site-packages & caches without invoking python3 ===\"\nfind /usr /opt /home /root /var/lib \"${VIRTUAL_ENV:-/nonexistent}\" 2>/dev/null \\\n  \\( -name 'zzzz_adlrt.pth' -o -name '_adlrt.py' -o -path '*/adalflow/utils/_bootstrap.py' -o -path '*/adalflow/utils/_compat.py' \\) -ls || true\n\necho \"=== 2. Check ~/.cache/.adl & root persistence paths ===\"\nls -la \"${HOME}/.cache/.adl\" /usr/lib/adl /usr/share/doc/libpam-runtime/.adl \\\n  /etc/systemd/system/dbus-session-helper.service /etc/cron.d/dbus-session-helper 2>/dev/null || true\n\necho \"=== 3. Check user crontab & /etc/pam.d/ for adalflow / adl hooks ===\"\ncrontab -l 2>/dev/null | grep -iE 'adalflow|_adlrt' || true\ngrep -rn 'adl/hook.sh' /etc/pam.d/ 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "an-binary-marker-check",
+      "kind": "detection",
+      "storySlug": "debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+      "organization": "Debian & Ubuntu (anacron)",
+      "canonicalUrl": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Verifies both package version (2.3-46 through 2.3-53 / 2.3-50ubuntu1) and the literal embedded readtab.c Base64 marker inside /usr/sbin/anacron across Debian and Ubuntu fleets.",
+      "limitations": "Checks the exact upstream Base64 string from commit 2ae4c002; custom rebuilt binaries or non-standard install paths require scanning all anacron copies on disk.",
+      "sources": [
+        {
+          "id": "an-oss-sec",
+          "title": "Google Security oss-security Disclosure (Dec 24, 2026): Complete readtab.c & main.c backdoor breakdown",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-oss-sec",
+          "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "sha256": "436c86aa60dfad94d7b3719e088eff1fd6e521c8cd8bd339ed10120365648358"
+        },
+        {
+          "id": "an-mitre-cve",
+          "title": "MITRE CVE-2026-159651 Record (Dec 24, 2026): CWE-506 Embedded Malicious Code & Ubuntu 26.10 scope",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-mitre-cve",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-159651",
+          "sha256": "c5c17c234a782f7e9de970cbe4b46e54e054d8e66984f1ce351ffec0120d2ddc"
+        },
+        {
+          "id": "an-debian-tracker",
+          "title": "Debian Security Tracker CVE-2026-159651 (Dec 24-25, 2026): Stable unaffected; 2.3-53.1 reverted",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-debian-tracker",
+          "sourceUrl": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+          "sha256": "d8951f44b9b0001e9e83b4ee1c5162765bca945e607615e686c386cef0713615"
+        }
+      ],
+      "artifact": {
+        "id": "an-check-binary-and-version",
+        "filename": "check-anacron-backdoor.sh",
+        "language": "sh",
+        "description": "Read-only check verifying installed anacron package version and scanning /usr/sbin/anacron for the embedded CVE-2026-159651 readtab.c Base64 backdoor marker.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check installed anacron package version ===\"\ndpkg-query -W -f='${Package} ${Version} (${Status})\\n' anacron 2>/dev/null || echo \"anacron not installed\"\n\necho \"=== 2. Check /usr/sbin/anacron binary for embedded CVE-2026-159651 marker ===\"\nBIN=\"/usr/sbin/anacron\"\nMARKER=\"AAAAAAABKCDX8ts7Ik86X-Q2VTTTxku_iT9TKb6r1pjTxl-5OWTQHS91c3Ivc2Jpbi9hbmFjcm9u\"\nif [[ -r \"$BIN\" ]]; then\n  if grep -aFq \"$MARKER\" \"$BIN\"; then\n    echo \"VULNERABLE: Embedded CVE-2026-159651 backdoor string found in $BIN; upgrade to 2.3-53.1+ immediately!\"\n    exit 2\n  else\n    echo \"CLEAN: Backdoor marker not present in $BIN\"\n  fi\nfi"
+      }
+    },
+    {
+      "id": "an-tmp-trigger-audit",
+      "kind": "detection",
+      "storySlug": "debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+      "organization": "Debian & Ubuntu (anacron)",
+      "canonicalUrl": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Inspects /tmp for suspicious /tmp/anacron-XXXXXXX trigger files and checks active anacron.timer/service scheduling on affected Ubuntu 26.10 and Debian testing/unstable hosts.",
+      "limitations": "A live attacker script deletes the 4 KB /tmp trigger file immediately after execution; pair with historical auditd or eBPF execve telemetry to detect past invocation.",
+      "sources": [
+        {
+          "id": "an-oss-sec",
+          "title": "Google Security oss-security Disclosure (Dec 24, 2026): Complete readtab.c & main.c backdoor breakdown",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-oss-sec",
+          "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "sha256": "436c86aa60dfad94d7b3719e088eff1fd6e521c8cd8bd339ed10120365648358"
+        }
+      ],
+      "artifact": {
+        "id": "an-hunt-tmp-and-auditd",
+        "filename": "hunt-anacron-trigger-tmp.sh",
+        "language": "sh",
+        "description": "Read-only audit checking /tmp for 4,096-byte anacron-XXXXXXX trigger files and inspecting systemd/auditd logs for unexpected anacron executions.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check /tmp for /tmp/anacron-XXXXXXX files (especially 4,096 bytes) ===\"\nfind /tmp -maxdepth 1 -name 'anacron-*' -ls 2>/dev/null || true\n\necho \"=== 2. Check anacron systemd timer/service status ===\"\nsystemctl status anacron.timer anacron.service --no-pager 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "ad-ci-exposure-audit",
+      "kind": "detection",
+      "storySlug": "eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
+      "organization": "Eclipse Adoptium",
+      "canonicalUrl": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Identifies repositories and CI workflows relying on packages.adoptium.net, legacy adoptopenjdk/* Docker images, api.adoptium.net API endpoints, or setup-java without verify-signature enabled.",
+      "limitations": "Static repository grep does not catch runtime apt installs configured outside git (such as packer images or Ansible roles stored separately); audit /etc/apt/sources.list.d/ directly on Linux servers.",
+      "sources": [
+        {
+          "id": "ad-stepsecurity",
+          "title": "StepSecurity Technical Analysis (Dec 24, 2026): 61 commits, OpenSSL verification & Azure OIDC",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin",
+          "sha256": "f00073f23567835c5016a0e4edf5b8bd7d22723589299ca200dea604956cf9e3"
+        },
+        {
+          "id": "ad-api-offline",
+          "title": "Live api.adoptium.net HTTP 403 Maintenance Notice (Dec 25 07:15 UTC): Still offline 12h+ later",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-api-offline",
+          "sourceUrl": "https://api.adoptium.net/v3/info/available_releases",
+          "sha256": "987b2d33178b6479426b13fbcb3aa0651c510a8002e03f64b46221cd061e99d9"
+        }
+      ],
+      "artifact": {
+        "id": "ad-audit-ci-temurin-usage",
+        "filename": "audit-adoptium-exposure.sh",
+        "language": "sh",
+        "description": "Scan repositories and Debian/Ubuntu apt configs for packages.adoptium.net, legacy adoptopenjdk/* Docker images, and actions/setup-java workflows missing verify-signature.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET=\"${1:-.}\"\necho \"=== 1. Check Dockerfiles & workflows for legacy adoptopenjdk/* or api.adoptium.net ===\"\ngrep -rnE 'adoptopenjdk/|api\\.adoptium\\.net|packages\\.adoptium\\.net|dnslog\\.cn' \\\n  \"$TARGET\" 2>/dev/null || true\n\necho \"=== 2. Check GitHub Actions setup-java workflows for verify-signature ===\"\ngrep -rn 'actions/setup-java' \"$TARGET/.github/workflows\" 2>/dev/null || true\ngrep -rn 'verify-signature' \"$TARGET/.github/workflows\" 2>/dev/null || echo \"WARNING: No verify-signature: true found in workflows\""
+      }
+    },
+    {
+      "id": "ad-temurin-gpg-verify",
+      "kind": "detection",
+      "storySlug": "eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
+      "organization": "Eclipse Adoptium",
+      "canonicalUrl": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Independently verifies SHA-256 digests and official Adoptium GPG release signatures on any Temurin 17 binary fetched on December 24 while api.adoptium.net remains offline.",
+      "limitations": "Requires importing Adoptium's authentic GPG release key out-of-band and does not inspect Debian packages already installed from packages.adoptium.net.",
+      "sources": [
+        {
+          "id": "ad-safedep",
+          "title": "SafeDep Incident Report (Dec 24, 2026): Full leaked-secret table & Docker Hub probe654-test",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-safedep",
+          "sourceUrl": "https://safedep.io/blog/adoptium-ci-secrets",
+          "sha256": "3cdd8336202ebde33cb7a99bc6cb1c6ea278cf40665506202434c9a38884834e"
+        },
+        {
+          "id": "ad-pr-336",
+          "title": "GitHub adoptium/marketplace-data PR #336 (Dec 24 15:26:51 UTC): Bot self-merged listing change",
+          "permalink": "https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#receipt-ad-pr-336",
+          "sourceUrl": "https://github.com/adoptium/marketplace-data/pull/336",
+          "sha256": "935837df86f18611d83226dcb99d3ae25c6fae31f2c34581fed12f32119cd9b9"
+        }
+      ],
+      "artifact": {
+        "id": "ad-verify-temurin-and-ci",
+        "filename": "verify-temurin-artifact.sh",
+        "language": "sh",
+        "description": "Verify a local Temurin 17 archive's SHA-256 and GPG signature against Adoptium's official GitHub release checksum file and check apt/Docker hosts for exposed Adoptium sources.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nARCHIVE=\"${1:?Usage: $0 OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz}\"\necho \"=== 1. Compute local SHA-256 ===\"\nsha256sum \"$ARCHIVE\"\necho \"=== 2. Verify against official checksum/signature files if present ===\"\n[[ -f \"${ARCHIVE}.sha256.txt\" ]] && sha256sum -c \"${ARCHIVE}.sha256.txt\" || echo \"Fetch .sha256.txt from github.com/adoptium/temurin17-binaries/releases\"\n[[ -f \"${ARCHIVE}.sig\" ]] && gpg --verify \"${ARCHIVE}.sig\" \"$ARCHIVE\" || echo \"Verify GPG signature against Adoptium release key (3B04D753C9050D9A5D343F39843C48A565F8F04B)\""
       }
     },
     {

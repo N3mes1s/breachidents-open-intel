@@ -3,8 +3,53 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 53,
+  "count": 54,
   "advisories": [
+    {
+      "id": "CVE-2026-159651",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-159651",
+      "relation": "cve",
+      "latestDateValue": "2026-12-25T07:21:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+          "organization": "Debian & Ubuntu (anacron)",
+          "companyUrl": "https://breachidents.com/companies/debian-ubuntu-anacron",
+          "canonicalUrl": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor",
+          "title": "Hidden root backdoor sat inside Debian and Ubuntu 26.10 anacron for a full year",
+          "incidentDate": "Dec 16, 2025 – Dec 24, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "436c86aa60dfad94d7b3719e088eff1fd6e521c8cd8bd339ed10120365648358",
+          "receiptId": "an-oss-sec",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-oss-sec",
+          "sourceName": "Openwall oss-security (Google Security)",
+          "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+          "date": "Dec 24, 2026"
+        },
+        {
+          "sha256": "c5c17c234a782f7e9de970cbe4b46e54e054d8e66984f1ce351ffec0120d2ddc",
+          "receiptId": "an-mitre-cve",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-mitre-cve",
+          "sourceName": "MITRE CVE Program",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-159651",
+          "date": "Dec 24, 2026"
+        },
+        {
+          "sha256": "d8951f44b9b0001e9e83b4ee1c5162765bca945e607615e686c386cef0713615",
+          "receiptId": "an-debian-tracker",
+          "permalink": "https://breachidents.com/incidents/debian-ubuntu-anacron-dec-2026-cve-2026-159651-root-backdoor#receipt-an-debian-tracker",
+          "sourceName": "Debian Security Tracker",
+          "sourceUrl": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
+          "date": "Dec 24, 2026"
+        }
+      ]
+    },
     {
       "id": "GHSA-5cp2-4275-j6mq",
       "eligibleStandalone": false,
