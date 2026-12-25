@@ -3,8 +3,59 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 178,
+  "count": 179,
   "incidents": [
+    {
+      "slug": "partyline-dec-2026-webrtc-payment-skimmer-300-portals",
+      "organization": "PartyLine (WebRTC Payment Skimmer)",
+      "title": "PartyLine WebRTC card stealer hits 300+ tax, utility, parking, and newspaper payment pages",
+      "canonicalUrl": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals",
+      "incidentDate": "Nov 10 – Dec 24, 2026",
+      "incidentDateIso": "2026-11-10",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Shared payment & CDN JS tampering",
+        "detail": "Write vector to Payway, S3 buckets & bundles withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "300+ tax, utility, parking, newspaper & retail checkouts stealing cards on pay-button hover",
+      "whatHeldShort": "Apple Pay, Google Pay, PayPal, and newer RenCommerce storefronts stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T04:22:00.000Z",
+      "modifiedDateValue": "2026-12-25T04:22:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "pl-guardio-partyline",
+          "label": "Guardio Labs",
+          "url": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-guardio-partyline",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-25T04:16:13Z",
+          "sha256": "4c82d32529f74e20641b884534430f7ae082c24b2bb09e7207062bef23131707"
+        },
+        {
+          "id": "pl-guardio-papercut",
+          "label": "Guardio Labs",
+          "url": "https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-guardio-papercut",
+          "published": "Nov 22, 2026",
+          "savedAt": "2026-12-25T04:15:21Z",
+          "sha256": "1c89b7898eede5a31afb8bb0c9b0102fbe58e8af29ced9ffa6099dd3f8387aeb"
+        },
+        {
+          "id": "pl-sansec-rencommerce",
+          "label": "Sansec Forensics Team",
+          "url": "https://sansec.io/research/rencommerce-webrtc-skimmer",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-sansec-rencommerce",
+          "published": "Dec 18, 2026",
+          "savedAt": "2026-12-25T04:16:13Z",
+          "sha256": "5c72b4e290c529b26baf8633211d4b69a2ffa68c6814abf0144bcfe12c386ddd"
+        }
+      ]
+    },
     {
       "slug": "adalflow-dec-2026-pypi-import-pth-stealer-supply-chain",
       "organization": "AdalFlow (SylphAI)",

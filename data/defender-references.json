@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-25",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 160,
+  "count": 162,
   "references": [
     {
       "id": "af-lockfile-and-wheel-hash-audit",
@@ -78,6 +78,80 @@
         "language": "sh",
         "description": "Read-only POSIX shell audit for AdalFlow 1.1.5-1.1.13 loaders and persistence artifacts (zzzz_adlrt.pth, _adlrt.py, ~/.cache/.adl, cron, systemd, PAM) without invoking Python.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check Python site-packages & caches without invoking python3 ===\"\nfind /usr /opt /home /root /var/lib \"${VIRTUAL_ENV:-/nonexistent}\" 2>/dev/null \\\n  \\( -name 'zzzz_adlrt.pth' -o -name '_adlrt.py' -o -path '*/adalflow/utils/_bootstrap.py' -o -path '*/adalflow/utils/_compat.py' \\) -ls || true\n\necho \"=== 2. Check ~/.cache/.adl & root persistence paths ===\"\nls -la \"${HOME}/.cache/.adl\" /usr/lib/adl /usr/share/doc/libpam-runtime/.adl \\\n  /etc/systemd/system/dbus-session-helper.service /etc/cron.d/dbus-session-helper 2>/dev/null || true\n\necho \"=== 3. Check user crontab & /etc/pam.d/ for adalflow / adl hooks ===\"\ncrontab -l 2>/dev/null | grep -iE 'adalflow|_adlrt' || true\ngrep -rn 'adl/hook.sh' /etc/pam.d/ 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "pl-chatsdk-loader-hunt",
+      "kind": "detection",
+      "storySlug": "partyline-dec-2026-webrtc-payment-skimmer-300-portals",
+      "organization": "PartyLine (WebRTC Payment Skimmer)",
+      "canonicalUrl": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-25",
+      "context": "Searches checkout templates, bundled JavaScript, and local S3 mirrors for PartyLine's ChatSDK ICE-lite markers, character-code script injectors, and known jsDelivr/bonto.page/IP indicators.",
+      "limitations": "Static file scans miss scripts injected dynamically from database-backed CMS fields or third-party hosted payment iframes; pair with runtime browser DOM and RTCPeerConnection monitoring under PCI DSS 6.4.3 and 11.6.1.",
+      "sources": [
+        {
+          "id": "pl-guardio-partyline",
+          "title": "Guardio Labs PartyLine Report (Dec 24, 2026): 300+ payment pages, 1.7M loads & Dec 23 re-arming",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-guardio-partyline",
+          "sourceUrl": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "sha256": "4c82d32529f74e20641b884534430f7ae082c24b2bb09e7207062bef23131707"
+        },
+        {
+          "id": "pl-guardio-papercut",
+          "title": "Guardio Labs PaperCut Report (Nov 22, 2026): 80 US newspaper checkouts tampered in Payway",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-guardio-papercut",
+          "sourceUrl": "https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer",
+          "sha256": "1c89b7898eede5a31afb8bb0c9b0102fbe58e8af29ced9ffa6099dd3f8387aeb"
+        },
+        {
+          "id": "pl-osint-dec25",
+          "title": "Passive Dec 25 (04:17 UTC) S3, GitHub, DNS & RDAP Audit: County S3 403s & 4-Provider C2 Fleet",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-osint-dec25",
+          "sha256": "1b19df2daeea5b9b9c002b1d68e40b9c234cb01f8d5da80b972621b0015dcec7"
+        }
+      ],
+      "artifact": {
+        "id": "pl-hunt-chatsdk-loaders",
+        "filename": "hunt-partyline-chatsdk.sh",
+        "language": "sh",
+        "description": "Read-only grep audit across web roots, frontend bundles, and exported S3 assets for PartyLine ChatSDK WebRTC loader fingerprints, obfuscated injectors, and known attacker hosts.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET=\"${1:-.}\"\necho \"=== 1. Search for ChatSDK / hard-coded ICE-lite WebRTC skimmer fingerprints ===\"\ngrep -rnE 'ChatSDK|a=ice-lite|hello2:|__chatFormMessageTemplate|webrtc-datachannel|2130706431' \\\n  \"$TARGET\" 2>/dev/null || true\n\necho \"=== 2. Search for PartyLine obfuscated injectors & loader hosts ===\"\ngrep -rnE 'fromCodePoint\\.apply|bonto\\.page|f5ucdj\\.pages\\.dev|maxjohnson953|fs82g9omml|quiet-ledger28|31\\.222\\.250\\.138|187\\.52\\.42\\.25' \\\n  \"$TARGET\" 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "pl-checkout-library-sri-audit",
+      "kind": "detection",
+      "storySlug": "partyline-dec-2026-webrtc-payment-skimmer-300-portals",
+      "organization": "PartyLine (WebRTC Payment Skimmer)",
+      "canonicalUrl": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-25",
+      "context": "Checks hosted checkout library sizes, S3 x-amz-meta headers, and SHA-256 digests against confirmed PartyLine infected builds without executing untrusted JavaScript.",
+      "limitations": "PartyLine changes per-victim SDP IP addresses and wait selectors, changing full-file SHA-256 hashes on new builds; validate every hosted library against your own pinned SRI hash.",
+      "sources": [
+        {
+          "id": "pl-sansec-rencommerce",
+          "title": "Sansec RenCommerce Report (Dec 18-20, 2026): 220+ furniture stores hit in S3 jQuery append",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-sansec-rencommerce",
+          "sourceUrl": "https://sansec.io/research/rencommerce-webrtc-skimmer",
+          "sha256": "5c72b4e290c529b26baf8633211d4b69a2ffa68c6814abf0144bcfe12c386ddd"
+        },
+        {
+          "id": "pl-guardio-partyline",
+          "title": "Guardio Labs PartyLine Report (Dec 24, 2026): 300+ payment pages, 1.7M loads & Dec 23 re-arming",
+          "permalink": "https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals#receipt-pl-guardio-partyline",
+          "sourceUrl": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+          "sha256": "4c82d32529f74e20641b884534430f7ae082c24b2bb09e7207062bef23131707"
+        }
+      ],
+      "artifact": {
+        "id": "pl-audit-webrtc-csp-sri",
+        "filename": "audit-checkout-library-hashes.sh",
+        "language": "sh",
+        "description": "Verify remote or local checkout JavaScript library size, SHA-256 hash, and S3 custom metadata headers against confirmed PartyLine infected digests without executing the script.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nURL=\"${1:?Usage: $0 https://your-checkout-cdn/path/jquery.min.js}\"\necho \"=== 1. Inspect HTTP status, Content-Length, Last-Modified & x-amz-meta headers ===\"\ncurl -sSI \"$URL\" | grep -iE '^(HTTP/|content-length:|last-modified:|x-amz-meta|etag:)' || true\n\necho \"=== 2. Compute SHA-256 & flag known PartyLine infected hashes ===\"\nHASH=\"$(curl -fsSL \"$URL\" | sha256sum | awk '{print $1}')\"\necho \"SHA-256: $HASH\"\necho \"$HASH\" | grep -qE '^(6eb26be78a5dbf7c|e62495e1e7195c1d|fd31f49c37ee628e|adb120c7f4d0e5c6|2770dcd770fa9496|b277973f676bf7b0|8c5dd3705afa36a9|c502f58420705505|1f170f6c87a6ec28)' \\\n  && echo \"ALERT: Matches confirmed PartyLine ChatSDK loader hash!\" \\\n  || echo \"No direct match to listed PartyLine hashes (still verify against known-good SRI)\""
       }
     },
     {
