@@ -3,8 +3,153 @@
   "asOfUtcDay": "2026-12-26",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 57,
+  "count": 62,
   "advisories": [
+    {
+      "id": "CVE-2026-0740",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-0740",
+      "relation": "cve",
+      "latestDateValue": "2026-12-26T12:01:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "organization": "WordPress Plugins (OpenCode Campaign)",
+          "companyUrl": "https://breachidents.com/companies/wordpress-plugins-opencode-campaign",
+          "canonicalUrl": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "title": "Attacker runs AI-built WordPress plugin mass-exploit campaign from hijacked university OPNsense firewall",
+          "incidentDate": "Dec 12 – Dec 23, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "f26961a8866b9210d2da2fa9a8588b3873e02e68232114bda9e8e5afa1c359c1",
+          "receiptId": "wp-censys-arc",
+          "permalink": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign#receipt-wp-censys-arc",
+          "sourceName": "Censys ARC (Andrew Northern & Mark Ellzey)",
+          "sourceUrl": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall",
+          "date": "Dec 23, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-13001",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-13001",
+      "relation": "cve",
+      "latestDateValue": "2026-12-26T12:01:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "organization": "WordPress Plugins (OpenCode Campaign)",
+          "companyUrl": "https://breachidents.com/companies/wordpress-plugins-opencode-campaign",
+          "canonicalUrl": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "title": "Attacker runs AI-built WordPress plugin mass-exploit campaign from hijacked university OPNsense firewall",
+          "incidentDate": "Dec 12 – Dec 23, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "f26961a8866b9210d2da2fa9a8588b3873e02e68232114bda9e8e5afa1c359c1",
+          "receiptId": "wp-censys-arc",
+          "permalink": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign#receipt-wp-censys-arc",
+          "sourceName": "Censys ARC (Andrew Northern & Mark Ellzey)",
+          "sourceUrl": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall",
+          "date": "Dec 23, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-15748",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-15748",
+      "relation": "cve",
+      "latestDateValue": "2026-12-26T12:01:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "organization": "WordPress Plugins (OpenCode Campaign)",
+          "companyUrl": "https://breachidents.com/companies/wordpress-plugins-opencode-campaign",
+          "canonicalUrl": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "title": "Attacker runs AI-built WordPress plugin mass-exploit campaign from hijacked university OPNsense firewall",
+          "incidentDate": "Dec 12 – Dec 23, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "f26961a8866b9210d2da2fa9a8588b3873e02e68232114bda9e8e5afa1c359c1",
+          "receiptId": "wp-censys-arc",
+          "permalink": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign#receipt-wp-censys-arc",
+          "sourceName": "Censys ARC (Andrew Northern & Mark Ellzey)",
+          "sourceUrl": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall",
+          "date": "Dec 23, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-32475",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-32475",
+      "relation": "cve",
+      "latestDateValue": "2026-12-26T12:01:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "organization": "WordPress Plugins (OpenCode Campaign)",
+          "companyUrl": "https://breachidents.com/companies/wordpress-plugins-opencode-campaign",
+          "canonicalUrl": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "title": "Attacker runs AI-built WordPress plugin mass-exploit campaign from hijacked university OPNsense firewall",
+          "incidentDate": "Dec 12 – Dec 23, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "f26961a8866b9210d2da2fa9a8588b3873e02e68232114bda9e8e5afa1c359c1",
+          "receiptId": "wp-censys-arc",
+          "permalink": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign#receipt-wp-censys-arc",
+          "sourceName": "Censys ARC (Andrew Northern & Mark Ellzey)",
+          "sourceUrl": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall",
+          "date": "Dec 23, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-5718",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-5718",
+      "relation": "cve",
+      "latestDateValue": "2026-12-26T12:01:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "organization": "WordPress Plugins (OpenCode Campaign)",
+          "companyUrl": "https://breachidents.com/companies/wordpress-plugins-opencode-campaign",
+          "canonicalUrl": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+          "title": "Attacker runs AI-built WordPress plugin mass-exploit campaign from hijacked university OPNsense firewall",
+          "incidentDate": "Dec 12 – Dec 23, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "f26961a8866b9210d2da2fa9a8588b3873e02e68232114bda9e8e5afa1c359c1",
+          "receiptId": "wp-censys-arc",
+          "permalink": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign#receipt-wp-censys-arc",
+          "sourceName": "Censys ARC (Andrew Northern & Mark Ellzey)",
+          "sourceUrl": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall",
+          "date": "Dec 23, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-149358",
       "eligibleStandalone": false,

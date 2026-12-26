@@ -24,12 +24,14 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas
 
 ### QuickFetch WebRTC supply-chain skimmers, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-26 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade
+Snapshot: 2026-12-26 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
-| [QuickFetch (WebRTC Skimmer Campaign)](https://breachidents.com/companies/quickfetch-webrtc-skimmer-campaign) (origin) | Dec 22, 2026 | Cloud-hosted third-party vendor scripts across S3, Azure, and GCP delivering WebRTC checkout card skimmers | Initial entry path withheld by vendor | Initial filing | [Sansec Forensics Team](https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec) (primary receipt) |
+| [QuickFetch (WebRTC Skimmer Campaign)](https://breachidents.com/companies/quickfetch-webrtc-skimmer-campaign) (origin) | Dec 22, 2026 | Cloud-hosted third-party vendor scripts across S3, Azure, and GCP delivering WebRTC checkout card skimmers | Initial entry path withheld by vendor | Rev B (Dec 26, 2026) | [Sansec Forensics Team](https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec) (primary receipt) |
+| [Lowe's (lowes.com)](https://breachidents.com/companies/lowe-s-lowes-com) (confirmed link) | Dec 16, 2026 | Shopper payment cards, expiry, CVV, names, addresses, phones, and emails on lowes.com checkout | Initial entry path withheld by vendor | Rev B (Dec 26, 2026) | [Report URI Security Blog (Scott Helme)](https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri) (primary receipt) |
 | [DigiCert](https://breachidents.com/companies/digicert) (confirmed link) | Dec 22, 2026 | DigiCert shopping-cart payment cards, CVVs, names, addresses, phones, and emails through OneLink | Initial entry path withheld by vendor | Initial filing | [Sansec Forensics Team](https://breachidents.com/incidents/digicert-dec-2026-transperfect-onelink-quickfetch-card-skimmer#receipt-dc-sansec) (primary receipt) |
+| [Supré (Cotton On Group)](https://breachidents.com/companies/supre-cotton-on-group) (confirmed link) | Dec 24, 2026 | 32,000+ Supré shoppers' payment cards, CVVs, and contact details through tampered SkyGlue JS | See full investigation for open scope questions | Initial filing | [ABC News (quoting Supré & Dvuln)](https://breachidents.com/incidents/supre-dec-2026-skyglue-quickfetch-webrtc-card-skimmer#receipt-sp-abc-news) (archived secondary note) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade) (CC BY 4.0; preserve canonical and receipt links).
 

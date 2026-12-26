@@ -3,8 +3,137 @@
   "asOfUtcDay": "2026-12-26",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 190,
+  "count": 192,
   "incidents": [
+    {
+      "slug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "organization": "Lowe's (lowes.com)",
+      "title": "Lowe's: Tampered CDN React bundle loads hidden WebRTC card skimmer on checkout",
+      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+      "incidentDate": "Dec 15–16, 2026",
+      "incidentDateIso": "2026-12-15",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "CDN write path undisclosed",
+        "detail": "Unknown how attacker modified first-party react@18.3.1.js on www.lowescdn.com",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Shopper payment cards, expiry, CVV, names, addresses, phones, and emails on lowes.com checkout",
+      "whatHeldShort": "Masked saved cards ignored, file restored clean Dec 15, and DMARC p=reject enforced",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-17T14:30:00.000Z",
+      "modifiedDateValue": "2026-12-26T12:02:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "lw-report-uri",
+          "label": "Report URI Security Blog (Scott Helme)",
+          "url": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer",
+          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-17T14:21:58Z",
+          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
+        }
+      ]
+    },
+    {
+      "slug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "organization": "QuickFetch (WebRTC Skimmer Campaign)",
+      "title": "QuickFetch WebRTC supply-chain skimmers hit DigiCert, Barnes & Noble, Gap, and Lowe's",
+      "canonicalUrl": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
+      "incidentDate": "Jun 5 – Dec 22, 2026",
+      "incidentDateIso": "2026-06-05",
+      "disclosedDate": "Dec 22, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Cloud vendor JS tampering",
+        "detail": "Attacker wrote single-line loaders into vendor JS on S3, Azure & GCP; key theft withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Cloud-hosted third-party vendor scripts across S3, Azure, and GCP delivering WebRTC checkout card skimmers",
+      "whatHeldShort": "77 other OneLink and 41 other Queue-Fair customer files stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-23T06:28:00.000Z",
+      "modifiedDateValue": "2026-12-26T12:02:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "qf-sansec",
+          "label": "Sansec Forensics Team",
+          "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
+          "permalink": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T06:21:01Z",
+          "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+        }
+      ]
+    },
+    {
+      "slug": "wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+      "organization": "WordPress Plugins (OpenCode Campaign)",
+      "title": "Attacker runs AI-built WordPress plugin mass-exploit campaign from hijacked university OPNsense firewall",
+      "canonicalUrl": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign",
+      "incidentDate": "Dec 12 – Dec 23, 2026",
+      "incidentDateIso": "2026-12-12",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Unauth WP upload CVEs",
+        "detail": "14 2026 plugin file-upload CVEs plus .htaccess and GIF89a PHP bypasses",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Six WordPress sites across five orgs hit with Alfa Team webshells from a hijacked OPNsense firewall",
+      "whatHeldShort": "Patched WordPress plugins and non-executable upload folders stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-26T12:01:00.000Z",
+      "modifiedDateValue": "2026-12-26T12:01:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "wp-censys-arc",
+          "label": "Censys ARC (Andrew Northern & Mark Ellzey)",
+          "url": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall",
+          "permalink": "https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign#receipt-wp-censys-arc",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-26T11:52:40Z",
+          "sha256": "f26961a8866b9210d2da2fa9a8588b3873e02e68232114bda9e8e5afa1c359c1"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-0740",
+        "CVE-2026-5718",
+        "CVE-2026-13001",
+        "CVE-2026-15748",
+        "CVE-2026-32475"
+      ]
+    },
+    {
+      "slug": "supre-dec-2026-skyglue-quickfetch-webrtc-card-skimmer",
+      "organization": "Supré (Cotton On Group)",
+      "title": "Supré checkout skimmed 32,000+ shoppers through tampered SkyGlue script in QuickFetch campaign",
+      "canonicalUrl": "https://breachidents.com/incidents/supre-dec-2026-skyglue-quickfetch-webrtc-card-skimmer",
+      "incidentDate": "Nov 10 – Dec 24, 2026",
+      "incidentDateIso": "2026-11-10",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "SkyGlue third-party JS",
+        "detail": "Attacker injected QuickFetch loader into SkyGlue monitoring script loaded on checkout",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "32,000+ Supré shoppers' payment cards, CVVs, and contact details through tampered SkyGlue JS",
+      "whatHeldShort": "Origin servers and digital wallets stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-26T12:00:00.000Z",
+      "modifiedDateValue": "2026-12-26T12:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
     {
       "slug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
       "organization": "Estore (ShopServe)",
@@ -1661,39 +1790,6 @@
           "published": "Dec 23, 2026",
           "savedAt": "2026-12-23T06:22:02Z",
           "sha256": "0ad26c0c4870f9d14f6fa3412e196f7596c4f324a4812df3da3ec606dc78bfe2"
-        }
-      ]
-    },
-    {
-      "slug": "quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
-      "organization": "QuickFetch (WebRTC Skimmer Campaign)",
-      "title": "QuickFetch WebRTC supply-chain skimmers hit DigiCert, Barnes & Noble, Gap, and Lowe's",
-      "canonicalUrl": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign",
-      "incidentDate": "Jun 5 – Dec 22, 2026",
-      "incidentDateIso": "2026-06-05",
-      "disclosedDate": "Dec 22, 2026",
-      "vectorFilter": "Third-party vendor",
-      "initialAccess": {
-        "label": "Cloud vendor JS tampering",
-        "detail": "Attacker wrote single-line loaders into vendor JS on S3, Azure & GCP; key theft withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Cloud-hosted third-party vendor scripts across S3, Azure, and GCP delivering WebRTC checkout card skimmers",
-      "whatHeldShort": "77 other OneLink and 41 other Queue-Fair customer files stayed untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-23T06:28:00.000Z",
-      "modifiedDateValue": "2026-12-23T06:28:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "qf-sansec",
-          "label": "Sansec Forensics Team",
-          "url": "https://sansec.io/research/quickfetch-supply-chain-attacks",
-          "permalink": "https://breachidents.com/incidents/quickfetch-dec-2026-webrtc-supply-chain-skimmer-campaign#receipt-qf-sansec",
-          "published": "Dec 22, 2026",
-          "savedAt": "2026-12-23T06:21:01Z",
-          "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
         }
       ]
     },
@@ -3933,39 +4029,6 @@
       ],
       "advisoryIds": [
         "CVE-2026-120017"
-      ]
-    },
-    {
-      "slug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
-      "organization": "Lowe's (lowes.com)",
-      "title": "Lowe's: Tampered CDN React bundle loads hidden WebRTC card skimmer on checkout",
-      "canonicalUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
-      "incidentDate": "Dec 15–16, 2026",
-      "incidentDateIso": "2026-12-15",
-      "disclosedDate": "Dec 16, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "CDN write path undisclosed",
-        "detail": "Unknown how attacker modified first-party react@18.3.1.js on www.lowescdn.com",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Shopper payment cards, expiry, CVV, names, addresses, phones, and emails on lowes.com checkout",
-      "whatHeldShort": "Masked saved cards ignored, file restored clean Dec 15, and DMARC p=reject enforced",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-17T14:30:00.000Z",
-      "modifiedDateValue": "2026-12-17T14:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "lw-report-uri",
-          "label": "Report URI Security Blog (Scott Helme)",
-          "url": "https://blog.report-uri.com/magecart-hits-the-fortune-100-lowes-infected-with-a-payment-card-skimmer",
-          "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
-          "published": "Dec 16, 2026",
-          "savedAt": "2026-12-17T14:21:58Z",
-          "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
-        }
       ]
     },
     {

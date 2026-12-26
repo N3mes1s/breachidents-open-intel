@@ -249,9 +249,9 @@
       "chainId": "quickfetch-2026-webrtc-skimmer-cascade",
       "title": "QuickFetch WebRTC supply-chain skimmers, 2026",
       "canonicalUrl": "https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade",
-      "summary": "QuickFetch altered customer-specific JavaScript files hosted by third-party cloud vendors (TransPerfect OneLink, Clarip, Queue-Fair, NextBee, Adora POS, ArrowPOS, and UserWay) to inject fileless WebRTC payment-card skimmers across DigiCert, Barnes & Noble, Gap, Lowe's, Fandango, and Spectrum using one shared RSA key and Alibaba-DNS dingzhi888/dingzhi999 relay chains.",
-      "organizationCount": 2,
-      "latestUpdateIso": "2026-12-23",
+      "summary": "QuickFetch altered customer-specific JavaScript files hosted by third-party cloud vendors (TransPerfect OneLink, Clarip, SkyGlue, Queue-Fair, NextBee, Adora POS, ArrowPOS, and UserWay) and Lowe's CDN React bundle to inject fileless WebRTC payment-card skimmers across Lowe's, DigiCert, Supré, Barnes & Noble, Gap, Fandango, and Spectrum using shared WebRTC TURN relays.",
+      "organizationCount": 4,
+      "latestUpdateIso": "2026-12-26",
       "disclosures": [
         {
           "organization": "QuickFetch (WebRTC Skimmer Campaign)",
@@ -267,7 +267,12 @@
           "safetyBoundaryConfirmed": true,
           "safetyBoundaryText": "77 other OneLink and 41 other Queue-Fair customer files stayed untouched",
           "unresolvedQuestion": "Initial entry path withheld by vendor",
-          "latestMaterialUpdate": null,
+          "latestMaterialUpdate": {
+            "revisionId": "Rev B",
+            "date": "Dec 26, 2026",
+            "isoDay": "2026-12-26",
+            "summary": "Expanded the QuickFetch WebRTC supply-chain cascade with two newly linked downstream victims: Australian retailer Supré (32,000+ shoppers exposed Nov 10 – Dec 24 through tampered"
+          },
           "receipt": {
             "id": "qf-sansec",
             "label": "Sansec Forensics Team",
@@ -276,6 +281,36 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+          }
+        },
+        {
+          "organization": "Lowe's (lowes.com)",
+          "companySlug": "lowe-s-lowes-com",
+          "companyUrl": "https://breachidents.com/companies/lowe-s-lowes-com",
+          "storySlug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+          "storyUrl": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 16, 2026",
+          "disclosureDateIso": "2026-12-16",
+          "confirmedImpact": "Shopper payment cards, expiry, CVV, names, addresses, phones, and emails on lowes.com checkout",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Masked saved cards ignored, file restored clean Dec 15, and DMARC p=reject enforced",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev B",
+            "date": "Dec 26, 2026",
+            "isoDay": "2026-12-26",
+            "summary": "Linked Lowe's Dec 15 CDN React WebRTC skimmer directly into the QuickFetch WebRTC supply-chain cascade alongside DigiCert and Supré following Sprint 9 cohort unlock and Sansec's"
+          },
+          "receipt": {
+            "id": "lw-report-uri",
+            "label": "Report URI Security Blog (Scott Helme)",
+            "permalink": "https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer#receipt-lw-report-uri",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "8e817804d3e6d02c1297ccd6f3c4013b1f200f658fedef2c4f892f1284c0d601"
           }
         },
         {
@@ -301,6 +336,31 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "d99dd66b49bfc202bd7687d2ed9b526b0ec65ae62bb003bce5078fce8f1e35d6"
+          }
+        },
+        {
+          "organization": "Supré (Cotton On Group)",
+          "companySlug": "supre-cotton-on-group",
+          "companyUrl": "https://breachidents.com/companies/supre-cotton-on-group",
+          "storySlug": "supre-dec-2026-skyglue-quickfetch-webrtc-card-skimmer",
+          "storyUrl": "https://breachidents.com/incidents/supre-dec-2026-skyglue-quickfetch-webrtc-card-skimmer",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 24, 2026",
+          "disclosureDateIso": "2026-12-24",
+          "confirmedImpact": "32,000+ Supré shoppers' payment cards, CVVs, and contact details through tampered SkyGlue JS",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Origin servers and digital wallets stayed unaffected",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "sp-abc-news",
+            "label": "ABC News (quoting Supré & Dvuln)",
+            "permalink": "https://breachidents.com/incidents/supre-dec-2026-skyglue-quickfetch-webrtc-card-skimmer#receipt-sp-abc-news",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "03a81883de62c827cd9fe75b35ad3d45e5b94ece6773ca5dd089d67fde151087"
           }
         }
       ]
