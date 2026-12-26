@@ -1,12 +1,12 @@
 # Attack Patterns (Topics) Index
 
-Snapshot date (UTC): `2026-12-25` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
+Snapshot date (UTC): `2026-12-26` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
 | [Vector withheld](https://breachidents.com/topics/vector-withheld) | 53 | 0 | 53 | [Fujicco](https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [AdalFlow (SylphAI)](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 28 | 25 | 3 | [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 17 | 12 | 5 | [Coinbase](https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 12 | 8 | 4 | [PartyLine (WebRTC Payment Skimmer)](https://breachidents.com/incidents/partyline-dec-2026-webrtc-payment-skimmer-300-portals) |

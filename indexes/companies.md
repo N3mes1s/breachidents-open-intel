@@ -1,6 +1,6 @@
 # Company Breach Dossiers Index
 
-Snapshot date (UTC): `2026-12-25` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
+Snapshot date (UTC): `2026-12-26` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
 
 | Company | Stories | Primary Sources | Latest Incident | Dossier & Latest Investigation |
 | --- | ---: | ---: | --- | --- |
@@ -8,7 +8,7 @@ Snapshot date (UTC): `2026-12-25` | Full directory: [breachidents.com/companies]
 | [Perplexity](https://breachidents.com/companies/perplexity) | 2 | 3 | 2026-12-03 | [Vendor brief](https://breachidents.com/companies/perplexity) / [Story](https://breachidents.com/incidents/perplexity-dec-2026-pipedream-computer-connectors-keys) |
 | [European Commission](https://breachidents.com/companies/european-commission) | 2 | 0 | 2026-10-22 | [Vendor brief](https://breachidents.com/companies/european-commission) / [Story](https://breachidents.com/incidents/european-commission-oct-2026-artex-ai-campaign) |
 | [AdalFlow (SylphAI)](https://breachidents.com/companies/adalflow-sylphai) | 1 | 5 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/adalflow-sylphai) / [Story](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
-| [Eclipse Adoptium](https://breachidents.com/companies/eclipse-adoptium) | 1 | 5 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/eclipse-adoptium) / [Story](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
+| [Eclipse Adoptium](https://breachidents.com/companies/eclipse-adoptium) | 1 | 6 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/eclipse-adoptium) / [Story](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
 | [PaperCut](https://breachidents.com/companies/papercut) | 1 | 3 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/papercut) / [Story](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 | [Milvus (PyMilvus)](https://breachidents.com/companies/milvus-pymilvus) | 1 | 4 | 2026-12-22 | [Vendor brief](https://breachidents.com/companies/milvus-pymilvus) / [Story](https://breachidents.com/incidents/pymilvus-dec-2026-ci-bot-pypi-trusted-publishing-stealer) |
 | [Canadian Blood Services](https://breachidents.com/companies/canadian-blood-services) | 1 | 2 | 2026-12-21 | [Vendor brief](https://breachidents.com/companies/canadian-blood-services) / [Story](https://breachidents.com/incidents/canadian-blood-services-dec-2026-network-cyberattack-outage) |

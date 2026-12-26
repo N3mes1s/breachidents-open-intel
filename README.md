@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-25` | Stories indexed: `188` | Tracked advisories: `57` (`21` standalone) | Reviewed defender refs: `177`
+Snapshot date (UTC): `2026-12-26` | Stories indexed: `188` | Tracked advisories: `57` (`21` standalone) | Reviewed defender refs: `177`
 
 ## Browsable Indexes
 
@@ -15,7 +15,7 @@ Snapshot date (UTC): `2026-12-25` | Stories indexed: `188` | Tracked advisories:
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-25 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2026-12-26 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 ### Recent Material Changes
 
+- **2026-12-25** (Rev B) [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach#rev-revb): Archived Eclipse Adoptium's official December 25 09:10 UTC update confirming api.adoptium.net is back online after 14 hours offline, reporting zero evidence of tampering with Eclipse Temurin release binaries, and recommending independent sha256sum verification, corroborated by a live HTTP 200 JSON check on api.adoptium.net/v3/info/available_releases.
 - **2026-12-25** (Published) [Fujicco](https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach): Japanese food manufacturer Fujicco published two separate Christmas Day breach notices: a Dec 20 malicious file on its e-commerce server leaked 2,434,597 records from a database shared with core operations, and a Dec 14 corporate website flaw exposed ~91,611+ campaign entrants and staff exam logins. How they got in: Malicious file on e-commerce server (Dec 20) and homepage vulnerability (Dec 14); entry causes withheld.. What stayed safe: Bank account records and core payment processing stayed unaffected.
 - **2026-12-25** (Published) [Coinbase](https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug): Coinbase confirmed on December 25, 2026 that attackers exploited a deposit processing bug to take corporate cash before same-day patching while customer funds and accounts stayed safe; third-party on-chain trackers flagged ~$85.6M in unconfirmed withdrawals across 40+ wallets. How they got in: Confirmed deposit processing bug exploited for corporate cash; technical flaw remains withheld.. What stayed safe: Customer funds, accounts, and core Coinbase systems stayed unaffected.
 - **2026-12-25** (Published) [CAREL (boss HVAC/R Supervisors)](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation): CAREL, CSIRT Italia, and CERT-FR confirmed active in-the-wild exploitation since November 2026 of CVE-2026-149358 (CVSS 4.0 9.3, CWE-1391), predictable built-in service credentials on CAREL boss 1.x HVAC and refrigeration supervisors that remain missing from NVD, MITRE, and CISA KEV. How they got in: Built-in privileged service account uses predictable credentials on boss 1.x web UI (port 8443).. What stayed safe: CAREL boss software release 2.x stayed unaffected.
@@ -59,7 +60,6 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - **2026-12-25** (Published) [2nd STREET (2nd RETAILING)](https://breachidents.com/incidents/second-street-dec-2026-checkout-logs-54k-payment-cards-breach): 2nd RETAILING (formerly GEO Holdings) disclosed two separate intrusions against 2nd STREET in three days: a Dec 18 program-tampering incident hitting 253 logins, followed nine hours after reopening by a Dec 21 breach that extracted 54,059 full credit cards and CVV codes logged for six months. How they got in: Two distinct intrusions hit 2nd STREET on Dec 18 and Dec 21; both entry vectors remain under investigation.. What stayed safe: Physical 2nd STREET and GEO retail stores stayed unaffected.
 - **2026-12-25** (Rev B) [AdalFlow (SylphAI)](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain#rev-revb): Added two additional PyPI packages linked by OpenSSF (Campaign: 2026-12-adalflow-runtime) to the same hijacked PyPI account: acme-internal (GHSA-xqr4-x5vq-w8ph, import-time malware downloader) and zz-probe-387217693 (GHSA-974j-w63w-4x45, account-compromise probe stub).
 - **2026-12-25** (Rev B) [Click (ClickDimensions)](https://breachidents.com/incidents/click-dec-2026-clickdimensions-entra-id-app-secrets-breach#rev-revb): Updated with ClickDimensions' official Dec 23 18:12 UTC and Dec 24 14:56 UTC status updates (ssjkfrq1f1h4): services remain proactively offline, compromised credentials may extend beyond Dynamics to 14 third-party connectors (BulkSMS, Cvent REST/SOAP, Eventbrite, Google Analytics, Google Search Console, MessageMedia, MessageNet, MS Teams Meetings/Webinars, Shopify, Twilio, Webex Webinars, Zoom; excluding Oktopost and GoToWebinar), Click officially confirmed the three attacker CIDRs (38.179.74.0/24, 149.126.93.0/24, 154.64.155.0/24) and Python User-Agents, set the audit start back to Dec 18, and began proactively stripping CRM Service User permissions with external cybersecurity experts engaged.
-- **2026-12-25** (Published) [WalletConnect (Reown)](https://breachidents.com/incidents/walletconnect-dec-2026-internal-systems-pay-dashboard-breach): WalletConnect (Reown) disclosed unauthorized access to internal systems on December 21-22, exposing personal details of certain WalletConnect Pay users plus contact details and project IDs for WalletConnect and Reown dashboard users while wallet connectivity and private keys stayed untouched. How they got in: Specific service, credential, or CVE withheld. What stayed safe: WalletConnect Network connectivity, signing, and user private keys stayed untouched.
 
 ## Machine-Readable Datasets & Schemas
 
@@ -68,7 +68,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
 - [`data/defender-references.json`](data/defender-references.json): Explicitly reviewed detection scripts and indicators with scope limitations and SHA-256 source receipts.
 - [`data/chain-disclosures.json`](data/chain-disclosures.json): Citation-ready multi-company vendor chain disclosure timelines linking each organization to its latest material update and permanent receipt.
-- [`digests/daily/2026-12-25.md`](digests/daily/2026-12-25.md) and [`digests/weekly/2026-W52.md`](digests/weekly/2026-W52.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
+- [`digests/daily/2026-12-26.md`](digests/daily/2026-12-26.md) and [`digests/weekly/2026-W52.md`](digests/weekly/2026-W52.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
 - [`schemas/`](schemas/): JSON Schemas (Draft 2020-12) validating all machine-readable datasets.
 - [`checksums.sha256`](checksums.sha256): Deterministic SHA-256 verification manifest covering every file in this snapshot.
 
