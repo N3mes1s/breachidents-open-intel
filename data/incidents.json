@@ -3,8 +3,83 @@
   "asOfUtcDay": "2026-12-26",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 193,
+  "count": 195,
   "incidents": [
+    {
+      "slug": "amed-dec-2026-ars-grant-review-156k-files-breach",
+      "organization": "Japan AMED",
+      "title": "Japan AMED: Malicious file on national medical grant portal leaks 156,000 research proposals",
+      "canonicalUrl": "https://breachidents.com/incidents/amed-dec-2026-ars-grant-review-156k-files-breach",
+      "incidentDate": "Dec 18–19, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unknown malicious file placed on ARS on Dec 18; exact entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Online Review System (ARS), ~156,000 grant files, and peer-review database tables",
+      "whatHeldShort": "Separate platforms A-POST and AMS stayed unaffected; no secondary abuse confirmed yet",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "modifiedDateValue": "2026-12-26T18:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "amed-dec25",
+          "label": "Japan Agency for Medical Research and Development (AMED)",
+          "url": "https://www.amed.go.jp/news/other/20261225.html",
+          "permalink": "https://breachidents.com/incidents/amed-dec-2026-ars-grant-review-156k-files-breach#receipt-amed-dec25",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-26T17:50:34Z",
+          "sha256": "5764b6893e384ba0160bc568f2c420445afd1fa1a86ebe0a2b9e4fa63bfacad9"
+        },
+        {
+          "id": "amed-dec22",
+          "label": "Japan Agency for Medical Research and Development (AMED)",
+          "url": "https://www.amed.go.jp/news/other/20261222.html",
+          "permalink": "https://breachidents.com/incidents/amed-dec-2026-ars-grant-review-156k-files-breach#receipt-amed-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-26T17:51:38Z",
+          "sha256": "d21ec8614566668b5861dcdf6dc98406388df15baae6278464a83f445b31c481"
+        }
+      ]
+    },
+    {
+      "slug": "gem-dec-2026-platform-security-shutdown-credential-revocation",
+      "organization": "Gem",
+      "title": "Gem: Recruiting platform stays offline 48+ hours after security shutdown and token wipe",
+      "canonicalUrl": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation",
+      "incidentDate": "Dec 24–26, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Security incident triggered full shutdown and token wipe; entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Gem web app, API, AI, scheduling, extension, and revoked ATS/Slack integration tokens",
+      "whatHeldShort": "Status page online; DMARC p=quarantine enforced; direct customer outreach active",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "modifiedDateValue": "2026-12-26T18:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "gem-status",
+          "label": "Gem Status Page",
+          "url": "https://status.gem.com/incidents/bz2bq1fytchs",
+          "permalink": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation#receipt-gem-status",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-26T17:50:32Z",
+          "sha256": "1ad0611642833b77356c07406267b4231bd377667780c348ad644473e006d1c5"
+        }
+      ]
+    },
     {
       "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
       "organization": "Frappe Cloud",
