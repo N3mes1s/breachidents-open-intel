@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-26` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 53 | 0 | 53 | [Fujicco](https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 55 | 0 | 55 | [Estore (ShopServe)](https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 28 | 25 | 3 | [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |

@@ -3,8 +3,116 @@
   "asOfUtcDay": "2026-12-26",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 177,
+  "count": 181,
   "references": [
+    {
+      "id": "es-connector-audit",
+      "kind": "detection",
+      "storySlug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "organization": "Estore (ShopServe)",
+      "canonicalUrl": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-26",
+      "context": "Finds ShopServe API, FTP, and mail integrations in merchant scripts so operators can halt failing retry loops and eliminate credential reuse across replacement storefronts.",
+      "limitations": "Static repository grep does not catch credentials stored inside SaaS ERP connectors or third- party ad-agency dashboards; audit those consoles separately.",
+      "sources": [
+        {
+          "id": "es-sps-news-5svc",
+          "title": "ShopServe News Advisory (Dec 24, 2026): Four additional hosting & email services also offline",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-sps-news-5svc",
+          "sourceUrl": "https://shopserve.estore.jp/sps-news/20261224/",
+          "sha256": "8c84dc19641d1a2cea8683480a800e54ca6308c2cfa4dc0d4e3505d94fac846e"
+        }
+      ],
+      "artifact": {
+        "id": "es-audit-shopserve-deps",
+        "filename": "audit-shopserve-connectors.sh",
+        "language": "sh",
+        "description": "Locate hardcoded ShopServe API, FTP, and storefront URLs inside merchant automation repos so engineering teams can pause failing jobs and rotate credentials cleanly.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET=\"${1:-.}\"\ngrep -rnE 'shopserve\\.jp|estore\\.co\\.jp|estore\\.jp|sps\\.shopserve\\.jp' \"$TARGET\" 2>/dev/null || echo \"No ShopServe references found\""
+      }
+    },
+    {
+      "id": "es-dmarc-spoof-check",
+      "kind": "detection",
+      "storySlug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "organization": "Estore (ShopServe)",
+      "canonicalUrl": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-26",
+      "context": "Documents live missing/p=none DMARC posture across estore.jp, estore.co.jp, and shopserve.jp so merchant mail teams can flag unauthenticated impersonation messages during the outage.",
+      "limitations": "Checks DNS policy records only and cannot detect attacks sent from freshly registered lookalike domains.",
+      "sources": [
+        {
+          "id": "es-dec25-notice",
+          "title": "Estore CEO Notice (Dec 25 20:30 JST): Unauthorized access confirmed, no export, rebuild on BASE",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-dec25-notice",
+          "sourceUrl": "https://help.shopserve.jp/htmlmail/maintenance/20261224.html",
+          "sha256": "4c76ea907c3498a798dc1badfec2d3c78a7f6187571202546fc5fcce03874c22"
+        }
+      ],
+      "artifact": {
+        "id": "es-check-dmarc-and-ads",
+        "filename": "check-estore-dmarc.sh",
+        "language": "sh",
+        "description": "Verify live DMARC and SPF records across Estore's corporate, support, and ShopServe domains to configure temporary strict inbound mail quarantine rules during the outage.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in estore.jp estore.co.jp shopserve.jp; do\n  echo \"=== $d ===\"\n  dig +short TXT \"_dmarc.${d}\" || true\n  dig +short TXT \"${d}\" | grep -i 'v=spf1' || echo \"NO SPF RECORD\"\ndone"
+      }
+    },
+    {
+      "id": "ln-beacon-exit-check",
+      "kind": "detection",
+      "storySlug": "launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "organization": "Launchnodes (Lido)",
+      "canonicalUrl": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-26",
+      "context": "Lets institutional staking desks verify directly against their own beacon node whether dedicated validator pubkeys entered active_exiting or dropped balances after epoch 497,825.",
+      "limitations": "Requires access to a synced Ethereum consensus-layer REST API and checks current head state rather than enumerating historical missed attestation epochs.",
+      "sources": [
+        {
+          "id": "ln-lido-forum-12340",
+          "title": "Lido Research Topic #12340 (Dec 25 – Dec 26 02:10 UTC): 1,164 nodes off Dec 23 & reimbursement",
+          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-forum-12340",
+          "sourceUrl": "https://research.lido.fi/t/security-disclosure-launchnodes-precautionary-exits/12340",
+          "sha256": "1e0625afbaa23f4383ced2640b03aecc494fefaf7ee2ac2354522f9062749240"
+        }
+      ],
+      "artifact": {
+        "id": "ln-check-validator-status",
+        "filename": "check-eth-validator-exit.sh",
+        "language": "sh",
+        "description": "Read-only beacon-chain API check verifying live attestation status, balance, and exit epoch for institutional Ethereum validator public keys.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nBEACON_URL=\"${1:?Usage: $0 https://your-beacon-node.example pubkey_0x...}\"\nPUBKEY=\"${2:?Provide 0x-prefixed 48-byte validator pubkey}\"\ncurl -fsS \"${BEACON_URL%/}/eth/v1/beacon/states/head/validators/${PUBKEY}\" \\\n  | python3 -c 'import json,sys; d=json.load(sys.stdin)[\"data\"]; print(\"index:\", d[\"index\"], \"status:\", d[\"status\"], \"balance_gwei:\", d[\"balance\"], \"exit_epoch:\", d[\"validator\"][\"exit_epoch\"])'"
+      }
+    },
+    {
+      "id": "ln-operator-dmarc-check",
+      "kind": "detection",
+      "storySlug": "launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "organization": "Launchnodes (Lido)",
+      "canonicalUrl": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-26",
+      "context": "Flags staking counterparties sitting on DMARC p=none so treasury and security teams can apply heightened mail-gateway quarantine rules during active validator-exit windows.",
+      "limitations": "Verifies public DNS authentication policies only and does not inspect lookalike typosquat domains registered outside the operator's primary domain.",
+      "sources": [
+        {
+          "id": "ln-lido-x-statements",
+          "title": "Official @LidoFinance & @launchnodes X Disclosures (Dec 25, 2026): Breach & 20-day exit",
+          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-x-statements",
+          "sourceUrl": "https://x.com/LidoFinance/status/2136473278491541660",
+          "sha256": "2205f602d4d9a97b271c4f80b06d10a467fb05928bf6e11d5051747120e807ac"
+        }
+      ],
+      "artifact": {
+        "id": "ln-audit-dmarc-spoof",
+        "filename": "check-operator-dmarc.sh",
+        "language": "sh",
+        "description": "Verify DMARC and SPF enforcement across staking vendor domains so treasury teams know which counterparty domains can be trivially spoofed during incident windows.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor domain in \"${@:-launchnodes.com lido.fi}\"; do\n  echo \"=== $domain ===\"\n  dig +short TXT \"_dmarc.${domain}\"\n  dig +short TXT \"${domain}\" | grep -i 'v=spf1' || echo \"NO SPF\"\ndone"
+      }
+    },
     {
       "id": "af-lockfile-and-wheel-hash-audit",
       "kind": "detection",

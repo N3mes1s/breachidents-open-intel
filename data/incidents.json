@@ -3,8 +3,101 @@
   "asOfUtcDay": "2026-12-26",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 188,
+  "count": 190,
   "incidents": [
+    {
+      "slug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "organization": "Estore (ShopServe)",
+      "title": "Estore shuts down ShopServe and four hosting services after second 2026 intrusion",
+      "canonicalUrl": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "incidentDate": "Dec 24 – Dec 26, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Confirmed unauthorized external access to ShopServe; entry flaw and data scope withheld.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "ShopServe storefronts, admin, API, FTP plus websites and email on four sibling Estore services",
+      "whatHeldShort": "Group sibling service BASE and status pages stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-26T03:05:00.000Z",
+      "modifiedDateValue": "2026-12-26T03:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "es-dec25-notice",
+          "label": "Estore Corporation (help.shopserve.jp)",
+          "url": "https://help.shopserve.jp/htmlmail/maintenance/20261224.html",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-dec25-notice",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-26T02:51:22Z",
+          "sha256": "4c76ea907c3498a798dc1badfec2d3c78a7f6187571202546fc5fcce03874c22"
+        },
+        {
+          "id": "es-sps-news-5svc",
+          "label": "Estore ShopServe News (shopserve.estore.jp)",
+          "url": "https://shopserve.estore.jp/sps-news/20261224",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-sps-news-5svc",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-26T02:52:32Z",
+          "sha256": "8c84dc19641d1a2cea8683480a800e54ca6308c2cfa4dc0d4e3505d94fac846e"
+        },
+        {
+          "id": "es-oct16-final",
+          "label": "Estore Corporation Press Room (estore.jp)",
+          "url": "https://estore.jp/press/20261016",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-oct16-final",
+          "published": "Oct 16, 2026",
+          "savedAt": "2026-12-26T02:52:34Z",
+          "sha256": "8ff2aab6291322200cbce5d75e0956cffbac94454712fcb74888497e51237065"
+        }
+      ]
+    },
+    {
+      "slug": "launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "organization": "Launchnodes (Lido)",
+      "title": "Launchnodes takes 1,164 Lido Ethereum validators offline after infrastructure breach",
+      "canonicalUrl": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "incidentDate": "Dec 23 – Dec 26, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Launchnodes confirmed an infrastructure compromise; entry vector and systems withheld.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Launchnodes validator-operating infrastructure (1,164 Lido validators holding 185,305 ETH offline)",
+      "whatHeldShort": "Validator signing keys and stETH balances stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "modifiedDateValue": "2026-12-26T03:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "ln-lido-x-statements",
+          "label": "Lido Finance (@LidoFinance) & Launchnodes (@launchnodes)",
+          "url": "https://x.com/LidoFinance/status/2136473278491541660",
+          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-x-statements",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-26T02:50:32Z",
+          "sha256": "2205f602d4d9a97b271c4f80b06d10a467fb05928bf6e11d5051747120e807ac"
+        },
+        {
+          "id": "ln-lido-forum-12340",
+          "label": "Lido Research Forum",
+          "url": "https://research.lido.fi/t/security-disclosure-launchnodes-precautionary-exits/12340",
+          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-forum-12340",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T02:51:22Z",
+          "sha256": "1e0625afbaa23f4383ced2640b03aecc494fefaf7ee2ac2354522f9062749240"
+        }
+      ]
+    },
     {
       "slug": "eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
       "organization": "Eclipse Adoptium",
