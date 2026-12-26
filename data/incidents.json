@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-26",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 192,
+  "count": 193,
   "incidents": [
+    {
+      "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "organization": "Frappe Cloud",
+      "title": "Frappe Cloud: ARTEX-style AI agents pivot from an internal site into customer benches for LLM keys",
+      "canonicalUrl": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "incidentDate": "Dec 23–24, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Software flaw withheld",
+        "detail": "Undisclosed Frappe software flaws let attackers into an internal site and Cloud server",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal site, Cloud server, site_config.json, Fernet keys, AI API keys, and <10 benches",
+      "whatHeldShort": "No ransomware or deleted databases; majority of site business data untouched; DMARC p=reject",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "modifiedDateValue": "2026-12-26T15:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "fc-notice",
+          "label": "Frappe Cloud Documentation",
+          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
+          "permalink": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#receipt-fc-notice",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T14:51:50Z",
+          "sha256": "54e97880cb0691d1d00305542a53dc8eebe7d379284ec8da52fb0e714ec5f397"
+        }
+      ]
+    },
     {
       "slug": "lowes-dec-2026-cdn-react-webrtc-card-skimmer",
       "organization": "Lowe's (lowes.com)",

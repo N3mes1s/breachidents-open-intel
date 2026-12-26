@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-26` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 55 | 0 | 55 | [Lowe's (lowes.com)](https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 56 | 0 | 56 | [Frappe Cloud](https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 29 | 26 | 3 | [WordPress Plugins (OpenCode Campaign)](https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign) |
