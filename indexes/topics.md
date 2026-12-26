@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-26` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 58 | 0 | 58 | [Japan AMED](https://breachidents.com/incidents/amed-dec-2026-ars-grant-review-156k-files-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 60 | 0 | 60 | [Blackboard](https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 29 | 26 | 3 | [WordPress Plugins (OpenCode Campaign)](https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign) |
