@@ -1,10 +1,94 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-26",
+  "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 197,
   "incidents": [
+    {
+      "slug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "organization": "Estore (ShopServe)",
+      "title": "Estore shuts down ShopServe and four hosting services after second 2026 intrusion",
+      "canonicalUrl": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
+      "incidentDate": "Dec 24 – Dec 27, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Confirmed unauthorized external access to ShopServe; entry flaw and data scope withheld.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "ShopServe storefronts, admin, API, FTP plus websites and email on four sibling Estore services",
+      "whatHeldShort": "Group sibling service BASE and status pages stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-26T03:05:00.000Z",
+      "modifiedDateValue": "2026-12-27T02:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "es-dec25-notice",
+          "label": "Estore Corporation (help.shopserve.jp)",
+          "url": "https://help.shopserve.jp/htmlmail/maintenance/20261224.html",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-dec25-notice",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-26T02:51:22Z",
+          "sha256": "4c76ea907c3498a798dc1badfec2d3c78a7f6187571202546fc5fcce03874c22"
+        },
+        {
+          "id": "es-sps-news-5svc",
+          "label": "Estore ShopServe News (shopserve.estore.jp)",
+          "url": "https://shopserve.estore.jp/sps-news/20261224",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-sps-news-5svc",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-26T02:52:32Z",
+          "sha256": "8c84dc19641d1a2cea8683480a800e54ca6308c2cfa4dc0d4e3505d94fac846e"
+        },
+        {
+          "id": "es-oct16-final",
+          "label": "Estore Corporation Press Room (estore.jp)",
+          "url": "https://estore.jp/press/20261016",
+          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-oct16-final",
+          "published": "Oct 16, 2026",
+          "savedAt": "2026-12-26T02:52:34Z",
+          "sha256": "8ff2aab6291322200cbce5d75e0956cffbac94454712fcb74888497e51237065"
+        }
+      ]
+    },
+    {
+      "slug": "pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
+      "organization": "PointClickCare",
+      "title": "PointClickCare: Christmas Day security shutdown knocks 32 senior-care EHR services offline",
+      "canonicalUrl": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
+      "incidentDate": "Dec 25–27, 2026",
+      "incidentDateIso": "2026-12-25",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Suspicious activity triggered Senior Care EHR security shutdown; vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Senior Care EHR, QuickMAR, Pharmacy Connect, SSO, eMAR backups, and 22 hosted shards",
+      "whatHeldShort": "Behavioral Health stayed operational; partial EHR access returned Dec 26 9:48 PM EST",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T21:00:00.000Z",
+      "modifiedDateValue": "2026-12-27T02:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "pcc-status",
+          "label": "PointClickCare SaaS Service Status",
+          "url": "https://status.pointclickcare.com/",
+          "permalink": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown#receipt-pcc-status",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T20:50:53Z",
+          "sha256": "82e0431d439c58618b6e67c03eaca2749b296213c49b3c6ead460d3a45818d27"
+        }
+      ]
+    },
     {
       "slug": "blackboard-dec-2026-global-lms-security-shutdown",
       "organization": "Blackboard",
@@ -77,39 +161,6 @@
           "published": "Dec 26, 2026",
           "savedAt": "2026-12-26T02:51:22Z",
           "sha256": "1e0625afbaa23f4383ced2640b03aecc494fefaf7ee2ac2354522f9062749240"
-        }
-      ]
-    },
-    {
-      "slug": "pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
-      "organization": "PointClickCare",
-      "title": "PointClickCare: Christmas Day security shutdown knocks 32 senior-care EHR services offline",
-      "canonicalUrl": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
-      "incidentDate": "Dec 25–26, 2026",
-      "incidentDateIso": "2026-12-25",
-      "disclosedDate": "Dec 25, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Suspicious activity triggered Senior Care EHR security shutdown; vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Senior Care EHR, QuickMAR, Pharmacy Connect, SSO, eMAR backups, and 22 hosted shards",
-      "whatHeldShort": "Behavioral Health platform stayed operational; phased restoration started Dec 26 2:04 PM EST",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-26T21:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "pcc-status",
-          "label": "PointClickCare SaaS Service Status",
-          "url": "https://status.pointclickcare.com/",
-          "permalink": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown#receipt-pcc-status",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T20:50:53Z",
-          "sha256": "82e0431d439c58618b6e67c03eaca2749b296213c49b3c6ead460d3a45818d27"
         }
       ]
     },
@@ -349,57 +400,6 @@
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 0,
       "primarySources": []
-    },
-    {
-      "slug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
-      "organization": "Estore (ShopServe)",
-      "title": "Estore shuts down ShopServe and four hosting services after second 2026 intrusion",
-      "canonicalUrl": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
-      "incidentDate": "Dec 24 – Dec 26, 2026",
-      "incidentDateIso": "2026-12-24",
-      "disclosedDate": "Dec 24, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Confirmed unauthorized external access to ShopServe; entry flaw and data scope withheld.",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "ShopServe storefronts, admin, API, FTP plus websites and email on four sibling Estore services",
-      "whatHeldShort": "Group sibling service BASE and status pages stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-26T03:05:00.000Z",
-      "modifiedDateValue": "2026-12-26T03:05:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "es-dec25-notice",
-          "label": "Estore Corporation (help.shopserve.jp)",
-          "url": "https://help.shopserve.jp/htmlmail/maintenance/20261224.html",
-          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-dec25-notice",
-          "published": "Dec 25, 2026",
-          "savedAt": "2026-12-26T02:51:22Z",
-          "sha256": "4c76ea907c3498a798dc1badfec2d3c78a7f6187571202546fc5fcce03874c22"
-        },
-        {
-          "id": "es-sps-news-5svc",
-          "label": "Estore ShopServe News (shopserve.estore.jp)",
-          "url": "https://shopserve.estore.jp/sps-news/20261224",
-          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-sps-news-5svc",
-          "published": "Dec 24, 2026",
-          "savedAt": "2026-12-26T02:52:32Z",
-          "sha256": "8c84dc19641d1a2cea8683480a800e54ca6308c2cfa4dc0d4e3505d94fac846e"
-        },
-        {
-          "id": "es-oct16-final",
-          "label": "Estore Corporation Press Room (estore.jp)",
-          "url": "https://estore.jp/press/20261016",
-          "permalink": "https://breachidents.com/incidents/estore-shopserve-dec-2026-unauthorized-access-platform-shutdown#receipt-es-oct16-final",
-          "published": "Oct 16, 2026",
-          "savedAt": "2026-12-26T02:52:34Z",
-          "sha256": "8ff2aab6291322200cbce5d75e0956cffbac94454712fcb74888497e51237065"
-        }
-      ]
     },
     {
       "slug": "eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach",
@@ -1546,6 +1546,39 @@
       ]
     },
     {
+      "slug": "internetx-dec-2026-autodns-registrar-dns-manipulation",
+      "organization": "InterNetX (AutoDNS)",
+      "title": "InterNetX AutoDNS: Registrar breach leads to manipulated customer DNS records and global auth-code reset",
+      "canonicalUrl": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation",
+      "incidentDate": "Dec 7–23, 2026",
+      "incidentDateIso": "2026-12-07",
+      "disclosedDate": "Dec 7, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Registrar access withheld",
+        "detail": "Unauthorized access to InterNetX systems; account vs platform flaw undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "InterNetX / AutoDNS systems and DNS records of individual customers, prompting ongoing global auth-code replacement, a transfer freeze, and 23 disrupted Statuspage components",
+      "whatHeldShort": "Brief DNS change reversed, further attempts blocked, and domain transfers frozen",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-08T08:05:00.000Z",
+      "modifiedDateValue": "2026-12-23T18:24:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ix-status-pkfjn56191q3",
+          "label": "InterNetX Statuspage (pkfjn56191q3)",
+          "url": "https://status.internetx.com/incidents/pkfjn56191q3",
+          "permalink": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation#receipt-ix-status-pkfjn56191q3",
+          "published": "Dec 8–11, 2026",
+          "savedAt": "2026-12-14T06:52:10Z",
+          "sha256": "0c63892666cea747ab052e2eee789d25096dfaeb3bee1cc882cacc1ed64b0c33"
+        }
+      ]
+    },
+    {
       "slug": "vimms-lair-dec-2026-pentestcode-ai-agent-download-hijack",
       "organization": "Vimm's Lair (PentestCode AI Download Wave)",
       "title": "Vimm's Lair & 4 download sites: AI agent PentestCode swapped 160,000+ pages for malware",
@@ -2214,6 +2247,75 @@
           "published": "Dec 8, 2026",
           "savedAt": "2026-12-22T23:21:32Z",
           "sha256": "7995aa61088d4f10f86f80696764fe4d05eb302bfc4ab9d7da357953218ef444"
+        }
+      ]
+    },
+    {
+      "slug": "redis-dec-2026-ci-github-actions-signing-key-breach",
+      "organization": "Redis",
+      "title": "Redis: Compromised CI tokens dump Actions secrets, steal 26 DB backups, and force KMS key rotation",
+      "canonicalUrl": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach",
+      "incidentDate": "Dec 13–22, 2026",
+      "incidentDateIso": "2026-12-13",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Unnamed test-results service",
+        "detail": "Attacker entered a Redis test-results service Dec 13 to steal keys; entry method undisclosed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "208 repos had Actions disabled; legacy packages.redis.io signing key compromised; 8.4 MB from 26 entry-level DB backups; internal CI secrets & 3 GitHub App keys",
+      "whatHeldShort": "All Redis releases, Terraform v2.21.0, client libs, and prod DBs stayed clean and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-16T21:30:00.000Z",
+      "modifiedDateValue": "2026-12-22T20:33:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 5,
+      "primarySources": [
+        {
+          "id": "rd-blog-dec16",
+          "label": "Redis Security Blog (Riaz Lakhani)",
+          "url": "https://redis.io/blog/security-incident-redis-development-systems-122026",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-blog-dec16",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T21:25:46Z",
+          "sha256": "ff186043410d29a6fb30df9c669651683325b663c6ea7a18a73c3fe1ee1eede3"
+        },
+        {
+          "id": "rd-memtier-stage1",
+          "label": "GitHub API (RedisLabs/memtier_benchmark commit d3633746e9)",
+          "url": "https://github.com/RedisLabs/memtier_benchmark/commit/d3633746e950be9823c3ef01c3769fdecceb67a9",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage1",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T21:27:06Z",
+          "sha256": "45af2e1c094144381095aaaf4a9926c0d8e93c395e95802ea566c595bd000017"
+        },
+        {
+          "id": "rd-memtier-stage2",
+          "label": "GitHub API (RedisLabs/memtier_benchmark commit af5efd5b79)",
+          "url": "https://github.com/RedisLabs/memtier_benchmark/commit/af5efd5b7968078d68f8128ae31e5b650188c86a",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage2",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T21:27:07Z",
+          "sha256": "5d4f349e97cdba0fa8868c90b460a93f34a1305666d62a82c31257b2177e1541"
+        },
+        {
+          "id": "rd-apt-rpm-keys",
+          "label": "Redis Documentation (APT & RPM Install Guides)",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-apt-rpm-keys",
+          "published": "Dec 16, 2026",
+          "savedAt": "2026-12-16T21:25:47Z",
+          "sha256": "785a02108525c82edcd026f0218f0ceedb353a1b361a36cacf9a680a8f82f84f"
+        },
+        {
+          "id": "rd-redisjson-stage2",
+          "label": "GitHub API (RedisJSON/RedisJSON commit 14ff20b2be)",
+          "url": "https://github.com/RedisJSON/RedisJSON/commit/14ff20b2beb7e1721d3bc7285988cf175db96820",
+          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-redisjson-stage2",
+          "published": "Dec 14, 2026",
+          "savedAt": "2026-12-16T21:27:06Z",
+          "sha256": "9a5af2d4ab71851a6157930084d279980ce336dbf13f79ec6523319d2949b1b3"
         }
       ]
     },
@@ -3798,75 +3900,6 @@
       ]
     },
     {
-      "slug": "redis-dec-2026-ci-github-actions-signing-key-breach",
-      "organization": "Redis",
-      "title": "Redis: Compromised CI tokens dump Actions secrets, steal 26 DB backups, and force KMS key rotation",
-      "canonicalUrl": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach",
-      "incidentDate": "Dec 13–17, 2026",
-      "incidentDateIso": "2026-12-13",
-      "disclosedDate": "Dec 16, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Unnamed test-results service",
-        "detail": "Attacker entered a Redis test-results service Dec 13 to steal keys; entry method undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "208 repos had Actions disabled; legacy packages.redis.io signing key compromised; 8.4 MB from 26 entry-level DB backups; internal CI secrets & 3 GitHub App keys",
-      "whatHeldShort": "All Redis releases, Terraform v2.21.0, client libs, and prod DBs stayed clean and safe",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-16T21:30:00.000Z",
-      "modifiedDateValue": "2026-12-17T23:26:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 5,
-      "primarySources": [
-        {
-          "id": "rd-blog-dec16",
-          "label": "Redis Security Blog (Riaz Lakhani)",
-          "url": "https://redis.io/blog/security-incident-redis-development-systems-122026",
-          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-blog-dec16",
-          "published": "Dec 16, 2026",
-          "savedAt": "2026-12-16T21:25:46Z",
-          "sha256": "ff186043410d29a6fb30df9c669651683325b663c6ea7a18a73c3fe1ee1eede3"
-        },
-        {
-          "id": "rd-memtier-stage1",
-          "label": "GitHub API (RedisLabs/memtier_benchmark commit d3633746e9)",
-          "url": "https://github.com/RedisLabs/memtier_benchmark/commit/d3633746e950be9823c3ef01c3769fdecceb67a9",
-          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage1",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-16T21:27:06Z",
-          "sha256": "45af2e1c094144381095aaaf4a9926c0d8e93c395e95802ea566c595bd000017"
-        },
-        {
-          "id": "rd-memtier-stage2",
-          "label": "GitHub API (RedisLabs/memtier_benchmark commit af5efd5b79)",
-          "url": "https://github.com/RedisLabs/memtier_benchmark/commit/af5efd5b7968078d68f8128ae31e5b650188c86a",
-          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-memtier-stage2",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-16T21:27:07Z",
-          "sha256": "5d4f349e97cdba0fa8868c90b460a93f34a1305666d62a82c31257b2177e1541"
-        },
-        {
-          "id": "rd-apt-rpm-keys",
-          "label": "Redis Documentation (APT & RPM Install Guides)",
-          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt",
-          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-apt-rpm-keys",
-          "published": "Dec 16, 2026",
-          "savedAt": "2026-12-16T21:25:47Z",
-          "sha256": "785a02108525c82edcd026f0218f0ceedb353a1b361a36cacf9a680a8f82f84f"
-        },
-        {
-          "id": "rd-redisjson-stage2",
-          "label": "GitHub API (RedisJSON/RedisJSON commit 14ff20b2be)",
-          "url": "https://github.com/RedisJSON/RedisJSON/commit/14ff20b2beb7e1721d3bc7285988cf175db96820",
-          "permalink": "https://breachidents.com/incidents/redis-dec-2026-ci-github-actions-signing-key-breach#receipt-rd-redisjson-stage2",
-          "published": "Dec 14, 2026",
-          "savedAt": "2026-12-16T21:27:06Z",
-          "sha256": "9a5af2d4ab71851a6157930084d279980ce336dbf13f79ec6523319d2949b1b3"
-        }
-      ]
-    },
-    {
       "slug": "hashicorp-dec-2026-github-bot-ci-release-keys",
       "organization": "HashiCorp",
       "title": "HashiCorp restores HCP Terraform after 133h outage, rotates JWKS keys",
@@ -4541,39 +4574,6 @@
           "published": "Jun 1, 2026",
           "savedAt": "2026-12-16T17:20:09Z",
           "sha256": "03b9097167b8b758d8f95f3d98638cd1f93e343a54a8f508abd57371d5e71806"
-        }
-      ]
-    },
-    {
-      "slug": "internetx-dec-2026-autodns-registrar-dns-manipulation",
-      "organization": "InterNetX (AutoDNS)",
-      "title": "InterNetX AutoDNS: Registrar breach leads to manipulated customer DNS records and global auth-code reset",
-      "canonicalUrl": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation",
-      "incidentDate": "Dec 7–16, 2026",
-      "incidentDateIso": "2026-12-07",
-      "disclosedDate": "Dec 7, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Registrar access withheld",
-        "detail": "Unauthorized access to InterNetX systems; account vs platform flaw undisclosed",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "InterNetX / AutoDNS systems and DNS records of individual customers, prompting ongoing global auth-code replacement, a transfer freeze, and 23 disrupted Statuspage components",
-      "whatHeldShort": "Brief DNS change reversed, further attempts blocked, and domain transfers frozen",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-08T08:05:00.000Z",
-      "modifiedDateValue": "2026-12-16T14:25:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "ix-status-pkfjn56191q3",
-          "label": "InterNetX Statuspage (pkfjn56191q3)",
-          "url": "https://status.internetx.com/incidents/pkfjn56191q3",
-          "permalink": "https://breachidents.com/incidents/internetx-dec-2026-autodns-registrar-dns-manipulation#receipt-ix-status-pkfjn56191q3",
-          "published": "Dec 8–11, 2026",
-          "savedAt": "2026-12-14T06:52:10Z",
-          "sha256": "0c63892666cea747ab052e2eee789d25096dfaeb3bee1cc882cacc1ed64b0c33"
         }
       ]
     },
