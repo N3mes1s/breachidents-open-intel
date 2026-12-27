@@ -6,6 +6,72 @@
   "count": 202,
   "incidents": [
     {
+      "slug": "blackboard-dec-2026-global-lms-security-shutdown",
+      "organization": "Blackboard",
+      "title": "Blackboard: Global university LMS pulled offline worldwide over a security incident",
+      "canonicalUrl": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown",
+      "incidentDate": "Dec 26–27, 2026",
+      "incidentDateIso": "2026-12-26",
+      "disclosedDate": "Dec 26, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Security incident forced global Blackboard LMS shutdown (32h+ dark); vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "44/67 Blackboard SaaS regions (incl. US Gov Cloud), SafeAssign, SIS Central, UAS v2, and Mobile Services",
+      "whatHeldShort": "23/67 companion services (Ally, Support, Dev Portal) up; DMARC p=reject held",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T21:00:00.000Z",
+      "modifiedDateValue": "2026-12-27T17:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "bb-status",
+          "label": "Blackboard Status Page",
+          "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+          "permalink": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#receipt-bb-status",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T20:50:52Z",
+          "sha256": "bcaf63c672c71476abfd7f91f4a67fabc736f27af9c013ed5b78747394f41d0a"
+        }
+      ]
+    },
+    {
+      "slug": "pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
+      "organization": "PointClickCare",
+      "title": "PointClickCare: Christmas Day security shutdown knocks 32 senior-care EHR services offline",
+      "canonicalUrl": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
+      "incidentDate": "Dec 25–27, 2026",
+      "incidentDateIso": "2026-12-25",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Suspicious activity triggered Senior Care EHR security shutdown; vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "32 clinical EHR services (~42h) plus Pharmacy, Lab, Radiology, and referral messages since Dec 25",
+      "whatHeldShort": "Behavioral Health stayed operational; Senior Care EHR returned Dec 26 10:49 PM EST",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T21:00:00.000Z",
+      "modifiedDateValue": "2026-12-27T17:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "pcc-status",
+          "label": "PointClickCare SaaS Service Status",
+          "url": "https://status.pointclickcare.com/",
+          "permalink": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown#receipt-pcc-status",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T20:50:53Z",
+          "sha256": "82e0431d439c58618b6e67c03eaca2749b296213c49b3c6ead460d3a45818d27"
+        }
+      ]
+    },
+    {
       "slug": "maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
       "organization": "Maybank Singapore",
       "title": "Maybank Singapore: Maybank2u web cyberattack hits 1,160 accounts and drains S$227,000",
@@ -245,39 +311,6 @@
       ]
     },
     {
-      "slug": "pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
-      "organization": "PointClickCare",
-      "title": "PointClickCare: Christmas Day security shutdown knocks 32 senior-care EHR services offline",
-      "canonicalUrl": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
-      "incidentDate": "Dec 25–27, 2026",
-      "incidentDateIso": "2026-12-25",
-      "disclosedDate": "Dec 25, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Suspicious activity triggered Senior Care EHR security shutdown; vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Senior Care EHR, QuickMAR, Pharmacy Connect, SSO, eMAR backups, and 22 hosted shards",
-      "whatHeldShort": "Behavioral Health stayed operational; Senior Care EHR returned Dec 26 10:49 PM EST",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-27T05:55:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "pcc-status",
-          "label": "PointClickCare SaaS Service Status",
-          "url": "https://status.pointclickcare.com/",
-          "permalink": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown#receipt-pcc-status",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T20:50:53Z",
-          "sha256": "82e0431d439c58618b6e67c03eaca2749b296213c49b3c6ead460d3a45818d27"
-        }
-      ]
-    },
-    {
       "slug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
       "organization": "Estore (ShopServe)",
       "title": "Estore shuts down ShopServe and four hosting services after second 2026 intrusion",
@@ -325,39 +358,6 @@
           "published": "Oct 16, 2026",
           "savedAt": "2026-12-26T02:52:34Z",
           "sha256": "8ff2aab6291322200cbce5d75e0956cffbac94454712fcb74888497e51237065"
-        }
-      ]
-    },
-    {
-      "slug": "blackboard-dec-2026-global-lms-security-shutdown",
-      "organization": "Blackboard",
-      "title": "Blackboard: Global university LMS pulled offline worldwide over a security incident",
-      "canonicalUrl": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown",
-      "incidentDate": "Dec 26–27, 2026",
-      "incidentDateIso": "2026-12-26",
-      "disclosedDate": "Dec 26, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Security incident forced global Blackboard LMS shutdown (36h+); entry vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "44/67 Blackboard SaaS regions (incl. US Gov Cloud), SafeAssign, SIS Central, UAS v2, and Mobile Services",
-      "whatHeldShort": "23/67 companion services (Ally, Support, Dev Portal) up; DMARC p=reject held",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-26T23:55:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "bb-status",
-          "label": "Blackboard Status Page",
-          "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
-          "permalink": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#receipt-bb-status",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T20:50:52Z",
-          "sha256": "bcaf63c672c71476abfd7f91f4a67fabc736f27af9c013ed5b78747394f41d0a"
         }
       ]
     },
