@@ -3,8 +3,61 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 189,
+  "count": 191,
   "references": [
+    {
+      "id": "cs-monitoring-hardening-check",
+      "kind": "detection",
+      "storySlug": "credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach",
+      "organization": "Credit Saison",
+      "canonicalUrl": "https://breachidents.com/incidents/credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-27",
+      "context": "Helps platform teams audit internal monitoring servers for exposed listening ports and newly dropped extension plugins resembling the Nov 28 / Dec 1 Credit Saison intrusion path.",
+      "limitations": "Local filesystem and socket checks only; organizations must also verify application-layer built-in database accounts and centralized log token redaction rules.",
+      "sources": [
+        {
+          "id": "cs-notice",
+          "title": "Credit Saison official customer security notice (Dec 27, 2026)",
+          "permalink": "https://breachidents.com/incidents/credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach#receipt-cs-notice",
+          "sourceUrl": "https://www.saisoncard.co.jp/customer-support/information/20261227",
+          "sha256": "409a688ddee9111b6708ad548b57b9e9e61ab661e38f8e3390251474ad84ef27"
+        }
+      ],
+      "artifact": {
+        "id": "cs-monitoring-audit",
+        "filename": "audit-monitoring-builtin-and-plugins.sh",
+        "language": "sh",
+        "description": "Read-only host check for SREs verifying whether local observability tools have active default accounts, unexpected recent plugins, or public listening sockets (limits step 1 & step 3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Check non-loopback listeners on common monitoring ports ===\"\nss -tlnp 2>/dev/null | grep -E ':(3000|5601|8080|9090|9200|10050|10051)\\b' || echo \"No common monitoring ports exposed\"\necho \"=== 2. Recently modified monitoring plugins (last 45 days) ===\"\nfind /var/lib/grafana/plugins /usr/share/zabbix /opt -maxdepth 3 -mtime -45 2>/dev/null | head -n 40 || true\necho \"=== 3. Verify built-in accounts are disabled & log scrubbing strips bearer/session tokens ===\""
+      }
+    },
+    {
+      "id": "cs-uc-card-spoof-detection",
+      "kind": "detection",
+      "storySlug": "credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach",
+      "organization": "Credit Saison",
+      "canonicalUrl": "https://breachidents.com/incidents/credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-27",
+      "context": "Flags unaligned inbound mail spoofing uccard.co.jp while its published DMARC record remains at p=none ahead of Dec 28 individual breach emails.",
+      "limitations": "Covers exact uccard.co.jp domain spoofs only; does not catch phishing sent from lookalike external domains or compromised partner accounts.",
+      "sources": [
+        {
+          "id": "cs-dns",
+          "title": "Passive Dec 27 DNS, DMARC, CT & RDAP audit of saisoncard.co.jp and uccard.co.jp",
+          "permalink": "https://breachidents.com/incidents/credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach#receipt-cs-dns",
+          "sha256": "d9f3c01136db16d06647357cab2ea9191529eb2d02566e80a1562132c5f7f63e"
+        }
+      ],
+      "artifact": {
+        "id": "cs-uc-dmarc-rule",
+        "filename": "quarantine-uccard-dmarc-spoofs.yaml",
+        "language": "yaml",
+        "description": "Email gateway detection rule quarantining unaligned inbound emails spoofing uccard.co.jp while _dmarc.uccard.co.jp remains on p=none during Dec 28 breach notifications (limits step 4).",
+        "code": "title: Unaligned Inbound Mail Spoofing UC Card During Breach Notifications\nstatus: stable\nlogsource:\n  category: email_gateway\ndetection:\n  selection:\n    header_from_domain|endswith: uccard.co.jp\n    dmarc_result: fail\n  condition: selection\nlevel: high"
+      }
+    },
     {
       "id": "el-checkout-csp-audit",
       "kind": "detection",

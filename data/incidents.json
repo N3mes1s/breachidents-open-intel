@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 202,
+  "count": 203,
   "incidents": [
     {
       "slug": "blackboard-dec-2026-global-lms-security-shutdown",
@@ -16,14 +16,14 @@
       "vectorFilter": "Vector withheld",
       "initialAccess": {
         "label": "Entry path withheld",
-        "detail": "Security incident forced global Blackboard LMS shutdown (32h+ dark); vector withheld",
+        "detail": "Unauthorized access forced 35h+ global LMS cutoff; vulnerabilities remediated; vector withheld",
         "evidence": "withheld"
       },
       "whatItReachedShort": "44/67 Blackboard SaaS regions (incl. US Gov Cloud), SafeAssign, SIS Central, UAS v2, and Mobile Services",
       "whatHeldShort": "23/67 companion services (Ally, Support, Dev Portal) up; DMARC p=reject held",
       "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-27T17:50:00.000Z",
+      "modifiedDateValue": "2026-12-27T21:05:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 1,
       "primarySources": [
@@ -35,6 +35,114 @@
           "published": "Dec 26, 2026",
           "savedAt": "2026-12-26T20:50:52Z",
           "sha256": "bcaf63c672c71476abfd7f91f4a67fabc736f27af9c013ed5b78747394f41d0a"
+        }
+      ]
+    },
+    {
+      "slug": "credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach",
+      "organization": "Credit Saison",
+      "title": "Credit Saison: Active built-in monitoring ID exposes 5,919 tokens and 1,562 IDs",
+      "canonicalUrl": "https://breachidents.com/incidents/credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach",
+      "incidentDate": "Nov 28 – Dec 24, 2026",
+      "incidentDateIso": "2026-11-28",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Active built-in ID",
+        "detail": "Incomplete disablement of built-in ID opened internal monitoring server on Nov 28",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Internal monitoring logs, 5,919 tokens, 1,562 customer IDs, encrypted PII, and 1 plaintext email",
+      "whatHeldShort": "Cloud credential plugin failed; zero card numbers, PINs, or CVVs leaked; saisoncard DMARC reject",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-27T21:05:00.000Z",
+      "modifiedDateValue": "2026-12-27T21:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "cs-notice",
+          "label": "Credit Saison Customer Support Notice",
+          "url": "https://www.saisoncard.co.jp/customer-support/information/20261227",
+          "permalink": "https://breachidents.com/incidents/credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach#receipt-cs-notice",
+          "published": "Dec 27, 2026",
+          "savedAt": "2026-12-27T20:52:53Z",
+          "sha256": "409a688ddee9111b6708ad548b57b9e9e61ab661e38f8e3390251474ad84ef27"
+        }
+      ]
+    },
+    {
+      "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "organization": "Frappe Cloud",
+      "title": "Frappe Cloud: ARTEX-style AI agents pivot from an internal site into customer benches for LLM keys",
+      "canonicalUrl": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "incidentDate": "Dec 23–28, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Software flaw withheld",
+        "detail": "Undisclosed Frappe software flaws let attackers into an internal site and Cloud server",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal site, Cloud server, site_config.json, Fernet & AI keys, <10 benches, and f4-virginia",
+      "whatHeldShort": "No ransomware or deleted databases; majority of site business data untouched; DMARC p=reject",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "modifiedDateValue": "2026-12-27T21:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "fc-notice",
+          "label": "Frappe Cloud Documentation",
+          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
+          "permalink": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#receipt-fc-notice",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T14:51:50Z",
+          "sha256": "54e97880cb0691d1d00305542a53dc8eebe7d379284ec8da52fb0e714ec5f397"
+        }
+      ]
+    },
+    {
+      "slug": "springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "organization": "Springer Nature",
+      "title": "Springer Nature: Multi-day holiday security shutdown takes Nature, SpringerLink, BMC, and SNAPP offline",
+      "canonicalUrl": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "incidentDate": "Dec 24 – Dec 27, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Cybersecurity incident forced 81h+ precautionary shutdown; phased return next week",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Nature, SpringerLink, BioMed Central, Palgrave, corporate sites, DOI links, and SNAPP (1,000+ journals)",
+      "whatHeldShort": "Research Square preprints, customer support, PubMed Central, and arXiv copies stayed online",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-27T11:58:00.000Z",
+      "modifiedDateValue": "2026-12-27T21:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "sn-linkedin",
+          "label": "Springer Nature Official LinkedIn Page",
+          "url": "https://www.linkedin.com/company/springernature",
+          "permalink": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown#receipt-sn-linkedin",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-27T11:53:15Z",
+          "sha256": "651dfdc8f5754155cf2e3da80255567d538c2ef562c48017a88b5deee3f528c3"
+        },
+        {
+          "id": "sn-eqs-dec27",
+          "label": "Springer Nature Official Corporate Release (EQS)",
+          "url": "https://www.eqs-news.com/news/corporate/notice-of-cybersecurity-incident-at-springer-nature/7c5854e5-6f40-4c69-bc29-2ec9c372b592_en",
+          "permalink": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown#receipt-sn-eqs-dec27",
+          "published": "Dec 27, 2026",
+          "savedAt": "2026-12-27T20:52:11Z",
+          "sha256": "76a67a8a1ed2af9233e4949c4bac582b94cf8af1913fdb9ea16b157dc9be0268"
         }
       ]
     },
@@ -105,39 +213,6 @@
       ]
     },
     {
-      "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
-      "organization": "Frappe Cloud",
-      "title": "Frappe Cloud: ARTEX-style AI agents pivot from an internal site into customer benches for LLM keys",
-      "canonicalUrl": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
-      "incidentDate": "Dec 23–27, 2026",
-      "incidentDateIso": "2026-12-23",
-      "disclosedDate": "Dec 23, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Software flaw withheld",
-        "detail": "Undisclosed Frappe software flaws let attackers into an internal site and Cloud server",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Internal site, Cloud server, site_config.json, Fernet & AI keys, <10 benches, and f4-virginia",
-      "whatHeldShort": "No ransomware or deleted databases; majority of site business data untouched; DMARC p=reject",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T15:00:00.000Z",
-      "modifiedDateValue": "2026-12-27T14:58:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "fc-notice",
-          "label": "Frappe Cloud Documentation",
-          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
-          "permalink": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#receipt-fc-notice",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T14:51:50Z",
-          "sha256": "54e97880cb0691d1d00305542a53dc8eebe7d379284ec8da52fb0e714ec5f397"
-        }
-      ]
-    },
-    {
       "slug": "open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs",
       "organization": "Open Mercato",
       "title": "Open Mercato: Compromised maintainer opens 6 PRs dumping 32 CI secrets into public GitHub logs",
@@ -159,39 +234,6 @@
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 0,
       "primarySources": []
-    },
-    {
-      "slug": "springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
-      "organization": "Springer Nature",
-      "title": "Springer Nature: 72-hour holiday security shutdown takes Nature, SpringerLink, BMC, and SNAPP offline",
-      "canonicalUrl": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
-      "incidentDate": "Dec 24 – Dec 27, 2026",
-      "incidentDateIso": "2026-12-24",
-      "disclosedDate": "Dec 25, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Cybersecurity incident forced precautionary shutdown; root cause withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Nature, SpringerLink, BioMed Central, Palgrave, corporate sites, DOI links, and SNAPP (1,000+ journals)",
-      "whatHeldShort": "Research Square preprints, customer support, PubMed Central, and arXiv copies stayed online",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-27T11:58:00.000Z",
-      "modifiedDateValue": "2026-12-27T11:58:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "sn-linkedin",
-          "label": "Springer Nature Official LinkedIn Page",
-          "url": "https://www.linkedin.com/company/springernature",
-          "permalink": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown#receipt-sn-linkedin",
-          "published": "Dec 25, 2026",
-          "savedAt": "2026-12-27T11:53:15Z",
-          "sha256": "651dfdc8f5754155cf2e3da80255567d538c2ef562c48017a88b5deee3f528c3"
-        }
-      ]
     },
     {
       "slug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
