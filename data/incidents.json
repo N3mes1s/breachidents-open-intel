@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 199,
+  "count": 200,
   "incidents": [
+    {
+      "slug": "springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "organization": "Springer Nature",
+      "title": "Springer Nature: 72-hour holiday security shutdown takes Nature, SpringerLink, BMC, and SNAPP offline",
+      "canonicalUrl": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "incidentDate": "Dec 24 – Dec 27, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Cybersecurity incident forced precautionary shutdown; root cause withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Nature, SpringerLink, BioMed Central, Palgrave, corporate sites, DOI links, and SNAPP (1,000+ journals)",
+      "whatHeldShort": "Research Square preprints, customer support, PubMed Central, and arXiv copies stayed online",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-27T11:58:00.000Z",
+      "modifiedDateValue": "2026-12-27T11:58:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sn-linkedin",
+          "label": "Springer Nature Official LinkedIn Page",
+          "url": "https://www.linkedin.com/company/springernature",
+          "permalink": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown#receipt-sn-linkedin",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-27T11:53:15Z",
+          "sha256": "651dfdc8f5754155cf2e3da80255567d538c2ef562c48017a88b5deee3f528c3"
+        }
+      ]
+    },
     {
       "slug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
       "organization": "ZeroTier",

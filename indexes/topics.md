@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-27` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 60 | 0 | 60 | [Nexi (Nexi Payments S.p.A.)](https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 61 | 0 | 61 | [Springer Nature](https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 30 | 26 | 4 | [ZeroTier](https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach) |

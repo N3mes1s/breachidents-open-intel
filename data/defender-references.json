@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 185,
+  "count": 187,
   "references": [
     {
       "id": "el-checkout-csp-audit",
@@ -123,6 +123,58 @@
         "language": "sh",
         "description": "Read-only log scrubber audit checking authorized payment-service log directories for unredacted CVV/CVC field names violating PCI-DSS Requirement 3.3.1 (limits Step 2).",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_DIR=\"${1:-/var/log/payments}\"\necho \"[*] Auditing authorized payment logs for potential unredacted CVV/CVC fields:\"\ngrep -rnEi '(\"?(cvv|cvv2|cvc|cvc2|securityCode|cardVerificationValue)\"?\\s*[:=]\\s*\"?[0-9]{3,4}\"?)' \"$LOG_DIR\" | head -n 40 || true"
+      }
+    },
+    {
+      "id": "sn-recovery-status-check",
+      "kind": "detection",
+      "storySlug": "springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "organization": "Springer Nature",
+      "canonicalUrl": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-27",
+      "context": "Provides library IT and research administrators a lightweight read-only check tracking when flagship Springer Nature origins recover from Fastly HTTP 503.",
+      "limitations": "Confirms front-page HTTP availability only and does not verify SNAPP submission portal integrity or full DOI catalog restoration.",
+      "sources": [
+        {
+          "id": "sn-live-503",
+          "title": "Live Dec 27 (11:51 UTC) 6-Property Fastly HTTP 503 Verification (72h+ Offline)",
+          "permalink": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown#receipt-sn-live-503",
+          "sha256": "81f051655877e1686bb6e28410f4f7a812e95cd6b6cdf3e7a7cdc4b78d3e1351"
+        }
+      ],
+      "artifact": {
+        "id": "sn-status-watch",
+        "filename": "check-springer-nature-recovery.sh",
+        "language": "sh",
+        "description": "Read-only HTTP status check monitoring when Springer Nature's flagship academic domains transition off Fastly HTTP 503 Backend is unhealthy.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor host in www.nature.com link.springer.com www.biomedcentral.com www.palgrave.com; do\n  code=$(curl -sS -o /dev/null -w \"%{http_code}\" \"https://${host}/\" || echo \"000\")\n  printf \"%-28s HTTP %s\\n\" \"$host\" \"$code\"\ndone"
+      }
+    },
+    {
+      "id": "sn-subdomain-spoof-detection",
+      "kind": "detection",
+      "storySlug": "springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "organization": "Springer Nature",
+      "canonicalUrl": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-27",
+      "context": "Detects phishing emails spoofing Springer Nature, Nature, or Springer subdomains (such as fake APC invoices or SNAPP reset alerts) exploiting the observed sp=none DMARC subdomain gap.",
+      "limitations": "Flags unaligned subdomain mail only; does not stop phishing sent from lookalike external domains or compromised partner mailboxes.",
+      "sources": [
+        {
+          "id": "sn-dns",
+          "title": "Passive Dec 27 (11:51 UTC) DNS, CT & RDAP Audit: Shared Fastly Edge & Triple DMARC sp=none Gap",
+          "permalink": "https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown#receipt-sn-dns",
+          "sha256": "6f3b0df1a54e562a98ab881d1ff75e0198aa7104f3a6b4a7267fc7d48301a1c7"
+        }
+      ],
+      "artifact": {
+        "id": "sn-dmarc-subdomain-rule",
+        "filename": "quarantine-springer-subdomain-spoofs.yaml",
+        "language": "yaml",
+        "description": "Email gateway detection rule flagging unaligned inbound mail spoofing Springer Nature, Nature, or Springer subdomains while DMARC sp=none remains published (limits step 2).",
+        "code": "title: Unaligned Inbound Mail Spoofing Springer Nature Subdomains\nstatus: stable\nlogsource:\n  category: email_gateway\ndetection:\n  selection:\n    header_from_domain|endswith:\n      - .springernature.com\n      - .nature.com\n      - .springer.com\n    dmarc_result: fail\n  condition: selection\nlevel: high"
       }
     },
     {
