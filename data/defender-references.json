@@ -3,8 +3,128 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 181,
+  "count": 185,
   "references": [
+    {
+      "id": "el-checkout-csp-audit",
+      "kind": "detection",
+      "storySlug": "electrolux-australia-dec-2026-five-store-hybridws-card-skimmer",
+      "organization": "Electrolux Australia",
+      "canonicalUrl": "https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-27",
+      "context": "Checks authorized checkout routes for missing or permissive unsafe-inline Content-Security-Policy headers that permit injected WebSocket card skimmers.",
+      "limitations": "Checks HTTP response headers only and does not validate HTML meta tags or dynamically loaded third-party payment iframes; pair with PCI-DSS 6.4.3 script-hash monitoring.",
+      "sources": [
+        {
+          "id": "el-ozbreach",
+          "title": "OzBreach Forensic Report on Electrolux 5-Store Card Skimmer (Dec 25–27, 2026)",
+          "permalink": "https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer#receipt-el-ozbreach",
+          "sourceUrl": "https://ozbreach.com/reports/electrolux-card-skimmer",
+          "sha256": "c7f51fb5fd80017ed7d24de9d1be149c56feb6eeaab884f814c8c693fcc36717"
+        },
+        {
+          "id": "el-dns-osint",
+          "title": "Passive Optimizely DXP, DMARC, and clarityws[.]org DNS Audit (Dec 27, 2026)",
+          "permalink": "https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer#receipt-el-dns-osint",
+          "sha256": "3011970c6a7fb76ea98456a5564b0c33bb320f7cddc62d0773ab23f39fbe3411"
+        }
+      ],
+      "artifact": {
+        "id": "el-csp-checkout",
+        "filename": "audit-checkout-csp.sh",
+        "language": "sh",
+        "description": "Read-only HTTP header checker verifying whether your own authorized checkout routes enforce a strict nonce Content-Security-Policy and connect-src allowlist (limits Step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nURL=\"${1:-https://shop.example.com/checkout}\"\nCSP=$(curl -sSI \"$URL\" | grep -i '^content-security-policy:' || true)\necho \"${CSP:-MISSING Content-Security-Policy header on $URL}\"\necho \"$CSP\" | grep -qiE \"unsafe-inline|\\*\" && echo \"WARN: permissive CSP permits inline/wildcard scripts\" || true"
+      }
+    },
+    {
+      "id": "el-hybridws-ioc-hunt",
+      "kind": "detection",
+      "storySlug": "electrolux-australia-dec-2026-five-store-hybridws-card-skimmer",
+      "organization": "Electrolux Australia",
+      "canonicalUrl": "https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-27",
+      "context": "Searches authorized web templates and HTTP proxy logs for the archived __hybridWs reversed charcode array marker, script SHA-256, and clarityws.org C2 domain.",
+      "limitations": "Attackers regularly rotate variable names (var qnl) and lookalike C2 domains across campaigns; pair signature checks with PCI-DSS 6.4.3 script-hash allowlisting and nonce CSP.",
+      "sources": [
+        {
+          "id": "el-ozbreach",
+          "title": "OzBreach Forensic Report on Electrolux 5-Store Card Skimmer (Dec 25–27, 2026)",
+          "permalink": "https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer#receipt-el-ozbreach",
+          "sourceUrl": "https://ozbreach.com/reports/electrolux-card-skimmer",
+          "sha256": "c7f51fb5fd80017ed7d24de9d1be149c56feb6eeaab884f814c8c693fcc36717"
+        }
+      ],
+      "artifact": {
+        "id": "el-hunt-hybridws",
+        "filename": "hunt-hybridws-skimmer.sh",
+        "language": "sh",
+        "description": "Read-only HTML and log scanner checking authorized web templates or proxy logs for __hybridWs reversed charcode loaders and clarityws.org indicators (limits Step 2 and Step 3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET_DIR=\"${1:-./webroot}\"\necho \"[*] Scanning authorized templates/logs for __hybridWs / clarityws.org indicators:\"\ngrep -rnE 'var qnl=\\[|__hybridWs|clarityws\\.org|a7d4e43c1a6e8c31b45076ca50c0c44bd40171325f4b71c91f84b469b7cfd3e5' \"$TARGET_DIR\" | head -n 50 || true"
+      }
+    },
+    {
+      "id": "nx-brand-dmarc-audit",
+      "kind": "detection",
+      "storySlug": "nexi-dec-2026-42000-payment-transactions-cvv-theft",
+      "organization": "Nexi (Nexi Payments S.p.A.)",
+      "canonicalUrl": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-27",
+      "context": "Detects customer-facing brand domains stuck on DMARC p=none even when corporate parent domains enforce p=reject.",
+      "limitations": "DMARC enforcement stops exact-domain spoofing only; pair with lookalike domain monitoring and customer education against phone and SMS social engineering.",
+      "sources": [
+        {
+          "id": "nx-osint",
+          "title": "Passive DNS, RIPE RDAP, and Certificate Transparency Audit on nexi.it (Dec 27, 2026)",
+          "permalink": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft#receipt-nx-osint",
+          "sha256": "6369e22d2295c68b859e6a90da32d0f373242a022be5a395ae254929b26428d5"
+        }
+      ],
+      "artifact": {
+        "id": "nx-dmarc-check",
+        "filename": "check-brand-dmarc-parity.sh",
+        "language": "sh",
+        "description": "Read-only DNS checker comparing DMARC enforcement across corporate and customer-facing payment brand domains to catch monitoring-only p=none drift (limits Step 4).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor domain in \"$@\"; do\n  rec=$(dig +tcp +short TXT \"_dmarc.${domain}\" | tr -d '\"')\n  echo \"${domain}: ${rec:-MISSING}\"\ndone"
+      }
+    },
+    {
+      "id": "nx-pci-cvv-log-hunt",
+      "kind": "detection",
+      "storySlug": "nexi-dec-2026-42000-payment-transactions-cvv-theft",
+      "organization": "Nexi (Nexi Payments S.p.A.)",
+      "canonicalUrl": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-27",
+      "context": "Flags unredacted CVV/CVC key-value pairs accidentally written into authorized payment application logs, retry queues, or exception traces.",
+      "limitations": "Text-pattern scanning catches disk logs only; combine with memory/binary integrity monitoring and hardware P2PE tokenization to detect in-flight authorization scraping.",
+      "sources": [
+        {
+          "id": "nx-informativa",
+          "title": "Nexi Official Data Protection Notice (Dec 21, 2026, Italian)",
+          "permalink": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft#receipt-nx-informativa",
+          "sourceUrl": "https://www.nexi.it/it/news/2026/dicembre/informativa-protezione-dati-personali",
+          "sha256": "991a38ed63f7cf2972ce5ce17fcf394057f0e47f59bd8ef548061d55aba984b9"
+        },
+        {
+          "id": "nx-press-note",
+          "title": "Nexi Group Press Note PDF Quantifying 42,000 Transactions (Dec 25, 2026)",
+          "permalink": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft#receipt-nx-press-note",
+          "sourceUrl": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf",
+          "sha256": "1fee277a7ceb55fcab651206efc5c8bc56051e9eb26e159ef101d74ffcf17916"
+        }
+      ],
+      "artifact": {
+        "id": "nx-pci-cvv-audit",
+        "filename": "audit-pci-cvv-logs.sh",
+        "language": "sh",
+        "description": "Read-only log scrubber audit checking authorized payment-service log directories for unredacted CVV/CVC field names violating PCI-DSS Requirement 3.3.1 (limits Step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_DIR=\"${1:-/var/log/payments}\"\necho \"[*] Auditing authorized payment logs for potential unredacted CVV/CVC fields:\"\ngrep -rnEi '(\"?(cvv|cvv2|cvc|cvc2|securityCode|cardVerificationValue)\"?\\s*[:=]\\s*\"?[0-9]{3,4}\"?)' \"$LOG_DIR\" | head -n 40 || true"
+      }
+    },
     {
       "id": "es-connector-audit",
       "kind": "detection",

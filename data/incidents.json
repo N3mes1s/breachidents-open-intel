@@ -3,8 +3,83 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 197,
+  "count": 199,
   "incidents": [
+    {
+      "slug": "electrolux-australia-dec-2026-five-store-hybridws-card-skimmer",
+      "organization": "Electrolux Australia",
+      "title": "Electrolux Australia: Inline WebSocket card skimmer hit five Optimizely stores for four months",
+      "canonicalUrl": "https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer",
+      "incidentDate": "Sep 1 – Dec 25, 2026",
+      "incidentDateIso": "2026-09-01",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Supplier access to stores",
+        "detail": "Unauthorized access through an unnamed supplier injected inline skimmer code on five stores.",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Checkout names, addresses, phone numbers, emails, and credit card details across ~18,000 shoppers",
+      "whatHeldShort": "No evidence of core database breach; five sibling ANZ stores and main corporate sites stayed clean",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-27T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-27T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "el-ozbreach",
+          "label": "OzBreach Independent Investigation",
+          "url": "https://ozbreach.com/reports/electrolux-card-skimmer",
+          "permalink": "https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer#receipt-el-ozbreach",
+          "published": "Dec 27, 2026",
+          "savedAt": "2026-12-27T07:32:09Z",
+          "sha256": "c7f51fb5fd80017ed7d24de9d1be149c56feb6eeaab884f814c8c693fcc36717"
+        }
+      ]
+    },
+    {
+      "slug": "nexi-dec-2026-42000-payment-transactions-cvv-theft",
+      "organization": "Nexi (Nexi Payments S.p.A.)",
+      "title": "Nexi Payments: Unauthorized system access stole card data and CVVs across 42,000 transactions",
+      "canonicalUrl": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft",
+      "incidentDate": "Dec 10, 2026",
+      "incidentDateIso": "2026-12-10",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized access to one Nexi system detected Dec 10; entry vector and host remain withheld.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Card data for ~42,000 transactions, limited CVV security codes, and a smaller subset of contacts",
+      "whatHeldShort": "Strong customer authentication (app notifications and biometrics) blocks standalone reuse on SCA rails",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-27T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-27T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "nx-informativa",
+          "label": "Nexi Payments S.p.A.",
+          "url": "https://www.nexi.it/it/news/2026/dicembre/informativa-protezione-dati-personali",
+          "permalink": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft#receipt-nx-informativa",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-27T07:32:07Z",
+          "sha256": "991a38ed63f7cf2972ce5ce17fcf394057f0e47f59bd8ef548061d55aba984b9"
+        },
+        {
+          "id": "nx-press-note",
+          "label": "Nexi Group Media Relations",
+          "url": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf",
+          "permalink": "https://breachidents.com/incidents/nexi-dec-2026-42000-payment-transactions-cvv-theft#receipt-nx-press-note",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-27T07:32:08Z",
+          "sha256": "1fee277a7ceb55fcab651206efc5c8bc56051e9eb26e159ef101d74ffcf17916"
+        }
+      ]
+    },
     {
       "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
       "organization": "Frappe Cloud",
