@@ -3,8 +3,74 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 22,
+  "count": 23,
   "advisories": [
+    {
+      "id": "CVE-2026-149358",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-149358",
+      "relation": "cve",
+      "headline": "CVE-2026-149358: CAREL (boss HVAC/R Supervisors) security advisory and archived disclosures",
+      "deck": "Actively exploited CVSS v4.0 9.3 Critical predictable credentials vulnerability (CWE-1391) in a built-in privileged service account on CAREL boss, boss one, boss micro (before SP 1.15.0), and boss mini (before SP 1.15.0 hotfix 20260501) HVAC/R supervisors; exploitation observed in November 2026 and validated by CAREL Advisory 26073, CSIRT Italia AL09/261221/CSIRT-ITA, and CERT-FR CERTFR-2026-AVI-1750 while boss software 2.x is unaffected.",
+      "latestDateValue": "2026-12-25T16:25:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+          "organization": "CAREL (boss HVAC/R Supervisors)",
+          "canonicalUrl": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+          "title": "CAREL boss predictable service credentials (CVE-2026-149358) exploited in HVAC and refrigeration",
+          "incidentDate": "Nov – Dec 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "34d424ba35a568f1543878166d8c136f9d347c2d2817a2ed28c5405b8c16fe9d",
+          "receiptId": "carel-certfr-1750",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-certfr-1750",
+          "organization": "CAREL (boss HVAC/R Supervisors)",
+          "title": "CERT-FR / ANSSI Advisory CERTFR-2026-AVI-1750 (Dec 22, 2026)",
+          "sourceName": "CERT-FR / ANSSI",
+          "sourceUrl": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1750",
+          "date": "Dec 22, 2026",
+          "savedAt": "2026-12-25T16:14:52Z",
+          "shows": "Provides a second independent European national CERT validation confirming active exploitation since November 2026 and urging operators to pull CAREL administration interfaces off the internet immediately.",
+          "leavesOut": "Does not list French victim sectors, forensic logs, or exploit traffic signatures."
+        },
+        {
+          "sha256": "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1",
+          "receiptId": "carel-adv-26073",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
+          "organization": "CAREL (boss HVAC/R Supervisors)",
+          "title": "CAREL Official Cyber Security Advisory 26073 (v1.1, Dec 21-22, 2026)",
+          "sourceName": "CAREL Information & Cyber Security",
+          "sourceUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+          "date": "Dec 21, 2026",
+          "savedAt": "2026-12-25T16:15:16Z",
+          "shows": "Establishes the full technical root cause (predictable credentials on a built-in privileged service account, CWE-1391, CVSS v4.0 9.3), November 2026 active exploitation, post-compromise unexpected code execution requiring factory reset, TCP 8443 exposure, boss 2.x safety, and the 7-to-8-month gap between April/May patches and December public disclosure.",
+          "leavesOut": "Withholds the exact credential derivation algorithm, affected victim count, attacker IOCs, and specific payloads observed executing on compromised supervisors."
+        },
+        {
+          "sha256": "d0c3499a2d160bd062cf26ade558475ac496b8be8da99416613a20bcbf55e50a",
+          "receiptId": "carel-csirt-ita",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-csirt-ita",
+          "organization": "CAREL (boss HVAC/R Supervisors)",
+          "title": "CSIRT Italia / ACN Coordinated Alert AL09/261221/CSIRT-ITA (Dec 21, 2026)",
+          "sourceName": "ACN / CSIRT Italia",
+          "sourceUrl": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
+          "date": "Dec 21, 2026",
+          "savedAt": "2026-12-25T16:15:16Z",
+          "shows": "Independently corroborates coordinated disclosure with CAREL, classifies CVE-2026-149358 as Authentication Bypass (Use of Weak Credentials, CVSS v4.0 9.3), and confirms active online exploitation against HVAC/R supervision devices.",
+          "leavesOut": "Does not publish attacker source IPs, affected Italian facility counts, or Shodan exposure estimates."
+        }
+      ],
+      "unresolvedQuestions": [
+        "Withholds the exact credential derivation algorithm, affected victim count, attacker IOCs, and specific payloads observed executing on compromised supervisors.",
+        "Does not publish attacker source IPs, affected Italian facility counts, or Shodan exposure estimates.",
+        "Does not list French victim sectors, forensic logs, or exploit traffic signatures."
+      ]
+    },
     {
       "id": "CVE-2026-125615",
       "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-125615",

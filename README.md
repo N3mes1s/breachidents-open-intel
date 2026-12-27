@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-27` | Stories indexed: `197` | Tracked advisories: `62` (`22` standalone) | Reviewed defender refs: `181`
+Snapshot date (UTC): `2026-12-27` | Stories indexed: `197` | Tracked advisories: `62` (`23` standalone) | Reviewed defender refs: `181`
 
 ## Browsable Indexes
 
@@ -42,7 +42,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 | [`CVE-2026-15748`](https://breachidents.com/advisories#CVE-2026-15748) | [WordPress Plugins (OpenCode Campaign)](https://breachidents.com/companies/wordpress-plugins-opencode-campaign) | 1 | [Analysis](https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign) |
 | [`CVE-2026-32475`](https://breachidents.com/advisories#CVE-2026-32475) | [WordPress Plugins (OpenCode Campaign)](https://breachidents.com/companies/wordpress-plugins-opencode-campaign) | 1 | [Analysis](https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign) |
 | [`CVE-2026-5718`](https://breachidents.com/advisories#CVE-2026-5718) | [WordPress Plugins (OpenCode Campaign)](https://breachidents.com/companies/wordpress-plugins-opencode-campaign) | 1 | [Analysis](https://breachidents.com/incidents/wordpress-file-upload-dec-2026-opencode-ai-university-firewall-campaign) |
-| [`CVE-2026-149358`](https://breachidents.com/advisories#CVE-2026-149358) | [CAREL (boss HVAC/R Supervisors)](https://breachidents.com/companies/carel-boss-hvac-r-supervisors) | 3 | [Analysis](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation) |
+| [`CVE-2026-149358`](https://breachidents.com/advisories/CVE-2026-149358) | [CAREL (boss HVAC/R Supervisors)](https://breachidents.com/companies/carel-boss-hvac-r-supervisors) | 3 | [Analysis](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation) |
 | [`GHSA-5cp2-4275-j6mq`](https://breachidents.com/advisories#GHSA-5cp2-4275-j6mq) | [AdalFlow (SylphAI)](https://breachidents.com/companies/adalflow-sylphai) | 1 | [Analysis](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
 | [`GHSA-6vh8-p8w5-5x5q`](https://breachidents.com/advisories#GHSA-6vh8-p8w5-5x5q) | [AdalFlow (SylphAI)](https://breachidents.com/companies/adalflow-sylphai) | 1 | [Analysis](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |
 | [`GHSA-8gpv-8vf9-f4c6`](https://breachidents.com/advisories#GHSA-8gpv-8vf9-f4c6) | [AdalFlow (SylphAI)](https://breachidents.com/companies/adalflow-sylphai) | 1 | [Analysis](https://breachidents.com/incidents/adalflow-dec-2026-pypi-import-pth-stealer-supply-chain) |

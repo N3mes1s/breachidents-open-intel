@@ -152,8 +152,8 @@
     },
     {
       "id": "CVE-2026-149358",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-149358",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-149358",
       "relation": "cve",
       "latestDateValue": "2026-12-25T16:25:00.000Z",
       "uniquePrimaryCount": 3,
