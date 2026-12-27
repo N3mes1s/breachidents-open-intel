@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 21,
+  "count": 22,
   "advisories": [
     {
       "id": "CVE-2026-125615",
@@ -347,6 +347,58 @@
       "unresolvedQuestions": [
         "The exact SQL query parameter or API route vulnerable to injection.",
         "Victim sector distribution or threat-actor attribution behind the December 2026 exploitation."
+      ]
+    },
+    {
+      "id": "CVE-2026-138442",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-138442",
+      "relation": "cisa-kev",
+      "headline": "CVE-2026-138442: ServiceNow security advisory and archived disclosures",
+      "deck": "CVSS 3.1 10.0 / CVSS 4.0 9.3 Critical unauthenticated sandbox escape (CWE-470 unsafe reflection) in ServiceNow AI Platform across Yokohama, Zurich, Australia, and Brazil lines; ServiceNow's CNA confirmed limited pre-patch exploitation, and CISA added it to KEV on Dec 22 under BOD 26-04 (Dec 25 due date, forensicTriage: Yes, SSVC active/automatable/total).",
+      "latestDateValue": "2026-12-23T05:19:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+          "organization": "ServiceNow",
+          "canonicalUrl": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+          "title": "ServiceNow AI Platform: Exploited CVSS 9.3 unauthenticated sandbox escape exposes CNA vs KB contradiction",
+          "incidentDate": "Nov 29–Dec 23, 2026",
+          "relation": "cve",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "003f50811831b11becff6c5bef4f9dcfc8382c2d9b309e9c3d9cc7bdf890dc5e",
+          "receiptId": "sn-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-cisa-kev",
+          "organization": "ServiceNow",
+          "title": "CISA KEV (BOD 26-04), MITRE CISA-ADP & NVD Analyzed (Dec 22–23): CVSS 3.1 10.0 & Forensics Triage",
+          "sourceName": "CISA KEV, MITRE CISA-ADP & NVD",
+          "sourceUrl": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+          "date": "Dec 22–23, 2026",
+          "savedAt": "2026-12-27T05:50:00Z",
+          "shows": "Confirms that five days after ServiceNow's CNA publication, CISA formally classified CVE-2026-138442 as actively exploited in KEV with a rare 3-day BOD 26-04 due date (Dec 25) and mandatory forensics triage, MITRE CISA-ADP assigned the maximum SSVC rating (active, automatable, total technical impact), and NVD upgraded the record to Analyzed at CVSS 3.1 10.0 Critical (Scope Changed).",
+          "leavesOut": "Specific attacker IPs, payloads, ransomware attribution (marked Unknown in KEV), or total compromised instances prior to ServiceNow's hosted patching."
+        },
+        {
+          "sha256": "e0bbc1c8b5c695ecda672a29722a1a2caffd0a30050bc104f5a8f64e26e1890b",
+          "receiptId": "sn-mitre",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-mitre",
+          "organization": "ServiceNow",
+          "title": "MITRE CVE 5.2 CNA Record (Dec 17, 19:46 UTC): CVSS 9.3 CWE-470 & limited exploitation confirmed",
+          "sourceName": "MITRE CVE.org (ServiceNow CNA)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
+          "date": "Dec 17, 2026",
+          "savedAt": "2026-12-18T07:32:12Z",
+          "shows": "Proves directly from ServiceNow's own CNA submission that CVE-2026-138442 is an unauthenticated CWE-470 script sandbox escape rated CVSS 4.0 9.3 Critical across 12 release-train cutoffs in Yokohama, Zurich, Australia, and Brazil, and that ServiceNow detected limited exploitation before remediation and notified affected customers directly.",
+          "leavesOut": "The vulnerable endpoint or script primitive, earliest exploitation date, count of notified customers, IOCs, and weekly W46/W48 build labels."
+        }
+      ],
+      "unresolvedQuestions": [
+        "The vulnerable endpoint or script primitive, earliest exploitation date, count of notified customers, IOCs, and weekly W46/W48 build labels.",
+        "Specific attacker IPs, payloads, ransomware attribution (marked Unknown in KEV), or total compromised instances prior to ServiceNow's hosted patching."
       ]
     },
     {

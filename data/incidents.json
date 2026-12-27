@@ -6,6 +6,72 @@
   "count": 197,
   "incidents": [
     {
+      "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "organization": "Frappe Cloud",
+      "title": "Frappe Cloud: ARTEX-style AI agents pivot from an internal site into customer benches for LLM keys",
+      "canonicalUrl": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "incidentDate": "Dec 23–27, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Software flaw withheld",
+        "detail": "Undisclosed Frappe software flaws let attackers into an internal site and Cloud server",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal site, Cloud server, site_config.json, Fernet & AI keys, <10 benches, and f4-virginia",
+      "whatHeldShort": "No ransomware or deleted databases; majority of site business data untouched; DMARC p=reject",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "modifiedDateValue": "2026-12-27T05:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "fc-notice",
+          "label": "Frappe Cloud Documentation",
+          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
+          "permalink": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#receipt-fc-notice",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T14:51:50Z",
+          "sha256": "54e97880cb0691d1d00305542a53dc8eebe7d379284ec8da52fb0e714ec5f397"
+        }
+      ]
+    },
+    {
+      "slug": "pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
+      "organization": "PointClickCare",
+      "title": "PointClickCare: Christmas Day security shutdown knocks 32 senior-care EHR services offline",
+      "canonicalUrl": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
+      "incidentDate": "Dec 25–27, 2026",
+      "incidentDateIso": "2026-12-25",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Suspicious activity triggered Senior Care EHR security shutdown; vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Senior Care EHR, QuickMAR, Pharmacy Connect, SSO, eMAR backups, and 22 hosted shards",
+      "whatHeldShort": "Behavioral Health stayed operational; Senior Care EHR returned Dec 26 10:49 PM EST",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T21:00:00.000Z",
+      "modifiedDateValue": "2026-12-27T05:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "pcc-status",
+          "label": "PointClickCare SaaS Service Status",
+          "url": "https://status.pointclickcare.com/",
+          "permalink": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown#receipt-pcc-status",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T20:50:53Z",
+          "sha256": "82e0431d439c58618b6e67c03eaca2749b296213c49b3c6ead460d3a45818d27"
+        }
+      ]
+    },
+    {
       "slug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
       "organization": "Estore (ShopServe)",
       "title": "Estore shuts down ShopServe and four hosting services after second 2026 intrusion",
@@ -53,39 +119,6 @@
           "published": "Oct 16, 2026",
           "savedAt": "2026-12-26T02:52:34Z",
           "sha256": "8ff2aab6291322200cbce5d75e0956cffbac94454712fcb74888497e51237065"
-        }
-      ]
-    },
-    {
-      "slug": "pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
-      "organization": "PointClickCare",
-      "title": "PointClickCare: Christmas Day security shutdown knocks 32 senior-care EHR services offline",
-      "canonicalUrl": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown",
-      "incidentDate": "Dec 25–27, 2026",
-      "incidentDateIso": "2026-12-25",
-      "disclosedDate": "Dec 25, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Suspicious activity triggered Senior Care EHR security shutdown; vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Senior Care EHR, QuickMAR, Pharmacy Connect, SSO, eMAR backups, and 22 hosted shards",
-      "whatHeldShort": "Behavioral Health stayed operational; partial EHR access returned Dec 26 9:48 PM EST",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-27T02:55:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "pcc-status",
-          "label": "PointClickCare SaaS Service Status",
-          "url": "https://status.pointclickcare.com/",
-          "permalink": "https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown#receipt-pcc-status",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T20:50:53Z",
-          "sha256": "82e0431d439c58618b6e67c03eaca2749b296213c49b3c6ead460d3a45818d27"
         }
       ]
     },
@@ -236,39 +269,6 @@
           "published": "Dec 24, 2026",
           "savedAt": "2026-12-26T17:50:32Z",
           "sha256": "1ad0611642833b77356c07406267b4231bd377667780c348ad644473e006d1c5"
-        }
-      ]
-    },
-    {
-      "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
-      "organization": "Frappe Cloud",
-      "title": "Frappe Cloud: ARTEX-style AI agents pivot from an internal site into customer benches for LLM keys",
-      "canonicalUrl": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
-      "incidentDate": "Dec 23–24, 2026",
-      "incidentDateIso": "2026-12-23",
-      "disclosedDate": "Dec 23, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Software flaw withheld",
-        "detail": "Undisclosed Frappe software flaws let attackers into an internal site and Cloud server",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Internal site, Cloud server, site_config.json, Fernet keys, AI API keys, and <10 benches",
-      "whatHeldShort": "No ransomware or deleted databases; majority of site business data untouched; DMARC p=reject",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T15:00:00.000Z",
-      "modifiedDateValue": "2026-12-26T15:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "fc-notice",
-          "label": "Frappe Cloud Documentation",
-          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
-          "permalink": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#receipt-fc-notice",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T14:51:50Z",
-          "sha256": "54e97880cb0691d1d00305542a53dc8eebe7d379284ec8da52fb0e714ec5f397"
         }
       ]
     },
@@ -2116,6 +2116,51 @@
       ]
     },
     {
+      "slug": "servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+      "organization": "ServiceNow",
+      "title": "ServiceNow AI Platform: Exploited CVSS 9.3 unauthenticated sandbox escape exposes CNA vs KB contradiction",
+      "canonicalUrl": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
+      "incidentDate": "Nov 29–Dec 23, 2026",
+      "incidentDateIso": "2026-11-29",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Unsafe reflection RCE",
+        "detail": "Unauthenticated CWE-470 script sandbox escape executing arbitrary code on instances",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Unauthenticated script sandbox escape and arbitrary code execution on exposed ServiceNow instances",
+      "whatHeldShort": "Patched W46+ and W48 ServiceNow builds and updated hosted cloud instances stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-18T07:42:00.000Z",
+      "modifiedDateValue": "2026-12-23T05:19:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "sn-mitre",
+          "label": "MITRE CVE.org (ServiceNow CNA)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-mitre",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-18T07:32:12Z",
+          "sha256": "e0bbc1c8b5c695ecda672a29722a1a2caffd0a30050bc104f5a8f64e26e1890b"
+        },
+        {
+          "id": "sn-cisa-kev",
+          "label": "CISA KEV, MITRE CISA-ADP & NVD",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442",
+          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-cisa-kev",
+          "published": "Dec 22–23, 2026",
+          "savedAt": "2026-12-27T05:50:00Z",
+          "sha256": "003f50811831b11becff6c5bef4f9dcfc8382c2d9b309e9c3d9cc7bdf890dc5e"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-138442"
+      ]
+    },
+    {
       "slug": "advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage",
       "organization": "AdvancedMD",
       "title": "AdvancedMD EHR cyberattack: 5-day nationwide shutdown hits 65,000 US practitioners",
@@ -3828,42 +3873,6 @@
       ],
       "advisoryIds": [
         "CVE-2026-152654"
-      ]
-    },
-    {
-      "slug": "servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
-      "organization": "ServiceNow",
-      "title": "ServiceNow AI Platform: Exploited CVSS 9.3 unauthenticated sandbox escape exposes CNA vs KB contradiction",
-      "canonicalUrl": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape",
-      "incidentDate": "Nov 29–Dec 17, 2026",
-      "incidentDateIso": "2026-11-29",
-      "disclosedDate": "Dec 17, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "Unsafe reflection RCE",
-        "detail": "Unauthenticated CWE-470 script sandbox escape executing arbitrary code on instances",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Unauthenticated script sandbox escape and arbitrary code execution on exposed ServiceNow instances",
-      "whatHeldShort": "Patched W46+ and W48 ServiceNow builds and updated hosted cloud instances stayed safe",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-18T07:42:00.000Z",
-      "modifiedDateValue": "2026-12-18T07:42:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "sn-mitre",
-          "label": "MITRE CVE.org (ServiceNow CNA)",
-          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
-          "permalink": "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-mitre",
-          "published": "Dec 17, 2026",
-          "savedAt": "2026-12-18T07:32:12Z",
-          "sha256": "e0bbc1c8b5c695ecda672a29722a1a2caffd0a30050bc104f5a8f64e26e1890b"
-        }
-      ],
-      "advisoryIds": [
-        "CVE-2026-138442"
       ]
     },
     {
