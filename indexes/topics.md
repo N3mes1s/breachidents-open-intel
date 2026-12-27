@@ -4,9 +4,9 @@ Snapshot date (UTC): `2026-12-27` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 61 | 0 | 61 | [Springer Nature](https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 61 | 0 | 61 | [Frappe Cloud](https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
-| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 33 | 22 | 10 | [Eclipse Adoptium](https://breachidents.com/incidents/eclipse-adoptium-dec-2026-temurin-ci-bots-marketplace-key-breach) |
+| [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 34 | 23 | 10 | [Open Mercato](https://breachidents.com/incidents/open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 30 | 26 | 4 | [ZeroTier](https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach) |
 | [API and secrets](https://breachidents.com/topics/api-and-secrets) | 17 | 12 | 5 | [Coinbase](https://breachidents.com/incidents/coinbase-dec-2026-christmas-deposit-processing-bug) |
 | [Third-party vendor](https://breachidents.com/topics/third-party-vendor) | 14 | 10 | 4 | [Electrolux Australia](https://breachidents.com/incidents/electrolux-australia-dec-2026-five-store-hybridws-card-skimmer) |

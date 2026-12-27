@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 187,
+  "count": 188,
   "references": [
     {
       "id": "el-checkout-csp-audit",
@@ -123,6 +123,39 @@
         "language": "sh",
         "description": "Read-only log scrubber audit checking authorized payment-service log directories for unredacted CVV/CVC field names violating PCI-DSS Requirement 3.3.1 (limits Step 2).",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_DIR=\"${1:-/var/log/payments}\"\necho \"[*] Auditing authorized payment logs for potential unredacted CVV/CVC fields:\"\ngrep -rnEi '(\"?(cvv|cvv2|cvc|cvc2|securityCode|cardVerificationValue)\"?\\s*[:=]\\s*\"?[0-9]{3,4}\"?)' \"$LOG_DIR\" | head -n 40 || true"
+      }
+    },
+    {
+      "id": "om-lockfile-and-workflow-hunt",
+      "kind": "detection",
+      "storySlug": "open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs",
+      "organization": "Open Mercato",
+      "canonicalUrl": "https://breachidents.com/incidents/open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-27",
+      "context": "Inventories local lockfiles for @open-mercato/*, cezar-cli, cezar-run, loredesk, or pr3162 preview versions and detects vanished short-lived PR workflow runs in your own GitHub repos.",
+      "limitations": "Lockfile grep does not check globally installed CLI binaries or desktop Homebrew apps, and vanished-workflow diffing does not catch edits to existing workflow files or direct pushes to main.",
+      "sources": [
+        {
+          "id": "om-stepsec",
+          "title": "StepSecurity Primary Investigation (Dec 27, 2026): 6 Repos, 32 CI Secrets & Provenance Preview",
+          "permalink": "https://breachidents.com/incidents/open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs#receipt-om-stepsec",
+          "sourceUrl": "https://www.stepsecurity.io/blog/open-mercato-ci-incident-maintainer-account-ci-secrets-npm",
+          "sha256": "2bae7bb3de51e0cb193e1b0502ea89010f0dea9c75b532dae0cbd934b0d55745"
+        },
+        {
+          "id": "om-gh-live",
+          "title": "Live Dec 27 (14:51 UTC) GitHub, npm & DNS Audit: 2 Attack Runs Still Live & Cipher Verified",
+          "permalink": "https://breachidents.com/incidents/open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs#receipt-om-gh-live",
+          "sha256": "8ab6e10a1cbb2e9fe0710eab9768f8db3c0eb0cb60c934cd9f32b71601b7b3f5"
+        }
+      ],
+      "artifact": {
+        "id": "om-hunt-ci-and-lockfiles",
+        "filename": "hunt-open-mercato-ci-and-lockfiles.sh",
+        "language": "sh",
+        "description": "Read-only audit checking local lockfiles for @open-mercato/*, cezar-cli, cezar-run, loredesk, or pr-3162 preview builds, plus a GitHub CLI check for vanished workflow runs.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Lockfile check for Open Mercato / Cezar / Loredesk & pr3162 previews ===\"\ngrep -nHE '@open-mercato/|cezar-(cli|run)|loredesk|-pr3162\\.' \\\n  package-lock.json npm-shrinkwrap.json pnpm-lock.yaml yarn.lock 2>/dev/null || echo \"No lockfile matches\"\n\necho \"=== 2. Optional GitHub repo audit for vanished workflow files (set REPO=owner/name) ===\"\nif [ -n \"${REPO:-}\" ]; then\n  run_paths=$(gh api --paginate \"repos/${REPO}/actions/runs?per_page=100\" --jq '.workflow_runs[].path' | sed 's/@.*//' | grep '^\\.github/' | sort -u)\n  def_paths=$(gh api \"repos/${REPO}/contents/.github/workflows\" --jq '.[].path' | sort -u)\n  comm -23 <(printf '%s\\n' \"$run_paths\") <(printf '%s\\n' \"$def_paths\")\nfi"
       }
     },
     {

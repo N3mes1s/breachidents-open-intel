@@ -3,8 +3,64 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 200,
+  "count": 201,
   "incidents": [
+    {
+      "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "organization": "Frappe Cloud",
+      "title": "Frappe Cloud: ARTEX-style AI agents pivot from an internal site into customer benches for LLM keys",
+      "canonicalUrl": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
+      "incidentDate": "Dec 23–27, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Software flaw withheld",
+        "detail": "Undisclosed Frappe software flaws let attackers into an internal site and Cloud server",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal site, Cloud server, site_config.json, Fernet & AI keys, <10 benches, and f4-virginia",
+      "whatHeldShort": "No ransomware or deleted databases; majority of site business data untouched; DMARC p=reject",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T15:00:00.000Z",
+      "modifiedDateValue": "2026-12-27T14:58:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "fc-notice",
+          "label": "Frappe Cloud Documentation",
+          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
+          "permalink": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#receipt-fc-notice",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T14:51:50Z",
+          "sha256": "54e97880cb0691d1d00305542a53dc8eebe7d379284ec8da52fb0e714ec5f397"
+        }
+      ]
+    },
+    {
+      "slug": "open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs",
+      "organization": "Open Mercato",
+      "title": "Open Mercato: Compromised maintainer opens 6 PRs dumping 32 CI secrets into public GitHub logs",
+      "canonicalUrl": "https://breachidents.com/incidents/open-mercato-dec-2026-maintainer-ci-32-secrets-public-logs",
+      "incidentDate": "Dec 26, 2026",
+      "incidentDateIso": "2026-12-26",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Compromised maintainer",
+        "detail": "Hijacked maintainer write access pushed unreviewed PR workflows reading 32 CI secrets",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "32 CI secrets across 6 repos (npm tokens for 99 packages, signing keys, release App & SSH key)",
+      "whatHeldShort": "AWS denied all 17 OIDC role attempts, deployment SSH failed, and Homebrew tap stayed untouched",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-27T14:58:00.000Z",
+      "modifiedDateValue": "2026-12-27T14:58:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
     {
       "slug": "springer-nature-dec-2026-cybersecurity-incident-platform-shutdown",
       "organization": "Springer Nature",
@@ -152,39 +208,6 @@
           "published": "Dec 25, 2026",
           "savedAt": "2026-12-27T07:32:08Z",
           "sha256": "1fee277a7ceb55fcab651206efc5c8bc56051e9eb26e159ef101d74ffcf17916"
-        }
-      ]
-    },
-    {
-      "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
-      "organization": "Frappe Cloud",
-      "title": "Frappe Cloud: ARTEX-style AI agents pivot from an internal site into customer benches for LLM keys",
-      "canonicalUrl": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
-      "incidentDate": "Dec 23–27, 2026",
-      "incidentDateIso": "2026-12-23",
-      "disclosedDate": "Dec 23, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Software flaw withheld",
-        "detail": "Undisclosed Frappe software flaws let attackers into an internal site and Cloud server",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Internal site, Cloud server, site_config.json, Fernet & AI keys, <10 benches, and f4-virginia",
-      "whatHeldShort": "No ransomware or deleted databases; majority of site business data untouched; DMARC p=reject",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T15:00:00.000Z",
-      "modifiedDateValue": "2026-12-27T05:55:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "fc-notice",
-          "label": "Frappe Cloud Documentation",
-          "url": "https://docs.frappe.io/cloud/security-incident-2026-12-23",
-          "permalink": "https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#receipt-fc-notice",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T14:51:50Z",
-          "sha256": "54e97880cb0691d1d00305542a53dc8eebe7d379284ec8da52fb0e714ec5f397"
         }
       ]
     },
