@@ -10,20 +10,20 @@
       "organization": "Blackboard",
       "title": "Blackboard: Global university LMS pulled offline worldwide over a security incident",
       "canonicalUrl": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown",
-      "incidentDate": "Dec 26, 2026",
+      "incidentDate": "Dec 26–27, 2026",
       "incidentDateIso": "2026-12-26",
       "disclosedDate": "Dec 26, 2026",
       "vectorFilter": "Vector withheld",
       "initialAccess": {
         "label": "Entry path withheld",
-        "detail": "Security incident prompted global Blackboard LMS shutdown; entry vector withheld",
+        "detail": "Security incident forced global Blackboard LMS shutdown (36h+); entry vector withheld",
         "evidence": "withheld"
       },
-      "whatItReachedShort": "Blackboard - SaaS - Global learning management system and global course access",
-      "whatHeldShort": "65/67 status components (Ally, Support, Dev Portal) stayed online; DMARC p=reject held",
+      "whatItReachedShort": "44/67 Blackboard SaaS regions (incl. US Gov Cloud), SafeAssign, SIS Central, UAS v2, and Mobile Services",
+      "whatHeldShort": "23/67 companion services (Ally, Support, Dev Portal) up; DMARC p=reject held",
       "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-26T21:00:00.000Z",
+      "modifiedDateValue": "2026-12-26T23:55:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 1,
       "primarySources": [
@@ -35,6 +35,48 @@
           "published": "Dec 26, 2026",
           "savedAt": "2026-12-26T20:50:52Z",
           "sha256": "bcaf63c672c71476abfd7f91f4a67fabc736f27af9c013ed5b78747394f41d0a"
+        }
+      ]
+    },
+    {
+      "slug": "launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "organization": "Launchnodes (Lido)",
+      "title": "Launchnodes takes 1,164 Lido Ethereum validators offline after infrastructure breach",
+      "canonicalUrl": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise",
+      "incidentDate": "Dec 23 – Dec 26, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Launchnodes confirmed an infrastructure compromise; entry vector and systems withheld.",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Launchnodes validator infrastructure (1,144 Lido validators / 259,596 ETH exiting; 1,089 / 182,897 ETH offline)",
+      "whatHeldShort": "Validator signing keys and protocol withdrawal credentials stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-26T03:00:00.000Z",
+      "modifiedDateValue": "2026-12-26T23:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "ln-lido-x-statements",
+          "label": "Lido Finance (@LidoFinance) & Launchnodes (@launchnodes)",
+          "url": "https://x.com/LidoFinance/status/2136473278491541660",
+          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-x-statements",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-26T02:50:32Z",
+          "sha256": "2205f602d4d9a97b271c4f80b06d10a467fb05928bf6e11d5051747120e807ac"
+        },
+        {
+          "id": "ln-lido-forum-12340",
+          "label": "Lido Research Forum",
+          "url": "https://research.lido.fi/t/security-disclosure-launchnodes-precautionary-exits/12340",
+          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-forum-12340",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T02:51:22Z",
+          "sha256": "1e0625afbaa23f4383ced2640b03aecc494fefaf7ee2ac2354522f9062749240"
         }
       ]
     },
@@ -356,48 +398,6 @@
           "published": "Oct 16, 2026",
           "savedAt": "2026-12-26T02:52:34Z",
           "sha256": "8ff2aab6291322200cbce5d75e0956cffbac94454712fcb74888497e51237065"
-        }
-      ]
-    },
-    {
-      "slug": "launchnodes-lido-dec-2026-validator-infrastructure-compromise",
-      "organization": "Launchnodes (Lido)",
-      "title": "Launchnodes takes 1,164 Lido Ethereum validators offline after infrastructure breach",
-      "canonicalUrl": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise",
-      "incidentDate": "Dec 23 – Dec 26, 2026",
-      "incidentDateIso": "2026-12-23",
-      "disclosedDate": "Dec 25, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Launchnodes confirmed an infrastructure compromise; entry vector and systems withheld.",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Launchnodes validator-operating infrastructure (1,164 Lido validators holding 185,305 ETH offline)",
-      "whatHeldShort": "Validator signing keys and stETH balances stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-26T03:00:00.000Z",
-      "modifiedDateValue": "2026-12-26T03:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "ln-lido-x-statements",
-          "label": "Lido Finance (@LidoFinance) & Launchnodes (@launchnodes)",
-          "url": "https://x.com/LidoFinance/status/2136473278491541660",
-          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-x-statements",
-          "published": "Dec 25, 2026",
-          "savedAt": "2026-12-26T02:50:32Z",
-          "sha256": "2205f602d4d9a97b271c4f80b06d10a467fb05928bf6e11d5051747120e807ac"
-        },
-        {
-          "id": "ln-lido-forum-12340",
-          "label": "Lido Research Forum",
-          "url": "https://research.lido.fi/t/security-disclosure-launchnodes-precautionary-exits/12340",
-          "permalink": "https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise#receipt-ln-lido-forum-12340",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T02:51:22Z",
-          "sha256": "1e0625afbaa23f4383ced2640b03aecc494fefaf7ee2ac2354522f9062749240"
         }
       ]
     },
