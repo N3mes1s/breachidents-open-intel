@@ -126,6 +126,81 @@
       }
     },
     {
+      "id": "zt-central-member-audit",
+      "kind": "detection",
+      "storySlug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "organization": "ZeroTier",
+      "canonicalUrl": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-27",
+      "context": "Queries the ZeroTier Central API to surface authorized network members created or re-authorized on or after December 18, 2026.",
+      "limitations": "Requires a valid Central API token and does not detect devices authorized directly on a compromised hosted controller if bypassed outside Central metadata; rebuilding networks on fresh post-notice controller keys remains mandatory.",
+      "sources": [
+        {
+          "id": "zt-status-peauztb",
+          "title": "ZeroTier Official Status Notice PEAUZTB (Dec 25 01:00 UTC): Control-plane & controller key warning",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-peauztb",
+          "sourceUrl": "https://status.zerotier.com/api/posts/PEAUZTB",
+          "sha256": "345af0cb374c06b0f4c21a25b2ac6b49b2030256589ae3fba3daf0d08b94ba89"
+        },
+        {
+          "id": "zt-status-services",
+          "title": "ZeroTier Status Page Component Registry (Dec 25, 2026): 4 impacted control-plane services",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-services",
+          "sourceUrl": "https://status.zerotier.com/api/data",
+          "sha256": "edc2086d042d0de073e437ee1604e0eb54e76c399ca12a896a951d867dfe52f5"
+        },
+        {
+          "id": "zt-status-dec27",
+          "title": "ZeroTier PEAUZTB Update #2 (Dec 27 03:00 UTC): Legacy Central zero-day & unaffected systems FAQ",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-dec27",
+          "sourceUrl": "https://status.zerotier.com/api/posts/PEAUZTB",
+          "sha256": "dd41ca46b10c00544ccd2f81c3b8ba07844e0be146e3821ca9f383d68ddab5a5"
+        }
+      ],
+      "artifact": {
+        "id": "zt-audit-central-members",
+        "filename": "audit-zerotier-central-members.sh",
+        "language": "sh",
+        "description": "Read-only ZeroTier Central API query flagging any authorized network member created or last authorized on or after December 18, 2026 (epoch ms 1797552000000).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n: \"${ZT_API_TOKEN:?Set ZT_API_TOKEN (fresh rotated token)}\"\n: \"${ZT_NETWORK_ID:?Set 16-char ZT_NETWORK_ID}\"\nCUTOFF_MS=1797552000000\ncurl -fsS -H \"Authorization: token ${ZT_API_TOKEN}\" \\\n  \"https://api.zerotier.com/api/v1/network/${ZT_NETWORK_ID}/member\" \\\n  | jq --argjson cutoff \"$CUTOFF_MS\" '.[] | select(.config.authorized == true) | {nodeId, name, creationTime: .config.creationTime, lastAuthorizedTime: .config.lastAuthorizedTime, ipAssignments: .config.ipAssignments, addedSinceDec18: ((.config.creationTime // 0) >= $cutoff or (.config.lastAuthorizedTime // 0) >= $cutoff)}'"
+      }
+    },
+    {
+      "id": "zt-local-node-audit",
+      "kind": "detection",
+      "storySlug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "organization": "ZeroTier",
+      "canonicalUrl": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-27",
+      "context": "Audits Linux hosts and routers running zerotier-one to verify migration off pre-December 25 network IDs and inspect zt* overlay connections.",
+      "limitations": "Shows current local node and peer state only; historical rogue peer connections during Dec 18-22 require host firewall, NetFlow, or EDR logs.",
+      "sources": [
+        {
+          "id": "zt-status-peauztb",
+          "title": "ZeroTier Official Status Notice PEAUZTB (Dec 25 01:00 UTC): Control-plane & controller key warning",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-peauztb",
+          "sourceUrl": "https://status.zerotier.com/api/posts/PEAUZTB",
+          "sha256": "345af0cb374c06b0f4c21a25b2ac6b49b2030256589ae3fba3daf0d08b94ba89"
+        },
+        {
+          "id": "zt-status-dec27",
+          "title": "ZeroTier PEAUZTB Update #2 (Dec 27 03:00 UTC): Legacy Central zero-day & unaffected systems FAQ",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-dec27",
+          "sourceUrl": "https://status.zerotier.com/api/posts/PEAUZTB",
+          "sha256": "dd41ca46b10c00544ccd2f81c3b8ba07844e0be146e3821ca9f383d68ddab5a5"
+        }
+      ],
+      "artifact": {
+        "id": "zt-audit-local-nodes",
+        "filename": "audit-zerotier-local.sh",
+        "language": "sh",
+        "description": "Read-only host audit listing joined ZeroTier networks, local node ID, active overlay peers, and active TCP/UDP listeners bound to zt* virtual interfaces.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Local ZeroTier node info & joined networks (verify migration off pre-Dec 25 IDs) ===\"\nsudo zerotier-cli info 2>/dev/null || echo \"zerotier-cli unavailable or requires root\"\nsudo zerotier-cli listnetworks 2>/dev/null || true\n\necho \"=== 2. Active ZeroTier peers & zt* interface sockets ===\"\nsudo zerotier-cli listpeers 2>/dev/null | head -n 40 || true\nss -tunap 2>/dev/null | grep -E 'zt|9993' || true"
+      }
+    },
+    {
       "id": "es-connector-audit",
       "kind": "detection",
       "storySlug": "estore-shopserve-dec-2026-unauthorized-access-platform-shutdown",
@@ -784,67 +859,6 @@
         "language": "sh",
         "description": "Read-only repository scan locating deployed WalletConnect and Reown project IDs so teams can verify dashboard allowlists, webhooks, and team members after Dec 21-22.",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET=\"${1:-.}\"\necho \"=== Locate WalletConnect / Reown project IDs in repo configs ===\"\ngrep -rnE '(WALLETCONNECT|REOWN|NEXT_PUBLIC_PROJECT_ID|VITE_PROJECT_ID|projectId)' \\\n  --exclude-dir=node_modules --exclude-dir=.git \"$TARGET\" 2>/dev/null | head -n 60 || true"
-      }
-    },
-    {
-      "id": "zt-central-member-audit",
-      "kind": "detection",
-      "storySlug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
-      "organization": "ZeroTier",
-      "canonicalUrl": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
-      "evidence": "confirmed",
-      "reviewedAt": "2026-12-25",
-      "context": "Queries the ZeroTier Central API to surface authorized network members created or re-authorized on or after December 18, 2026.",
-      "limitations": "Requires a valid Central API token and does not detect devices authorized directly on a compromised hosted controller if bypassed outside Central metadata; rebuilding networks on fresh post-notice controller keys remains mandatory.",
-      "sources": [
-        {
-          "id": "zt-status-peauztb",
-          "title": "ZeroTier Official Status Notice PEAUZTB (Dec 25 01:00 UTC): Control-plane & controller key warning",
-          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-peauztb",
-          "sourceUrl": "https://status.zerotier.com/api/posts/PEAUZTB",
-          "sha256": "345af0cb374c06b0f4c21a25b2ac6b49b2030256589ae3fba3daf0d08b94ba89"
-        },
-        {
-          "id": "zt-status-services",
-          "title": "ZeroTier Status Page Component Registry (Dec 25, 2026): 4 impacted control-plane services",
-          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-services",
-          "sourceUrl": "https://status.zerotier.com/api/data",
-          "sha256": "edc2086d042d0de073e437ee1604e0eb54e76c399ca12a896a951d867dfe52f5"
-        }
-      ],
-      "artifact": {
-        "id": "zt-audit-central-members",
-        "filename": "audit-zerotier-central-members.sh",
-        "language": "sh",
-        "description": "Read-only ZeroTier Central API query flagging any authorized network member created or last authorized on or after December 18, 2026 (epoch ms 1797552000000).",
-        "code": "#!/usr/bin/env bash\nset -euo pipefail\n: \"${ZT_API_TOKEN:?Set ZT_API_TOKEN (fresh rotated token)}\"\n: \"${ZT_NETWORK_ID:?Set 16-char ZT_NETWORK_ID}\"\nCUTOFF_MS=1797552000000\ncurl -fsS -H \"Authorization: token ${ZT_API_TOKEN}\" \\\n  \"https://api.zerotier.com/api/v1/network/${ZT_NETWORK_ID}/member\" \\\n  | jq --argjson cutoff \"$CUTOFF_MS\" '.[] | select(.config.authorized == true) | {nodeId, name, creationTime: .config.creationTime, lastAuthorizedTime: .config.lastAuthorizedTime, ipAssignments: .config.ipAssignments, addedSinceDec18: ((.config.creationTime // 0) >= $cutoff or (.config.lastAuthorizedTime // 0) >= $cutoff)}'"
-      }
-    },
-    {
-      "id": "zt-local-node-audit",
-      "kind": "detection",
-      "storySlug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
-      "organization": "ZeroTier",
-      "canonicalUrl": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
-      "evidence": "confirmed",
-      "reviewedAt": "2026-12-25",
-      "context": "Audits Linux hosts and routers running zerotier-one to verify migration off pre-December 25 network IDs and inspect zt* overlay connections.",
-      "limitations": "Shows current local node and peer state only; historical rogue peer connections during Dec 18-22 require host firewall, NetFlow, or EDR logs.",
-      "sources": [
-        {
-          "id": "zt-status-peauztb",
-          "title": "ZeroTier Official Status Notice PEAUZTB (Dec 25 01:00 UTC): Control-plane & controller key warning",
-          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-peauztb",
-          "sourceUrl": "https://status.zerotier.com/api/posts/PEAUZTB",
-          "sha256": "345af0cb374c06b0f4c21a25b2ac6b49b2030256589ae3fba3daf0d08b94ba89"
-        }
-      ],
-      "artifact": {
-        "id": "zt-audit-local-nodes",
-        "filename": "audit-zerotier-local.sh",
-        "language": "sh",
-        "description": "Read-only host audit listing joined ZeroTier networks, local node ID, active overlay peers, and active TCP/UDP listeners bound to zt* virtual interfaces.",
-        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Local ZeroTier node info & joined networks (verify migration off pre-Dec 25 IDs) ===\"\nsudo zerotier-cli info 2>/dev/null || echo \"zerotier-cli unavailable or requires root\"\nsudo zerotier-cli listnetworks 2>/dev/null || true\n\necho \"=== 2. Active ZeroTier peers & zt* interface sockets ===\"\nsudo zerotier-cli listpeers 2>/dev/null | head -n 40 || true\nss -tunap 2>/dev/null | grep -E 'zt|9993' || true"
       }
     },
     {

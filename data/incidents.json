@@ -6,6 +6,48 @@
   "count": 199,
   "incidents": [
     {
+      "slug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "organization": "ZeroTier",
+      "title": "ZeroTier: Legacy Central zero-day drove control-plane breach risking hosted controller keys",
+      "canonicalUrl": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
+      "incidentDate": "Dec 18 – Dec 22, 2026",
+      "incidentDateIso": "2026-12-18",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Legacy Central zero-day",
+        "detail": "Previously unknown zero-day in Legacy Central codebase (patched; CVE withheld)",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal network, databases, limited billing, potential code repos & hosted controller keys",
+      "whatHeldShort": "ZeroTier overlay traffic, ZeroTier One, Quantum, and self-hosted controllers stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-25T07:40:00.000Z",
+      "modifiedDateValue": "2026-12-27T09:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "zt-status-peauztb",
+          "label": "ZeroTier System Status",
+          "url": "https://status.zerotier.com/api/posts/PEAUZTB",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-peauztb",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T07:35:46Z",
+          "sha256": "345af0cb374c06b0f4c21a25b2ac6b49b2030256589ae3fba3daf0d08b94ba89"
+        },
+        {
+          "id": "zt-status-services",
+          "label": "ZeroTier System Status API",
+          "url": "https://status.zerotier.com/api/data",
+          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-services",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-25T07:34:53Z",
+          "sha256": "edc2086d042d0de073e437ee1604e0eb54e76c399ca12a896a951d867dfe52f5"
+        }
+      ]
+    },
+    {
       "slug": "electrolux-australia-dec-2026-five-store-hybridws-card-skimmer",
       "organization": "Electrolux Australia",
       "title": "Electrolux Australia: Inline WebSocket card skimmer hit five Optimizely stores for four months",
@@ -924,48 +966,6 @@
           "published": "Dec 24, 2026",
           "savedAt": "2026-12-25T07:34:23Z",
           "sha256": "fcc2b14adb2b13c9a4a17976d87079fb7627373dfda61e6852f8e16c58eca8cb"
-        }
-      ]
-    },
-    {
-      "slug": "zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
-      "organization": "ZeroTier",
-      "title": "ZeroTier control-plane breach exposes MFA setup and risks hosted network controller keys",
-      "canonicalUrl": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach",
-      "incidentDate": "Dec 18 – Dec 22, 2026",
-      "incidentDateIso": "2026-12-18",
-      "disclosedDate": "Dec 25, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Control-plane intrusion vector withheld",
-        "detail": "ZeroTier patched vulnerabilities without naming CVE",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Internal network, databases, limited billing, potential code repos & hosted controller keys",
-      "whatHeldShort": "ZeroTier overlay traffic and post-notice networks stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-25T07:40:00.000Z",
-      "modifiedDateValue": "2026-12-25T07:40:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "zt-status-peauztb",
-          "label": "ZeroTier System Status",
-          "url": "https://status.zerotier.com/api/posts/PEAUZTB",
-          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-peauztb",
-          "published": "Dec 25, 2026",
-          "savedAt": "2026-12-25T07:35:46Z",
-          "sha256": "345af0cb374c06b0f4c21a25b2ac6b49b2030256589ae3fba3daf0d08b94ba89"
-        },
-        {
-          "id": "zt-status-services",
-          "label": "ZeroTier System Status API",
-          "url": "https://status.zerotier.com/api/data",
-          "permalink": "https://breachidents.com/incidents/zerotier-dec-2026-control-plane-controller-keys-mfa-breach#receipt-zt-status-services",
-          "published": "Dec 25, 2026",
-          "savedAt": "2026-12-25T07:34:53Z",
-          "sha256": "edc2086d042d0de073e437ee1604e0eb54e76c399ca12a896a951d867dfe52f5"
         }
       ]
     },
