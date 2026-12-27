@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 188,
+  "count": 189,
   "references": [
     {
       "id": "el-checkout-csp-audit",
@@ -63,6 +63,39 @@
         "language": "sh",
         "description": "Read-only HTML and log scanner checking authorized web templates or proxy logs for __hybridWs reversed charcode loaders and clarityws.org indicators (limits Step 2 and Step 3).",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET_DIR=\"${1:-./webroot}\"\necho \"[*] Scanning authorized templates/logs for __hybridWs / clarityws.org indicators:\"\ngrep -rnE 'var qnl=\\[|__hybridWs|clarityws\\.org|a7d4e43c1a6e8c31b45076ca50c0c44bd40171325f4b71c91f84b469b7cfd3e5' \"$TARGET_DIR\" | head -n 50 || true"
+      }
+    },
+    {
+      "id": "mb-dmarc-and-lure-check",
+      "kind": "detection",
+      "storySlug": "maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
+      "organization": "Maybank Singapore",
+      "canonicalUrl": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-27",
+      "context": "Verifies strict DMARC p=reject alignment across all four regional Maybank domains to support mail-gateway lookalike-domain filtering during the multi-day web banking outage.",
+      "limitations": "DMARC enforcement protects exact Maybank domains against direct spoofing but does not block visually similar lookalike domains registered by phishing operators.",
+      "sources": [
+        {
+          "id": "mb-x-alerts",
+          "title": "Maybank Official X Alerts (@MyMaybank, Dec 23–26, 2026): Escalating Maybank2u Web Shutdown & Limit Cuts",
+          "permalink": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers#receipt-mb-x-alerts",
+          "sourceUrl": "https://x.com/MyMaybank/status/2136497777400271149",
+          "sha256": "7e37ef8f9745e782d43614e7d73792f0def969141ce80faa52dfb4c855958ce5"
+        },
+        {
+          "id": "mb-osint",
+          "title": "Passive DNS, CT & RDAP Audit (Dec 27, 2026 16:31 UTC): Akamai/APNIC Split, Imperva SANs & DMARC Reject",
+          "permalink": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers#receipt-mb-osint",
+          "sha256": "91f1b8f55a57d6f0e7362031aa7f92b410c6bccbf43b335f96b32cdd4f62a98e"
+        }
+      ],
+      "artifact": {
+        "id": "mb-verify-dns-and-lures",
+        "filename": "check-maybank-dmarc-and-edge.sh",
+        "language": "sh",
+        "description": "Read-only passive DNS check verifying Maybank regional DMARC p=reject alignment and edge routing so security teams can distinguish authentic bank notices from lookalike phishing.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in maybank2u.com.sg maybank.com.sg maybank2u.com.my maybank.com; do\n  echo \"=== $d ===\"\n  dig +tcp +short TXT \"_dmarc.${d}\"\n  dig +tcp +short A \"${d}\"\ndone\necho \"=== www.maybank2u.com.sg CNAME ===\"\ndig +tcp +short CNAME www.maybank2u.com.sg"
       }
     },
     {

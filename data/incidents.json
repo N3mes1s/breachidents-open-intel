@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-27",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 201,
+  "count": 202,
   "incidents": [
+    {
+      "slug": "maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
+      "organization": "Maybank Singapore",
+      "title": "Maybank Singapore: Maybank2u web cyberattack hits 1,160 accounts and drains S$227,000",
+      "canonicalUrl": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
+      "incidentDate": "Dec 23–27, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Attack path into Maybank2u SG web banking undisclosed; MAS, CSA, and police reviewing",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~1,160 Maybank Singapore accounts (138 lost S$227,000); Maybank2u web banking suspended",
+      "whatHeldShort": "Mobile apps, cards, ATMs, and branches stayed open while Maybank pledged full reimbursement",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-27T16:40:00.000Z",
+      "modifiedDateValue": "2026-12-27T16:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "mb-x-alerts",
+          "label": "Maybank Official X (@MyMaybank)",
+          "url": "https://x.com/MyMaybank/status/2136497777400271149",
+          "permalink": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers#receipt-mb-x-alerts",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-27T16:31:58Z",
+          "sha256": "7e37ef8f9745e782d43614e7d73792f0def969141ce80faa52dfb4c855958ce5"
+        }
+      ]
+    },
     {
       "slug": "frappe-cloud-dec-2026-artex-ai-agent-credential-breach",
       "organization": "Frappe Cloud",
