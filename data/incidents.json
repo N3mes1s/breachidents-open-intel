@@ -6,6 +6,48 @@
   "count": 208,
   "incidents": [
     {
+      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "title": "HaloPSA: Active Halo2Shell hits self-hosted MSPs; official IOCs & 2.250.115 fix",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "incidentDate": "Dec 27–28, 2026",
+      "incidentDateIso": "2026-12-27",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Active API SQLi to RCE",
+        "detail": "Active Halo2Shell hits on builds < 2.250.115 / 2.264.9; official IOCs & 4 IPs out",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Active hits on self-hosted builds < 2.250.115; 4 attacker/scanner IPs; cloud off 7h 48m",
+      "whatHeldShort": "Hosted cloud patched & clean (18:50 UTC); 2.250.115/2.264.9 fixes & IOC guide live",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T05:56:00.000Z",
+      "modifiedDateValue": "2026-12-28T19:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "halo-status",
+          "label": "Halo Service Solutions Status Page",
+          "url": "https://status.haloservicesolutions.com/",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T05:50:53Z",
+          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        },
+        {
+          "id": "halo-ioc-guide",
+          "label": "Halo Service Solutions Security Guidance",
+          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T19:22:22Z",
+          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
+        }
+      ]
+    },
+    {
       "slug": "blackboard-dec-2026-global-lms-security-shutdown",
       "organization": "Blackboard",
       "title": "Blackboard: SAML SSO flaw forces global LMS cutoff and emergency signed-assertion rollout",
@@ -44,39 +86,6 @@
           "published": "Dec 27, 2026",
           "savedAt": "2026-12-28T02:50:56Z",
           "sha256": "94c60611a2c414ea25bc585995cbf8c59682c829a6f2145902aa2b72f28be039"
-        }
-      ]
-    },
-    {
-      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "organization": "HaloPSA",
-      "title": "HaloPSA: Active Halo2Shell exploitation hits unpatched self-hosted MSP servers",
-      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "incidentDate": "Dec 27–28, 2026",
-      "incidentDateIso": "2026-12-27",
-      "disclosedDate": "Dec 27, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "Active API SQLi to RCE",
-        "detail": "Public Halo2Shell /api/tickets chain now actively exploited on unpatched self-hosted servers",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Active exploitation on unpatched self-hosted MSP servers; global hosted cloud offline 7h 48m",
-      "whatHeldShort": "Hosted cloud patched & clean (06:25 UTC); unauth functions off pending 48h review",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-28T05:56:00.000Z",
-      "modifiedDateValue": "2026-12-28T16:25:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "halo-status",
-          "label": "Halo Service Solutions Status Page",
-          "url": "https://status.haloservicesolutions.com/",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T05:50:53Z",
-          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
         }
       ]
     },

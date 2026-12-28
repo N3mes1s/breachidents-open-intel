@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 200,
+  "count": 201,
   "references": [
     {
       "id": "bitget-skill-proxy-detection",
@@ -94,6 +94,46 @@
       }
     },
     {
+      "id": "halo-official-ioc-hunt",
+      "kind": "detection",
+      "storySlug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-28",
+      "context": "Implements Halo Service Solutions' official Dec 28 18:50 UTC IIS and database hunt for /Attachments/SentItems/, Halo2Shell UAs, the 3-request API chain, and all four reported attacker and scanner IP addresses across retained web logs.",
+      "limitations": "An attacker can rename default database markers and rotate source IPs, and behind a proxy the IIS c-ip field logs the proxy address; defenders must also check proxy logs, SentItems files, and full NHD_IDENTITY_Application listings.",
+      "sources": [
+        {
+          "id": "halo-ioc-guide",
+          "title": "Halo Service Solutions official Halo2Shell IOC & forensic guide (usehalo.com, Dec 28)",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
+          "sourceUrl": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
+        },
+        {
+          "id": "halo-status-revd",
+          "title": "Halo Service Solutions 18:50 UTC update (IOC release, 08:00 UTC cutoff & xp_cmdshell warning)",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status-revd",
+          "sourceUrl": "https://status.haloservicesolutions.com/",
+          "sha256": "613e92fa36b3c36e1ee7f246fa32628ffd35e096d2cafc58bb99220f02357e67"
+        },
+        {
+          "id": "halo-ip-rdap",
+          "title": "Passive RIPE, ARIN & APNIC RDAP lookup of Halo's four reported Dec 28 attacker & scanner IPs",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ip-rdap",
+          "sha256": "5e02635da1fe6c2d5ec46b2a31a0e34a9da62b7ba960ceea7ffcb60fef716baa"
+        }
+      ],
+      "artifact": {
+        "id": "halo-ioc-hunt",
+        "filename": "hunt-halo2shell-iis-iocs.sh",
+        "language": "sh",
+        "description": "Read-only IIS/proxy log hunt implementing Halo's official Dec 28 18:50 UTC Halo2Shell IOCs (/Attachments/SentItems/, Halo2Shell UAs, EmailStore/EmailTemplate/preview, and all four observed attacker/scanner IPs; limits step 1 & step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# Passive read-only hunt across copied IIS W3SVC or reverse-proxy logs (search ALL retained logs):\nLOG_DIR=\"${1:-/var/log/iis}\"\necho \"=== 1. Strongest Halo2Shell IOCs & observed Dec 28 attacker/scanner IPs ===\"\ngrep -inE \"/Attachments/SentItems/|Halo2Shell|POST /api/EmailTemplate/preview|POST /api/EmailStore|bulkresponse=true|213\\.218\\.161\\.200|95\\.139\\.171\\.96|69\\.8\\.133\\.250|103\\.77\\.192\\.145\" \"${LOG_DIR}\"/*.log 2>/dev/null || echo \"No high-signal IOC matches in ${LOG_DIR}\"\necho \"=== 2. Burst check: unauthenticated POST /api/Tickets (correlate client IP with EmailStore/preview) ===\"\ngrep -inE \"POST /api/Tickets/? \" \"${LOG_DIR}\"/*.log 2>/dev/null | tail -n 50 || echo \"No POST /api/Tickets lines in ${LOG_DIR}\"\n# Also run Halo's official read-only SQL checks on the Halo database (usehalo.com/checking-for-a-halo2shell-exploit):\n#   SELECT * FROM NHD_IDENTITY_Application;\n#   SELECT fiid, finame, filabel, fisqllookup FROM fieldinfo WHERE DATALENGTH(fisqllookup) > 0;\n#   SELECT adate, aunum, avalue, afrom, ato FROM audit WHERE atablename = 'control' AND adate >= '20261101';"
+      }
+    },
+    {
       "id": "halo-onprem-waf-mitigation",
       "kind": "detection",
       "storySlug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
@@ -101,8 +141,8 @@
       "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
       "evidence": "confirmed",
       "reviewedAt": "2026-12-28",
-      "context": "Enforces Halo Service Solutions' exact two emergency on-premises WAF blocking rules (POST /api/tickets and POST /api/kbarticle/vote) while self-hosted operators apply the new patched release files uploaded at 06:25 UTC Dec 28.",
-      "limitations": "Blocking both endpoints pauses Slack ticket creation and knowledge-base voting and does not cover additional critical vulnerabilities disclosed at 22:56 UTC unless instances are also isolated behind a VPN until the uploaded patched build is installed.",
+      "context": "Enforces Halo Service Solutions' emergency on-premises WAF blocking rules (POST /api/tickets and POST /api/kbarticle/vote) while operators pull exposed servers offline and upgrade to fixed build 2.250.115 (stable) or 2.264.9 (beta).",
+      "limitations": "Blocking both endpoints pauses Slack ticket creation and knowledge-base voting and does not cover additional critical flaws from the 22:56 UTC disclosure or evict prior compromise on servers left exposed past 08:00 UTC Dec 28.",
       "sources": [
         {
           "id": "halo-status",
@@ -117,14 +157,21 @@
           "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status-revb",
           "sourceUrl": "https://status.haloservicesolutions.com/",
           "sha256": "25f748f8663db9ba2f343f00c3b26fd9a1fd514380e3303853a49306840aec34"
+        },
+        {
+          "id": "halo-status-revd",
+          "title": "Halo Service Solutions 18:50 UTC update (IOC release, 08:00 UTC cutoff & xp_cmdshell warning)",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status-revd",
+          "sourceUrl": "https://status.haloservicesolutions.com/",
+          "sha256": "613e92fa36b3c36e1ee7f246fa32628ffd35e096d2cafc58bb99220f02357e67"
         }
       ],
       "artifact": {
         "id": "halo-waf-block",
         "filename": "halopsa-onprem-waf-rules.sh",
         "language": "sh",
-        "description": "Read-only Nginx / reverse-proxy snippet and log-hunt command implementing Halo's exact two emergency WAF block rules (POST /api/tickets and POST /api/kbarticle/vote) and auditing IIS logs for unauthenticated probes (limits step 1).",
-        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Nginx / reverse-proxy emergency mitigation (block POST to both endpoints):\n# location ~* ^/api/(tickets|kbarticle/vote)/?$ {\n#   if ($request_method = POST) { return 403; }\n# }\n#\n# 2. Passive IIS log audit (replace path with your IIS W3SVC log directory):\nLOG_DIR=\"${1:-/var/log/iis}\"\ngrep -E \"POST (/api/tickets|/api/kbarticle/vote)\" \"${LOG_DIR}\"/*.log 2>/dev/null | tail -n 50 || echo \"No matching POST requests in ${LOG_DIR}\""
+        "description": "Read-only Nginx / reverse-proxy snippet implementing Halo's two emergency WAF block rules (POST /api/tickets and POST /api/kbarticle/vote) while upgrading to 2.250.115 / 2.264.9 (limits step 1).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Nginx / reverse-proxy emergency mitigation (block POST to both endpoints until >= 2.250.115 / 2.264.9):\n# location ~* ^/api/(tickets|kbarticle/vote)/?$ {\n#   if ($request_method = POST) { return 403; }\n# }\n#\n# 2. Passive IIS log audit (replace path with your copied IIS W3SVC log directory):\nLOG_DIR=\"${1:-/var/log/iis}\"\ngrep -inE \"POST (/api/tickets|/api/kbarticle/vote)\" \"${LOG_DIR}\"/*.log 2>/dev/null | tail -n 50 || echo \"No matching POST requests in ${LOG_DIR}\""
       }
     },
     {
@@ -135,8 +182,8 @@
       "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
       "evidence": "confirmed",
       "reviewedAt": "2026-12-28",
-      "context": "Detects Halo2Shell post-exploitation OS command execution when bundled wkhtmltoimage.exe spawns Windows shells or living-off-the-land binaries on self-hosted HaloPSA Windows hosts.",
-      "limitations": "Catches the final OS execution stage only; defenders must still audit HaloPSA API Applications and admin password reset events for early-stage unauthenticated API compromise.",
+      "context": "Detects Stage 2 Halo2Shell OS command execution when IIS worker w3wp.exe or bundled wkhtmltoimage.exe spawns Windows shells or living-off-the-land binaries on self-hosted HaloPSA hosts.",
+      "limitations": "Catches the OS execution stage only; defenders must still audit NHD_IDENTITY_Application, agent password resets since Nov 1, and SQL Server sysadmin/xp_cmdshell settings for Stage 1 API compromise.",
       "sources": [
         {
           "id": "halo-thn",
@@ -144,14 +191,21 @@
           "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-thn",
           "sourceUrl": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
           "sha256": "9c7c1c652bfc28b91e360b4188dd1a15fc703b064bc9115544624a10b89acbb5"
+        },
+        {
+          "id": "halo-ioc-guide",
+          "title": "Halo Service Solutions official Halo2Shell IOC & forensic guide (usehalo.com, Dec 28)",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
+          "sourceUrl": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
         }
       ],
       "artifact": {
         "id": "halo-wkhtml-sigma",
         "filename": "detect-halopsa-wkhtmltoimage-rce.yaml",
         "language": "yaml",
-        "description": "Windows EDR / Sysmon Sigma detection rule alerting on any command interpreter or scripting engine spawned by wkhtmltoimage.exe on self-hosted HaloPSA servers (limits step 1 & step 2).",
-        "code": "title: HaloPSA Halo2Shell Suspicious Child Process From wkhtmltoimage\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - \\wkhtmltoimage.exe\n      - \\wkhtmltopdf.exe\n  selection_child:\n    Image|endswith:\n      - \\cmd.exe\n      - \\powershell.exe\n      - \\pwsh.exe\n      - \\wscript.exe\n      - \\cscript.exe\n      - \\mshta.exe\n      - \\certutil.exe\n      - \\whoami.exe\n  condition: selection_parent and selection_child\nlevel: critical"
+        "description": "Windows EDR / Sysmon Sigma detection rule alerting on any command interpreter or scripting engine spawned by w3wp.exe or wkhtmltoimage.exe on self-hosted HaloPSA servers (limits step 2).",
+        "code": "title: HaloPSA Halo2Shell Suspicious Child Process From IIS or wkhtmltoimage\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - \\w3wp.exe\n      - \\wkhtmltoimage.exe\n      - \\wkhtmltopdf.exe\n  selection_child:\n    Image|endswith:\n      - \\cmd.exe\n      - \\powershell.exe\n      - \\pwsh.exe\n      - \\wscript.exe\n      - \\cscript.exe\n      - \\mshta.exe\n      - \\certutil.exe\n      - \\whoami.exe\n  condition: selection_parent and selection_child\nlevel: critical"
       }
     },
     {
