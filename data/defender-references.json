@@ -13,8 +13,8 @@
       "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
       "evidence": "confirmed",
       "reviewedAt": "2026-12-28",
-      "context": "Enforces Halo Service Solutions' exact two emergency on-premises WAF blocking rules (POST /api/tickets and POST /api/kbarticle/vote) while web app patch files roll out.",
-      "limitations": "Blocking both endpoints pauses Slack ticket creation and knowledge-base voting and does not cover additional critical vulnerabilities disclosed at 22:56 UTC unless instances are also isolated behind a VPN until patched.",
+      "context": "Enforces Halo Service Solutions' exact two emergency on-premises WAF blocking rules (POST /api/tickets and POST /api/kbarticle/vote) while self-hosted operators apply the new patched release files uploaded at 06:25 UTC Dec 28.",
+      "limitations": "Blocking both endpoints pauses Slack ticket creation and knowledge-base voting and does not cover additional critical vulnerabilities disclosed at 22:56 UTC unless instances are also isolated behind a VPN until the uploaded patched build is installed.",
       "sources": [
         {
           "id": "halo-status",
@@ -22,6 +22,13 @@
           "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
           "sourceUrl": "https://status.haloservicesolutions.com/",
           "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        },
+        {
+          "id": "halo-status-revb",
+          "title": "Halo Service Solutions 06:25 UTC MONITORING update (hosted restore & self-hosted files uploaded)",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status-revb",
+          "sourceUrl": "https://status.haloservicesolutions.com/",
+          "sha256": "25f748f8663db9ba2f343f00c3b26fd9a1fd514380e3303853a49306840aec34"
         }
       ],
       "artifact": {

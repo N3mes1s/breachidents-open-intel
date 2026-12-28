@@ -19,11 +19,11 @@
         "detail": "Public Halo2Shell chain abuses /api/tickets SQL lookup into admin API key & wkhtmltoimage RCE",
         "evidence": "confirmed"
       },
-      "whatItReachedShort": "Global hosted PSA offline across 6 regions (7 core services); self-hosted MSP servers exposed",
-      "whatHeldShort": "No evidence of breach in Halo WAF logs; anonymous & unauth endpoints disabled on return",
+      "whatItReachedShort": "Global hosted PSA offline 7h 48m across 6 regions; self-hosted MSP servers require urgent patch",
+      "whatHeldShort": "No breach evidence in Halo WAF logs; cloud restored 06:25 UTC with unauth disabled",
       "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-12-28T05:56:00.000Z",
-      "modifiedDateValue": "2026-12-28T05:56:00.000Z",
+      "modifiedDateValue": "2026-12-28T07:25:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 1,
       "primarySources": [
