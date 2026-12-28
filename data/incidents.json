@@ -6,6 +6,81 @@
   "count": 208,
   "incidents": [
     {
+      "slug": "blackboard-dec-2026-global-lms-security-shutdown",
+      "organization": "Blackboard",
+      "title": "Blackboard: SAML SSO flaw forces global LMS cutoff and emergency signed-assertion rollout",
+      "canonicalUrl": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown",
+      "incidentDate": "Dec 26–28, 2026",
+      "incidentDateIso": "2026-12-26",
+      "disclosedDate": "Dec 26, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "SAML SSO config flaw",
+        "detail": "Unauthorized access hit a subset of LMS tenants through a SAML SSO configuration flaw",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Limited subset of LMS tenants (still held offline) and 54h global cutoff across 44/67 services",
+      "whatHeldShort": "All non-impacted LMS instances restored Dec 28 8:35 AM EST; zero wider data hit confirmed",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T21:00:00.000Z",
+      "modifiedDateValue": "2026-12-28T16:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "bb-status",
+          "label": "Blackboard Status Page",
+          "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+          "permalink": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#receipt-bb-status",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-26T20:50:52Z",
+          "sha256": "bcaf63c672c71476abfd7f91f4a67fabc736f27af9c013ed5b78747394f41d0a"
+        },
+        {
+          "id": "bb-outage-letter",
+          "label": "Blackboard Outage Updates",
+          "url": "https://www.blackboard.com/outage-updates",
+          "permalink": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#receipt-bb-outage-letter",
+          "published": "Dec 27, 2026",
+          "savedAt": "2026-12-28T02:50:56Z",
+          "sha256": "94c60611a2c414ea25bc585995cbf8c59682c829a6f2145902aa2b72f28be039"
+        }
+      ]
+    },
+    {
+      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "title": "HaloPSA: Active Halo2Shell exploitation hits unpatched self-hosted MSP servers",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "incidentDate": "Dec 27–28, 2026",
+      "incidentDateIso": "2026-12-27",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Active API SQLi to RCE",
+        "detail": "Public Halo2Shell /api/tickets chain now actively exploited on unpatched self-hosted servers",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Active exploitation on unpatched self-hosted MSP servers; global hosted cloud offline 7h 48m",
+      "whatHeldShort": "Hosted cloud patched & clean (06:25 UTC); unauth functions off pending 48h review",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T05:56:00.000Z",
+      "modifiedDateValue": "2026-12-28T16:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "halo-status",
+          "label": "Halo Service Solutions Status Page",
+          "url": "https://status.haloservicesolutions.com/",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T05:50:53Z",
+          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        }
+      ]
+    },
+    {
       "slug": "bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
       "organization": "Bitget Wallet (AI skill clones)",
       "title": "Bitget Wallet AI skill clones: PyPI fakes steal keys and swap EVM transfer targets",
@@ -143,81 +218,6 @@
           "published": "Dec 26, 2026",
           "savedAt": "2026-12-28T07:33:02Z",
           "sha256": "f9e8431a5909d9ee6c90becd7b175d6ce888e64e14182943857c229c7746549a"
-        }
-      ]
-    },
-    {
-      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "organization": "HaloPSA",
-      "title": "HaloPSA: Public Halo2Shell no-login RCE forces global hosted cloud shutdown",
-      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "incidentDate": "Dec 27–28, 2026",
-      "incidentDateIso": "2026-12-27",
-      "disclosedDate": "Dec 27, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "No-login API SQLi to RCE",
-        "detail": "Public Halo2Shell chain abuses /api/tickets SQL lookup into admin API key & wkhtmltoimage RCE",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Global hosted PSA offline 7h 48m across 6 regions; self-hosted MSP servers require urgent patch",
-      "whatHeldShort": "No breach evidence in Halo WAF logs; cloud restored 06:25 UTC with unauth disabled",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-28T05:56:00.000Z",
-      "modifiedDateValue": "2026-12-28T07:25:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "halo-status",
-          "label": "Halo Service Solutions Status Page",
-          "url": "https://status.haloservicesolutions.com/",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T05:50:53Z",
-          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
-        }
-      ]
-    },
-    {
-      "slug": "blackboard-dec-2026-global-lms-security-shutdown",
-      "organization": "Blackboard",
-      "title": "Blackboard: SAML SSO flaw forces global LMS cutoff and emergency signed-assertion rollout",
-      "canonicalUrl": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown",
-      "incidentDate": "Dec 26–28, 2026",
-      "incidentDateIso": "2026-12-26",
-      "disclosedDate": "Dec 26, 2026",
-      "vectorFilter": "API and secrets",
-      "initialAccess": {
-        "label": "SAML SSO config flaw",
-        "detail": "Unauthorized access hit a subset of LMS tenants through a SAML SSO configuration flaw",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Limited subset of LMS tenants, exposed credentials, and 44/67 SaaS & US Gov Cloud services",
-      "whatHeldShort": "Outside impacted subset, zero data access confirmed; 23/67 companion tools & DMARC reject held",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-28T02:55:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "bb-status",
-          "label": "Blackboard Status Page",
-          "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
-          "permalink": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#receipt-bb-status",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-26T20:50:52Z",
-          "sha256": "bcaf63c672c71476abfd7f91f4a67fabc736f27af9c013ed5b78747394f41d0a"
-        },
-        {
-          "id": "bb-outage-letter",
-          "label": "Blackboard Outage Updates",
-          "url": "https://www.blackboard.com/outage-updates",
-          "permalink": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#receipt-bb-outage-letter",
-          "published": "Dec 27, 2026",
-          "savedAt": "2026-12-28T02:50:56Z",
-          "sha256": "94c60611a2c414ea25bc585995cbf8c59682c829a6f2145902aa2b72f28be039"
         }
       ]
     },
