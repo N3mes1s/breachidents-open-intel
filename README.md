@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-27` | Stories indexed: `203` | Tracked advisories: `62` (`23` standalone) | Reviewed defender refs: `191`
+Snapshot date (UTC): `2026-12-28` | Stories indexed: `203` | Tracked advisories: `62` (`23` standalone) | Reviewed defender refs: `191`
 
 ## Browsable Indexes
 
@@ -15,7 +15,7 @@ Snapshot date (UTC): `2026-12-27` | Stories indexed: `203` | Tracked advisories:
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-27 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2026-12-28 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 ### Recent Material Changes
 
+- **2026-12-28** (Rev E) [Blackboard](https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#rev-reve): Upgraded from Vector withheld to confirmed SAML SSO configuration flaw (API and secrets) after archiving CEO Matthew Pittinsky's Dec 27 6:30 PM ET letter (blackboard.com/outage-updates) and the 7:00 PM EST Statuspage release: reveals actual shutdown began Dec 26 at 2:30 AM EST, confirms directly affected institutions have been contacted with zero data access outside that subset, notes credential rotation and independent forensics, pulls the 12/31 SAML signed-assertion enforcement (signing both Response and Assertion) into the emergency release, and starts 24-36h Stage/Test-to-Production restoration.
 - **2026-12-27** (Rev D) [Blackboard](https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#rev-revd): Archived Blackboard's Dec 27 1:06 PM EST (18:06 UTC) Statuspage shift from investigating to identified (~35h offline): first explicit confirmation of unauthorized access and remediating vulnerabilities, projecting a 24-36 hour phased service restoration starting later Sunday for most customers, and disclosing that directly affected customers plus certain unaffected customers and partners must apply configuration changes before access is restored.
 - **2026-12-27** (Published) [Credit Saison](https://breachidents.com/incidents/credit-saison-dec-2026-monitoring-builtin-id-5919-tokens-breach): Credit Saison disclosed on December 27, 2026 that an incompletely disabled built-in ID let an intruder into an internal monitoring server on November 28, fail a December 1 cloud-credential plugin attempt, and pull logs holding 5,919 tokens and 1,562 customer IDs across Saison and UC Card. Zero card numbers, PINs, or CVVs leaked, while passive DNS reveals contracted UC Card still publishes DMARC p=none ahead of December 28 breach emails. How they got in: Incomplete disablement of built-in ID opened internal monitoring server on Nov 28. Reported status: Cloud credential plugin failed; zero card numbers, PINs, or CVVs leaked; saisoncard DMARC reject.
 - **2026-12-27** (Rev D) [Frappe Cloud](https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#rev-revd): Archived Frappe Cloud's Dec 28 01:30 IST (Dec 27 20:00 UTC) update (~20h45m after cutoff) confirming active f4-virginia sites are back online on a new server with rotated database passwords, instructing tenants to inspect Dec 26 data (not yet verified complete), and mandating a full re-rotation of all user passwords, encryption keys, and connected API keys even if rotated prior to Dec 27 04:46 IST.
@@ -59,7 +60,6 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - **2026-12-27** (Rev C) [Blackboard](https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#rev-revc): Archived Blackboard's Dec 27 12:36 PM EST (17:36 UTC) Statuspage API JSON ~32 hours into the blackout: all 44/67 SaaS and US Gov Cloud components remain in major outage, Anthology dropped its earlier 24-hour timing estimate without a confirmed restoration time, reiterated identifying an isolated subset of LMS customers, and scheduled its next update later Sunday afternoon US time.
 - **2026-12-27** (Rev D) [PointClickCare](https://breachidents.com/incidents/pointclickcare-dec-2026-senior-care-ehr-christmas-security-shutdown#rev-revd): Archived PointClickCare's Dec 27 12:49 PM EST (17:49 UTC) ACTION REQUIRED alert ("Senior Care EHR Messaging Disruption Resolved - ACTION REQUIRED") on Integrated Messaging Service across all 22 shards plus US and Canada Integrated Partners, directing facilities to coordinate with Pharmacy, Lab, Radiology, and inbound referral teams to resend and process all messages sent from 5:00 AM EST on Dec 25 onward.
 - **2026-12-27** (Published) [Maybank Singapore](https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers): On Dec 27, 2026, Maybank Singapore confirmed a cybersecurity incident on Maybank2u SG Web detected Dec 24 that exposed ~1,160 customers to unauthorized activity and cost 138 customers S$227,000 in unauthorized transfers. Web banking stays dark with S$800 app caps while mobile apps, cards, and ATMs hold. How they got in: Attack path into Maybank2u SG web banking undisclosed; MAS, CSA, and police reviewing. Reported status: Mobile apps, cards, ATMs, and branches stayed open while Maybank pledged full reimbursement.
-- **2026-12-27** (Rev C) [Frappe Cloud](https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach#rev-revc): Archived Frappe Cloud's Dec 27 18:45 IST (13:15 UTC) update confirming f4-virginia remains down past 14 hours (exceeding its 4-8h estimate with no confirmed return time) while Frappe inspects server data, tries to recover changes made after the last backup, offers offsite-backup restores on new sites, and adds a dashboard bulk Reset all user passwords action.
 
 ## Machine-Readable Datasets & Schemas
 
@@ -68,7 +68,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
 - [`data/defender-references.json`](data/defender-references.json): Explicitly reviewed detection scripts and indicators with scope limitations and SHA-256 source receipts.
 - [`data/chain-disclosures.json`](data/chain-disclosures.json): Citation-ready multi-company vendor chain disclosure timelines linking each organization to its latest material update and permanent receipt.
-- [`digests/daily/2026-12-27.md`](digests/daily/2026-12-27.md) and [`digests/weekly/2026-W52.md`](digests/weekly/2026-W52.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
+- [`digests/daily/2026-12-28.md`](digests/daily/2026-12-28.md) and [`digests/weekly/2026-W53.md`](digests/weekly/2026-W53.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
 - [`schemas/`](schemas/): JSON Schemas (Draft 2020-12) validating all machine-readable datasets.
 - [`checksums.sha256`](checksums.sha256): Deterministic SHA-256 verification manifest covering every file in this snapshot.
 

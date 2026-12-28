@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-27",
+  "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 203,
@@ -8,24 +8,24 @@
     {
       "slug": "blackboard-dec-2026-global-lms-security-shutdown",
       "organization": "Blackboard",
-      "title": "Blackboard: Global university LMS pulled offline worldwide over a security incident",
+      "title": "Blackboard: SAML SSO flaw forces global LMS cutoff and emergency signed-assertion rollout",
       "canonicalUrl": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown",
-      "incidentDate": "Dec 26–27, 2026",
+      "incidentDate": "Dec 26–28, 2026",
       "incidentDateIso": "2026-12-26",
       "disclosedDate": "Dec 26, 2026",
-      "vectorFilter": "Vector withheld",
+      "vectorFilter": "API and secrets",
       "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Unauthorized access forced 35h+ global LMS cutoff; vulnerabilities remediated; vector withheld",
-        "evidence": "withheld"
+        "label": "SAML SSO config flaw",
+        "detail": "Unauthorized access hit a subset of LMS tenants through a SAML SSO configuration flaw",
+        "evidence": "confirmed"
       },
-      "whatItReachedShort": "44/67 Blackboard SaaS regions (incl. US Gov Cloud), SafeAssign, SIS Central, UAS v2, and Mobile Services",
-      "whatHeldShort": "23/67 companion services (Ally, Support, Dev Portal) up; DMARC p=reject held",
+      "whatItReachedShort": "Limited subset of LMS tenants, exposed credentials, and 44/67 SaaS & US Gov Cloud services",
+      "whatHeldShort": "Outside impacted subset, zero data access confirmed; 23/67 companion tools & DMARC reject held",
       "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-12-26T21:00:00.000Z",
-      "modifiedDateValue": "2026-12-27T21:05:00.000Z",
+      "modifiedDateValue": "2026-12-28T02:55:00.000Z",
       "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
+      "primaryReceiptCount": 2,
       "primarySources": [
         {
           "id": "bb-status",
@@ -35,6 +35,15 @@
           "published": "Dec 26, 2026",
           "savedAt": "2026-12-26T20:50:52Z",
           "sha256": "bcaf63c672c71476abfd7f91f4a67fabc736f27af9c013ed5b78747394f41d0a"
+        },
+        {
+          "id": "bb-outage-letter",
+          "label": "Blackboard Outage Updates",
+          "url": "https://www.blackboard.com/outage-updates",
+          "permalink": "https://breachidents.com/incidents/blackboard-dec-2026-global-lms-security-shutdown#receipt-bb-outage-letter",
+          "published": "Dec 27, 2026",
+          "savedAt": "2026-12-28T02:50:56Z",
+          "sha256": "94c60611a2c414ea25bc585995cbf8c59682c829a6f2145902aa2b72f28be039"
         }
       ]
     },
