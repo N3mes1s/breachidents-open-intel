@@ -3,8 +3,62 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 191,
+  "count": 193,
   "references": [
+    {
+      "id": "halo-onprem-waf-mitigation",
+      "kind": "detection",
+      "storySlug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Enforces Halo Service Solutions' exact two emergency on-premises WAF blocking rules (POST /api/tickets and POST /api/kbarticle/vote) while web app patch files roll out.",
+      "limitations": "Blocking both endpoints pauses Slack ticket creation and knowledge-base voting and does not cover additional critical vulnerabilities disclosed at 22:56 UTC unless instances are also isolated behind a VPN until patched.",
+      "sources": [
+        {
+          "id": "halo-status",
+          "title": "Halo Service Solutions official Status.io incident log (Dec 27 21:39 UTC – Dec 28 05:44 UTC)",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
+          "sourceUrl": "https://status.haloservicesolutions.com/",
+          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        }
+      ],
+      "artifact": {
+        "id": "halo-waf-block",
+        "filename": "halopsa-onprem-waf-rules.sh",
+        "language": "sh",
+        "description": "Read-only Nginx / reverse-proxy snippet and log-hunt command implementing Halo's exact two emergency WAF block rules (POST /api/tickets and POST /api/kbarticle/vote) and auditing IIS logs for unauthenticated probes (limits step 1).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# 1. Nginx / reverse-proxy emergency mitigation (block POST to both endpoints):\n# location ~* ^/api/(tickets|kbarticle/vote)/?$ {\n#   if ($request_method = POST) { return 403; }\n# }\n#\n# 2. Passive IIS log audit (replace path with your IIS W3SVC log directory):\nLOG_DIR=\"${1:-/var/log/iis}\"\ngrep -E \"POST (/api/tickets|/api/kbarticle/vote)\" \"${LOG_DIR}\"/*.log 2>/dev/null | tail -n 50 || echo \"No matching POST requests in ${LOG_DIR}\""
+      }
+    },
+    {
+      "id": "halo-wkhtml-rce-detection",
+      "kind": "detection",
+      "storySlug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Detects Halo2Shell post-exploitation OS command execution when bundled wkhtmltoimage.exe spawns Windows shells or living-off-the-land binaries on self-hosted HaloPSA Windows hosts.",
+      "limitations": "Catches the final OS execution stage only; defenders must still audit HaloPSA API Applications and admin password reset events for early-stage unauthenticated API compromise.",
+      "sources": [
+        {
+          "id": "halo-thn",
+          "title": "The Hacker News technical coverage: Halo2Shell exploit chain, Field Effect & Previdian warnings",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+          "sha256": "9c7c1c652bfc28b91e360b4188dd1a15fc703b064bc9115544624a10b89acbb5"
+        }
+      ],
+      "artifact": {
+        "id": "halo-wkhtml-sigma",
+        "filename": "detect-halopsa-wkhtmltoimage-rce.yaml",
+        "language": "yaml",
+        "description": "Windows EDR / Sysmon Sigma detection rule alerting on any command interpreter or scripting engine spawned by wkhtmltoimage.exe on self-hosted HaloPSA servers (limits step 1 & step 2).",
+        "code": "title: HaloPSA Halo2Shell Suspicious Child Process From wkhtmltoimage\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - \\wkhtmltoimage.exe\n      - \\wkhtmltopdf.exe\n  selection_child:\n    Image|endswith:\n      - \\cmd.exe\n      - \\powershell.exe\n      - \\pwsh.exe\n      - \\wscript.exe\n      - \\cscript.exe\n      - \\mshta.exe\n      - \\certutil.exe\n      - \\whoami.exe\n  condition: selection_parent and selection_child\nlevel: critical"
+      }
+    },
     {
       "id": "cs-monitoring-hardening-check",
       "kind": "detection",

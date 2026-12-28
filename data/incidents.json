@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 203,
+  "count": 204,
   "incidents": [
+    {
+      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "title": "HaloPSA: Public Halo2Shell no-login RCE forces global hosted cloud shutdown",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "incidentDate": "Dec 27–28, 2026",
+      "incidentDateIso": "2026-12-27",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "No-login API SQLi to RCE",
+        "detail": "Public Halo2Shell chain abuses /api/tickets SQL lookup into admin API key & wkhtmltoimage RCE",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Global hosted PSA offline across 6 regions (7 core services); self-hosted MSP servers exposed",
+      "whatHeldShort": "No evidence of breach in Halo WAF logs; anonymous & unauth endpoints disabled on return",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T05:56:00.000Z",
+      "modifiedDateValue": "2026-12-28T05:56:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "halo-status",
+          "label": "Halo Service Solutions Status Page",
+          "url": "https://status.haloservicesolutions.com/",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T05:50:53Z",
+          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        }
+      ]
+    },
     {
       "slug": "blackboard-dec-2026-global-lms-security-shutdown",
       "organization": "Blackboard",
