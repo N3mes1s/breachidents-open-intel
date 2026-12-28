@@ -6,6 +6,75 @@
   "count": 209,
   "incidents": [
     {
+      "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+      "organization": "PaperCut",
+      "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+      "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+      "incidentDate": "Dec 24 – Dec 28, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "4-CVE chain to Java RCE",
+        "detail": "7 CVEs patched in 26.0.8/25.0.15 (CVSS 9.2 deser & Unicode admin) + C2 89.124.117.240",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "NG/MF App Server RCE (7 CVEs), lib-ext/ JARs, pcsite.local, Scan to Archive & C2 89.124.117.240",
+      "whatHeldShort": "PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy stayed completely unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-24T13:22:00.000Z",
+      "modifiedDateValue": "2026-12-28T23:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "pc-dec29-bulletin",
+          "label": "PaperCut Software Knowledge Base",
+          "url": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-28T23:07:23Z",
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf"
+        },
+        {
+          "id": "pc-advance-dec29",
+          "label": "PaperCut Software Knowledge Base",
+          "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-advance-dec29",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-24T13:17:37Z",
+          "sha256": "e16246d1a055ff97600c779323790d08f9ab72f0087a33ca5c4783132eaf6aad"
+        },
+        {
+          "id": "pc-dec10-bulletin",
+          "label": "PaperCut Software Knowledge Base",
+          "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec10-bulletin",
+          "published": "Dec 10, 2026",
+          "savedAt": "2026-12-24T13:16:27Z",
+          "sha256": "f58321a66fa0b964315001b10efb1177c4e13ebad2a5e7f7febacc294f1c4dfb"
+        },
+        {
+          "id": "pc-aug27-advisory",
+          "label": "PaperCut Software Knowledge Base",
+          "url": "https://www.papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-aug27-advisory",
+          "published": "Aug 27, 2026",
+          "savedAt": "2026-12-24T13:18:59Z",
+          "sha256": "8d1e50c1a725171d2704ddf90e13e147172915a97e93f555f5ec3a4a4f2d50c6"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-160619",
+        "CVE-2026-160620",
+        "CVE-2026-160621",
+        "CVE-2026-160616",
+        "CVE-2026-160617",
+        "CVE-2026-150054",
+        "CVE-2026-160618"
+      ]
+    },
+    {
       "slug": "cass-information-systems-dec-2026-touchpoint-church-saas-breach",
       "organization": "Cass Information Systems",
       "title": "Cass Information Systems (TouchPoint): Church SaaS breach exposes donor data & triggers voided payments",
@@ -1520,57 +1589,6 @@
           "published": "Dec 18, 2026",
           "savedAt": "2026-12-20T07:57:37Z",
           "sha256": "1cd805d00a82097dc39c346fd3a9e7f2f9ba6eb24218391ffd9f8e2a38cffb3d"
-        }
-      ]
-    },
-    {
-      "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-      "organization": "PaperCut",
-      "title": "PaperCut NG/MF: active AI-assisted zero-day chain hits servers ahead of Dec 29 patch",
-      "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-      "incidentDate": "Dec 24 – Dec 29, 2026",
-      "incidentDateIso": "2026-12-24",
-      "disclosedDate": "Dec 24, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "AI-built multi-CVE chain",
-        "detail": "Unpatched NG/MF 26.0.7 & 25.0.14",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Internet-facing NG/MF App Servers, rogue plugins in server/lib-ext/, admin accounts & Site Servers",
-      "whatHeldShort": "PaperCut Hive, PaperCut Pocket, Mobility Print, and Print Deploy stayed completely unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-24T13:22:00.000Z",
-      "modifiedDateValue": "2026-12-24T13:22:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "pc-advance-dec29",
-          "label": "PaperCut Software Knowledge Base",
-          "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-advance-dec29",
-          "published": "Dec 24, 2026",
-          "savedAt": "2026-12-24T13:17:37Z",
-          "sha256": "e16246d1a055ff97600c779323790d08f9ab72f0087a33ca5c4783132eaf6aad"
-        },
-        {
-          "id": "pc-dec10-bulletin",
-          "label": "PaperCut Software Knowledge Base",
-          "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec10-bulletin",
-          "published": "Dec 10, 2026",
-          "savedAt": "2026-12-24T13:16:27Z",
-          "sha256": "f58321a66fa0b964315001b10efb1177c4e13ebad2a5e7f7febacc294f1c4dfb"
-        },
-        {
-          "id": "pc-aug27-advisory",
-          "label": "PaperCut Software Knowledge Base",
-          "url": "https://www.papercut.com/kb/Main/security-bulletin-27-aug-2026-urgent-security-advisory",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-aug27-advisory",
-          "published": "Aug 27, 2026",
-          "savedAt": "2026-12-24T13:18:59Z",
-          "sha256": "8d1e50c1a725171d2704ddf90e13e147172915a97e93f555f5ec3a4a4f2d50c6"
         }
       ]
     },

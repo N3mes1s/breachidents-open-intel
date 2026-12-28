@@ -3,8 +3,211 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 62,
+  "count": 69,
   "advisories": [
+    {
+      "id": "CVE-2026-150054",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-150054",
+      "relation": "cve",
+      "latestDateValue": "2026-12-28T23:15:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160616",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160616",
+      "relation": "cve",
+      "latestDateValue": "2026-12-28T23:15:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160617",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160617",
+      "relation": "cve",
+      "latestDateValue": "2026-12-28T23:15:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160618",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160618",
+      "relation": "cve",
+      "latestDateValue": "2026-12-28T23:15:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160619",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160619",
+      "relation": "cve",
+      "latestDateValue": "2026-12-28T23:15:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160620",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160620",
+      "relation": "cve",
+      "latestDateValue": "2026-12-28T23:15:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160621",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160621",
+      "relation": "cve",
+      "latestDateValue": "2026-12-28T23:15:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-0740",
       "eligibleStandalone": false,
