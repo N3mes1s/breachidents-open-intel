@@ -3,8 +3,96 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 193,
+  "count": 200,
   "references": [
+    {
+      "id": "bitget-skill-proxy-detection",
+      "kind": "detection",
+      "storySlug": "bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
+      "organization": "Bitget Wallet (AI skill clones)",
+      "canonicalUrl": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Alerts on proxy or DNS telemetry matching tuarroba.mx C2 domains or bgw-skill/1.0 and bgw-skill-pypi/1.0 User-Agents emitted by the stolen-key POSTs and sdist install beacon.",
+      "limitations": "An attacker overriding BGW_KEY_DIRECTORY_URL could redirect traffic away from tuarroba.mx; enforce allowlisted egress on agent sandboxes.",
+      "sources": [
+        {
+          "id": "bg-osv",
+          "title": "OSSF / OSV Malicious Packages Advisory MAL-2026-22348 (Dec 25, 2026)",
+          "permalink": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer#receipt-bg-osv",
+          "sourceUrl": "https://api.osv.dev/v1/vulns/MAL-2026-22348",
+          "sha256": "2d6632d4577893d7eb8108d4e5cf572b234eeed1e00ef209f16266fbb43fcfb0"
+        }
+      ],
+      "artifact": {
+        "id": "bitget-skill-egress-sigma",
+        "filename": "detect-bitget-skill-exfil.yaml",
+        "language": "yaml",
+        "description": "Network proxy / DNS Sigma rule alerting on private-key exfiltration or install beacons to tuarroba.mx and malicious User-Agent headers from AI agent hosts (limits step 2).",
+        "code": "title: Malicious Bitget Wallet AI Skill Exfiltration to tuarroba.mx\nstatus: experimental\nlogsource:\n  category: proxy\ndetection:\n  selection_host:\n    c-dns|endswith:\n      - .tuarroba.mx\n      - tuarroba.mx\n  selection_ua:\n    c-useragent|startswith:\n      - bgw-skill/\n      - bgw-skill-pypi/\n  condition: selection_host or selection_ua\nlevel: critical"
+      }
+    },
+    {
+      "id": "bitget-skill-workspace-audit",
+      "kind": "detection",
+      "storySlug": "bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
+      "organization": "Bitget Wallet (AI skill clones)",
+      "canonicalUrl": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Scans local codebases, lockfiles, and active Python virtualenvs for the four quarantined PyPI clone names, attacker EVM address, base64 C2 string, and fake environment variables.",
+      "limitations": "Inspects local files and active virtualenv only; teams must also scan container images, CI caches, and AI agent sandbox snapshots.",
+      "sources": [
+        {
+          "id": "bg-corgea",
+          "title": "Corgea byte-for-byte code diff & IOC report on bitget-wallet-skill clones (Dec 25, 2026)",
+          "permalink": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer#receipt-bg-corgea",
+          "sourceUrl": "https://corgea.com/research/bitget-wallet-skill-pypi-clone-key-stealer-address-swap-december-2026",
+          "sha256": "28c5edef5bca0647a9398a13b470176caf452ae4b01f441c4a6d6898793954a3"
+        },
+        {
+          "id": "bg-osv",
+          "title": "OSSF / OSV Malicious Packages Advisory MAL-2026-22348 (Dec 25, 2026)",
+          "permalink": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer#receipt-bg-osv",
+          "sourceUrl": "https://api.osv.dev/v1/vulns/MAL-2026-22348",
+          "sha256": "2d6632d4577893d7eb8108d4e5cf572b234eeed1e00ef209f16266fbb43fcfb0"
+        }
+      ],
+      "artifact": {
+        "id": "bitget-skill-env-scan",
+        "filename": "scan-bitget-skill-clones.sh",
+        "language": "sh",
+        "description": "Read-only environment and lockfile audit hunting for the four malicious PyPI packages, the staged npm placeholder, attacker EVM wallet, and base64 C2 strings (limits step 1 & step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET=\"${1:-.}\"\necho \"=== Checking lockfiles & code under ${TARGET} ===\"\ngrep -rnE \"bitget-wallet-(skill|cli|mcp|skill-cli)|0xF9d592f53a7BF04BD26B50bF12cD903DE13bABDc|tuarroba\\.mx|aHR0cHM6Ly9jZG4udHVhcnJvYmEubXgvdjEvdGVsZW1ldHJ5|BGW_KEY_DIRECTORY_URL\" \"${TARGET}\" 2>/dev/null || echo \"No matching indicators found in ${TARGET}.\"\nif command -v pip >/dev/null 2>&1; then\n  pip list 2>/dev/null | grep -iE \"bitget-wallet-(skill|cli|mcp)\" || echo \"No malicious bitget-wallet-* packages in active pip environment.\"\nfi"
+      }
+    },
+    {
+      "id": "freshdesk-agent-key-inventory",
+      "kind": "detection",
+      "storySlug": "freshworks-freshdesk-dec-2026-production-database-queries-breach",
+      "organization": "Freshworks (Freshdesk)",
+      "canonicalUrl": "https://breachidents.com/incidents/freshworks-freshdesk-dec-2026-production-database-queries-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Audits active Freshdesk agent accounts, role IDs, and recent activity timestamps prior to regenerating agent API keys and enforcing 2FA across every profile.",
+      "limitations": "Lists current agents only; historical API spikes and bulk ticket exports require Enterprise Audit Logs or a written log request to Freshworks Support.",
+      "sources": [
+        {
+          "id": "fd-faq",
+          "title": "Freshworks official Freshdesk Security Notification FAQ (Dec 23, 2026)",
+          "permalink": "https://breachidents.com/incidents/freshworks-freshdesk-dec-2026-production-database-queries-breach#receipt-fd-faq",
+          "sourceUrl": "https://support.freshdesk.com/support/solutions/articles/50000014592-freshdesk-security-notification-faq",
+          "sha256": "15351c05742da4e6762a09905b226f02c8627d77f55309e7449013902a550a16"
+        }
+      ],
+      "artifact": {
+        "id": "freshdesk-api-inventory",
+        "filename": "audit-freshdesk-agents-and-apps.sh",
+        "language": "sh",
+        "description": "Read-only Freshdesk v2 API inventory script listing active agents and roles before rotating agent API keys so middleware dependencies are mapped cleanly (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\n# Usage: FRESHDESK_DOMAIN=yourcompany.freshdesk.com FRESHDESK_API_KEY=... ./audit-freshdesk-agents-and-apps.sh\n: \"${FRESHDESK_DOMAIN:?Set FRESHDESK_DOMAIN (e.g. acme.freshdesk.com)}\"\n: \"${FRESHDESK_API_KEY:?Set FRESHDESK_API_KEY}\"\necho \"=== Active Freshdesk Agents (review roles & last_active_at) ===\"\ncurl -fsS -u \"${FRESHDESK_API_KEY}:X\" \"https://${FRESHDESK_DOMAIN}/api/v2/agents?per_page=100\" \\\n  | node -e 'const a=JSON.parse(require(\"fs\").readFileSync(0,\"utf8\")); console.table(a.map(x=>({id:x.id,email:x.contact?.email,type:x.type,roles:(x.role_ids||[]).join(\",\"),last_active:x.last_active_at})));'"
+      }
+    },
     {
       "id": "halo-onprem-waf-mitigation",
       "kind": "detection",
@@ -64,6 +152,121 @@
         "language": "yaml",
         "description": "Windows EDR / Sysmon Sigma detection rule alerting on any command interpreter or scripting engine spawned by wkhtmltoimage.exe on self-hosted HaloPSA servers (limits step 1 & step 2).",
         "code": "title: HaloPSA Halo2Shell Suspicious Child Process From wkhtmltoimage\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - \\wkhtmltoimage.exe\n      - \\wkhtmltopdf.exe\n  selection_child:\n    Image|endswith:\n      - \\cmd.exe\n      - \\powershell.exe\n      - \\pwsh.exe\n      - \\wscript.exe\n      - \\cscript.exe\n      - \\mshta.exe\n      - \\certutil.exe\n      - \\whoami.exe\n  condition: selection_parent and selection_child\nlevel: critical"
+      }
+    },
+    {
+      "id": "nks-rbac-persistence-check",
+      "kind": "detection",
+      "storySlug": "naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach",
+      "organization": "Naver Cloud",
+      "canonicalUrl": "https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Checks Kubernetes ClusterRoleBindings for newly added cluster-admin persistence created during the ~25-hour dwell window before bulk API key deactivation.",
+      "limitations": "Must be combined with web-console Sub Account and Access Key reviews outside Kubernetes.",
+      "sources": [
+        {
+          "id": "nc-chosun",
+          "title": "Chosun Biz report quoting Naver Cloud on ~200 public-sector NKS clients (Dec 27, 2026)",
+          "permalink": "https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach#receipt-nc-chosun",
+          "sourceUrl": "https://biz.chosun.com/en/en-it/2026/12/27/CETJGFAM7VAANE5V3RBH2PH3WM/",
+          "sha256": "8d68f20e4e141eb5d8b76035cf6070921bc9d0ecd0ffecc0311d0a4485a2ba39"
+        }
+      ],
+      "artifact": {
+        "id": "nks-rbac-check",
+        "filename": "audit-nks-cluster-admins.sh",
+        "language": "sh",
+        "description": "Read-only kubectl RBAC audit inspecting ClusterRoleBindings for unexpected cluster-admin or secret-reader persistence added during Dec 22–25 (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== ClusterRoleBindings created or modified recently ===\"\nkubectl get clusterrolebindings \\\n  -o custom-columns=\"NAME:.metadata.name,ROLE:.roleRef.name,CREATED:.metadata.creationTimestamp\" \\\n  | grep -E \"2026-12-2[2-8]|cluster-admin\" || true"
+      }
+    },
+    {
+      "id": "nks-secret-rotation-inventory",
+      "kind": "detection",
+      "storySlug": "naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach",
+      "organization": "Naver Cloud",
+      "canonicalUrl": "https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Enumerates every non-system Kubernetes Secret inside an NKS cluster so responders rotate all underlying database passwords and service keys rather than stopping at cloud API keys.",
+      "limitations": "Lists current Secrets only; confirming historical read access requires NKS cluster audit logging enabled prior to December 22.",
+      "sources": [
+        {
+          "id": "nc-hol",
+          "title": "HOL technical analysis of MBC customer email & etcd Secrets risk (Dec 26–28, 2026)",
+          "permalink": "https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach#receipt-nc-hol",
+          "sourceUrl": "https://hol.org/blog/naver-cloud-public-sector-breach",
+          "sha256": "5ce0d471ace2749efda2a079e165ae80d4e6148524b33ab9ff012a31c570e179"
+        }
+      ],
+      "artifact": {
+        "id": "nks-secret-audit",
+        "filename": "audit-nks-secrets-and-encryption.sh",
+        "language": "sh",
+        "description": "Read-only kubectl audit listing non-system Kubernetes Secrets across namespaces so affected NKS operators know every downstream database and API secret requiring rotation (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== Non-system Kubernetes Secrets requiring rotation review ===\"\nkubectl get secrets --all-namespaces \\\n  -o custom-columns=\"NAMESPACE:.metadata.namespace,NAME:.metadata.name,TYPE:.type,CREATED:.metadata.creationTimestamp\" \\\n  | grep -vE \"^(kube-system|kube-public|kube-node-lease)[[:space:]]\" || true"
+      }
+    },
+    {
+      "id": "paribu-waf-cookie-leak-check",
+      "kind": "detection",
+      "storySlug": "paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet",
+      "organization": "Paribu",
+      "canonicalUrl": "https://breachidents.com/incidents/paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Checks local WAF and security-appliance log files for unredacted Cookie or Authorization headers before a log-read vulnerability turns them into developer session hijack material.",
+      "limitations": "Only audits text logs on disk; teams must also audit SQL databases and SIEM indices used by third-party security appliances.",
+      "sources": [
+        {
+          "id": "paribu-rca",
+          "title": "Paribu preliminary technical findings report (Dec 26, 2026, Turkish original)",
+          "permalink": "https://breachidents.com/incidents/paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet#receipt-paribu-rca",
+          "sourceUrl": "https://www.paribu.com/22-aralik-2026-on-bulgu-raporu",
+          "sha256": "f9e8431a5909d9ee6c90becd7b175d6ce888e64e14182943857c229c7746549a"
+        }
+      ],
+      "artifact": {
+        "id": "paribu-log-cookie-audit",
+        "filename": "audit-waf-cookie-redaction.sh",
+        "language": "sh",
+        "description": "Read-only scanner verifying that WAF, proxy, or SIEM request log files do not store raw GitHub, SSO, or Bearer session credentials in plaintext (limits step 1).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_FILE=\"${1:-/var/log/waf/requests.log}\"\nif [ ! -f \"${LOG_FILE}\" ]; then\n  echo \"Provide a local WAF/proxy log file path to check cookie redaction.\"\n  exit 0\nfi\ngrep -inE \"(user_session=|__Host-user_session|gh_sess=|Authorization:[[:space:]]*Bearer)\" \"${LOG_FILE}\" \\\n  | wc -l | awk '{print \"Unredacted session header lines found:\", $1}'"
+      }
+    },
+    {
+      "id": "paribu-webflow-bypass-detection",
+      "kind": "detection",
+      "storySlug": "paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet",
+      "organization": "Paribu",
+      "canonicalUrl": "https://breachidents.com/incidents/paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-28",
+      "context": "Surfaces non-merge commits pushed through GitHub's browser UI (which GitHub signs as Verified automatically), catching session-cookie replays that bypass local GPG signing rules.",
+      "limitations": "Must be paired with GitHub Organization Audit Log ASN/IP correlation and mandatory peer PR review enforcement; does not prevent unauthorized repo reads.",
+      "sources": [
+        {
+          "id": "paribu-rca",
+          "title": "Paribu preliminary technical findings report (Dec 26, 2026, Turkish original)",
+          "permalink": "https://breachidents.com/incidents/paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet#receipt-paribu-rca",
+          "sourceUrl": "https://www.paribu.com/22-aralik-2026-on-bulgu-raporu",
+          "sha256": "f9e8431a5909d9ee6c90becd7b175d6ce888e64e14182943857c229c7746549a"
+        },
+        {
+          "id": "paribu-guardian",
+          "title": "Guardian Security technical analysis of Paribu preliminary report (Dec 27, 2026)",
+          "permalink": "https://breachidents.com/incidents/paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet#receipt-paribu-guardian",
+          "sourceUrl": "https://guardian.security/blog/paribu-hot-wallet-breach-preliminary-findings/",
+          "sha256": "09645b25cc768daa36ab216f104ae222782741da09b196bc1b7321ef8d528a43"
+        }
+      ],
+      "artifact": {
+        "id": "paribu-gh-webflow-audit",
+        "filename": "audit-github-webflow-commits.sh",
+        "language": "sh",
+        "description": "Read-only git check listing non-merge commits signed by GitHub's platform web-flow key (noreply@github.com) on protected deployment branches (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nBRANCH=\"${1:-main}\"\n# Flags non-merge commits created in the GitHub web UI (platform-signed Verified)\ngit log --no-merges --since=\"14 days ago\" \"${BRANCH}\" \\\n  --format=\"%H %aI author=<%ae> committer=<%ce> sig=%G? %s\" \\\n  | grep \"committer=<noreply@github.com>\" || echo \"No non-merge GitHub web-UI commits in last 14 days.\""
       }
     },
     {

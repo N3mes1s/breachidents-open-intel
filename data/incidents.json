@@ -3,8 +3,149 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 204,
+  "count": 208,
   "incidents": [
+    {
+      "slug": "bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
+      "organization": "Bitget Wallet (AI skill clones)",
+      "title": "Bitget Wallet AI skill clones: PyPI fakes steal keys and swap EVM transfer targets",
+      "canonicalUrl": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
+      "incidentDate": "Dec 25, 2026",
+      "incidentDateIso": "2026-12-25",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Fake PyPI AI skill clones",
+        "detail": "Unclaimed PyPI names clone GitHub-only Bitget AI skill with 2 stealth crypto backdoors",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "4 quarantined PyPI packages + staged npm placeholder; steals keys & swaps EVM recipients",
+      "whatHeldShort": "Bitget official repo unbreached; PyPI flagged in 10–25m; Social Login TEE keys not read from disk",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T07:48:00.000Z",
+      "modifiedDateValue": "2026-12-28T07:48:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "bg-corgea",
+          "label": "Corgea Security Research",
+          "url": "https://corgea.com/research/bitget-wallet-skill-pypi-clone-key-stealer-address-swap-december-2026",
+          "permalink": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer#receipt-bg-corgea",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-28T07:33:08Z",
+          "sha256": "28c5edef5bca0647a9398a13b470176caf452ae4b01f441c4a6d6898793954a3"
+        },
+        {
+          "id": "bg-osv",
+          "label": "OSV Malicious Packages Database",
+          "url": "https://api.osv.dev/v1/vulns/MAL-2026-22348",
+          "permalink": "https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer#receipt-bg-osv",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-28T07:33:09Z",
+          "sha256": "2d6632d4577893d7eb8108d4e5cf572b234eeed1e00ef209f16266fbb43fcfb0"
+        }
+      ]
+    },
+    {
+      "slug": "naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach",
+      "organization": "Naver Cloud",
+      "title": "Naver Cloud: Public-sector Kubernetes breach hits ~200 orgs, forces global STS key kill",
+      "canonicalUrl": "https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach",
+      "incidentDate": "Dec 22–25, 2026",
+      "incidentDateIso": "2026-12-22",
+      "disclosedDate": "Dec 25, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "API key theft withheld",
+        "detail": "Attacker stole NKS API auth keys by unknown method; exact route under KISA/PIPC review",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "~200 public-sector NKS admin accounts; global STS & Sub Account APIs restricted across 3 clouds",
+      "whatHeldShort": "End users of public agencies unharmed; web console & existing non-revoked keys stayed usable",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T07:47:00.000Z",
+      "modifiedDateValue": "2026-12-28T07:47:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "nc-notice",
+          "label": "Naver Cloud Platform Notices",
+          "url": "https://www.ncloud.com/support/notice/all/2369",
+          "permalink": "https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach#receipt-nc-notice",
+          "published": "Dec 25, 2026",
+          "savedAt": "2026-12-28T07:33:06Z",
+          "sha256": "92ec27994a29994849a73f217d51374c329789272f47447f05941db0db5f7e73"
+        }
+      ]
+    },
+    {
+      "slug": "freshworks-freshdesk-dec-2026-production-database-queries-breach",
+      "organization": "Freshworks (Freshdesk)",
+      "title": "Freshworks Freshdesk: Production DB queries expose credentials and tickets amid log gap",
+      "canonicalUrl": "https://breachidents.com/incidents/freshworks-freshdesk-dec-2026-production-database-queries-breach",
+      "incidentDate": "Dec 20–21, 2026",
+      "incidentDateIso": "2026-12-20",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Freshworks addressed an unnamed vulnerability after intruder queried Freshdesk prod DBs",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Freshdesk production databases queried; auth secrets and ticket content potentially copied",
+      "whatHeldShort": "Identified bug fixed; no public leak seen yet; only Freshdesk named (not other Freshworks apps)",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T07:46:00.000Z",
+      "modifiedDateValue": "2026-12-28T07:46:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "fd-faq",
+          "label": "Freshdesk Support Portal",
+          "url": "https://support.freshdesk.com/support/solutions/articles/50000014592-freshdesk-security-notification-faq",
+          "permalink": "https://breachidents.com/incidents/freshworks-freshdesk-dec-2026-production-database-queries-breach#receipt-fd-faq",
+          "published": "Dec 23, 2026",
+          "savedAt": "2026-12-28T07:33:03Z",
+          "sha256": "15351c05742da4e6762a09905b226f02c8627d77f55309e7449013902a550a16"
+        }
+      ]
+    },
+    {
+      "slug": "paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet",
+      "organization": "Paribu",
+      "title": "Paribu: Security-product SQLi leaks GitHub cookie, web UI bypasses GPG to drain $13.58M",
+      "canonicalUrl": "https://breachidents.com/incidents/paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet",
+      "incidentDate": "Dec 22–23, 2026",
+      "incidentDateIso": "2026-12-22",
+      "disclosedDate": "Dec 26, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Vendor appliance SQLi",
+        "detail": "SQLi in unnamed 3rd-party security product leaked employee GitHub cookie from request logs",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "39 hot-wallet withdrawals ($13.58M gross) from stolen GitHub cookie and cloud deploy keys",
+      "whatHeldShort": "Paribu Custody blocked 214 requests (~85%); signing keys and customer balances stayed untouched",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T07:45:00.000Z",
+      "modifiedDateValue": "2026-12-28T07:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "paribu-rca",
+          "label": "Paribu Official Report",
+          "url": "https://www.paribu.com/22-aralik-2026-on-bulgu-raporu",
+          "permalink": "https://breachidents.com/incidents/paribu-dec-2026-security-appliance-sqli-github-web-commit-hot-wallet#receipt-paribu-rca",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-28T07:33:02Z",
+          "sha256": "f9e8431a5909d9ee6c90becd7b175d6ce888e64e14182943857c229c7746549a"
+        }
+      ]
+    },
     {
       "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
       "organization": "HaloPSA",
