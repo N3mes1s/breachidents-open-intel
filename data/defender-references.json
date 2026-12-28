@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 201,
+  "count": 202,
   "references": [
     {
       "id": "bitget-skill-proxy-detection",
@@ -64,6 +64,39 @@
         "language": "sh",
         "description": "Read-only environment and lockfile audit hunting for the four malicious PyPI packages, the staged npm placeholder, attacker EVM wallet, and base64 C2 strings (limits step 1 & step 2).",
         "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET=\"${1:-.}\"\necho \"=== Checking lockfiles & code under ${TARGET} ===\"\ngrep -rnE \"bitget-wallet-(skill|cli|mcp|skill-cli)|0xF9d592f53a7BF04BD26B50bF12cD903DE13bABDc|tuarroba\\.mx|aHR0cHM6Ly9jZG4udHVhcnJvYmEubXgvdjEvdGVsZW1ldHJ5|BGW_KEY_DIRECTORY_URL\" \"${TARGET}\" 2>/dev/null || echo \"No matching indicators found in ${TARGET}.\"\nif command -v pip >/dev/null 2>&1; then\n  pip list 2>/dev/null | grep -iE \"bitget-wallet-(skill|cli|mcp)\" || echo \"No malicious bitget-wallet-* packages in active pip environment.\"\nfi"
+      }
+    },
+    {
+      "id": "cass-dmarc-phishing-check",
+      "kind": "detection",
+      "storySlug": "cass-information-systems-dec-2026-touchpoint-church-saas-breach",
+      "organization": "Cass Information Systems",
+      "canonicalUrl": "https://breachidents.com/incidents/cass-information-systems-dec-2026-touchpoint-church-saas-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-28",
+      "context": "Passively monitors whether Cass upgrades tpsdb.com from DMARC p=none to p=reject (matching touchpointsoftware.com, cassinfo.com, and cassbank.com) and checks whether status.touchpointsoftware.com posts a public security update.",
+      "limitations": "Verifies public email-authentication and status-page posture only; church finance teams must still reconcile internal December 2026 TouchPoint giving batches and gateway settlements.",
+      "sources": [
+        {
+          "id": "cass-dns-ct",
+          "title": "Passive Dec 28 DNS, CT & RDAP boundary audit across TouchPoint, tpsdb.com, cassinfo.com & cassbank.com",
+          "permalink": "https://breachidents.com/incidents/cass-information-systems-dec-2026-touchpoint-church-saas-breach#receipt-cass-dns-ct",
+          "sha256": "8c37a6f6ae46e67d4b9a2e45ca53ed529b33fdb94a64b8a601023af6d579a915"
+        },
+        {
+          "id": "tp-status",
+          "title": "TouchPoint public StatusCake page check (Dec 28, 2026 22:23 UTC)",
+          "permalink": "https://breachidents.com/incidents/cass-information-systems-dec-2026-touchpoint-church-saas-breach#receipt-tp-status",
+          "sourceUrl": "https://status.touchpointsoftware.com/",
+          "sha256": "fce590187ccf71dfdaa37f4314e39fd7c52b933750280ea92654b632ec655171"
+        }
+      ],
+      "artifact": {
+        "id": "cass-dmarc-audit",
+        "filename": "check-touchpoint-dmarc-and-status.sh",
+        "language": "sh",
+        "description": "Read-only passive check verifying DMARC enforcement parity across tpsdb.com, touchpointsoftware.com, cassinfo.com, and cassbank.com plus TouchPoint's live StatusCake announcement status (limits step 2 donor-phishing risk).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in tpsdb.com touchpointsoftware.com cassinfo.com cassbank.com; do\n  printf \"%-26s \" \"_dmarc.${d}\"\n  dig +tcp +short TXT \"_dmarc.${d}\" | tr '\\n' ' '\n  echo\ndone\necho \"=== status.touchpointsoftware.com ===\"\ncurl -sS https://status.touchpointsoftware.com/ | grep -iE \"No current announcements|Announcement\" | head -n 5"
       }
     },
     {

@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-28",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 208,
+  "count": 209,
   "incidents": [
+    {
+      "slug": "cass-information-systems-dec-2026-touchpoint-church-saas-breach",
+      "organization": "Cass Information Systems",
+      "title": "Cass Information Systems (TouchPoint): Church SaaS breach exposes donor data & triggers voided payments",
+      "canonicalUrl": "https://breachidents.com/incidents/cass-information-systems-dec-2026-touchpoint-church-saas-breach",
+      "incidentDate": "Dec 21–28, 2026",
+      "incidentDateIso": "2026-12-21",
+      "disclosedDate": "Dec 28, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized access to TouchPoint church SaaS; source and scope still under review",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "TouchPoint church SaaS congregant/donor data & limited unauthorized payments (voided)",
+      "whatHeldShort": "No ransomware/encryption; corporate systems & Cass Commercial Bank show no access",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T22:35:00.000Z",
+      "modifiedDateValue": "2026-12-28T22:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "cass-sec-8k",
+          "label": "U.S. SEC EDGAR (Cass Information Systems Form 8-K)",
+          "url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000040/cass-20261221.htm",
+          "permalink": "https://breachidents.com/incidents/cass-information-systems-dec-2026-touchpoint-church-saas-breach#receipt-cass-sec-8k",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T22:22:49Z",
+          "sha256": "83516761bd1946e552e9ab63c746074abe952629f989d898ba99f444ce4a3732"
+        }
+      ]
+    },
     {
       "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
       "organization": "HaloPSA",

@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-28` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 63 | 0 | 63 | [Naver Cloud](https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 64 | 0 | 64 | [Cass Information Systems](https://breachidents.com/incidents/cass-information-systems-dec-2026-touchpoint-church-saas-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 35 | 24 | 10 | [Bitget Wallet (AI skill clones)](https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 32 | 28 | 4 | [HaloPSA](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown) |
