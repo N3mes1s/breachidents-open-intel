@@ -1,6 +1,6 @@
 # Company Breach Dossiers Index
 
-Snapshot date (UTC): `2026-12-28` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
+Snapshot date (UTC): `2026-12-29` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
 
 | Company | Stories | Primary Sources | Latest Incident | Dossier & Latest Investigation |
 | --- | ---: | ---: | --- | --- |
@@ -82,6 +82,7 @@ Snapshot date (UTC): `2026-12-28` | Full directory: [breachidents.com/companies]
 | [Fortinet (FortiWeb)](https://breachidents.com/companies/fortinet-fortiweb) | 1 | 4 | 2026-12-09 | [Vendor brief](https://breachidents.com/companies/fortinet-fortiweb) / [Story](https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass) |
 | [Hargreaves Lansdown](https://breachidents.com/companies/hargreaves-lansdown) | 1 | 0 | 2026-12-09 | [Vendor brief](https://breachidents.com/companies/hargreaves-lansdown) / [Story](https://breachidents.com/incidents/hargreaves-lansdown-dec-2026-investor-ni-balances-breach) |
 | [Letta](https://breachidents.com/companies/letta) | 1 | 1 | 2026-12-09 | [Vendor brief](https://breachidents.com/companies/letta) / [Story](https://breachidents.com/incidents/letta-dec-2026-cloud-byok-llm-api-keys) |
+| [mailcow](https://breachidents.com/companies/mailcow) | 1 | 1 | 2026-12-09 | [Vendor brief](https://breachidents.com/companies/mailcow) / [Story](https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key) |
 | [Microsoft IIS (NemesIIS)](https://breachidents.com/companies/microsoft-iis-nemesiis) | 1 | 8 | 2026-12-09 | [Vendor brief](https://breachidents.com/companies/microsoft-iis-nemesiis) / [Story](https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign) |
 | [Etherscan](https://breachidents.com/companies/etherscan) | 1 | 2 | 2026-12-08 | [Vendor brief](https://breachidents.com/companies/etherscan) / [Story](https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach) |
 | [Trend Micro](https://breachidents.com/companies/trend-micro) | 1 | 4 | 2026-12-08 | [Vendor brief](https://breachidents.com/companies/trend-micro) / [Story](https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach) |

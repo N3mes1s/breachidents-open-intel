@@ -1,10 +1,43 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-28",
+  "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 209,
+  "count": 210,
   "incidents": [
+    {
+      "slug": "mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key",
+      "organization": "mailcow",
+      "title": "mailcow & SOGo: Unauthenticated SOPE file read leaks Dovecot master key to open every mailbox",
+      "canonicalUrl": "https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key",
+      "incidentDate": "Dec 9–28, 2026",
+      "incidentDateIso": "2026-12-09",
+      "disclosedDate": "Dec 28, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Unauth SOPE path read",
+        "detail": "WOResourceRequestHandler file read steals /etc/sogo/sieve.creds Dovecot master key",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "SOGo container files (/etc/sogo/sieve.creds) -> Dovecot master access to every mailbox",
+      "whatHeldShort": "Installs with SKIP_SOGO=y unaffected; 2026-12b locks SOGo master key to loopback/.248",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-29T04:30:00.000Z",
+      "modifiedDateValue": "2026-12-29T04:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "mc-release-12b",
+          "label": "GitHub (mailcow/mailcow-dockerized)",
+          "url": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b",
+          "permalink": "https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key#receipt-mc-release-12b",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-29T04:22:18Z",
+          "sha256": "0362d172ecd131603946e9c910d2067458bca5bf74d6800e9a8d9605b16e3850"
+        }
+      ]
+    },
     {
       "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
       "organization": "PaperCut",

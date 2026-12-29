@@ -2,7 +2,7 @@
 
 Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-28` | Stories indexed: `209` | Tracked advisories: `69` (`23` standalone) | Reviewed defender refs: `202`
+Snapshot date (UTC): `2026-12-29` | Stories indexed: `210` | Tracked advisories: `69` (`23` standalone) | Reviewed defender refs: `204`
 
 ## Browsable Indexes
 
@@ -15,7 +15,7 @@ Snapshot date (UTC): `2026-12-28` | Stories indexed: `209` | Tracked advisories:
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-28 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2026-12-29 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 ### Recent Material Changes
 
+- **2026-12-29** (Published) [mailcow](https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key): On Dec 28, mailcow shipped emergency release 2026-12b after active wild attacks targeted an unpatched SOGo/SOPE file-read flaw sitting on GitHub since Dec 9 with no upstream SOGo release. Reading /etc/sogo/sieve.creds yields Dovecot master credentials opening every mailbox. How they got in: WOResourceRequestHandler file read steals /etc/sogo/sieve.creds Dovecot master key. Reported status: Installs with SKIP_SOGO=y unaffected; 2026-12b locks SOGo master key to loopback/.248.
 - **2026-12-28** (Rev B) [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#rev-revb): Archived PaperCut's 23:00 UTC Dec 28 (10:00 AM AEDT Dec 29) security bulletin within minutes of release: NG/MF 26.0.8 and 25.0.15 are now live fixing 7 disclosed CVEs chained up to 4 deep for RCE (CVE-2026-160619 CVSS 9.2 Java deserialization, CVE-2026-160620 CVSS 9.2 Anthropic Unicode admin escalation, CVE-2026-160621, CVE-2026-160616, CVE-2026-160617, CVE-2026-150054, CVE-2026-160618), naming exact post-exploitation IOCs (C2 IP 89.124.117.240 mapped by passive RDAP to VDSINA / SERVERS TECH FZCO NL, "Scan to Archive", "pcsite" / pcsite.local, and card self-registration), and flagging 25.0.15's Linux/macOS Print Provider omission plus Release Station breaking upgrade dependency.
 - **2026-12-28** (Published) [Cass Information Systems](https://breachidents.com/incidents/cass-information-systems-dec-2026-touchpoint-church-saas-breach): In a Dec 28 SEC Form 8-K, Cass Information Systems disclosed a Dec 21 unauthorized-access breach in its TouchPoint church management SaaS exposing congregant/donor data and triggering voided unauthorized payments while corporate and Cass Commercial Bank systems stayed isolated. How they got in: Unauthorized access to TouchPoint church SaaS; source and scope still under review. Reported status: No ransomware/encryption; corporate systems & Cass Commercial Bank show no access.
 - **2026-12-28** (Rev D) [HaloPSA](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#rev-revd): Archived Halo Service Solutions' 18:50 UTC Dec 28 Status.io update (19th official update) and official Halo2Shell IOC guide naming fixed builds 2.250.115 (stable) and 2.264.9 (beta), the mandatory 3-request exploit sequence (/api/Tickets -> /api/EmailStore -> /api/EmailTemplate/preview), strongest IIS log indicator (/Attachments/SentItems/), file and SQL DB artifacts, 08:00 UTC Dec 28 exposure cutoff, SQL Server sysadmin/xp_cmdshell warning, and four observed attacker/scanner IPs enriched through passive RDAP (FlokiNET NL, PJSC Rostelecom RU, ByteVirt SG, MULTI-BYTE HK).
@@ -59,7 +60,6 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - **2026-12-28** (Rev C) [HaloPSA](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#rev-revc): Archived Halo Service Solutions' Dec 28 15:58 UTC, 15:41 UTC, and 10:20 UTC Status.io updates (18th official update) confirming active in-the-wild exploitation of the zero-day against unpatched self-hosted HaloPSA instances while reiterating all hosted cloud instances are patched with zero compromise evidence, resolving post-restore ticket failures, promising a 48-hour update on re-enabling anonymous functions, and committing to an RCA within 7 days.
 - **2026-12-28** (Published) [Bitget Wallet (AI skill clones)](https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer): On Dec 25, 2026, attackers published four malicious PyPI clones of Bitget Wallet's GitHub-only AI agent skill (MAL-2026-22348), modifying just two files to exfiltrate EVM/Solana/Tron private keys to tuarroba[.]mx and silently swap every EVM transfer recipient to an attacker wallet while pre-staging an empty npm placeholder. How they got in: Unclaimed PyPI names clone GitHub-only Bitget AI skill with 2 stealth crypto backdoors. Reported status: Bitget official repo unbreached; PyPI flagged in 10–25m; Social Login TEE keys not read from disk.
 - **2026-12-28** (Published) [Naver Cloud](https://breachidents.com/incidents/naver-cloud-dec-2026-public-sector-nks-kubernetes-api-keys-breach): An intrusion into Naver Cloud's public-sector managed Kubernetes (NKS) hit admin accounts of about 200 South Korean public-sector clients on Dec 22, forcing Naver Cloud on Dec 25 (Notice #2369) to disable all STS temporary keys and restrict Access Key and Sub Account APIs across private, financial, and public clouds while customer emails diverge sharply from public scope. How they got in: Attacker stole NKS API auth keys by unknown method; exact route under KISA/PIPC review. Reported status: End users of public agencies unharmed; web console & existing non-revoked keys stayed usable.
-- **2026-12-28** (Published) [Freshworks (Freshdesk)](https://breachidents.com/incidents/freshworks-freshdesk-dec-2026-production-database-queries-breach): Freshworks confirmed Dec 23 that an intruder accessed Freshdesk production databases around Dec 20–21 and ran queries retrieving customer data, potentially exposing auth secrets and support tickets. Because logs do not record full query results, Freshworks tells customers to treat accessed data as potentially exfiltrated and rotate agent API keys and passwords immediately. How they got in: Freshworks addressed an unnamed vulnerability after intruder queried Freshdesk prod DBs. Reported status: Identified bug fixed; no public leak seen yet; only Freshdesk named (not other Freshworks apps).
 
 ## Machine-Readable Datasets & Schemas
 
@@ -68,7 +68,7 @@ See all 17 documented multi-company vendor chains in [`indexes/chain-disclosures
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
 - [`data/defender-references.json`](data/defender-references.json): Explicitly reviewed detection scripts and indicators with scope limitations and SHA-256 source receipts.
 - [`data/chain-disclosures.json`](data/chain-disclosures.json): Citation-ready multi-company vendor chain disclosure timelines linking each organization to its latest material update and permanent receipt.
-- [`digests/daily/2026-12-28.md`](digests/daily/2026-12-28.md) and [`digests/weekly/2026-W53.md`](digests/weekly/2026-W53.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
+- [`digests/daily/2026-12-29.md`](digests/daily/2026-12-29.md) and [`digests/weekly/2026-W53.md`](digests/weekly/2026-W53.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
 - [`schemas/`](schemas/): JSON Schemas (Draft 2020-12) validating all machine-readable datasets.
 - [`checksums.sha256`](checksums.sha256): Deterministic SHA-256 verification manifest covering every file in this snapshot.
 

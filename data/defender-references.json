@@ -1,10 +1,71 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-28",
+  "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 202,
+  "count": 204,
   "references": [
+    {
+      "id": "mc-2026-12b-host-audit",
+      "kind": "detection",
+      "storySlug": "mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key",
+      "organization": "mailcow",
+      "canonicalUrl": "https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-29",
+      "context": "Verifies exact mailcow 2026-12b container image tags (sogo:5.12.14-2 and dovecot:2.3.21.1-7), flags custom DOVECOT_MASTER_PASS keys needing manual rotation, and hunts Nginx/Dovecot logs for SOPE traversal probes and external master-user IMAP logins.",
+      "limitations": "Container logs may rotate out older December hits unless forwarded to external syslog/SIEM; check centralized proxy and firewall logs back to December 9 as well.",
+      "sources": [
+        {
+          "id": "mc-release-12b",
+          "title": "mailcow GitHub Release 2026-12b (Dec 28, 2026 15:11 UTC): Active SOGo exploitation & emergency fix",
+          "permalink": "https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key#receipt-mc-release-12b",
+          "sourceUrl": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b",
+          "sha256": "0362d172ecd131603946e9c910d2067458bca5bf74d6800e9a8d9605b16e3850"
+        },
+        {
+          "id": "mc-thn",
+          "title": "The Hacker News Dec 29 coverage: Image tag matrix & standalone SOGo exposure",
+          "permalink": "https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key#receipt-mc-thn",
+          "sourceUrl": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+          "sha256": "9df23bc0d64556ddd5fec5721c418fc3dd89edd0ebe0fc0bf9c16a3c4b82d5a8"
+        }
+      ],
+      "artifact": {
+        "id": "mc-sogo-audit",
+        "filename": "audit-mailcow-2026-12b-and-dovecot-master.sh",
+        "language": "sh",
+        "description": "Read-only mailcow host audit verifying patched 2026-12b container tags (sogo:5.12.14-2 & dovecot:2.3.21.1-7), checking for static DOVECOT_MASTER_PASS in mailcow.conf, and hunting Nginx/Dovecot logs for traversal probes or external master-user logins (limits step 2 & 3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== 1. Verify patched 2026-12b container image tags (SOGo 5.12.14 alone is NOT enough) ===\"\ndocker compose images sogo-mailcow dovecot-mailcow 2>/dev/null || true\n\necho \"=== 2. Check whether custom DOVECOT_MASTER_PASS is set (MUST rotate if present) ===\"\ngrep -E \"^DOVECOT_MASTER_(USER|PASS)=\" mailcow.conf 2>/dev/null | sed 's/=.*/=<SET - ROTATE AFTER 2026-12b>/' || echo \"No static DOVECOT_MASTER_PASS found in mailcow.conf\"\n\necho \"=== 3. Hunt nginx-mailcow logs for SOPE path-traversal probes ===\"\ndocker compose logs --since 2026-12-09 nginx-mailcow 2>/dev/null | grep -iE \"(%5c|%255c|%00|\\.\\.|%2e%2e|sieve\\.creds)\" | tail -n 40 || echo \"No matching traversal probes\"\n\necho \"=== 4. Hunt dovecot-mailcow logs for master-user logins (verify rip= is local/.248 only) ===\"\ndocker compose logs --since 2026-12-09 dovecot-mailcow 2>/dev/null | grep -iE \"master user|master_user|@mailcow\\.local\" | tail -n 40 || echo \"No master-user login entries found\""
+      }
+    },
+    {
+      "id": "mc-nginx-sogo-block",
+      "kind": "detection",
+      "storySlug": "mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key",
+      "organization": "mailcow",
+      "canonicalUrl": "https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-29",
+      "context": "Applies mailcow's official emergency Nginx HTTP 403 rules blocking encoded backslashes (GNUstep path separators), null bytes, dot-dot segments, and encoded slashes ahead of SOGo upgrades or on standalone non-mailcow SOGo 5.12.14 servers.",
+      "limitations": "Interim reverse-proxy mitigation only; mailcow hosts should upgrade to 2026-12b to also enforce Dovecot allow_nets isolation, and standalone SOGo hosts must upgrade once Alinto releases a patched build.",
+      "sources": [
+        {
+          "id": "mc-release-12b",
+          "title": "mailcow GitHub Release 2026-12b (Dec 28, 2026 15:11 UTC): Active SOGo exploitation & emergency fix",
+          "permalink": "https://breachidents.com/incidents/mailcow-sogo-dec-2026-sope-file-read-dovecot-master-key#receipt-mc-release-12b",
+          "sourceUrl": "https://github.com/mailcow/mailcow-dockerized/releases/tag/2026-12b",
+          "sha256": "0362d172ecd131603946e9c910d2067458bca5bf74d6800e9a8d9605b16e3850"
+        }
+      ],
+      "artifact": {
+        "id": "mc-nginx-workaround",
+        "filename": "site.sogo-workaround.custom",
+        "language": "sh",
+        "description": "Official mailcow / @TeamAggroDEV emergency Nginx 403 blocking rules for data/conf/nginx/site.sogo-workaround.custom (also applicable to standalone SOGo Nginx proxies while awaiting upstream SOGo 5.12.15; stops step 2).",
+        "code": "# Save to data/conf/nginx/site.sogo-workaround.custom and run: docker compose restart\nif ($request_uri ~* \"^[^?]*(\\x5c|%5c|%255c|%00)\") { return 403; }\nif ($request_uri ~* \"^[^?]*(/|%2f|%252f)(\\.|%2e|%252e){2}(/|%2f|%252f|;|\\?|$)\") { return 403; }\nif ($request_uri ~* \"^/*[^/?]*(%2f|%252f)\") { return 403; }"
+      }
+    },
     {
       "id": "bitget-skill-proxy-detection",
       "kind": "detection",
