@@ -3,8 +3,45 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 69,
+  "count": 70,
   "advisories": [
+    {
+      "id": "CVE-2026-90436",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-90436",
+      "relation": "cve",
+      "latestDateValue": "2026-12-29T07:36:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+          "organization": "Citrix (Endpoint Management)",
+          "companyUrl": "https://breachidents.com/companies/citrix-endpoint-management",
+          "canonicalUrl": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+          "title": "Citrix Endpoint Management: EOL Axis 1.4 RCE (CVE-2026-90436) breaches cloud MDM",
+          "incidentDate": "Nov 6–Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "22005bd24108b3d2f6a32fd7b2d4aaa27e053e69ff23d4f48733b27e35768f95",
+          "receiptId": "cx-rp15-apns",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-rp15-apns",
+          "sourceName": "Citrix Product Documentation",
+          "sourceUrl": "https://docs.citrix.com/us/en/xenmobile/server/release-notes/release-notes-10-15/release-notes-10-15-rolling-patch-15.html",
+          "date": "Dec 8, 2026"
+        },
+        {
+          "sha256": "052225687c1ae97783ff6f1be80a418ae3921527992ab341a8a63072eac10f84",
+          "receiptId": "cx-axis-openwall",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-axis-openwall",
+          "sourceName": "Apache Software Foundation (oss-security)",
+          "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/11/06/12",
+          "date": "Nov 6, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-150054",
       "eligibleStandalone": false,

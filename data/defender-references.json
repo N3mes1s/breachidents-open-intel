@@ -3,8 +3,106 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 204,
+  "count": 208,
   "references": [
+    {
+      "id": "ag-audit-collections-script",
+      "kind": "detection",
+      "storySlug": "ansible-galaxy-dec-2026-import-worker-ansible-doc-rce-github-oauth",
+      "organization": "Ansible Galaxy",
+      "canonicalUrl": "https://breachidents.com/incidents/ansible-galaxy-dec-2026-import-worker-ansible-doc-rce-github-oauth",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-29",
+      "context": "Read-only inventory script enumerating installed Ansible collection GALAXY.yml sources and checking for exfilpoc/pwnfrag artifacts.",
+      "limitations": "Inspects locally cached or installed collections only; verify checksums against upstream git tags rather than fresh Galaxy downloads.",
+      "sources": [
+        {
+          "id": "ag-stepsecurity",
+          "title": "StepSecurity forensic mirror audit and payload breakdown (Dec 28, 2026)",
+          "permalink": "https://breachidents.com/incidents/ansible-galaxy-dec-2026-import-worker-ansible-doc-rce-github-oauth#receipt-ag-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+          "sha256": "60f7df17e5ba913ee28ef7cf10fcfec0b9c3c7671c4ccd89958c63b03e801d38"
+        }
+      ],
+      "artifact": {
+        "id": "ag-audit-collections",
+        "filename": "audit-ansible-galaxy-dec7.sh",
+        "language": "sh",
+        "description": "Inventory installed Ansible collections, source URLs, and check for known Dec 7 exfilpoc/exfilprobe indicators.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"== Installed Ansible collections ==\"\nansible-galaxy collection list --format json 2>/dev/null || true\necho \"== Checking GALAXY.yml download sources & signatures ==\"\nfind ~/.ansible/collections /usr/share/ansible/collections /etc/ansible/collections \\\n  -path '*.info/GALAXY.yml' 2>/dev/null \\\n  -exec grep -H -E 'download_url|version|signatures' {} + || true\necho \"== Scanning for exfilpoc / exfilprobe / pwnfrag indicators ==\"\nfind ~/.ansible/collections /usr/share/ansible/collections /etc/ansible/collections \\\n  \\( -name '*exfilpoc*' -o -name '*exfilprobe*' -o -name 'pwnfrag.py' \\) 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "ag-exfilpoc-109-sha256",
+      "kind": "indicator",
+      "value": "3dab1e1c08024a634568f49cccaa8d5ab9926fea65ea8d4f71b48ffd1bb18913",
+      "indicatorType": "hash",
+      "storySlug": "ansible-galaxy-dec-2026-import-worker-ansible-doc-rce-github-oauth",
+      "organization": "Ansible Galaxy",
+      "canonicalUrl": "https://breachidents.com/incidents/ansible-galaxy-dec-2026-import-worker-ansible-doc-rce-github-oauth",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-29",
+      "context": "Final Dec 7 attacker upload exfilpoc 1.0.9 querying Galaxy PostgreSQL for users’ GitHub OAuth tokens and admin password hash.",
+      "limitations": "Covers only the recovered exfilpoc 1.0.9 archive; absence does not clear collections downloaded from Galaxy between Dec 7 and Dec 26.",
+      "sources": [
+        {
+          "id": "ag-stepsecurity",
+          "title": "StepSecurity forensic mirror audit and payload breakdown (Dec 28, 2026)",
+          "permalink": "https://breachidents.com/incidents/ansible-galaxy-dec-2026-import-worker-ansible-doc-rce-github-oauth#receipt-ag-stepsecurity",
+          "sourceUrl": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
+          "sha256": "60f7df17e5ba913ee28ef7cf10fcfec0b9c3c7671c4ccd89958c63b03e801d38"
+        }
+      ]
+    },
+    {
+      "id": "cx-axis-openwall-ref",
+      "kind": "indicator",
+      "value": "https://www.openwall.com/lists/oss-security/2026/11/06/12",
+      "indicatorType": "url",
+      "storySlug": "citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+      "organization": "Citrix (Endpoint Management)",
+      "canonicalUrl": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-29",
+      "context": "Canonical Apache Software Foundation CVE-2026-90436 pre-auth SOAP Fault exceptionName disclosure covering EOL Axis 1.x through 1.4.",
+      "limitations": "Covers the upstream Apache Axis 1.x vulnerability class; consult Citrix CTX697472 for XenMobile Hotfix download details.",
+      "sources": [
+        {
+          "id": "cx-axis-openwall",
+          "title": "Apache Axis 1.x CVE-2026-90436 disclosure on oss-security (Nov 6, 2026)",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-axis-openwall",
+          "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/11/06/12",
+          "sha256": "052225687c1ae97783ff6f1be80a418ae3921527992ab341a8a63072eac10f84"
+        }
+      ]
+    },
+    {
+      "id": "cx-hunt-axis-soap-script",
+      "kind": "detection",
+      "storySlug": "citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+      "organization": "Citrix (Endpoint Management)",
+      "canonicalUrl": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-29",
+      "context": "Log-hunting and jar-inventory script locating legacy Apache Axis 1.x jars and inbound SOAP exceptionName probes.",
+      "limitations": "Inspects reverse-proxy logs and local jars only; encrypted internal traffic requires XenMobile JVM or EDR process telemetry.",
+      "sources": [
+        {
+          "id": "cx-rapid7",
+          "title": "Rapid7 MDR wild exploitation analysis of CVE-2026-90436 (Nov 16–19, 2026)",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-rapid7",
+          "sourceUrl": "https://www.rapid7.com/blog/post/etr-rapid7-detected-exploitation-of-cve-2026-90436-against-atlassian-confluence-data-center-n-able-n-central-also-exploited/",
+          "sha256": "2029ba75ad08d8d1bfacea6c968392ec91f1d64b7898f22a5896e6fea4eadae5"
+        }
+      ],
+      "artifact": {
+        "id": "cx-hunt-axis-soap",
+        "filename": "hunt-axis-cve-2026-90436.sh",
+        "language": "sh",
+        "description": "Scan reverse-proxy or XenMobile logs for pre-auth Apache Axis SOAP Fault exceptionName probes and HTTP 500 bursts.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_DIR=\"${1:-/var/log/nginx}\"\necho \"== Searching for SOAP Fault exceptionName or Axis POST 500 bursts since Nov 6 ==\"\ngrep -RniE \"exceptionName|soap-axis|AxisServlet\" \"$LOG_DIR\" 2>/dev/null | head -n 100 || true\necho \"== Checking installed axis*.jar versions on Java hosts ==\"\nfind /opt /usr /var -name '*axis*.jar' 2>/dev/null || true"
+      }
+    },
     {
       "id": "mc-2026-12b-host-audit",
       "kind": "detection",
