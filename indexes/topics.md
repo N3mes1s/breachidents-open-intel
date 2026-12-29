@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-29` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 67 | 0 | 67 | [Rewst](https://breachidents.com/incidents/rewst-classic-dec-2026-us-instance-unauthorized-access-secrets) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 68 | 0 | 68 | [Google](https://breachidents.com/incidents/google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 36 | 25 | 10 | [Bitget Wallet (AI skill clones)](https://breachidents.com/incidents/bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 35 | 32 | 3 | [ByteDance (UI-TARS)](https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm) |

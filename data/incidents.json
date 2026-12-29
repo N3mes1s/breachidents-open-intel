@@ -3,8 +3,50 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 217,
+  "count": 218,
   "incidents": [
+    {
+      "slug": "google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach",
+      "organization": "Google",
+      "title": "Google: Holiday intrusion in cloud test env stole Gemini 4 Hydrogen and Carbon code",
+      "canonicalUrl": "https://breachidents.com/incidents/google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach",
+      "incidentDate": "Dec 24–25, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Employee cred vuln",
+        "detail": "Undisclosed flaw involving an employee credential opened a standalone cloud test env",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Standalone cloud test env -> code copies of Gemini 4 Hydrogen & Gemini 4 Carbon versions",
+      "whatHeldShort": "No customer, user, or training data access; no model tampering; unreleased models untouched",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-29T16:28:00.000Z",
+      "modifiedDateValue": "2026-12-29T16:28:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "gg-sec-8k",
+          "label": "U.S. SEC EDGAR (Alphabet Inc. CIK 0001652044)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+          "permalink": "https://breachidents.com/incidents/google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach#receipt-gg-sec-8k",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-29T16:23:08Z",
+          "sha256": "2c9c8967d180dc64a586df5934f4c7cb164e41554cb00e673b36c1fa996809d5"
+        },
+        {
+          "id": "gg-blog-dec29",
+          "label": "Google Blog (Safety & Security)",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment",
+          "permalink": "https://breachidents.com/incidents/google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach#receipt-gg-blog-dec29",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-29T16:23:08Z",
+          "sha256": "d9102bca8dabf439b4adfc4e2f859efd507285031a99538b93470bf5f0c0b4b1"
+        }
+      ]
+    },
     {
       "slug": "bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
       "organization": "ByteDance (UI-TARS)",
