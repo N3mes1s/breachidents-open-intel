@@ -3,8 +3,64 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 218,
+  "count": 219,
   "incidents": [
+    {
+      "slug": "mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+      "organization": "Model Context Protocol (mcp-kit clones)",
+      "title": "Fake MCP server kits: 8 npm and PyPI packages drop 5-platform wallet stealer",
+      "canonicalUrl": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+      "incidentDate": "Dec 29, 2026",
+      "incidentDateIso": "2026-12-29",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Fake npm & PyPI MCP kits",
+        "detail": "8 cloned MCP server packages bundle 5-OS native loaders fetching a wallet stealer",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "8 npm & PyPI MCP clones bundling 5-OS native stagers, OS persistence & wallet stealer C2",
+      "whatHeldShort": "Official MCP repos untouched; npm pulled all 4 in 73m; PyPI removed all 4; C2 DNS empty",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-29T22:55:00.000Z",
+      "modifiedDateValue": "2026-12-29T22:55:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "mk-ghsa-npm-mem",
+          "label": "GitHub Security Advisories (OpenSSF / Amazon Inspector)",
+          "url": "https://github.com/advisories/GHSA-qhwv-jrh8-jwv4",
+          "permalink": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer#receipt-mk-ghsa-npm-mem",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-29T22:22:10Z",
+          "sha256": "d17ea7b768b570a97b1e17d9424d6398105c70a227402f517818907f9ceccdcc"
+        },
+        {
+          "id": "mk-ghsa-npm-ev",
+          "label": "GitHub Security Advisories (OpenSSF / Amazon Inspector)",
+          "url": "https://github.com/advisories/GHSA-3qhx-g8wc-22mc",
+          "permalink": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer#receipt-mk-ghsa-npm-ev",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-29T22:24:12Z",
+          "sha256": "0f03d5670b8520765b99235358408890c56049b30a92e5224618368b777e14ef"
+        },
+        {
+          "id": "mk-ghsa-pypi-git",
+          "label": "GitHub Security Advisories (OpenSSF / Amazon Inspector / kam193)",
+          "url": "https://github.com/advisories/GHSA-ww85-xmfm-xwvq",
+          "permalink": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer#receipt-mk-ghsa-pypi-git",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-29T22:22:10Z",
+          "sha256": "807e5126cc2a18173ac414a0749519a3b0969bebfaaa0a8b363817413b2f7da5"
+        }
+      ],
+      "advisoryIds": [
+        "GHSA-qhwv-jrh8-jwv4",
+        "GHSA-3qhx-g8wc-22mc",
+        "GHSA-ww85-xmfm-xwvq"
+      ]
+    },
     {
       "slug": "google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach",
       "organization": "Google",

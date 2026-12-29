@@ -3,8 +3,95 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 72,
+  "count": 75,
   "advisories": [
+    {
+      "id": "GHSA-3qhx-g8wc-22mc",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-3qhx-g8wc-22mc",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-29T22:55:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+          "organization": "Model Context Protocol (mcp-kit clones)",
+          "companyUrl": "https://breachidents.com/companies/model-context-protocol-mcp-kit-clones",
+          "canonicalUrl": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+          "title": "Fake MCP server kits: 8 npm and PyPI packages drop 5-platform wallet stealer",
+          "incidentDate": "Dec 29, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "0f03d5670b8520765b99235358408890c56049b30a92e5224618368b777e14ef",
+          "receiptId": "mk-ghsa-npm-ev",
+          "permalink": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer#receipt-mk-ghsa-npm-ev",
+          "sourceName": "GitHub Security Advisories (OpenSSF / Amazon Inspector)",
+          "sourceUrl": "https://github.com/advisories/GHSA-3qhx-g8wc-22mc",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-qhwv-jrh8-jwv4",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-qhwv-jrh8-jwv4",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-29T22:55:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+          "organization": "Model Context Protocol (mcp-kit clones)",
+          "companyUrl": "https://breachidents.com/companies/model-context-protocol-mcp-kit-clones",
+          "canonicalUrl": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+          "title": "Fake MCP server kits: 8 npm and PyPI packages drop 5-platform wallet stealer",
+          "incidentDate": "Dec 29, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d17ea7b768b570a97b1e17d9424d6398105c70a227402f517818907f9ceccdcc",
+          "receiptId": "mk-ghsa-npm-mem",
+          "permalink": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer#receipt-mk-ghsa-npm-mem",
+          "sourceName": "GitHub Security Advisories (OpenSSF / Amazon Inspector)",
+          "sourceUrl": "https://github.com/advisories/GHSA-qhwv-jrh8-jwv4",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-ww85-xmfm-xwvq",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-ww85-xmfm-xwvq",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-29T22:55:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+          "organization": "Model Context Protocol (mcp-kit clones)",
+          "companyUrl": "https://breachidents.com/companies/model-context-protocol-mcp-kit-clones",
+          "canonicalUrl": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
+          "title": "Fake MCP server kits: 8 npm and PyPI packages drop 5-platform wallet stealer",
+          "incidentDate": "Dec 29, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "807e5126cc2a18173ac414a0749519a3b0969bebfaaa0a8b363817413b2f7da5",
+          "receiptId": "mk-ghsa-pypi-git",
+          "permalink": "https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer#receipt-mk-ghsa-pypi-git",
+          "sourceName": "GitHub Security Advisories (OpenSSF / Amazon Inspector / kam193)",
+          "sourceUrl": "https://github.com/advisories/GHSA-ww85-xmfm-xwvq",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-81735",
       "eligibleStandalone": false,
