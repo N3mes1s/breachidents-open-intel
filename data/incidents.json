@@ -3,8 +3,54 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 216,
+  "count": 217,
   "incidents": [
+    {
+      "slug": "bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+      "organization": "ByteDance (UI-TARS)",
+      "title": "ByteDance UI-TARS: CVSS 10.0 MCP RCE exploited as 4 npm packages ship unpatched",
+      "canonicalUrl": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+      "incidentDate": "Jun 18–Dec 29, 2026",
+      "incidentDateIso": "2026-08-27",
+      "disclosedDate": "Aug 27, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Unauth MCP HTTP RCE",
+        "detail": "mcp-http-server binds :: with zero auth; run_command calls child_process.exec",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Unauth shell (run_command/run_script) & full file read/write on exposed HTTP/SSE MCP hosts",
+      "whatHeldShort": "Default stdio mode opens no HTTP port; source builds after Jul 1 default to IPv4 loopback",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-29T10:30:00.000Z",
+      "modifiedDateValue": "2026-12-29T10:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "ut-vulncheck",
+          "label": "VulnCheck Advisories (CNA)",
+          "url": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution",
+          "permalink": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm#receipt-ut-vulncheck",
+          "published": "Aug 27, 2026",
+          "savedAt": "2026-12-29T10:25:32Z",
+          "sha256": "5d4e42f383bb5bcecfd051bcb68c960c1770e362993bb6518cc3b69bd26b5251"
+        },
+        {
+          "id": "ut-ghsa",
+          "label": "GitHub Security Advisories",
+          "url": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
+          "permalink": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm#receipt-ut-ghsa",
+          "published": "Aug 27, 2026",
+          "savedAt": "2026-12-29T10:24:25Z",
+          "sha256": "d1dd28edbc680705ab16626da2329631118b5e5f28fc7364762ccfd6f43b4c82"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-81735",
+        "GHSA-p68p-fq8j-3639"
+      ]
+    },
     {
       "slug": "bitget-wallet-skill-dec-2026-fake-pypi-clones-key-stealer",
       "organization": "Bitget Wallet (AI skill clones)",

@@ -3,8 +3,74 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 70,
+  "count": 72,
   "advisories": [
+    {
+      "id": "CVE-2026-81735",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-81735",
+      "relation": "cve",
+      "latestDateValue": "2026-12-29T10:30:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+          "organization": "ByteDance (UI-TARS)",
+          "companyUrl": "https://breachidents.com/companies/bytedance-ui-tars",
+          "canonicalUrl": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+          "title": "ByteDance UI-TARS: CVSS 10.0 MCP RCE exploited as 4 npm packages ship unpatched",
+          "incidentDate": "Jun 18–Dec 29, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "5d4e42f383bb5bcecfd051bcb68c960c1770e362993bb6518cc3b69bd26b5251",
+          "receiptId": "ut-vulncheck",
+          "permalink": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm#receipt-ut-vulncheck",
+          "sourceName": "VulnCheck Advisories (CNA)",
+          "sourceUrl": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution",
+          "date": "Aug 27, 2026"
+        },
+        {
+          "sha256": "d1dd28edbc680705ab16626da2329631118b5e5f28fc7364762ccfd6f43b4c82",
+          "receiptId": "ut-ghsa",
+          "permalink": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm#receipt-ut-ghsa",
+          "sourceName": "GitHub Security Advisories",
+          "sourceUrl": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
+          "date": "Aug 27, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-p68p-fq8j-3639",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-p68p-fq8j-3639",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-29T10:30:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+          "organization": "ByteDance (UI-TARS)",
+          "companyUrl": "https://breachidents.com/companies/bytedance-ui-tars",
+          "canonicalUrl": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+          "title": "ByteDance UI-TARS: CVSS 10.0 MCP RCE exploited as 4 npm packages ship unpatched",
+          "incidentDate": "Jun 18–Dec 29, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "d1dd28edbc680705ab16626da2329631118b5e5f28fc7364762ccfd6f43b4c82",
+          "receiptId": "ut-ghsa",
+          "permalink": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm#receipt-ut-ghsa",
+          "sourceName": "GitHub Security Advisories",
+          "sourceUrl": "https://github.com/advisories/GHSA-p68p-fq8j-3639",
+          "date": "Aug 27, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-90436",
       "eligibleStandalone": false,

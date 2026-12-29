@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-29",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 208,
+  "count": 210,
   "references": [
     {
       "id": "ag-audit-collections-script",
@@ -51,6 +51,55 @@
           "permalink": "https://breachidents.com/incidents/ansible-galaxy-dec-2026-import-worker-ansible-doc-rce-github-oauth#receipt-ag-stepsecurity",
           "sourceUrl": "https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure",
           "sha256": "60f7df17e5ba913ee28ef7cf10fcfec0b9c3c7671c4ccd89958c63b03e801d38"
+        }
+      ]
+    },
+    {
+      "id": "ut-hunt-script-ref",
+      "kind": "detection",
+      "storySlug": "bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+      "organization": "ByteDance (UI-TARS)",
+      "canonicalUrl": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-29",
+      "context": "Local workstation and repo audit script locating exposed UI-TARS MCP listeners, npx caches, and lockfile pins.",
+      "limitations": "Inspects local host sockets, caches, and lockfiles only; cannot retroactively prove whether past LAN peers sent /mcp requests unless host EDR logs child processes.",
+      "sources": [
+        {
+          "id": "ut-npm-live",
+          "title": "Live npm registry & GitHub API snapshot across 4 vulnerable packages (Dec 29, 10:25 UTC)",
+          "permalink": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm#receipt-ut-npm-live",
+          "sourceUrl": "https://registry.npmjs.org/mcp-http-server",
+          "sha256": "fad2cefb8098335bd4cad52d99b78c28193ce3a17bc1f824e482987a5bd0a331"
+        }
+      ],
+      "artifact": {
+        "id": "ut-audit-mcp-hosts",
+        "filename": "audit-ui-tars-mcp.sh",
+        "language": "sh",
+        "description": "Audit local lockfiles, npx caches, and live TCP listeners for vulnerable ByteDance UI-TARS MCP packages.",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"== 1. Checking running Node MCP server listeners ==\"\nps aux | grep -Ei \"mcp-http-server|mcp-server-(commands|filesystem|browser)\" | grep -v grep || true\nss -tulpn 2>/dev/null | grep -E \":(8080|8089)\\b\" || true\necho \"== 2. Checking npm lockfiles and ~/.npm/_npx cache ==\"\ngrep -RnE \"mcp-http-server|@agent-infra/mcp-server-\" package-lock.json pnpm-lock.yaml yarn.lock 2>/dev/null | head -n 40 || true\nfind \"${HOME}/.npm/_npx\" -maxdepth 4 -name \"package.json\" -exec grep -lE \"mcp-http-server|@agent-infra/mcp-server-\" {} + 2>/dev/null || true"
+      }
+    },
+    {
+      "id": "ut-vulncheck-ref",
+      "kind": "indicator",
+      "value": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution",
+      "indicatorType": "url",
+      "storySlug": "bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+      "organization": "ByteDance (UI-TARS)",
+      "canonicalUrl": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-29",
+      "context": "Canonical VulnCheck CNA advisory and KEV listing for CVE-2026-81735 (CVSS 10.0) in ByteDance UI-TARS MCP servers.",
+      "limitations": "Confirms active wild exploitation in VulnCheck KEV without publishing attacker IPs or payloads.",
+      "sources": [
+        {
+          "id": "ut-vulncheck",
+          "title": "VulnCheck CNA Advisory & KEV listing for CVE-2026-81735 (CVSS 10.0)",
+          "permalink": "https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm#receipt-ut-vulncheck",
+          "sourceUrl": "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution",
+          "sha256": "5d4e42f383bb5bcecfd051bcb68c960c1770e362993bb6518cc3b69bd26b5251"
         }
       ]
     },
