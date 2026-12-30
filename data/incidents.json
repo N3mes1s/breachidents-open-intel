@@ -3,8 +3,41 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 226,
+  "count": 227,
   "incidents": [
+    {
+      "slug": "tokium-dec-2026-invoice-upload-access-control-470k-suppliers",
+      "organization": "TOKIUM",
+      "title": "TOKIUM: Broken access control on invoice portal leaks 470,000 supplier rows",
+      "canonicalUrl": "https://breachidents.com/incidents/tokium-dec-2026-invoice-upload-access-control-470k-suppliers",
+      "incidentDate": "Sep 16–Dec 20, 2026",
+      "incidentDateIso": "2026-09-16",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Broken access control",
+        "detail": "Self-created upload account -> access-control flaw pulled all 5,703 tenants & ~470k rows",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "All registered enterprise billing directories (5,703) + ~470,000 supplier routing rows",
+      "whatHeldShort": "Invoice PDF files, login passwords, personal emails, and other TOKIUM services stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T10:35:00.000Z",
+      "modifiedDateValue": "2026-12-30T10:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "tk-notice",
+          "label": "TOKIUM Corporate News",
+          "url": "https://corp.tokium.jp/news/91-ei6pzav",
+          "permalink": "https://breachidents.com/incidents/tokium-dec-2026-invoice-upload-access-control-470k-suppliers#receipt-tk-notice",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T10:24:32Z",
+          "sha256": "d1c81e3eb84b1834be2c2be6dfcee22b61625a4ac64315a9068554b3e2e0aa07"
+        }
+      ]
+    },
     {
       "slug": "colopl-dec-2026-josys-stolen-credentials-work-endpoints",
       "organization": "Colopl",
