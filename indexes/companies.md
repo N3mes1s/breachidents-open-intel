@@ -1,6 +1,6 @@
 # Company Breach Dossiers Index
 
-Snapshot date (UTC): `2026-12-29` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
+Snapshot date (UTC): `2026-12-30` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
 
 | Company | Stories | Primary Sources | Latest Incident | Dossier & Latest Investigation |
 | --- | ---: | ---: | --- | --- |
@@ -23,6 +23,7 @@ Snapshot date (UTC): `2026-12-29` | Full directory: [breachidents.com/companies]
 | [Google](https://breachidents.com/companies/google) | 1 | 2 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/google) / [Story](https://breachidents.com/incidents/google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach) |
 | [PaperCut](https://breachidents.com/companies/papercut) | 1 | 4 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/papercut) / [Story](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 | [Springer Nature](https://breachidents.com/companies/springer-nature) | 1 | 2 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/springer-nature) / [Story](https://breachidents.com/incidents/springer-nature-dec-2026-cybersecurity-incident-platform-shutdown) |
+| [University of Arizona](https://breachidents.com/companies/university-of-arizona) | 1 | 1 | 2026-12-24 | [Vendor brief](https://breachidents.com/companies/university-of-arizona) / [Story](https://breachidents.com/incidents/university-of-arizona-dec-2026-netid-outage-device-stop-use) |
 | [Frappe Cloud](https://breachidents.com/companies/frappe-cloud) | 1 | 1 | 2026-12-23 | [Vendor brief](https://breachidents.com/companies/frappe-cloud) / [Story](https://breachidents.com/incidents/frappe-cloud-dec-2026-artex-ai-agent-credential-breach) |
 | [Launchnodes (Lido)](https://breachidents.com/companies/launchnodes-lido) | 1 | 2 | 2026-12-23 | [Vendor brief](https://breachidents.com/companies/launchnodes-lido) / [Story](https://breachidents.com/incidents/launchnodes-lido-dec-2026-validator-infrastructure-compromise) |
 | [Maybank Singapore](https://breachidents.com/companies/maybank-singapore) | 1 | 1 | 2026-12-23 | [Vendor brief](https://breachidents.com/companies/maybank-singapore) / [Story](https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers) |

@@ -1,10 +1,76 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-29",
+  "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 219,
+  "count": 220,
   "incidents": [
+    {
+      "slug": "gem-dec-2026-platform-security-shutdown-credential-revocation",
+      "organization": "Gem",
+      "title": "Gem: Recruiting platform back online after 95-hour blackout with zero public RCA",
+      "canonicalUrl": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation",
+      "incidentDate": "Dec 24–28, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Security incident triggered 95h shutdown and token wipe; entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Gem web app, API, AI, scheduling, extension, and revoked ATS/Slack integration tokens (95h blackout)",
+      "whatHeldShort": "All 7 services back HTTP 200 Dec 28; Statuspage stayed online; DMARC p=quarantine",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "modifiedDateValue": "2026-12-30T01:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "gem-status",
+          "label": "Gem Status Page",
+          "url": "https://status.gem.com/incidents/bz2bq1fytchs",
+          "permalink": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation#receipt-gem-status",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-26T17:50:32Z",
+          "sha256": "1ad0611642833b77356c07406267b4231bd377667780c348ad644473e006d1c5"
+        }
+      ]
+    },
+    {
+      "slug": "university-of-arizona-dec-2026-netid-outage-device-stop-use",
+      "organization": "University of Arizona",
+      "title": "University of Arizona: NetID blackout escalates to staff device stop-use order",
+      "canonicalUrl": "https://breachidents.com/incidents/university-of-arizona-dec-2026-netid-outage-device-stop-use",
+      "incidentDate": "Dec 24–29, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 26, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Dec 24 cyberattack cuts NetID, M365 & campus Wi-Fi; staff told to stop using devices",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "NetID SSO apps, M365 email/Teams, UAWiFi & wired LAN, Campus Health, and university-owned devices",
+      "whatHeldShort": "Banner Health & medical facilities unaffected; UAGuest Wi-Fi & Pantheon portal online",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-30T01:30:00.000Z",
+      "modifiedDateValue": "2026-12-30T01:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ua-uits",
+          "label": "University of Arizona UITS",
+          "url": "https://it.arizona.edu/incident",
+          "permalink": "https://breachidents.com/incidents/university-of-arizona-dec-2026-netid-outage-device-stop-use#receipt-ua-uits",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T01:21:28Z",
+          "sha256": "505606fc4c0aee375fbd078487e29ecec4b19a9d1a2edeaaa1e3be68f46c814a"
+        }
+      ]
+    },
     {
       "slug": "mcp-kit-dec-2026-cross-registry-native-loader-walletstealer",
       "organization": "Model Context Protocol (mcp-kit clones)",
@@ -1192,39 +1258,6 @@
           "published": "Dec 22, 2026",
           "savedAt": "2026-12-26T17:51:38Z",
           "sha256": "d21ec8614566668b5861dcdf6dc98406388df15baae6278464a83f445b31c481"
-        }
-      ]
-    },
-    {
-      "slug": "gem-dec-2026-platform-security-shutdown-credential-revocation",
-      "organization": "Gem",
-      "title": "Gem: Recruiting platform stays offline 48+ hours after security shutdown and token wipe",
-      "canonicalUrl": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation",
-      "incidentDate": "Dec 24–26, 2026",
-      "incidentDateIso": "2026-12-24",
-      "disclosedDate": "Dec 24, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Security incident triggered full shutdown and token wipe; entry vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Gem web app, API, AI, scheduling, extension, and revoked ATS/Slack integration tokens",
-      "whatHeldShort": "Status page online; DMARC p=quarantine enforced; direct customer outreach active",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T18:00:00.000Z",
-      "modifiedDateValue": "2026-12-26T18:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "gem-status",
-          "label": "Gem Status Page",
-          "url": "https://status.gem.com/incidents/bz2bq1fytchs",
-          "permalink": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation#receipt-gem-status",
-          "published": "Dec 24, 2026",
-          "savedAt": "2026-12-26T17:50:32Z",
-          "sha256": "1ad0611642833b77356c07406267b4231bd377667780c348ad644473e006d1c5"
         }
       ]
     },

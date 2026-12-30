@@ -1,10 +1,10 @@
 # Attack Patterns (Topics) Index
 
-Snapshot date (UTC): `2026-12-29` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
+Snapshot date (UTC): `2026-12-30` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 68 | 0 | 68 | [Google](https://breachidents.com/incidents/google-dec-2026-gemini-4-hydrogen-carbon-cloud-testing-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 69 | 0 | 69 | [Gem](https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 37 | 26 | 10 | [Model Context Protocol (mcp-kit clones)](https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 35 | 32 | 3 | [ByteDance (UI-TARS)](https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm) |
