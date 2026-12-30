@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 20,
+  "count": 21,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -496,6 +496,66 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "7674022091770c6b079c234f2a59dca38ed655b3aa854335bdae3787c1626f79"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "wetu-2026-itinerary-platform-cascade",
+      "title": "Wetu travel itinerary platform",
+      "canonicalUrl": "https://breachidents.com/chains#chain-wetu-2026-itinerary-platform-cascade",
+      "summary": "Attackers abused an exposed Wetu error log, staff session, 18 client API keys, and an exploited login-email change bug to download 350,000 to 400,000 traveller records across 3,616 operator accounts, cascading to confirmed downstream travel agency Connections.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-30",
+      "disclosures": [
+        {
+          "organization": "Wetu",
+          "companySlug": "wetu",
+          "companyUrl": "https://breachidents.com/companies/wetu",
+          "storySlug": "wetu-dec-2026-error-log-api-keys-3616-operators-breach",
+          "storyUrl": "https://breachidents.com/incidents/wetu-dec-2026-error-log-api-keys-3616-operators-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 28, 2026",
+          "disclosureDateIso": "2026-12-28",
+          "confirmedImpact": "Exposed error log, 3,616 operator accounts (1,523 closed), 18 API keys, 91,770 itineraries, 78,000 bookings, and login-email changes",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Wetu file servers and dedicated passport, DOB, medical, and payment-card fields stayed unaffected",
+          "unresolvedQuestion": "Does not yet list unique affected customer organizations, exact attacker IPs, how many login emails were altered, or how long the",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "wt-updates",
+            "label": "Wetu Knowledgebase",
+            "permalink": "https://breachidents.com/incidents/wetu-dec-2026-error-log-api-keys-3616-operators-breach#receipt-wt-updates",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "0a68a2e8fcd9e7fc829ea2a2ce06eff909a9da5f35849ba8537cb8531509f108"
+          }
+        },
+        {
+          "organization": "Connections",
+          "companySlug": "connections",
+          "companyUrl": "https://breachidents.com/companies/connections",
+          "storySlug": "connections-dec-2026-wetu-itinerary-customer-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/connections-dec-2026-wetu-itinerary-customer-data-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 30, 2026",
+          "disclosureDateIso": "2026-12-30",
+          "confirmedImpact": "Customer names, email addresses, travel dates, destinations, flight and hotel bookings, and scheduled activities stored in Wetu",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Connections' core booking system and all customer travel reservations stayed unaffected",
+          "unresolvedQuestion": "See full investigation for open scope questions",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "cn-av24",
+            "label": "Aviation24.be (citing Belga, HLN, De Morgen)",
+            "permalink": "https://breachidents.com/incidents/connections-dec-2026-wetu-itinerary-customer-data-breach#receipt-cn-av24",
+            "primaryVerified": false,
+            "sourceTier": "secondary-receipt",
+            "actionLabel": "Inspect archived note",
+            "sha256": "0d9b70eb91d970f7e63ee0b3be2591a7d029f38214117208db66bc5f48e05119"
           }
         }
       ]

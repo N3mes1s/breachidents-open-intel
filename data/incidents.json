@@ -3,8 +3,166 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 236,
+  "count": 240,
   "incidents": [
+    {
+      "slug": "connections-dec-2026-wetu-itinerary-customer-data-breach",
+      "organization": "Connections",
+      "title": "Connections: Wetu itinerary breach exposes Belgian traveller contact and trip details",
+      "canonicalUrl": "https://breachidents.com/incidents/connections-dec-2026-wetu-itinerary-customer-data-breach",
+      "incidentDate": "Dec 26–28, 2026",
+      "incidentDateIso": "2026-12-26",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Wetu itinerary breach",
+        "detail": "Upstream Wetu error-log and API-key intrusion exposed synced trip itineraries",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Customer names, email addresses, travel dates, destinations, flight and hotel bookings, and scheduled activities stored in Wetu",
+      "whatHeldShort": "Connections' core booking system and all customer travel reservations stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
+    },
+    {
+      "slug": "wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
+      "organization": "Crypto-Wallet MCP Clones",
+      "title": "Fake crypto-wallet MCP packages: 4 PyPI stealers hijack clipboards and exfiltrate to ntfy.sh",
+      "canonicalUrl": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
+      "incidentDate": "Dec 30, 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Malicious PyPI MCP clones",
+        "detail": "Four fake wallet MCP packages execute _payload.py on pip install and Python import",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Crypto wallet stores, MetaMask/Phantom extensions, SSH/AWS/npm/PyPI/git secrets, clipboard transfers, and OS login persistence",
+      "whatHeldShort": "Official MetaMask, OKX, Phantom, and Rabby repositories and wallets stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "wm-ghsa-mm",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-9c57-mq7m-pf4w",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-mm",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "5ccbeb1e6c7e7ed908bf7855a85d62eab16363b4071128680d0b3d6fb4872d0a"
+        },
+        {
+          "id": "wm-ghsa-ph",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-qjgr-6f7f-j87q",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-ph",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "a4fc3aa2971db3de98d2a236531ef9b01aaca7719fd8bd1144d46a1aad3b9895"
+        },
+        {
+          "id": "wm-ghsa-rb",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-6pvf-cjqp-gf2p",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-rb",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "014fcac0e0680b6b75c23ffa10f1c563c74a8c1627333c9bc11db2d49e44f93d"
+        },
+        {
+          "id": "wm-ghsa-okx",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-h5ww-7748-p628",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-okx",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "ecbd347ba4211164343669268e065ffd194cea37e20c14b76ffbe6289f5328d5"
+        }
+      ]
+    },
+    {
+      "slug": "wetu-dec-2026-error-log-api-keys-3616-operators-breach",
+      "organization": "Wetu",
+      "title": "Wetu: exposed error log and API key abuse hit 3,616 travel operators and 400k records",
+      "canonicalUrl": "https://breachidents.com/incidents/wetu-dec-2026-error-log-api-keys-3616-operators-breach",
+      "incidentDate": "Dec 1–30, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 28, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Exposed log & API keys",
+        "detail": "Exposed internal error log, staff session, 18 API keys, and email-change takeover flaw",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Exposed error log, 3,616 operator accounts (1,523 closed), 18 API keys, 91,770 itineraries, 78,000 bookings, and login-email changes",
+      "whatHeldShort": "Wetu file servers and dedicated passport, DOB, medical, and payment-card fields stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "wt-updates",
+          "label": "Wetu Knowledgebase",
+          "url": "https://knowledge.wetu.com/wetu-security-incident-updates",
+          "permalink": "https://breachidents.com/incidents/wetu-dec-2026-error-log-api-keys-3616-operators-breach#receipt-wt-updates",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:24:16Z",
+          "sha256": "0a68a2e8fcd9e7fc829ea2a2ce06eff909a9da5f35849ba8537cb8531509f108"
+        },
+        {
+          "id": "wt-pdf",
+          "label": "Wetu Tourism Solutions (Pty) Ltd & Wetu B.V.",
+          "url": "https://knowledge.wetu.com/hubfs/Wetu%20Security%20Incident_Dec%202026/Wetu%20Preliminary%20Security%20Incident%20Report.pdf?hsLang=en",
+          "permalink": "https://breachidents.com/incidents/wetu-dec-2026-error-log-api-keys-3616-operators-breach#receipt-wt-pdf",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:25:51Z",
+          "sha256": "744826b5d50392328ff7eac723b58397b4e0b7ba0f5152502517566732914bb1"
+        }
+      ]
+    },
+    {
+      "slug": "zoho-dec-2026-social-engineering-customer-crm-records-breach",
+      "organization": "Zoho",
+      "title": "Zoho: social engineering of two employees exposes customer CRM and billing records",
+      "canonicalUrl": "https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach",
+      "incidentDate": "Dec 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Employee social engineering",
+        "detail": "Social engineering compromised two Zoho work accounts; one copied CRM customer records",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Internal customer-records system holding contacts, subscriptions, renewals, invoices, contracts, and sales/support logs",
+      "whatHeldShort": "Customer Zoho app data, passwords, tokens, card numbers, and bank accounts stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "zh-notice",
+          "label": "Zoho Blog",
+          "url": "https://blog.zoho.com/general/security-notice.html",
+          "permalink": "https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach#receipt-zh-notice",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:26:45Z",
+          "sha256": "796061807aa907db45b4f636dc59578b4d726b66ace0ce065b3ddece5d4fd51d"
+        }
+      ]
+    },
     {
       "slug": "aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach",
       "organization": "Aéroports de la Côte d'Azur",

@@ -1,6 +1,6 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `20` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `21` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
@@ -57,6 +57,17 @@ Snapshot: 2026-12-30 UTC | Organizations documented: 2 | Canonical chain: https:
 | [Colopl](https://breachidents.com/companies/colopl) (confirmed link) | Dec 15, 2026 | Subset of corporate work endpoints -> internal filenames leaked (146 employee names) | Does not name which external connected platform or device-management tool accepted the stolen Josys credential, state how many corporate | Initial filing | [Colopl, Inc. News](https://breachidents.com/incidents/colopl-dec-2026-josys-stolen-credentials-work-endpoints#receipt-co-notice) (primary receipt) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-josys-2026-integration-key-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### Wetu travel itinerary platform Disclosure Timeline
+
+Snapshot: 2026-12-30 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-wetu-2026-itinerary-platform-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Wetu](https://breachidents.com/companies/wetu) (origin) | Dec 28, 2026 | Exposed error log, 3,616 operator accounts (1,523 closed), 18 API keys, 91,770 itineraries, 78,000 bookings, and login-email changes | Does not yet list unique affected customer organizations, exact attacker IPs, how many login emails were altered, or how long the | Initial filing | [Wetu Knowledgebase](https://breachidents.com/incidents/wetu-dec-2026-error-log-api-keys-3616-operators-breach#receipt-wt-updates) (primary receipt) |
+| [Connections](https://breachidents.com/companies/connections) (confirmed link) | Dec 30, 2026 | Customer names, email addresses, travel dates, destinations, flight and hotel bookings, and scheduled activities stored in Wetu | See full investigation for open scope questions | Initial filing | [Aviation24.be (citing Belga, HLN, De Morgen)](https://breachidents.com/incidents/connections-dec-2026-wetu-itinerary-customer-data-breach#receipt-cn-av24) (archived secondary note) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-wetu-2026-itinerary-platform-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### QuickFetch WebRTC supply-chain skimmers, 2026 Disclosure Timeline
 
