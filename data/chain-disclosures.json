@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 18,
+  "count": 19,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -241,6 +241,91 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "nightfall-2026-dlp-integration-cascade",
+      "title": "Nightfall AI DLP integration keys",
+      "canonicalUrl": "https://breachidents.com/chains#chain-nightfall-2026-dlp-integration-cascade",
+      "summary": "Unauthorized December 23 to 24, 2026 use of customer DLP access keys issued to Nightfall AI cascaded downstream into internal collaboration and document systems at Toss (4,507 staff) and Endowus (client personal and brokerage records), alongside multi-tenant Slack token sweeps observed by Obsidian Security.",
+      "organizationCount": 3,
+      "latestUpdateIso": "2026-12-30",
+      "disclosures": [
+        {
+          "organization": "Nightfall AI",
+          "companySlug": "nightfall-ai",
+          "companyUrl": "https://breachidents.com/companies/nightfall-ai",
+          "storySlug": "nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade",
+          "storyUrl": "https://breachidents.com/incidents/nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 27, 2026",
+          "disclosureDateIso": "2026-12-27",
+          "confirmedImpact": "Nightfall DLP Slack & storage keys -> Toss (4,507 staff), Endowus client docs, multi-tenant Slack",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Endowus and Toss core apps, logins, OTPs, and customer funds stayed unaffected",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "nf-obsidian",
+            "label": "Obsidian Security Incident Watch",
+            "permalink": "https://breachidents.com/incidents/nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade#receipt-nf-obsidian",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "b2290a1235a42eff6bebf69eae90953506d4511e671e5b1156d9bcd80ea52977"
+          }
+        },
+        {
+          "organization": "Toss (Viva Republica)",
+          "companySlug": "toss-viva-republica",
+          "companyUrl": "https://breachidents.com/companies/toss-viva-republica",
+          "storySlug": "toss-dec-2026-nightfall-dlp-key-4507-employees-breach",
+          "storyUrl": "https://breachidents.com/incidents/toss-dec-2026-nightfall-dlp-key-4507-employees-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 27, 2026",
+          "disclosureDateIso": "2026-12-27",
+          "confirmedImpact": "Toss internal workplace tools -> 4,507 affiliate and partner employee PII records viewed",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Toss consumer app, customer data, and core financial systems stayed unaffected",
+          "unresolvedQuestion": "Does not publish the blocked attacker IP list or specify whether Toss's Slack and Google Drive logs saw file downloads beyond directory",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "ts-thelec",
+            "label": "The Elec",
+            "permalink": "https://breachidents.com/incidents/toss-dec-2026-nightfall-dlp-key-4507-employees-breach#receipt-ts-thelec",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "43e4dd040e1b559674ba9d837cdd47483924f6447db3c4cb2adfa6fc0a36eb8b"
+          }
+        },
+        {
+          "organization": "Endowus",
+          "companySlug": "endowus",
+          "companyUrl": "https://breachidents.com/companies/endowus",
+          "storySlug": "endowus-dec-2026-nightfall-dlp-key-client-documents-breach",
+          "storyUrl": "https://breachidents.com/incidents/endowus-dec-2026-nightfall-dlp-key-client-documents-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 29, 2026",
+          "disclosureDateIso": "2026-12-29",
+          "confirmedImpact": "Internal document storage files holding client PII, broker account numbers, and funding sources",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Endowus app, website, passwords, OTPs, investments, and cash stayed unaffected",
+          "unresolvedQuestion": "Does not publish total affected client count, the exact internal storage product (such as Google Drive or SharePoint), or exact UTC",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "en-notice",
+            "label": "Endowus Important Notices",
+            "permalink": "https://breachidents.com/incidents/endowus-dec-2026-nightfall-dlp-key-client-documents-breach#receipt-en-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "7082a35f46788830e99ec8467ff908172f2967c261102be0e58adfd44793b5bb"
           }
         }
       ]

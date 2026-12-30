@@ -1,6 +1,6 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `18` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `19` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
@@ -21,6 +21,18 @@ Snapshot: 2026-12-30 UTC | Organizations documented: 9 | Canonical chain: https:
 | [Casio](https://breachidents.com/companies/casio) (confirmed link) | Dec 22, 2026 | 1,350,867 JP, US, and UK shopper records (emails, names, phone numbers) synced to Yotpo | Per-country breakdown among Japan, the US, and the UK, exact historical date span of synced shopper records, and how attackers entered | Initial filing | [Casio Computer Co., Ltd. Corporate Release (casio.co.jp)](https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice) (primary receipt) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### Nightfall AI DLP integration keys Disclosure Timeline
+
+Snapshot: 2026-12-30 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-nightfall-2026-dlp-integration-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Nightfall AI](https://breachidents.com/companies/nightfall-ai) (origin) | Dec 27, 2026 | Nightfall DLP Slack & storage keys -> Toss (4,507 staff), Endowus client docs, multi-tenant Slack | Initial entry path withheld by vendor | Initial filing | [Obsidian Security Incident Watch](https://breachidents.com/incidents/nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade#receipt-nf-obsidian) (primary receipt) |
+| [Toss (Viva Republica)](https://breachidents.com/companies/toss-viva-republica) (confirmed link) | Dec 27, 2026 | Toss internal workplace tools -> 4,507 affiliate and partner employee PII records viewed | Does not publish the blocked attacker IP list or specify whether Toss's Slack and Google Drive logs saw file downloads beyond directory | Initial filing | [The Elec](https://breachidents.com/incidents/toss-dec-2026-nightfall-dlp-key-4507-employees-breach#receipt-ts-thelec) (primary receipt) |
+| [Endowus](https://breachidents.com/companies/endowus) (confirmed link) | Dec 29, 2026 | Internal document storage files holding client PII, broker account numbers, and funding sources | Does not publish total affected client count, the exact internal storage product (such as Google Drive or SharePoint), or exact UTC | Initial filing | [Endowus Important Notices](https://breachidents.com/incidents/endowus-dec-2026-nightfall-dlp-key-client-documents-breach#receipt-en-notice) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-nightfall-2026-dlp-integration-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### Josys SaaS API integration keys Disclosure Timeline
 

@@ -3,8 +3,227 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 228,
+  "count": 232,
   "incidents": [
+    {
+      "slug": "endowus-dec-2026-nightfall-dlp-key-client-documents-breach",
+      "organization": "Endowus",
+      "title": "Endowus: Nightfall DLP access key used to download client documents",
+      "canonicalUrl": "https://breachidents.com/incidents/endowus-dec-2026-nightfall-dlp-key-client-documents-breach",
+      "incidentDate": "Dec 24, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Nightfall DLP access key",
+        "detail": "Intruder used third-party vendor Nightfall's access key to download internal files",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Internal document storage files holding client PII, broker account numbers, and funding sources",
+      "whatHeldShort": "Endowus app, website, passwords, OTPs, investments, and cash stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T16:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T16:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "en-notice",
+          "label": "Endowus Important Notices",
+          "url": "https://endowus.com/important-notices/cybersecurity-incident-at-nightfall-a-third-party-vendor",
+          "permalink": "https://breachidents.com/incidents/endowus-dec-2026-nightfall-dlp-key-client-documents-breach#receipt-en-notice",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T16:23:45Z",
+          "sha256": "7082a35f46788830e99ec8467ff908172f2967c261102be0e58adfd44793b5bb"
+        },
+        {
+          "id": "en-st",
+          "label": "The Straits Times",
+          "url": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor",
+          "permalink": "https://breachidents.com/incidents/endowus-dec-2026-nightfall-dlp-key-client-documents-breach#receipt-en-st",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T16:25:39Z",
+          "sha256": "e9e5b7b5383e7cbbaf03d9d17400a9f3d66ca40e05501c73176d6dc0bd883625"
+        }
+      ]
+    },
+    {
+      "slug": "gem-dec-2026-platform-security-shutdown-credential-revocation",
+      "organization": "Gem",
+      "title": "Gem: 95-hour blackout followed multi-tenant Slack token sweep from Dutch VPS",
+      "canonicalUrl": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation",
+      "incidentDate": "Dec 24–28, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Security incident triggered 95h shutdown and token wipe; entry vector withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Gem web app, API, AI, scheduling, extension, and revoked ATS/Slack integration tokens (95h blackout)",
+      "whatHeldShort": "All 7 services back HTTP 200 Dec 28; Statuspage stayed online; DMARC p=quarantine",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-26T18:00:00.000Z",
+      "modifiedDateValue": "2026-12-30T16:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "gem-status",
+          "label": "Gem Status Page",
+          "url": "https://status.gem.com/incidents/bz2bq1fytchs",
+          "permalink": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation#receipt-gem-status",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-26T17:50:32Z",
+          "sha256": "1ad0611642833b77356c07406267b4231bd377667780c348ad644473e006d1c5"
+        },
+        {
+          "id": "gem-obsidian",
+          "label": "Obsidian Security Incident Watch",
+          "url": "https://www.obsidiansecurity.com/incident-watch/holiday-wave-suspicious-activity-across-seven-saas-integrations",
+          "permalink": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation#receipt-gem-obsidian",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T16:26:16Z",
+          "sha256": "b2290a1235a42eff6bebf69eae90953506d4511e671e5b1156d9bcd80ea52977"
+        }
+      ]
+    },
+    {
+      "slug": "linktree-dec-2026-intercom-account-unauthorized-access",
+      "organization": "Linktree",
+      "title": "Linktree: Unauthorized Intercom account access goes five months before notice",
+      "canonicalUrl": "https://breachidents.com/incidents/linktree-dec-2026-intercom-account-unauthorized-access",
+      "incidentDate": "Jul 2026",
+      "incidentDateIso": "2026-07-01",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Unauthorized party accessed Linktree's Intercom account in Jul 2026; path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Linktree Intercom contact/device data plus Plann card brand, expiry, and Stripe balance subset",
+      "whatHeldShort": "Linktree logins, passwords, full payment card numbers, and support chats stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T16:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T16:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "lt-help",
+          "label": "Linktree Help Center",
+          "url": "https://linktr.ee/help/articles/645a6de4-about-intercom-security-incident",
+          "permalink": "https://breachidents.com/incidents/linktree-dec-2026-intercom-account-unauthorized-access#receipt-lt-help",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T16:23:45Z",
+          "sha256": "496e1dcc22ef74b258859378e086decdfebdc89a9b5822bc51e8e3f455ed76a8"
+        }
+      ]
+    },
+    {
+      "slug": "nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade",
+      "organization": "Nightfall AI",
+      "title": "Nightfall AI: Stolen DLP integration keys open Toss and Endowus workspaces",
+      "canonicalUrl": "https://breachidents.com/incidents/nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade",
+      "incidentDate": "Dec 23–24, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Stolen customer DLP access keys abused across Slack & Drive; vendor entry withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Nightfall DLP Slack & storage keys -> Toss (4,507 staff), Endowus client docs, multi-tenant Slack",
+      "whatHeldShort": "Endowus and Toss core apps, logins, OTPs, and customer funds stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T16:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T16:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "nf-obsidian",
+          "label": "Obsidian Security Incident Watch",
+          "url": "https://www.obsidiansecurity.com/incident-watch/holiday-wave-suspicious-activity-across-seven-saas-integrations",
+          "permalink": "https://breachidents.com/incidents/nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade#receipt-nf-obsidian",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T16:26:16Z",
+          "sha256": "b2290a1235a42eff6bebf69eae90953506d4511e671e5b1156d9bcd80ea52977"
+        },
+        {
+          "id": "nf-toss",
+          "label": "The Elec",
+          "url": "https://www.thelec.net/news/articleView.html?idxno=16787",
+          "permalink": "https://breachidents.com/incidents/nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade#receipt-nf-toss",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-30T16:23:47Z",
+          "sha256": "43e4dd040e1b559674ba9d837cdd47483924f6447db3c4cb2adfa6fc0a36eb8b"
+        },
+        {
+          "id": "nf-endowus",
+          "label": "Endowus Important Notices",
+          "url": "https://endowus.com/important-notices/cybersecurity-incident-at-nightfall-a-third-party-vendor",
+          "permalink": "https://breachidents.com/incidents/nightfall-dec-2026-dlp-integration-keys-slack-drive-cascade#receipt-nf-endowus",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T16:23:45Z",
+          "sha256": "7082a35f46788830e99ec8467ff908172f2967c261102be0e58adfd44793b5bb"
+        }
+      ]
+    },
+    {
+      "slug": "toss-dec-2026-nightfall-dlp-key-4507-employees-breach",
+      "organization": "Toss (Viva Republica)",
+      "title": "Toss: Stolen Nightfall DLP key exposes 4,507 staff records in internal tools",
+      "canonicalUrl": "https://breachidents.com/incidents/toss-dec-2026-nightfall-dlp-key-4507-employees-breach",
+      "incidentDate": "Dec 24, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Stolen Nightfall DLP key",
+        "detail": "Attacker used stolen Nightfall access key in Toss work tools for 4h43m",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Toss internal workplace tools -> 4,507 affiliate and partner employee PII records viewed",
+      "whatHeldShort": "Toss consumer app, customer data, and core financial systems stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T16:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T16:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ts-thelec",
+          "label": "The Elec",
+          "url": "https://www.thelec.net/news/articleView.html?idxno=16787",
+          "permalink": "https://breachidents.com/incidents/toss-dec-2026-nightfall-dlp-key-4507-employees-breach#receipt-ts-thelec",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-30T16:23:47Z",
+          "sha256": "43e4dd040e1b559674ba9d837cdd47483924f6447db3c4cb2adfa6fc0a36eb8b"
+        },
+        {
+          "id": "ts-dailysecu",
+          "label": "DailySecu",
+          "url": "https://www.dailysecu.com/news/articleView.html?idxno=210519",
+          "permalink": "https://breachidents.com/incidents/toss-dec-2026-nightfall-dlp-key-4507-employees-breach#receipt-ts-dailysecu",
+          "published": "Dec 27, 2026",
+          "savedAt": "2026-12-30T16:25:38Z",
+          "sha256": "140cb33e83a675b584ee43bcdfac8ce8f2712c4e35a883b1b62a8f5f6d9524e5"
+        },
+        {
+          "id": "ts-obsidian",
+          "label": "Obsidian Security Incident Watch",
+          "url": "https://www.obsidiansecurity.com/incident-watch/holiday-wave-suspicious-activity-across-seven-saas-integrations",
+          "permalink": "https://breachidents.com/incidents/toss-dec-2026-nightfall-dlp-key-4507-employees-breach#receipt-ts-obsidian",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T16:26:16Z",
+          "sha256": "b2290a1235a42eff6bebf69eae90953506d4511e671e5b1156d9bcd80ea52977"
+        }
+      ]
+    },
     {
       "slug": "bittensor-dec-2026-risc0-forged-pq-migration-proofs",
       "organization": "Bittensor",
@@ -428,39 +647,6 @@
           "published": "Dec 28, 2026",
           "savedAt": "2026-12-28T19:22:22Z",
           "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
-        }
-      ]
-    },
-    {
-      "slug": "gem-dec-2026-platform-security-shutdown-credential-revocation",
-      "organization": "Gem",
-      "title": "Gem: Recruiting platform back online after 95-hour blackout with zero public RCA",
-      "canonicalUrl": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation",
-      "incidentDate": "Dec 24–28, 2026",
-      "incidentDateIso": "2026-12-24",
-      "disclosedDate": "Dec 24, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Security incident triggered 95h shutdown and token wipe; entry vector withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Gem web app, API, AI, scheduling, extension, and revoked ATS/Slack integration tokens (95h blackout)",
-      "whatHeldShort": "All 7 services back HTTP 200 Dec 28; Statuspage stayed online; DMARC p=quarantine",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-26T18:00:00.000Z",
-      "modifiedDateValue": "2026-12-30T01:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "gem-status",
-          "label": "Gem Status Page",
-          "url": "https://status.gem.com/incidents/bz2bq1fytchs",
-          "permalink": "https://breachidents.com/incidents/gem-dec-2026-platform-security-shutdown-credential-revocation#receipt-gem-status",
-          "published": "Dec 24, 2026",
-          "savedAt": "2026-12-26T17:50:32Z",
-          "sha256": "1ad0611642833b77356c07406267b4231bd377667780c348ad644473e006d1c5"
         }
       ]
     },
