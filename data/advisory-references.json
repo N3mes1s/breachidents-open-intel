@@ -3,8 +3,37 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 75,
+  "count": 76,
   "advisories": [
+    {
+      "id": "CVE-2026-149407",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-149407",
+      "relation": "cve",
+      "latestDateValue": "2026-12-30T04:40:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach",
+          "organization": "Apache Software Foundation",
+          "companyUrl": "https://breachidents.com/companies/apache-software-foundation",
+          "canonicalUrl": "https://breachidents.com/incidents/apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach",
+          "title": "Apache Software Foundation: Syncope demo RCE exposes internal backups and keys",
+          "incidentDate": "Dec 8–21, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "ef695f5d3334a9447116fc712447fac43cb83b2d161f6d313f28c16dc11fd56a",
+          "receiptId": "asf-list",
+          "permalink": "https://breachidents.com/incidents/apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach#receipt-asf-list",
+          "sourceName": "Apache Mailing Lists (dev@syncope.apache.org)",
+          "sourceUrl": "https://lists.apache.org/thread.html/jy2o8tkp6qcq3wdsb5tjll7mprtpl8cj",
+          "date": "Dec 21, 2026"
+        }
+      ]
+    },
     {
       "id": "GHSA-3qhx-g8wc-22mc",
       "eligibleStandalone": false,

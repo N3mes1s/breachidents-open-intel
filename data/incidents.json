@@ -3,8 +3,95 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 220,
+  "count": 221,
   "incidents": [
+    {
+      "slug": "apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach",
+      "organization": "Apache Software Foundation",
+      "title": "Apache Software Foundation: Syncope demo RCE exposes internal backups and keys",
+      "canonicalUrl": "https://breachidents.com/incidents/apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach",
+      "incidentDate": "Dec 8–21, 2026",
+      "incidentDateIso": "2026-12-08",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Syncope demo RCE",
+        "detail": "Public Syncope demo admin creds + default ConnId CMD JAR (CVE-2026-149407) hit ASF",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Public Syncope demo host -> internal ASF systems, backups & stored credentials",
+      "whatHeldShort": "ASF project source code & releases unaffected; demo offline; exposed keys replaced",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-30T04:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T04:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "asf-notice",
+          "label": "Apache Software Foundation Infrastructure Blog",
+          "url": "https://infra.apache.org/blog/security-notice-2026.html",
+          "permalink": "https://breachidents.com/incidents/apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach#receipt-asf-notice",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-30T04:23:54Z",
+          "sha256": "97e9c15c353df92b3c00fa197c495730583ead70733f08259b85a7543c83a0cc"
+        },
+        {
+          "id": "asf-list",
+          "label": "Apache Mailing Lists (dev@syncope.apache.org)",
+          "url": "https://lists.apache.org/thread.html/jy2o8tkp6qcq3wdsb5tjll7mprtpl8cj",
+          "permalink": "https://breachidents.com/incidents/apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach#receipt-asf-list",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-30T04:23:55Z",
+          "sha256": "ef695f5d3334a9447116fc712447fac43cb83b2d161f6d313f28c16dc11fd56a"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-149407"
+      ]
+    },
+    {
+      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "title": "HaloPSA: Active Halo2Shell hits self-hosted MSPs; official IOCs & 2.250.115 fix",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "incidentDate": "Dec 27–29, 2026",
+      "incidentDateIso": "2026-12-27",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Active API SQLi to RCE",
+        "detail": "Active Halo2Shell hits on builds < 2.250.115 / 2.264.9; official IOCs & 4 IPs out",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Active hits on self-hosted builds < 2.250.115; 4 attacker/scanner IPs; cloud off 7h 48m",
+      "whatHeldShort": "Hosted cloud patched & clean (18:50 UTC); 2.250.115/2.264.9 fixes & IOC guide live",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T05:56:00.000Z",
+      "modifiedDateValue": "2026-12-30T04:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "halo-status",
+          "label": "Halo Service Solutions Status Page",
+          "url": "https://status.haloservicesolutions.com/",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T05:50:53Z",
+          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        },
+        {
+          "id": "halo-ioc-guide",
+          "label": "Halo Service Solutions Security Guidance",
+          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T19:22:22Z",
+          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
+        }
+      ]
+    },
     {
       "slug": "gem-dec-2026-platform-security-shutdown-credential-revocation",
       "organization": "Gem",
@@ -626,48 +713,6 @@
           "published": "Dec 28, 2026",
           "savedAt": "2026-12-28T22:22:49Z",
           "sha256": "83516761bd1946e552e9ab63c746074abe952629f989d898ba99f444ce4a3732"
-        }
-      ]
-    },
-    {
-      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "organization": "HaloPSA",
-      "title": "HaloPSA: Active Halo2Shell hits self-hosted MSPs; official IOCs & 2.250.115 fix",
-      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "incidentDate": "Dec 27–28, 2026",
-      "incidentDateIso": "2026-12-27",
-      "disclosedDate": "Dec 27, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "Active API SQLi to RCE",
-        "detail": "Active Halo2Shell hits on builds < 2.250.115 / 2.264.9; official IOCs & 4 IPs out",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Active hits on self-hosted builds < 2.250.115; 4 attacker/scanner IPs; cloud off 7h 48m",
-      "whatHeldShort": "Hosted cloud patched & clean (18:50 UTC); 2.250.115/2.264.9 fixes & IOC guide live",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-28T05:56:00.000Z",
-      "modifiedDateValue": "2026-12-28T19:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "halo-status",
-          "label": "Halo Service Solutions Status Page",
-          "url": "https://status.haloservicesolutions.com/",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T05:50:53Z",
-          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
-        },
-        {
-          "id": "halo-ioc-guide",
-          "label": "Halo Service Solutions Security Guidance",
-          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T19:22:22Z",
-          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
         }
       ]
     },
