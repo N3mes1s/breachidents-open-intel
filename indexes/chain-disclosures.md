@@ -1,6 +1,6 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `19` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `20` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
@@ -21,6 +21,19 @@ Snapshot: 2026-12-30 UTC | Organizations documented: 9 | Canonical chain: https:
 | [Casio](https://breachidents.com/companies/casio) (confirmed link) | Dec 22, 2026 | 1,350,867 JP, US, and UK shopper records (emails, names, phone numbers) synced to Yotpo | Per-country breakdown among Japan, the US, and the UK, exact historical date span of synced shopper records, and how attackers entered | Initial filing | [Casio Computer Co., Ltd. Corporate Release (casio.co.jp)](https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice) (primary receipt) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### Isoskèle (La Poste) data marketing Disclosure Timeline
+
+Snapshot: 2026-12-30 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-isoskele-2026-data-marketing-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Isoskèle](https://breachidents.com/companies/isoskele) (origin) | Dec 24, 2026 | Synced client contact databases -> Nice Airport, Canal+, and Seine-Saint-Denis beneficiaries | Initial entry path withheld by vendor | Initial filing | [The Media Leader FR](https://breachidents.com/incidents/isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade#receipt-is-tml) (primary receipt) |
+| [Département de la Seine-Saint-Denis](https://breachidents.com/companies/departement-de-la-seine-saint-denis) (confirmed link) | Dec 23, 2026 | Contact details and APA, PCH, and Améthyste benefit types for social-aid beneficiaries | Does not publish total impacted beneficiary headcount or include a direct communiqué on seinesaintdenis.fr (none published as of Dec 30). | Initial filing | [DPO Partage](https://breachidents.com/incidents/seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach#receipt-ssd-dpo) (primary receipt) |
+| [Aéroports de la Côte d'Azur](https://breachidents.com/companies/aeroports-de-la-cote-d-azur) (confirmed link) | Dec 24, 2026 | Online customer names, dates of birth, contact details, and client reference numbers at Isoskèle | Does not specify total affected online customer counts or exact dates when Isoskèle's systems were accessed. | Initial filing | [Aéroports de la Côte d'Azur (Nice Airport)](https://breachidents.com/incidents/aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach#receipt-na-notice) (primary receipt) |
+| [Canal+](https://breachidents.com/companies/canal) (confirmed link) | Dec 29, 2026 | Subscriber names, postal addresses, email addresses, and phone numbers held at Isoskèle | Does not state how many Canal+ subscribers were impacted or when Isoskèle notified Canal+. | Initial filing | [Clubic](https://breachidents.com/incidents/canal-plus-dec-2026-isoskele-subscriber-contact-data-breach#receipt-cp-clubic) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-isoskele-2026-data-marketing-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### Nightfall AI DLP integration keys Disclosure Timeline
 

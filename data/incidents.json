@@ -3,8 +3,176 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 232,
+  "count": 236,
   "incidents": [
+    {
+      "slug": "aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach",
+      "organization": "Aéroports de la Côte d'Azur",
+      "title": "Nice Airport: Isoskèle breach exposes passenger contact records and dates of birth",
+      "canonicalUrl": "https://breachidents.com/incidents/aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach",
+      "incidentDate": "Early Dec 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Isoskèle vendor breach",
+        "detail": "Cyberattack on external marketing vendor Isoskèle exposed synced online client PII",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Online customer names, dates of birth, contact details, and client reference numbers at Isoskèle",
+      "whatHeldShort": "Airport IT infrastructure, online services, and customer banking details stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T19:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T19:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "na-notice",
+          "label": "Aéroports de la Côte d'Azur (Nice Airport)",
+          "url": "https://www.nice.aeroport.fr/actualites/information-relative-a-une-violation-de-donnees-personnelles-chez-un-prestataire-externe",
+          "permalink": "https://breachidents.com/incidents/aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach#receipt-na-notice",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "855db10d41fc1d602514c0e096482633f5aef92403fdbdfa561e6af3f2c49166"
+        }
+      ]
+    },
+    {
+      "slug": "canal-plus-dec-2026-isoskele-subscriber-contact-data-breach",
+      "organization": "Canal+",
+      "title": "Canal+: Isoskèle breach exposes subscriber names, postal addresses, and phones",
+      "canonicalUrl": "https://breachidents.com/incidents/canal-plus-dec-2026-isoskele-subscriber-contact-data-breach",
+      "incidentDate": "Early Dec 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Isoskèle vendor breach",
+        "detail": "Security incident at contact-update vendor Isoskèle exposed subscriber details",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Subscriber names, postal addresses, email addresses, and phone numbers held at Isoskèle",
+      "whatHeldShort": "Canal+ login IDs, passwords, banking details, and streaming systems stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T19:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T19:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "cp-clubic",
+          "label": "Clubic",
+          "url": "https://www.clubic.com/actualite-646129-canal-plus-abonnes-adresses-telephones-fuite-prestataire-isoskele.html",
+          "permalink": "https://breachidents.com/incidents/canal-plus-dec-2026-isoskele-subscriber-contact-data-breach#receipt-cp-clubic",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "b126475a36c20245592dde0a308ce6881381b3d59b11761d06f8d92abd04d805"
+        },
+        {
+          "id": "cp-tml",
+          "label": "The Media Leader FR",
+          "url": "https://fr.themedialeader.com/canal-plus-abonnes-cyberattaque-isoskele",
+          "permalink": "https://breachidents.com/incidents/canal-plus-dec-2026-isoskele-subscriber-contact-data-breach#receipt-cp-tml",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "98546643e5c6818fa66d7332b9202a7742ea8d2ee9cb8807f5f55250edd7f119"
+        }
+      ]
+    },
+    {
+      "slug": "isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade",
+      "organization": "Isoskèle",
+      "title": "Isoskèle: La Poste marketing unit breach hits Canal+, Nice Airport, and Seine-Saint-Denis",
+      "canonicalUrl": "https://breachidents.com/incidents/isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade",
+      "incidentDate": "Early Dec 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 24, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Early Dec cyberattack on Isoskèle exfiltrated synced client contact files",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Synced client contact databases -> Nice Airport, Canal+, and Seine-Saint-Denis beneficiaries",
+      "whatHeldShort": "Client banking details, passwords, medical files, and downstream core IT stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T19:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T19:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "is-tml",
+          "label": "The Media Leader FR",
+          "url": "https://fr.themedialeader.com/canal-plus-abonnes-cyberattaque-isoskele",
+          "permalink": "https://breachidents.com/incidents/isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade#receipt-is-tml",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "98546643e5c6818fa66d7332b9202a7742ea8d2ee9cb8807f5f55250edd7f119"
+        },
+        {
+          "id": "is-nice",
+          "label": "Aéroports de la Côte d'Azur (Nice Airport)",
+          "url": "https://www.nice.aeroport.fr/actualites/information-relative-a-une-violation-de-donnees-personnelles-chez-un-prestataire-externe",
+          "permalink": "https://breachidents.com/incidents/isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade#receipt-is-nice",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "855db10d41fc1d602514c0e096482633f5aef92403fdbdfa561e6af3f2c49166"
+        },
+        {
+          "id": "is-clubic",
+          "label": "Clubic",
+          "url": "https://www.clubic.com/actualite-646129-canal-plus-abonnes-adresses-telephones-fuite-prestataire-isoskele.html",
+          "permalink": "https://breachidents.com/incidents/isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade#receipt-is-clubic",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "b126475a36c20245592dde0a308ce6881381b3d59b11761d06f8d92abd04d805"
+        }
+      ]
+    },
+    {
+      "slug": "seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach",
+      "organization": "Département de la Seine-Saint-Denis",
+      "title": "Seine-Saint-Denis: Isoskèle breach exposes vulnerable social-aid beneficiaries",
+      "canonicalUrl": "https://breachidents.com/incidents/seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach",
+      "incidentDate": "Early Dec 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Isoskèle vendor breach",
+        "detail": "Cyberattack on La Poste unit Isoskèle stole social-aid contact-update files",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Contact details and APA, PCH, and Améthyste benefit types for social-aid beneficiaries",
+      "whatHeldShort": "Department IT systems, banking data, social-security numbers, and medical files stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T19:40:00.000Z",
+      "modifiedDateValue": "2026-12-30T19:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "ssd-dpo",
+          "label": "DPO Partage",
+          "url": "https://www.dpo-partage.fr/fuite-donnees-seine-saint-denis-isoskele-aides-sociales-que-faire",
+          "permalink": "https://breachidents.com/incidents/seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach#receipt-ssd-dpo",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "41ce838af9fa82fc9b91294ff6d47c98e3dbbdf2ea6c0c8b43532331e4ff889b"
+        },
+        {
+          "id": "ssd-clubic",
+          "label": "Clubic",
+          "url": "https://www.clubic.com/actualite-646129-canal-plus-abonnes-adresses-telephones-fuite-prestataire-isoskele.html",
+          "permalink": "https://breachidents.com/incidents/seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach#receipt-ssd-clubic",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T19:22:28Z",
+          "sha256": "b126475a36c20245592dde0a308ce6881381b3d59b11761d06f8d92abd04d805"
+        }
+      ]
+    },
     {
       "slug": "endowus-dec-2026-nightfall-dlp-key-client-documents-breach",
       "organization": "Endowus",

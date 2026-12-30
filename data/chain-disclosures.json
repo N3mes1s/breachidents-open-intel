@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 19,
+  "count": 20,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -241,6 +241,116 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "isoskele-2026-data-marketing-cascade",
+      "title": "Isoskèle (La Poste) data marketing",
+      "canonicalUrl": "https://breachidents.com/chains#chain-isoskele-2026-data-marketing-cascade",
+      "summary": "An early December 2026 cyberattack on Groupe La Poste data-marketing subsidiary Isoskèle exfiltrated client contact-update databases, cascading downstream to Aéroports de la Côte d'Azur (Nice Airport), Canal+, and Département de la Seine-Saint-Denis.",
+      "organizationCount": 4,
+      "latestUpdateIso": "2026-12-30",
+      "disclosures": [
+        {
+          "organization": "Isoskèle",
+          "companySlug": "isoskele",
+          "companyUrl": "https://breachidents.com/companies/isoskele",
+          "storySlug": "isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade",
+          "storyUrl": "https://breachidents.com/incidents/isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 24, 2026",
+          "disclosureDateIso": "2026-12-24",
+          "confirmedImpact": "Synced client contact databases -> Nice Airport, Canal+, and Seine-Saint-Denis beneficiaries",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Client banking details, passwords, medical files, and downstream core IT stayed unaffected",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "is-tml",
+            "label": "The Media Leader FR",
+            "permalink": "https://breachidents.com/incidents/isoskele-dec-2026-la-poste-data-marketing-cyberattack-cascade#receipt-is-tml",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "98546643e5c6818fa66d7332b9202a7742ea8d2ee9cb8807f5f55250edd7f119"
+          }
+        },
+        {
+          "organization": "Département de la Seine-Saint-Denis",
+          "companySlug": "departement-de-la-seine-saint-denis",
+          "companyUrl": "https://breachidents.com/companies/departement-de-la-seine-saint-denis",
+          "storySlug": "seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach",
+          "storyUrl": "https://breachidents.com/incidents/seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 23, 2026",
+          "disclosureDateIso": "2026-12-23",
+          "confirmedImpact": "Contact details and APA, PCH, and Améthyste benefit types for social-aid beneficiaries",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Department IT systems, banking data, social-security numbers, and medical files stayed unaffected",
+          "unresolvedQuestion": "Does not publish total impacted beneficiary headcount or include a direct communiqué on seinesaintdenis.fr (none published as of Dec 30).",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "ssd-dpo",
+            "label": "DPO Partage",
+            "permalink": "https://breachidents.com/incidents/seine-saint-denis-dec-2026-isoskele-social-aid-beneficiaries-breach#receipt-ssd-dpo",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "41ce838af9fa82fc9b91294ff6d47c98e3dbbdf2ea6c0c8b43532331e4ff889b"
+          }
+        },
+        {
+          "organization": "Aéroports de la Côte d'Azur",
+          "companySlug": "aeroports-de-la-cote-d-azur",
+          "companyUrl": "https://breachidents.com/companies/aeroports-de-la-cote-d-azur",
+          "storySlug": "aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 24, 2026",
+          "disclosureDateIso": "2026-12-24",
+          "confirmedImpact": "Online customer names, dates of birth, contact details, and client reference numbers at Isoskèle",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Airport IT infrastructure, online services, and customer banking details stayed unaffected",
+          "unresolvedQuestion": "Does not specify total affected online customer counts or exact dates when Isoskèle's systems were accessed.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "na-notice",
+            "label": "Aéroports de la Côte d'Azur (Nice Airport)",
+            "permalink": "https://breachidents.com/incidents/aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach#receipt-na-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "855db10d41fc1d602514c0e096482633f5aef92403fdbdfa561e6af3f2c49166"
+          }
+        },
+        {
+          "organization": "Canal+",
+          "companySlug": "canal",
+          "companyUrl": "https://breachidents.com/companies/canal",
+          "storySlug": "canal-plus-dec-2026-isoskele-subscriber-contact-data-breach",
+          "storyUrl": "https://breachidents.com/incidents/canal-plus-dec-2026-isoskele-subscriber-contact-data-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 29, 2026",
+          "disclosureDateIso": "2026-12-29",
+          "confirmedImpact": "Subscriber names, postal addresses, email addresses, and phone numbers held at Isoskèle",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Canal+ login IDs, passwords, banking details, and streaming systems stayed unaffected",
+          "unresolvedQuestion": "Does not state how many Canal+ subscribers were impacted or when Isoskèle notified Canal+.",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "cp-clubic",
+            "label": "Clubic",
+            "permalink": "https://breachidents.com/incidents/canal-plus-dec-2026-isoskele-subscriber-contact-data-breach#receipt-cp-clubic",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "b126475a36c20245592dde0a308ce6881381b3d59b11761d06f8d92abd04d805"
           }
         }
       ]
