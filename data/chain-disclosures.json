@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 17,
+  "count": 18,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -241,6 +241,66 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "josys-2026-integration-key-cascade",
+      "title": "Josys SaaS API integration keys",
+      "canonicalUrl": "https://breachidents.com/chains#chain-josys-2026-integration-key-cascade",
+      "summary": "Unauthorized November 30 to December 3 access to Josys stole customer-registered external API integration keys, cascading downstream to Colopl where stolen Josys credentials executed a malicious program on corporate work endpoints.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-30",
+      "disclosures": [
+        {
+          "organization": "Josys",
+          "companySlug": "josys",
+          "companyUrl": "https://breachidents.com/companies/josys",
+          "storySlug": "josys-dec-2026-saas-api-integration-keys-breach",
+          "storyUrl": "https://breachidents.com/incidents/josys-dec-2026-saas-api-integration-keys-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 4, 2026",
+          "disclosureDateIso": "2026-12-04",
+          "confirmedImpact": "Customer-registered external API integration keys -> downstream Colopl endpoint execution",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Google Workspace and Microsoft 365 OAuth links, scripts, and user passwords stayed unaffected",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "jo-notice",
+            "label": "Josys Inc. News",
+            "permalink": "https://breachidents.com/incidents/josys-dec-2026-saas-api-integration-keys-breach#receipt-jo-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "4e9a4de61485a9e20cd698d3b7c560d254dd7c897f6b2fa61ed9cb9e08662a84"
+          }
+        },
+        {
+          "organization": "Colopl",
+          "companySlug": "colopl",
+          "companyUrl": "https://breachidents.com/companies/colopl",
+          "storySlug": "colopl-dec-2026-josys-stolen-credentials-work-endpoints",
+          "storyUrl": "https://breachidents.com/incidents/colopl-dec-2026-josys-stolen-credentials-work-endpoints",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 15, 2026",
+          "disclosureDateIso": "2026-12-15",
+          "confirmedImpact": "Subset of corporate work endpoints -> internal filenames leaked (146 employee names)",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Actual file contents and all Colopl game-service customer records stayed unaffected",
+          "unresolvedQuestion": "Does not name which external connected platform or device-management tool accepted the stolen Josys credential, state how many corporate",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "co-notice",
+            "label": "Colopl, Inc. News",
+            "permalink": "https://breachidents.com/incidents/colopl-dec-2026-josys-stolen-credentials-work-endpoints#receipt-co-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "7674022091770c6b079c234f2a59dca38ed655b3aa854335bdae3787c1626f79"
           }
         }
       ]

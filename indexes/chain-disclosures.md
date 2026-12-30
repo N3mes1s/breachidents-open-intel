@@ -1,6 +1,6 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `17` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-30` | Documented multi-company chains: `18` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
@@ -21,6 +21,17 @@ Snapshot: 2026-12-30 UTC | Organizations documented: 9 | Canonical chain: https:
 | [Casio](https://breachidents.com/companies/casio) (confirmed link) | Dec 22, 2026 | 1,350,867 JP, US, and UK shopper records (emails, names, phone numbers) synced to Yotpo | Per-country breakdown among Japan, the US, and the UK, exact historical date span of synced shopper records, and how attackers entered | Initial filing | [Casio Computer Co., Ltd. Corporate Release (casio.co.jp)](https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice) (primary receipt) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### Josys SaaS API integration keys Disclosure Timeline
+
+Snapshot: 2026-12-30 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-josys-2026-integration-key-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Josys](https://breachidents.com/companies/josys) (origin) | Dec 4, 2026 | Customer-registered external API integration keys -> downstream Colopl endpoint execution | Initial entry path withheld by vendor | Initial filing | [Josys Inc. News](https://breachidents.com/incidents/josys-dec-2026-saas-api-integration-keys-breach#receipt-jo-notice) (primary receipt) |
+| [Colopl](https://breachidents.com/companies/colopl) (confirmed link) | Dec 15, 2026 | Subset of corporate work endpoints -> internal filenames leaked (146 employee names) | Does not name which external connected platform or device-management tool accepted the stolen Josys credential, state how many corporate | Initial filing | [Colopl, Inc. News](https://breachidents.com/incidents/colopl-dec-2026-josys-stolen-credentials-work-endpoints#receipt-co-notice) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-josys-2026-integration-key-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### QuickFetch WebRTC supply-chain skimmers, 2026 Disclosure Timeline
 

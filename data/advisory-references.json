@@ -3,8 +3,37 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 76,
+  "count": 77,
   "advisories": [
+    {
+      "id": "GHSA-mx29-vmmg-mmhj",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-mx29-vmmg-mmhj",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-30T07:50:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "ironwallet-dec-2026-mcp-server-oidc-supply-chain",
+          "organization": "IronWallet",
+          "companyUrl": "https://breachidents.com/companies/ironwallet",
+          "canonicalUrl": "https://breachidents.com/incidents/ironwallet-dec-2026-mcp-server-oidc-supply-chain",
+          "title": "IronWallet: Hijacked GitHub accounts poison official MCP server on npm & MCP Registry",
+          "incidentDate": "Dec 29–30, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "9918479bff7468cbc34b08ef57e40abb9e58e9922b443e87578105ba97690281",
+          "receiptId": "iw-ghsa",
+          "permalink": "https://breachidents.com/incidents/ironwallet-dec-2026-mcp-server-oidc-supply-chain#receipt-iw-ghsa",
+          "sourceName": "GitHub Advisory Database (OpenSSF / Amazon Inspector)",
+          "sourceUrl": "https://github.com/advisories/GHSA-mx29-vmmg-mmhj",
+          "date": "Dec 30, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-149407",
       "eligibleStandalone": false,

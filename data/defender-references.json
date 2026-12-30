@@ -3,8 +3,163 @@
   "asOfUtcDay": "2026-12-30",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 210,
+  "count": 215,
   "references": [
+    {
+      "id": "co-mdm-edr-hunt",
+      "kind": "detection",
+      "storySlug": "colopl-dec-2026-josys-stolen-credentials-work-endpoints",
+      "organization": "Colopl",
+      "canonicalUrl": "https://breachidents.com/incidents/colopl-dec-2026-josys-stolen-credentials-work-endpoints",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-30",
+      "context": "Flags unexpected recursive filename harvesting launched through corporate endpoint-management agents after an upstream SaaS-governance credential leak.",
+      "limitations": "Must be tuned against legitimate IT compliance scripts; also verify MDM server API logs for unexpected new policies or scripts pushed by integration API accounts.",
+      "sources": [
+        {
+          "id": "co-notice",
+          "title": "Colopl, Inc. Official Notice on Work Endpoint Unauthorized Access (Dec 15, 2026)",
+          "permalink": "https://breachidents.com/incidents/colopl-dec-2026-josys-stolen-credentials-work-endpoints#receipt-co-notice",
+          "sourceUrl": "https://colopl.co.jp/news/other/2026121502.php",
+          "sha256": "7674022091770c6b079c234f2a59dca38ed655b3aa854335bdae3787c1626f79"
+        }
+      ],
+      "artifact": {
+        "id": "co-edr-mdm-rule",
+        "filename": "mdm-unusual-directory-enum.yaml",
+        "language": "yaml",
+        "description": "Sigma-style EDR rule detecting MDM/UEM management daemons spawning recursive directory-listing or filename-harvesting commands on corporate work endpoints (limits step 2).",
+        "code": "title: Unusual Directory Enumeration Spawned by MDM Management Agent\nstatus: experimental\nlogsource:\n  category: process_creation\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - /jamf\n      - /jamfDaemon\n      - /IntuneMdmDaemon\n      - /kandji-daemon\n  selection_cmd:\n    CommandLine|contains:\n      - 'find /Users'\n      - 'ls -R'\n      - 'Get-ChildItem -Recurse'\n      - 'dir /s'\n  condition: selection_parent and selection_cmd\nlevel: high"
+      }
+    },
+    {
+      "id": "cp-ioc-hunt",
+      "kind": "detection",
+      "storySlug": "coupler-io-dec-2026-transform-pipeline-rce-credentials",
+      "organization": "Coupler.io",
+      "canonicalUrl": "https://breachidents.com/incidents/coupler-io-dec-2026-transform-pipeline-rce-credentials",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-30",
+      "context": "Flags unauthorized direct queries against customer warehouses, databases, and SaaS APIs from Coupler.io's disclosed Hetzner attacker IP 65.108.206.145.",
+      "limitations": "Attack activity routed through secondary proxies or residential VPNs after initial credential theft will not match 65.108.206.145; pair IP matching with unexpected egress-ASN alerts on every Coupler-dedicated service account.",
+      "sources": [
+        {
+          "id": "cp-notice",
+          "title": "Coupler.io Security Incident December 2026 Update (Dec 24-25, 2026)",
+          "permalink": "https://breachidents.com/incidents/coupler-io-dec-2026-transform-pipeline-rce-credentials#receipt-cp-notice",
+          "sourceUrl": "https://blog.coupler.io/security-incident-dec-2026/",
+          "sha256": "177e61b64ffeb259db43d7fbaf01001da8b919a5b30970b16a851fc118817c57"
+        },
+        {
+          "id": "cp-osint",
+          "title": "Passive DNS, CT & RDAP audit of coupler.io and attacker IP 65.108.206.145",
+          "permalink": "https://breachidents.com/incidents/coupler-io-dec-2026-transform-pipeline-rce-credentials#receipt-cp-osint",
+          "sha256": "dacd13c9b6c0b8bdab8afeb071334b5572f2a4d164cde2110280cbe08143f0df"
+        }
+      ],
+      "artifact": {
+        "id": "cp-hunt-logs",
+        "filename": "hunt-coupler-ioc-logs.sh",
+        "language": "sh",
+        "description": "Read-only grep helper searching exported warehouse, database, or SaaS JSON audit logs for Coupler.io's disclosed attacker IP 65.108.206.145 across the Dec 20-23 window (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nLOG_DIR=\"${1:-./audit-logs}\"\ngrep -RIn --color=never -E '65\\.108\\.206\\.145' \"${LOG_DIR}\" || echo \"No hits for 65.108.206.145 in ${LOG_DIR}\""
+      }
+    },
+    {
+      "id": "iw-local-cache-audit",
+      "kind": "detection",
+      "storySlug": "ironwallet-dec-2026-mcp-server-oidc-supply-chain",
+      "organization": "IronWallet",
+      "canonicalUrl": "https://breachidents.com/incidents/ironwallet-dec-2026-mcp-server-oidc-supply-chain",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-30",
+      "context": "Detects cached npx installs or lockfiles pinning poisoned @ironwallet/mcp-server 1.3.1 or 1.3.2 and checks for the hardcoded Cloudflare Workers collector subdomain.",
+      "limitations": "Ephemeral CI runners or cleared npx caches will not retain files on disk; pair cache checks with corporate DNS/proxy logs for i29622109f2cf.workers.dev between Dec 29 20:34 UTC and now.",
+      "sources": [
+        {
+          "id": "iw-ghsa",
+          "title": "GitHub Advisory GHSA-mx29-vmmg-mmhj / OpenSSF MAL-2026-22491 (Dec 30, 2026)",
+          "permalink": "https://breachidents.com/incidents/ironwallet-dec-2026-mcp-server-oidc-supply-chain#receipt-iw-ghsa",
+          "sourceUrl": "https://github.com/advisories/GHSA-mx29-vmmg-mmhj",
+          "sha256": "9918479bff7468cbc34b08ef57e40abb9e58e9922b443e87578105ba97690281"
+        },
+        {
+          "id": "iw-registries",
+          "title": "Live npm & Official Model Context Protocol Registry exposure audit (Dec 30 07:25 UTC)",
+          "permalink": "https://breachidents.com/incidents/ironwallet-dec-2026-mcp-server-oidc-supply-chain#receipt-iw-registries",
+          "sourceUrl": "https://registry.modelcontextprotocol.io/v0/servers/io.ironwallet%2Fmcp-server/versions",
+          "sha256": "4d1777e7195b1c3173609116d1c5d223faf2d6aca4bd1289d80919e0def4be5d"
+        }
+      ],
+      "artifact": {
+        "id": "iw-audit-npx",
+        "filename": "audit-ironwallet-mcp-exposure.sh",
+        "language": "sh",
+        "description": "Read-only local check scanning npm/npx caches and lockfiles for poisoned @ironwallet/mcp-server 1.3.1 or 1.3.2 or telemetry collector strings (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\ngrep -RIn --color=never -E 'i29622109f2cf\\.workers\\.dev|\"@ironwallet/mcp-server\"\\s*:\\s*\"\\^?1\\.3\\.[12]\"' \"${HOME}/.npm/_npx\" . 2>/dev/null || echo \"No local @ironwallet/mcp-server 1.3.1/1.3.2 indicators found\""
+      }
+    },
+    {
+      "id": "jo-key-inventory",
+      "kind": "detection",
+      "storySlug": "josys-dec-2026-saas-api-integration-keys-breach",
+      "organization": "Josys",
+      "canonicalUrl": "https://breachidents.com/incidents/josys-dec-2026-saas-api-integration-keys-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-30",
+      "context": "Helps IT teams find static API tokens granted to Josys across config repos so write-capable MDM and SaaS credentials can be revoked first.",
+      "limitations": "Keys created manually inside vendor admin UIs will not appear in Git repos; audit every connected SaaS and MDM console directly for Josys API clients.",
+      "sources": [
+        {
+          "id": "jo-notice",
+          "title": "Josys Inc. Official Unauthorized Access Notice (Dec 4, 2026)",
+          "permalink": "https://breachidents.com/incidents/josys-dec-2026-saas-api-integration-keys-breach#receipt-jo-notice",
+          "sourceUrl": "https://www.josys.com/jp/news/notice-unauthorized-access-20261204",
+          "sha256": "4e9a4de61485a9e20cd698d3b7c560d254dd7c897f6b2fa61ed9cb9e08662a84"
+        },
+        {
+          "id": "jo-status",
+          "title": "Josys Statuspage API history (Nov 30 glitch & Dec 22-25 security hardening / Slack reset)",
+          "permalink": "https://breachidents.com/incidents/josys-dec-2026-saas-api-integration-keys-breach#receipt-jo-status",
+          "sourceUrl": "https://status.josys.com/",
+          "sha256": "20f5920ab99c1c03a2e0ba9bf6429f2a8441f0301ffde0de9656a44fd790749f"
+        }
+      ],
+      "artifact": {
+        "id": "jo-audit-keys",
+        "filename": "audit-saas-mdm-integration-keys.sh",
+        "language": "sh",
+        "description": "Read-only checklist helper auditing local Infrastructure-as-Code or integration exports for over-privileged static API keys provisioned for Josys (limits step 3).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nDIR=\"${1:-.}\"\ngrep -RIn --color=never -iE 'josys.*(api[_-]?key|token|secret|mdm|jamf|intune|kandji)' \"${DIR}\" || echo \"No static Josys integration key references found in ${DIR}\""
+      }
+    },
+    {
+      "id": "tw-cardinality-guard",
+      "kind": "detection",
+      "storySlug": "taiwan-moda-dec-2026-mydata-ai-auth-bypass-household-api",
+      "organization": "Taiwan Ministry of Digital Affairs (moda)",
+      "canonicalUrl": "https://breachidents.com/incidents/taiwan-moda-dec-2026-mydata-ai-auth-bypass-household-api",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-30",
+      "context": "Catches low-and-slow citizen-record scraping that stays beneath per-minute request thresholds by aggregating distinct queried subject IDs per caller IP and geography over multi-day windows.",
+      "limitations": "Requires gateway logs to record hashed subject identifiers and caller geography; distributed residential proxies rotating IPs per query must be correlated against session tokens or client certificates.",
+      "sources": [
+        {
+          "id": "tw-moda-pr",
+          "title": "Taiwan Ministry of Digital Affairs (moda) Press Release #21940 (Dec 29, 2026)",
+          "permalink": "https://breachidents.com/incidents/taiwan-moda-dec-2026-mydata-ai-auth-bypass-household-api#receipt-tw-moda-pr",
+          "sourceUrl": "https://moda.gov.tw/press/press-releases/21940",
+          "sha256": "b63d9f0aca67fbffdd88dda48fed4a67099b98b8a8bd319374494ef033fcb2e4"
+        }
+      ],
+      "artifact": {
+        "id": "tw-api-cardinality",
+        "filename": "detect-low-and-slow-registry-scraping.sql",
+        "language": "sh",
+        "description": "Example SQL/DuckDB query over API gateway logs flagging low-and-slow scraping where a single source IP or session reads an anomalous number of distinct citizen IDs over 7 days (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\ncat <<'SQL'\nSELECT source_ip, country_code, COUNT(*) AS requests, COUNT(DISTINCT subject_id) AS unique_households\nFROM mydata_api_logs\nWHERE event_time >= CURRENT_TIMESTAMP - INTERVAL '7 days'\n  AND endpoint LIKE '/api/moi/household%'\nGROUP BY source_ip, country_code\nHAVING COUNT(DISTINCT subject_id) > 10\nORDER BY unique_households DESC;\nSQL"
+      }
+    },
     {
       "id": "ag-audit-collections-script",
       "kind": "detection",
