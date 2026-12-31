@@ -4,7 +4,7 @@ Snapshot date (UTC): `2026-12-31` | Full directory: [breachidents.com/topics](ht
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 80 | 0 | 80 | [Vail Resorts](https://breachidents.com/incidents/vail-resorts-dec-2026-89m-guest-employee-records-inception-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 81 | 0 | 81 | [Datadog](https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 40 | 29 | 10 | [PyGhost / PyHost Cloud](https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 39 | 36 | 3 | [GLPI \(Teclib\)](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 38 | 32 | 6 | [KFC Japan](https://breachidents.com/incidents/kfc-japan-dec-2026-cloud-analytics-17-45m-app-prepaid-pin-breach) |

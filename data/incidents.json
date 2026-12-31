@@ -3,8 +3,68 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 252,
+  "count": 253,
   "incidents": [
+    {
+      "slug": "datadog-dec-2026-stored-application-key-partner-api-keys-breach",
+      "organization": "Datadog",
+      "title": "Datadog: Stored application key exposed partner API keys, org settings, and contacts",
+      "canonicalUrl": "https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach",
+      "incidentDate": "Dec 28–31, 2026",
+      "incidentDateIso": "2026-12-28",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Attacker entered a Datadog system (path withheld) and abused a stored application key",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Stored application key -> partner live API keys, organization settings, and user names and emails",
+      "whatHeldShort": "No account edits reported; wider non-partner customer base reported unaffected",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T19:35:00.000Z",
+      "modifiedDateValue": "2026-12-31T19:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "ddog-docs-keys",
+          "label": "Datadog Documentation",
+          "url": "https://docs.datadoghq.com/account_management/api-app-keys",
+          "permalink": "https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach#receipt-ddog-docs-keys",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T19:26:31Z",
+          "sha256": "471bd56421af9bcd1e199569b891eea13af5dfed0eddeff9da270a9963164ae2"
+        },
+        {
+          "id": "ddog-docs-rbac",
+          "label": "Datadog Documentation",
+          "url": "https://docs.datadoghq.com/account_management/rbac/permissions",
+          "permalink": "https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach#receipt-ddog-docs-rbac",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T19:26:31Z",
+          "sha256": "d9f3dc45406b21e887c5183d294c5981b20d0b18266ea7a74370fd3cf2482fb0"
+        },
+        {
+          "id": "ddog-sec-edgar",
+          "label": "SEC EDGAR",
+          "url": "https://data.sec.gov/submissions/CIK0001561550.json",
+          "permalink": "https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach#receipt-ddog-sec-edgar",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T19:20:05Z",
+          "sha256": "aa79bb50b86a60b7d149ace70aa9045f54cb733ca25721a7dce1275f503aee83"
+        },
+        {
+          "id": "ddog-docs-ip-allowlist",
+          "label": "Datadog Documentation",
+          "url": "https://docs.datadoghq.com/account_management/org_settings/ip_allowlist",
+          "permalink": "https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach#receipt-ddog-docs-ip-allowlist",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T19:26:31Z",
+          "sha256": "6b0b9a0e8518d1b6200ba34cecba0a085f5280f162bd4b9a3d039f5cb320582a"
+        }
+      ]
+    },
     {
       "slug": "vail-resorts-dec-2026-89m-guest-employee-records-inception-breach",
       "organization": "Vail Resorts",
