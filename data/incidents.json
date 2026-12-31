@@ -3,8 +3,92 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 251,
+  "count": 252,
   "incidents": [
+    {
+      "slug": "vail-resorts-dec-2026-89m-guest-employee-records-inception-breach",
+      "organization": "Vail Resorts",
+      "title": "Vail Resorts: 8.95M guest and staff records verified leaked after Inception breach",
+      "canonicalUrl": "https://breachidents.com/incidents/vail-resorts-dec-2026-89m-guest-employee-records-inception-breach",
+      "incidentDate": "Dec 1–30, 2026",
+      "incidentDateIso": "2026-12-01",
+      "disclosedDate": "Dec 16, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Vail confirmed unauthorized system access; Inception SSO campaign claimed",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Guest CRM/Epic Pass records, survey/income tiers, partial card data, and staff pay rates (8.95M emails)",
+      "whatHeldShort": "Mountain operations, lift systems, and core business operations stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-31T16:30:00.000Z",
+      "modifiedDateValue": "2026-12-31T16:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "vail-hibp",
+          "label": "Have I Been Pwned",
+          "url": "https://haveibeenpwned.com/api/v3/breaches",
+          "permalink": "https://breachidents.com/incidents/vail-resorts-dec-2026-89m-guest-employee-records-inception-breach#receipt-vail-hibp",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T16:22:01Z",
+          "sha256": "e2c3b4eb510ca218d139326eb8b178d6140036c25d54362cc30b25465754901d"
+        },
+        {
+          "id": "vail-sec-edgar",
+          "label": "SEC EDGAR",
+          "url": "https://data.sec.gov/submissions/CIK0000812011.json",
+          "permalink": "https://breachidents.com/incidents/vail-resorts-dec-2026-89m-guest-employee-records-inception-breach#receipt-vail-sec-edgar",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T16:22:01Z",
+          "sha256": "80be0b36f4838baebbc6b2e17b89074231b316dead5657403786050e4788e2ed"
+        }
+      ]
+    },
+    {
+      "slug": "1password-nov-2026-github-ci-injection",
+      "organization": "1Password",
+      "title": "1Password: Fake job coding test led to SSH pivot, GitHub OAuth theft, and a 24-minute prod deploy",
+      "canonicalUrl": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection",
+      "incidentDate": "Nov 14–26, 2026",
+      "incidentDateIso": "2026-11-14",
+      "disclosedDate": "Nov 25, 2026",
+      "vectorFilter": "Source-control account",
+      "initialAccess": {
+        "label": "Fake interview & SSH pivot",
+        "detail": "Personal-device coding malware pivoted over SSH to steal a GitHub CLI OAuth token",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Private repos, CI secrets, and U.S. account metadata from two tables during a 24-minute deploy",
+      "whatHeldShort": "Customer vaults, Secret Keys, apps, and Canadian and European regions stayed untouched and safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-11-26T09:00:00.000Z",
+      "modifiedDateValue": "2026-12-31T16:11:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "op-rca-dec17",
+          "label": "1Password Security Blog (RCA)",
+          "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-rca-dec17",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-17T21:31:00Z",
+          "sha256": "881efa88fc39ccd76217197bf0fb0de7aa3f5d3a464f7106ee1072c6788e755a"
+        },
+        {
+          "id": "op-update-nov25",
+          "label": "1Password Security Blog",
+          "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-update-nov25",
+          "published": "Nov 25, 2026",
+          "savedAt": "2026-12-17T21:31:00Z",
+          "sha256": "b3850ccb46dcaaf5170f4ed277a45aa68db234fde3b7071b740e6984e4cf8d86"
+        }
+      ]
+    },
     {
       "slug": "glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev",
       "organization": "GLPI (Teclib)",
@@ -6287,48 +6371,6 @@
       ],
       "advisoryIds": [
         "HCSEC-2026-64"
-      ]
-    },
-    {
-      "slug": "1password-nov-2026-github-ci-injection",
-      "organization": "1Password",
-      "title": "1Password: Fake job coding test led to SSH pivot, GitHub OAuth theft, and a 24-minute prod deploy",
-      "canonicalUrl": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection",
-      "incidentDate": "Nov 14–26, 2026",
-      "incidentDateIso": "2026-11-14",
-      "disclosedDate": "Nov 25, 2026",
-      "vectorFilter": "Source-control account",
-      "initialAccess": {
-        "label": "Fake interview & SSH pivot",
-        "detail": "Personal-device coding malware pivoted over SSH to steal a GitHub CLI OAuth token",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Private repos, CI secrets, and U.S. account metadata from two tables during a 24-minute deploy",
-      "whatHeldShort": "Customer vaults, Secret Keys, apps, and Canadian and European regions stayed untouched and safe",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-11-26T09:00:00.000Z",
-      "modifiedDateValue": "2026-12-17T21:34:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "op-rca-dec17",
-          "label": "1Password Security Blog (RCA)",
-          "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
-          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-rca-dec17",
-          "published": "Dec 17, 2026",
-          "savedAt": "2026-12-17T21:31:00Z",
-          "sha256": "881efa88fc39ccd76217197bf0fb0de7aa3f5d3a464f7106ee1072c6788e755a"
-        },
-        {
-          "id": "op-update-nov25",
-          "label": "1Password Security Blog",
-          "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
-          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-update-nov25",
-          "published": "Nov 25, 2026",
-          "savedAt": "2026-12-17T21:31:00Z",
-          "sha256": "b3850ccb46dcaaf5170f4ed277a45aa68db234fde3b7071b740e6984e4cf8d86"
-        }
       ]
     },
     {

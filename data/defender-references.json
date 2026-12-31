@@ -5445,10 +5445,10 @@
       ],
       "artifact": {
         "id": "op-ruleset",
-        "filename": "github-prod-branch-and-tag-ruleset.json",
+        "filename": "github-release-tag-ruleset.json",
         "language": "json",
-        "description": "GitHub branch and tag ruleset blocking human release-tag creation, requiring cryptographic commit signatures and two independent CODEOWNERS PR approvals with zero bypass. Stops step 2.",
-        "code": "{\n  \"name\": \"protect-production-tags-and-main\",\n  \"target\": \"tag\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": { \"include\": [\"refs/tags/v*\", \"refs/tags/release-*\"] }\n  },\n  \"bypass_actors\": [\n    { \"actor_id\": 123456, \"actor_type\": \"Integration\", \"bypass_mode\": \"always\" }\n  ],\n  \"rules\": [\n    { \"type\": \"creation\" },\n    { \"type\": \"update\" },\n    { \"type\": \"deletion\" },\n    { \"type\": \"required_signatures\" }\n  ]\n}"
+        "description": "GitHub ruleset that lets only your release app create, move or delete release tags. It covers tags only, so protect main and require reviews in a separate branch ruleset. Replace the actor ID with your own app's, and match the patterns to your own release tags.",
+        "code": "{\n  \"name\": \"protect-release-tags\",\n  \"target\": \"tag\",\n  \"enforcement\": \"active\",\n  \"conditions\": {\n    \"ref_name\": {\n      \"include\": [\n        \"refs/tags/v*\",\n        \"refs/tags/release-*\",\n        \"refs/tags/release/**/*\"\n      ]\n    }\n  },\n  \"bypass_actors\": [\n    { \"actor_id\": 123456, \"actor_type\": \"Integration\", \"bypass_mode\": \"always\" }\n  ],\n  \"rules\": [\n    { \"type\": \"creation\" },\n    { \"type\": \"update\" },\n    { \"type\": \"deletion\" },\n    { \"type\": \"required_signatures\" }\n  ]\n}"
       }
     },
     {
