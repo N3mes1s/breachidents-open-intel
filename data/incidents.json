@@ -1,54 +1,115 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-30",
+  "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 240,
+  "count": 241,
   "incidents": [
     {
-      "slug": "connections-dec-2026-wetu-itinerary-customer-data-breach",
-      "organization": "Connections",
-      "title": "Connections: Wetu itinerary breach exposes Belgian traveller contact and trip details",
-      "canonicalUrl": "https://breachidents.com/incidents/connections-dec-2026-wetu-itinerary-customer-data-breach",
-      "incidentDate": "Dec 26–28, 2026",
-      "incidentDateIso": "2026-12-26",
-      "disclosedDate": "Dec 30, 2026",
-      "vectorFilter": "Third-party vendor",
+      "slug": "maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
+      "organization": "Maybank Singapore",
+      "title": "Maybank Singapore: two web auth and 2FA bypass flaws hit 1,160 accounts and drain S$227,000",
+      "canonicalUrl": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
+      "incidentDate": "Dec 23–30, 2026",
+      "incidentDateIso": "2026-12-23",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "API and secrets",
       "initialAccess": {
-        "label": "Wetu itinerary breach",
-        "detail": "Upstream Wetu error-log and API-key intrusion exposed synced trip itineraries",
+        "label": "Dual auth & 2FA bypass",
+        "detail": "Proprietary Maybank2u SG web auth flaw plus 2FA bypass confirmed by MAS & CSA",
         "evidence": "confirmed"
       },
-      "whatItReachedShort": "Customer names, email addresses, travel dates, destinations, flight and hotel bookings, and scheduled activities stored in Wetu",
-      "whatHeldShort": "Connections' core booking system and all customer travel reservations stayed unaffected",
+      "whatItReachedShort": "~1,160 Maybank Singapore accounts (138 lost S$227,000) after dual auth & 2FA bypass on web",
+      "whatHeldShort": "Mobile apps, cards, ATMs, branches, and other Singapore banks stayed unaffected",
       "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-30T22:45:00.000Z",
-      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
+      "publishedAt": "2026-12-27T16:40:00.000Z",
+      "modifiedDateValue": "2026-12-31T04:30:00.000Z",
       "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 0,
-      "primarySources": []
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "mb-csa-mas",
+          "label": "Cyber Security Agency of Singapore (CSA) & Monetary Authority of Singapore (MAS)",
+          "url": "https://www.csa.gov.sg/news-events/press-releases/maybank-incident-due-to-application-specific-weaknesses--mas-and-csa-work-with-financial-institutions-to-reinforce-cyber-defences",
+          "permalink": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers#receipt-mb-csa-mas",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T04:23:55Z",
+          "sha256": "508d20aa80463672db8ebefa97958d30c65e706fca2bee6eb8e65151b2aea952"
+        },
+        {
+          "id": "mb-x-alerts",
+          "label": "Maybank Official X (@MyMaybank)",
+          "url": "https://x.com/MyMaybank/status/2136497777400271149",
+          "permalink": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers#receipt-mb-x-alerts",
+          "published": "Dec 26, 2026",
+          "savedAt": "2026-12-27T16:31:58Z",
+          "sha256": "7e37ef8f9745e782d43614e7d73792f0def969141ce80faa52dfb4c855958ce5"
+        }
+      ]
+    },
+    {
+      "slug": "mazda-dec-2026-auth-server-vulnerability-10831-accounts",
+      "organization": "Mazda Motor Corporation",
+      "title": "Mazda: auth-server vulnerability exposes up to 10,831 employee and partner accounts",
+      "canonicalUrl": "https://breachidents.com/incidents/mazda-dec-2026-auth-server-vulnerability-10831-accounts",
+      "incidentDate": "Dec 24–27, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Auth-server vuln withheld",
+        "detail": "Unnamed vulnerability exploited on Mazda internal auth server Dec 24–25; CVE withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Internal authentication server holding up to 10,831 employee, dealer, and supplier names, emails, user IDs, and passwords",
+      "whatHeldShort": "Mazda customer personal information and credit card details stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-31T04:30:00.000Z",
+      "modifiedDateValue": "2026-12-31T04:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "mz-notice-en",
+          "label": "Mazda Motor Corporation Newsroom",
+          "url": "https://newsroom.mazda.com/en/publicity/release/2026/202612/261230a.pdf",
+          "permalink": "https://breachidents.com/incidents/mazda-dec-2026-auth-server-vulnerability-10831-accounts#receipt-mz-notice-en",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T04:23:56Z",
+          "sha256": "a19cb750c31e116c4eb1402b386f4227ee51e9a21a8c8e8a31109a7d0df58eca"
+        },
+        {
+          "id": "mz-pdfs",
+          "label": "Mazda Motor Corporation Newsroom",
+          "url": "https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf",
+          "permalink": "https://breachidents.com/incidents/mazda-dec-2026-auth-server-vulnerability-10831-accounts#receipt-mz-pdfs",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T04:23:56Z",
+          "sha256": "09b82ae7fc71e24bf6e663dc28a5cd4dc17b089e7f66061b3f4211a3272616cc"
+        }
+      ]
     },
     {
       "slug": "wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
       "organization": "Crypto-Wallet MCP Clones",
-      "title": "Fake crypto-wallet MCP packages: 4 PyPI stealers hijack clipboards and exfiltrate to ntfy.sh",
+      "title": "Fake crypto-wallet MCP packages: 12 PyPI stealers evolve sandbox evasion and rotate ntfy.sh",
       "canonicalUrl": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
-      "incidentDate": "Dec 30, 2026",
+      "incidentDate": "Dec 30–31, 2026",
       "incidentDateIso": "2026-12-30",
       "disclosedDate": "Dec 30, 2026",
       "vectorFilter": "CI supply chain",
       "initialAccess": {
-        "label": "Malicious PyPI MCP clones",
-        "detail": "Four fake wallet MCP packages execute _payload.py on pip install and Python import",
+        "label": "12 fake PyPI MCP clones",
+        "detail": "Twelve PyPI wallet MCP packages evolve from install hooks to sandbox-evading blobs",
         "evidence": "confirmed"
       },
       "whatItReachedShort": "Crypto wallet stores, MetaMask/Phantom extensions, SSH/AWS/npm/PyPI/git secrets, clipboard transfers, and OS login persistence",
       "whatHeldShort": "Official MetaMask, OKX, Phantom, and Rabby repositories and wallets stayed unaffected",
       "safetyBoundaryConfirmed": true,
       "publishedAt": "2026-12-30T22:45:00.000Z",
-      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-31T04:30:00.000Z",
       "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 4,
+      "primaryReceiptCount": 5,
       "primarySources": [
         {
           "id": "wm-ghsa-mm",
@@ -85,8 +146,40 @@
           "published": "Dec 30, 2026",
           "savedAt": "2026-12-30T22:22:47Z",
           "sha256": "ecbd347ba4211164343669268e065ffd194cea37e20c14b76ffbe6289f5328d5"
+        },
+        {
+          "id": "wm-ghsa-evm",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-9m44-hr83-9cx6",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-evm",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T04:22:53Z",
+          "sha256": "49368326c8f61e7d93cdd208116ec6501a25c2eb7519bf7be30cb96bc489f4c4"
         }
       ]
+    },
+    {
+      "slug": "connections-dec-2026-wetu-itinerary-customer-data-breach",
+      "organization": "Connections",
+      "title": "Connections: Wetu itinerary breach exposes Belgian traveller contact and trip details",
+      "canonicalUrl": "https://breachidents.com/incidents/connections-dec-2026-wetu-itinerary-customer-data-breach",
+      "incidentDate": "Dec 26–28, 2026",
+      "incidentDateIso": "2026-12-26",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Wetu itinerary breach",
+        "detail": "Upstream Wetu error-log and API-key intrusion exposed synced trip itineraries",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Customer names, email addresses, travel dates, destinations, flight and hotel bookings, and scheduled activities stored in Wetu",
+      "whatHeldShort": "Connections' core booking system and all customer travel reservations stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 0,
+      "primarySources": []
     },
     {
       "slug": "wetu-dec-2026-error-log-api-keys-3616-operators-breach",
@@ -1804,39 +1897,6 @@
           "published": "Dec 26, 2026",
           "savedAt": "2026-12-26T20:50:53Z",
           "sha256": "82e0431d439c58618b6e67c03eaca2749b296213c49b3c6ead460d3a45818d27"
-        }
-      ]
-    },
-    {
-      "slug": "maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
-      "organization": "Maybank Singapore",
-      "title": "Maybank Singapore: Maybank2u web cyberattack hits 1,160 accounts and drains S$227,000",
-      "canonicalUrl": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers",
-      "incidentDate": "Dec 23–27, 2026",
-      "incidentDateIso": "2026-12-23",
-      "disclosedDate": "Dec 27, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Attack path into Maybank2u SG web banking undisclosed; MAS, CSA, and police reviewing",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "~1,160 Maybank Singapore accounts (138 lost S$227,000); Maybank2u web banking suspended",
-      "whatHeldShort": "Mobile apps, cards, ATMs, and branches stayed open while Maybank pledged full reimbursement",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-27T16:40:00.000Z",
-      "modifiedDateValue": "2026-12-27T16:40:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "mb-x-alerts",
-          "label": "Maybank Official X (@MyMaybank)",
-          "url": "https://x.com/MyMaybank/status/2136497777400271149",
-          "permalink": "https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers#receipt-mb-x-alerts",
-          "published": "Dec 26, 2026",
-          "savedAt": "2026-12-27T16:31:58Z",
-          "sha256": "7e37ef8f9745e782d43614e7d73792f0def969141ce80faa52dfb4c855958ce5"
         }
       ]
     },
