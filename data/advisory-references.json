@@ -3,8 +3,624 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 78,
+  "count": 80,
   "advisories": [
+    {
+      "id": "CVE-2026-107101",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-107101",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "organization": "Trellix (HX Endpoint Security)",
+          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
+          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
+          "incidentDate": "Dec 5-16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "b7eb852cff605929b44a611514e7a9d40ee7d6bad589caecf89297d0d075b4ae",
+          "receiptId": "tx-cisa-kev-dec30",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+          "receiptId": "tx-enisa-kev",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
+          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "date": "Dec 23, 2026"
+        },
+        {
+          "sha256": "cf731b554d2653025cd9de4317819066da11c7137e847469fdd0162a389625b2",
+          "receiptId": "tx-cve-107101",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107101",
+          "sourceName": "MITRE CVE.org API (Trellix CNA)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-107101",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-107105",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-107105",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "organization": "Trellix (HX Endpoint Security)",
+          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
+          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
+          "incidentDate": "Dec 5-16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "b7eb852cff605929b44a611514e7a9d40ee7d6bad589caecf89297d0d075b4ae",
+          "receiptId": "tx-cisa-kev-dec30",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+          "receiptId": "tx-enisa-kev",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
+          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "date": "Dec 23, 2026"
+        },
+        {
+          "sha256": "6bd40a8d8eb73f161096292ab57459b1c8c6eaaf11b3ddb1fdd282d8cd1211a5",
+          "receiptId": "tx-cve-107105",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107105",
+          "sourceName": "MITRE CVE.org API (Trellix CNA)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-107105",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-13403",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-13403",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "organization": "Trellix (HX Endpoint Security)",
+          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
+          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
+          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
+          "incidentDate": "Dec 5-16, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "b7eb852cff605929b44a611514e7a9d40ee7d6bad589caecf89297d0d075b4ae",
+          "receiptId": "tx-cisa-kev-dec30",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+          "receiptId": "tx-enisa-kev",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
+          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
+          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
+          "date": "Dec 23, 2026"
+        },
+        {
+          "sha256": "5bcc7c4bffbc7cac9272e01a46184a07973285f4d64a3fe50edfa14ba1e15249",
+          "receiptId": "tx-cve-13403",
+          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403",
+          "sourceName": "MITRE CVE.org API (Trellix CNA)",
+          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-13403",
+          "date": "Dec 14, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-149358",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-149358",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+          "organization": "CAREL (boss HVAC/R Supervisors)",
+          "companyUrl": "https://breachidents.com/companies/carel-boss-hvac-r-supervisors",
+          "canonicalUrl": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
+          "title": "CAREL boss predictable service credentials (CVE-2026-149358) exploited in HVAC and refrigeration",
+          "incidentDate": "Nov – Dec 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "36ee7ba651ae818906287e8478c693b6481ce20a5d5910b00b268a20fd175d95",
+          "receiptId": "carel-cisa-kev-dec29",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-cisa-kev-dec29",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 29, 2026"
+        },
+        {
+          "sha256": "34d424ba35a568f1543878166d8c136f9d347c2d2817a2ed28c5405b8c16fe9d",
+          "receiptId": "carel-certfr-1750",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-certfr-1750",
+          "sourceName": "CERT-FR / ANSSI",
+          "sourceUrl": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1750",
+          "date": "Dec 22, 2026"
+        },
+        {
+          "sha256": "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1",
+          "receiptId": "carel-adv-26073",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
+          "sourceName": "CAREL Information & Cyber Security",
+          "sourceUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
+          "date": "Dec 21, 2026"
+        },
+        {
+          "sha256": "d0c3499a2d160bd062cf26ade558475ac496b8be8da99416613a20bcbf55e50a",
+          "receiptId": "carel-csirt-ita",
+          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-csirt-ita",
+          "sourceName": "ACN / CSIRT Italia",
+          "sourceUrl": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
+          "date": "Dec 21, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-150054",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-150054",
+      "relation": "cve",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-152654",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152654",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+          "organization": "SonicWall SMA 1000",
+          "companyUrl": "https://breachidents.com/companies/sonicwall-sma-1000",
+          "canonicalUrl": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
+          "title": "SonicWall SMA 1000: Unauthenticated REST API bypass (CVE-2026-152654) enables root SSH takeover",
+          "incidentDate": "Dec 15–18, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "0b7709d37d52d145fc38749945c3782dfea41fe3c033267e7fe579c6cc3378a2",
+          "receiptId": "sw-cisa-kev-dec28",
+          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-cisa-kev-dec28",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 28, 2026"
+        },
+        {
+          "sha256": "290f8506b7de8c00e9ca989d67f3fd9530b34e037a477a4d136cabba5707a0fb",
+          "receiptId": "sw-mitre",
+          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-mitre",
+          "sourceName": "MITRE CVE.org (SonicWall CNA)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152654",
+          "date": "Dec 17, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160616",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-160616",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294",
+          "receiptId": "pc-cisa-kev-dec30",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160617",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160617",
+      "relation": "cve",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160618",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-160618",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294",
+          "receiptId": "pc-cisa-kev-dec30",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160619",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-160619",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294",
+          "receiptId": "pc-cisa-kev-dec30",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160620",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160620",
+      "relation": "cve",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160621",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160621",
+      "relation": "cve",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+          "receiptId": "pc-dec29-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
+          "date": "Dec 29, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-161211",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-161211",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 2,
+      "stories": [
+        {
+          "slug": "w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+          "organization": "World Wide Web Consortium (W3C)",
+          "companyUrl": "https://breachidents.com/companies/world-wide-web-consortium-w3c",
+          "canonicalUrl": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+          "title": "W3C breached through Nu HTML Checker RCE (GHSA-h42g-x9f9-rgvr): 32h intrusion, global reset",
+          "incidentDate": "Dec 19–22, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "24782d73237197a52071aeaaf6defacc320071d2c665cc066eeeef6ca01c5a23",
+          "receiptId": "w3c-cisa-kev-dec29",
+          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-cisa-kev-dec29",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 29, 2026"
+        },
+        {
+          "sha256": "1867a5598b87b16ef5f553ea9ca00d6282b15bf70cbcc39bb9ddf0130c0cac8b",
+          "receiptId": "w3c-mitre-161211",
+          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-mitre-161211",
+          "sourceName": "CVE Program (MITRE CNA API)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-161211",
+          "date": "Dec 28, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-90436",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-90436",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 4,
+      "stories": [
+        {
+          "slug": "citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+          "organization": "Citrix (Endpoint Management)",
+          "companyUrl": "https://breachidents.com/companies/citrix-endpoint-management",
+          "canonicalUrl": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
+          "title": "Citrix Endpoint Management: EOL Axis 1.4 RCE (CVE-2026-90436) breaches cloud MDM",
+          "incidentDate": "Nov 6–Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "22005bd24108b3d2f6a32fd7b2d4aaa27e053e69ff23d4f48733b27e35768f95",
+          "receiptId": "cx-rp15-apns",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-rp15-apns",
+          "sourceName": "Citrix Product Documentation",
+          "sourceUrl": "https://docs.citrix.com/us/en/xenmobile/server/release-notes/release-notes-10-15/release-notes-10-15-rolling-patch-15.html",
+          "date": "Dec 8, 2026"
+        },
+        {
+          "sha256": "c9a8e973e50d003a098e0fd2f7a085178db0861f5b4baa2441826e635d1b6dbc",
+          "receiptId": "cx-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-cisa-kev",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Nov 18, 2026"
+        },
+        {
+          "sha256": "052225687c1ae97783ff6f1be80a418ae3921527992ab341a8a63072eac10f84",
+          "receiptId": "cx-axis-openwall",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-axis-openwall",
+          "sourceName": "Apache Software Foundation (oss-security)",
+          "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/11/06/12",
+          "date": "Nov 6, 2026"
+        },
+        {
+          "sha256": "65e0c73147e7b4fa9df25b0d294cce91f2beeab28adae5ea664fb423ca1a4958",
+          "receiptId": "cx-mitre-90436",
+          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-mitre-90436",
+          "sourceName": "CVE Program (MITRE CNA API)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-90436",
+          "date": "Nov 6, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-94182",
+      "eligibleStandalone": true,
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-94182",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 3,
+      "stories": [
+        {
+          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "organization": "PaperCut",
+          "companyUrl": "https://breachidents.com/companies/papercut",
+          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
+          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
+          "incidentDate": "Dec 24 – Dec 28, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294",
+          "receiptId": "pc-cisa-kev-dec30",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+          "sourceName": "CISA Known Exploited Vulnerabilities Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        },
+        {
+          "sha256": "b456957e7515010edd47c4e72b2ce0aa4498e8e8da46d4f842bdc60c5868a93b",
+          "receiptId": "pc-mitre-94182",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-mitre-94182",
+          "sourceName": "CVE Program (MITRE CNA API)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-94182",
+          "date": "Dec 10, 2026"
+        },
+        {
+          "sha256": "f58321a66fa0b964315001b10efb1177c4e13ebad2a5e7f7febacc294f1c4dfb",
+          "receiptId": "pc-dec10-bulletin",
+          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec10-bulletin",
+          "sourceName": "PaperCut Software Knowledge Base",
+          "sourceUrl": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026",
+          "date": "Dec 10, 2026"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-h42g-x9f9-rgvr",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#GHSA-h42g-x9f9-rgvr",
+      "relation": "ghsa",
+      "latestDateValue": "2026-12-31T07:00:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+          "organization": "World Wide Web Consortium (W3C)",
+          "companyUrl": "https://breachidents.com/companies/world-wide-web-consortium-w3c",
+          "canonicalUrl": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
+          "title": "W3C breached through Nu HTML Checker RCE (GHSA-h42g-x9f9-rgvr): 32h intrusion, global reset",
+          "incidentDate": "Dec 19–22, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "2b78f3a9b90f57a919e694b9d1a338976b64af86a6c53b21887b68db978f6e77",
+          "receiptId": "w3c-ghsa-h42g",
+          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-ghsa-h42g",
+          "sourceName": "GitHub Security Advisory (validator/validator GHSA-h42g-x9f9-rgvr)",
+          "sourceUrl": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+          "date": "Dec 22, 2026"
+        }
+      ]
+    },
     {
       "id": "GHSA-2hwm-f3w3-mqh4",
       "eligibleStandalone": false,
@@ -246,246 +862,6 @@
       ]
     },
     {
-      "id": "CVE-2026-90436",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-90436",
-      "relation": "cve",
-      "latestDateValue": "2026-12-29T07:36:00.000Z",
-      "uniquePrimaryCount": 2,
-      "stories": [
-        {
-          "slug": "citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
-          "organization": "Citrix (Endpoint Management)",
-          "companyUrl": "https://breachidents.com/companies/citrix-endpoint-management",
-          "canonicalUrl": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach",
-          "title": "Citrix Endpoint Management: EOL Axis 1.4 RCE (CVE-2026-90436) breaches cloud MDM",
-          "incidentDate": "Nov 6–Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "22005bd24108b3d2f6a32fd7b2d4aaa27e053e69ff23d4f48733b27e35768f95",
-          "receiptId": "cx-rp15-apns",
-          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-rp15-apns",
-          "sourceName": "Citrix Product Documentation",
-          "sourceUrl": "https://docs.citrix.com/us/en/xenmobile/server/release-notes/release-notes-10-15/release-notes-10-15-rolling-patch-15.html",
-          "date": "Dec 8, 2026"
-        },
-        {
-          "sha256": "052225687c1ae97783ff6f1be80a418ae3921527992ab341a8a63072eac10f84",
-          "receiptId": "cx-axis-openwall",
-          "permalink": "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-axis-openwall",
-          "sourceName": "Apache Software Foundation (oss-security)",
-          "sourceUrl": "https://www.openwall.com/lists/oss-security/2026/11/06/12",
-          "date": "Nov 6, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-150054",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-150054",
-      "relation": "cve",
-      "latestDateValue": "2026-12-28T23:15:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "organization": "PaperCut",
-          "companyUrl": "https://breachidents.com/companies/papercut",
-          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
-          "incidentDate": "Dec 24 – Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
-          "receiptId": "pc-dec29-bulletin",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
-          "sourceName": "PaperCut Software Knowledge Base",
-          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
-          "date": "Dec 29, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160616",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160616",
-      "relation": "cve",
-      "latestDateValue": "2026-12-28T23:15:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "organization": "PaperCut",
-          "companyUrl": "https://breachidents.com/companies/papercut",
-          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
-          "incidentDate": "Dec 24 – Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
-          "receiptId": "pc-dec29-bulletin",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
-          "sourceName": "PaperCut Software Knowledge Base",
-          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
-          "date": "Dec 29, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160617",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160617",
-      "relation": "cve",
-      "latestDateValue": "2026-12-28T23:15:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "organization": "PaperCut",
-          "companyUrl": "https://breachidents.com/companies/papercut",
-          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
-          "incidentDate": "Dec 24 – Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
-          "receiptId": "pc-dec29-bulletin",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
-          "sourceName": "PaperCut Software Knowledge Base",
-          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
-          "date": "Dec 29, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160618",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160618",
-      "relation": "cve",
-      "latestDateValue": "2026-12-28T23:15:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "organization": "PaperCut",
-          "companyUrl": "https://breachidents.com/companies/papercut",
-          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
-          "incidentDate": "Dec 24 – Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
-          "receiptId": "pc-dec29-bulletin",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
-          "sourceName": "PaperCut Software Knowledge Base",
-          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
-          "date": "Dec 29, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160619",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160619",
-      "relation": "cve",
-      "latestDateValue": "2026-12-28T23:15:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "organization": "PaperCut",
-          "companyUrl": "https://breachidents.com/companies/papercut",
-          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
-          "incidentDate": "Dec 24 – Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
-          "receiptId": "pc-dec29-bulletin",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
-          "sourceName": "PaperCut Software Knowledge Base",
-          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
-          "date": "Dec 29, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160620",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160620",
-      "relation": "cve",
-      "latestDateValue": "2026-12-28T23:15:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "organization": "PaperCut",
-          "companyUrl": "https://breachidents.com/companies/papercut",
-          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
-          "incidentDate": "Dec 24 – Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
-          "receiptId": "pc-dec29-bulletin",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
-          "sourceName": "PaperCut Software Knowledge Base",
-          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
-          "date": "Dec 29, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160621",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160621",
-      "relation": "cve",
-      "latestDateValue": "2026-12-28T23:15:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "organization": "PaperCut",
-          "companyUrl": "https://breachidents.com/companies/papercut",
-          "canonicalUrl": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain",
-          "title": "PaperCut NG/MF 26.0.8 & 25.0.15 ship: 7 CVEs, 4-bug RCE chain & C2 IP 89.124.117.240",
-          "incidentDate": "Dec 24 – Dec 28, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
-          "receiptId": "pc-dec29-bulletin",
-          "permalink": "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin",
-          "sourceName": "PaperCut Software Knowledge Base",
-          "sourceUrl": "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026",
-          "date": "Dec 29, 2026"
-        }
-      ]
-    },
-    {
       "id": "CVE-2026-0740",
       "eligibleStandalone": false,
       "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-0740",
@@ -627,51 +1003,6 @@
           "sourceName": "Censys ARC (Andrew Northern & Mark Ellzey)",
           "sourceUrl": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall",
           "date": "Dec 23, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-149358",
-      "eligibleStandalone": true,
-      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-149358",
-      "relation": "cve",
-      "latestDateValue": "2026-12-25T16:25:00.000Z",
-      "uniquePrimaryCount": 3,
-      "stories": [
-        {
-          "slug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
-          "organization": "CAREL (boss HVAC/R Supervisors)",
-          "companyUrl": "https://breachidents.com/companies/carel-boss-hvac-r-supervisors",
-          "canonicalUrl": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
-          "title": "CAREL boss predictable service credentials (CVE-2026-149358) exploited in HVAC and refrigeration",
-          "incidentDate": "Nov – Dec 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "34d424ba35a568f1543878166d8c136f9d347c2d2817a2ed28c5405b8c16fe9d",
-          "receiptId": "carel-certfr-1750",
-          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-certfr-1750",
-          "sourceName": "CERT-FR / ANSSI",
-          "sourceUrl": "https://www.cert.ssi.gouv.fr/avis/CERTFR-2026-AVI-1750",
-          "date": "Dec 22, 2026"
-        },
-        {
-          "sha256": "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1",
-          "receiptId": "carel-adv-26073",
-          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
-          "sourceName": "CAREL Information & Cyber Security",
-          "sourceUrl": "https://cmslr.carel.com/documents/d/global/202673_security_advisory",
-          "date": "Dec 21, 2026"
-        },
-        {
-          "sha256": "d0c3499a2d160bd062cf26ade558475ac496b8be8da99416613a20bcbf55e50a",
-          "receiptId": "carel-csirt-ita",
-          "permalink": "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-csirt-ita",
-          "sourceName": "ACN / CSIRT Italia",
-          "sourceUrl": "https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-prodotti-carel",
-          "date": "Dec 21, 2026"
         }
       ]
     },
@@ -1099,80 +1430,6 @@
       ]
     },
     {
-      "id": "CVE-2026-107101",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-107101",
-      "relation": "cve",
-      "latestDateValue": "2026-12-23T07:45:00.000Z",
-      "uniquePrimaryCount": 2,
-      "stories": [
-        {
-          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
-          "organization": "Trellix (HX Endpoint Security)",
-          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
-          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
-          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
-          "incidentDate": "Dec 5-16, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
-          "receiptId": "tx-enisa-kev",
-          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
-          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
-          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
-          "date": "Dec 23, 2026"
-        },
-        {
-          "sha256": "cf731b554d2653025cd9de4317819066da11c7137e847469fdd0162a389625b2",
-          "receiptId": "tx-cve-107101",
-          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107101",
-          "sourceName": "MITRE CVE.org API (Trellix CNA)",
-          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-107101",
-          "date": "Dec 14, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-107105",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-107105",
-      "relation": "cve",
-      "latestDateValue": "2026-12-23T07:45:00.000Z",
-      "uniquePrimaryCount": 2,
-      "stories": [
-        {
-          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
-          "organization": "Trellix (HX Endpoint Security)",
-          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
-          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
-          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
-          "incidentDate": "Dec 5-16, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
-          "receiptId": "tx-enisa-kev",
-          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
-          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
-          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
-          "date": "Dec 23, 2026"
-        },
-        {
-          "sha256": "6bd40a8d8eb73f161096292ab57459b1c8c6eaaf11b3ddb1fdd282d8cd1211a5",
-          "receiptId": "tx-cve-107105",
-          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107105",
-          "sourceName": "MITRE CVE.org API (Trellix CNA)",
-          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-107105",
-          "date": "Dec 14, 2026"
-        }
-      ]
-    },
-    {
       "id": "CVE-2026-128050",
       "eligibleStandalone": false,
       "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-128050",
@@ -1264,43 +1521,6 @@
           "sourceName": "CISA ICS Medical Advisory ICSMA-26-335-01",
           "sourceUrl": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-335-01",
           "date": "Dec 1, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-13403",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-13403",
-      "relation": "cve",
-      "latestDateValue": "2026-12-23T07:45:00.000Z",
-      "uniquePrimaryCount": 2,
-      "stories": [
-        {
-          "slug": "trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
-          "organization": "Trellix (HX Endpoint Security)",
-          "companyUrl": "https://breachidents.com/companies/trellix-hx-endpoint-security",
-          "canonicalUrl": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover",
-          "title": "Trellix HX: Unauthenticated zero-day flaws hijack EDR consoles",
-          "incidentDate": "Dec 5-16, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
-          "receiptId": "tx-enisa-kev",
-          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev",
-          "sourceName": "ENISA EU Vulnerability Database (EUVD) & CISA KEV Feed",
-          "sourceUrl": "https://euvd.enisa.europa.eu/enisa/EUVD-2026-155649",
-          "date": "Dec 23, 2026"
-        },
-        {
-          "sha256": "5bcc7c4bffbc7cac9272e01a46184a07973285f4d64a3fe50edfa14ba1e15249",
-          "receiptId": "tx-cve-13403",
-          "permalink": "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403",
-          "sourceName": "MITRE CVE.org API (Trellix CNA)",
-          "sourceUrl": "https://www.cve.org/CVERecord?id=CVE-2026-13403",
-          "date": "Dec 14, 2026"
         }
       ]
     },
@@ -1425,35 +1645,6 @@
           "sourceName": "MITRE CVE.org (ServiceNow CNA)",
           "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-138442",
           "date": "Dec 17, 2026"
-        }
-      ]
-    },
-    {
-      "id": "GHSA-h42g-x9f9-rgvr",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#GHSA-h42g-x9f9-rgvr",
-      "relation": "ghsa",
-      "latestDateValue": "2026-12-22T20:30:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
-          "organization": "World Wide Web Consortium (W3C)",
-          "companyUrl": "https://breachidents.com/companies/world-wide-web-consortium-w3c",
-          "canonicalUrl": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach",
-          "title": "W3C breached through Nu HTML Checker RCE (GHSA-h42g-x9f9-rgvr): 32h intrusion, global reset",
-          "incidentDate": "Dec 19–22, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "2b78f3a9b90f57a919e694b9d1a338976b64af86a6c53b21887b68db978f6e77",
-          "receiptId": "w3c-ghsa-h42g",
-          "permalink": "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-ghsa-h42g",
-          "sourceName": "GitHub Security Advisory (validator/validator GHSA-h42g-x9f9-rgvr)",
-          "sourceUrl": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
-          "date": "Dec 22, 2026"
         }
       ]
     },
@@ -2160,35 +2351,6 @@
           "sourceName": "Fortinet FortiGuard PSIRT (FG-IR-26-280)",
           "sourceUrl": "https://fortiguard.fortinet.com/psirt/FG-IR-26-280",
           "date": "Dec 14, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-152654",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-152654",
-      "relation": "cve",
-      "latestDateValue": "2026-12-18T07:44:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
-          "organization": "SonicWall SMA 1000",
-          "companyUrl": "https://breachidents.com/companies/sonicwall-sma-1000",
-          "canonicalUrl": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass",
-          "title": "SonicWall SMA 1000: Unauthenticated REST API bypass (CVE-2026-152654) enables root SSH takeover",
-          "incidentDate": "Dec 15–18, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "290f8506b7de8c00e9ca989d67f3fd9530b34e037a477a4d136cabba5707a0fb",
-          "receiptId": "sw-mitre",
-          "permalink": "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-mitre",
-          "sourceName": "MITRE CVE.org (SonicWall CNA)",
-          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-152654",
-          "date": "Dec 17, 2026"
         }
       ]
     },

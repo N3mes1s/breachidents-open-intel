@@ -1,15 +1,53 @@
 # breachidents-open-intel
 
-Structured, citation-backed security incident timelines, standalone advisory references, reviewed defender references, and verified engineering digests published by [breachidents.com](https://breachidents.com).
+Searchable CISA KEV, CVE, and company breach timelines with verified primary sources, SHA-256 receipts, and open JSON datasets published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-31` | Stories indexed: `241` | Tracked advisories: `78` (`23` standalone) | Reviewed defender refs: `215`
+Snapshot date (UTC): `2026-12-31` | Stories indexed: `241` | Verified CISA KEV hubs: `31` | Tracked advisories: `80` (`33` standalone) | Reviewed defender refs: `215`
+
+## Recently Added CISA KEV Entries
+
+| CVE | Product | KEV Added | Company Dossier | Primary Evidence |
+| --- | --- | --- | --- | --- |
+| [`CVE-2026-107101`](https://breachidents.com/advisories/CVE-2026-107101) | Trellix HX Console | 2026-12-30 | [trellix-hx-endpoint-security](https://breachidents.com/companies/trellix-hx-endpoint-security) | [Primary receipt](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30) |
+| [`CVE-2026-107105`](https://breachidents.com/advisories/CVE-2026-107105) | Trellix HX Console | 2026-12-30 | [trellix-hx-endpoint-security](https://breachidents.com/companies/trellix-hx-endpoint-security) | [Primary receipt](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30) |
+| [`CVE-2026-13403`](https://breachidents.com/advisories/CVE-2026-13403) | Trellix HX Console | 2026-12-30 | [trellix-hx-endpoint-security](https://breachidents.com/companies/trellix-hx-endpoint-security) | [Primary receipt](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30) |
+| [`CVE-2026-160616`](https://breachidents.com/advisories/CVE-2026-160616) | PaperCut NG/MF | 2026-12-30 | [papercut](https://breachidents.com/companies/papercut) | [Primary receipt](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30) |
+| [`CVE-2026-160618`](https://breachidents.com/advisories/CVE-2026-160618) | PaperCut NG/MF | 2026-12-30 | [papercut](https://breachidents.com/companies/papercut) | [Primary receipt](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30) |
+| [`CVE-2026-160619`](https://breachidents.com/advisories/CVE-2026-160619) | PaperCut MF | 2026-12-30 | [papercut](https://breachidents.com/companies/papercut) | [Primary receipt](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30) |
+| [`CVE-2026-94182`](https://breachidents.com/advisories/CVE-2026-94182) | PaperCut NG/MF | 2026-12-30 | [papercut](https://breachidents.com/companies/papercut) | [Primary receipt](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30) |
+| [`CVE-2026-149358`](https://breachidents.com/advisories/CVE-2026-149358) | CAREL boss Supervisors | 2026-12-29 | [carel-boss-hvac-r-supervisors](https://breachidents.com/companies/carel-boss-hvac-r-supervisors) | [Primary receipt](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073) |
+
+Full verified KEV dataset: [`indexes/kev.md`](indexes/kev.md) | [`data/kev.json`](data/kev.json) | Live hubs: [breachidents.com/advisories](https://breachidents.com/advisories)
+
+## Latest Breach Investigations
+
+| Organization | Vector | Updated (UTC) | Investigation & Receipt |
+| --- | --- | --- | --- |
+| [CAREL \(boss HVAC/R Supervisors\)](https://breachidents.com/companies/carel-boss-hvac-r-supervisors) | API and secrets | 2026-12-31 | [Investigation](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation) / [Receipt](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073) |
+| [Citrix \(Endpoint Management\)](https://breachidents.com/companies/citrix-endpoint-management) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach) / [Receipt](https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-axis-openwall) |
+| [PaperCut](https://breachidents.com/companies/papercut) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) / [Receipt](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin) |
+| [SonicWall SMA 1000](https://breachidents.com/companies/sonicwall-sma-1000) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass) / [Receipt](https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-mitre) |
+| [Trellix \(HX Endpoint Security\)](https://breachidents.com/companies/trellix-hx-endpoint-security) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover) / [Receipt](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403) |
+| [World Wide Web Consortium \(W3C\)](https://breachidents.com/companies/world-wide-web-consortium-w3c) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach) / [Receipt](https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-ghsa-h42g) |
+
+## Attack-Pattern Lookup
+
+- **[Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain)** (38 documented breaches)
+- **[CI supply chain](https://breachidents.com/topics/ci-supply-chain)** (39 documented breaches)
+- **[Leaked cloud key](https://breachidents.com/topics/leaked-cloud-key)** (2 documented breaches)
+- **[Source-control account](https://breachidents.com/topics/source-control-account)** (5 documented breaches)
+- **[API and secrets](https://breachidents.com/topics/api-and-secrets)** (26 documented breaches)
+- **[Server and web RCE](https://breachidents.com/topics/server-and-web-rce)** (37 documented breaches)
+- **[Third-party vendor](https://breachidents.com/topics/third-party-vendor)** (21 documented breaches)
+- **[Vector withheld](https://breachidents.com/topics/vector-withheld)** (73 documented breaches)
 
 ## Browsable Indexes
 
-- **[`indexes/chain-disclosures.md`](indexes/chain-disclosures.md)**: Citation-ready vendor supply-chain disclosure trackers (leading with the Yotpo e-commerce SaaS cascade) with permanent `#receipt-` links under CC BY 4.0.
+- **[`indexes/kev.md`](indexes/kev.md)**: Verified CISA Known Exploited Vulnerabilities linked directly to canonical CVE hubs, affected company dossiers, and SHA-256 archived primary receipts.
+- **[`indexes/chain-disclosures.md`](indexes/chain-disclosures.md)**: Citation-ready vendor supply-chain disclosure trackers with permanent `#receipt-` links under CC BY 4.0.
 - **[`indexes/advisories.md`](indexes/advisories.md)**: Verified CVE, GHSA, and vendor advisory lookup linking canonical hubs, investigations, and SHA-256 receipts.
 - **[`indexes/companies.md`](indexes/companies.md)**: Company breach dossiers and vendor review briefs across every documented organization.
-- **[`indexes/topics.md`](indexes/topics.md)**: Attack-pattern taxonomy breakdown (`Server and web RCE`, `CI supply chain`, `Cloud supply chain`, `Leaked cloud key`, `API and secrets`, `Source-control account`, `Third-party vendor`, `Vector withheld`).
+- **[`indexes/topics.md`](indexes/topics.md)**: Attack-pattern taxonomy breakdown across all eight breach vectors.
 
 ### Featured Vendor Disclosure Tracker: Yotpo e-commerce SaaS, 2026
 
@@ -37,32 +75,33 @@ See all 21 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 | Identifier | Organizations | Primary Archives | Canonical Link |
 | --- | --- | ---: | --- |
-| [`GHSA-2hwm-f3w3-mqh4`](https://breachidents.com/advisories#GHSA-2hwm-f3w3-mqh4) | [Bittensor](https://breachidents.com/companies/bittensor) | 1 | [Analysis](https://breachidents.com/incidents/bittensor-dec-2026-risc0-forged-pq-migration-proofs) |
-| [`GHSA-mx29-vmmg-mmhj`](https://breachidents.com/advisories#GHSA-mx29-vmmg-mmhj) | [IronWallet](https://breachidents.com/companies/ironwallet) | 1 | [Analysis](https://breachidents.com/incidents/ironwallet-dec-2026-mcp-server-oidc-supply-chain) |
-| [`CVE-2026-149407`](https://breachidents.com/advisories#CVE-2026-149407) | [Apache Software Foundation](https://breachidents.com/companies/apache-software-foundation) | 1 | [Analysis](https://breachidents.com/incidents/apache-software-foundation-dec-2026-syncope-demo-cve-2026-149407-breach) |
-| [`GHSA-3qhx-g8wc-22mc`](https://breachidents.com/advisories#GHSA-3qhx-g8wc-22mc) | [Model Context Protocol (mcp-kit clones)](https://breachidents.com/companies/model-context-protocol-mcp-kit-clones) | 1 | [Analysis](https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer) |
-| [`GHSA-qhwv-jrh8-jwv4`](https://breachidents.com/advisories#GHSA-qhwv-jrh8-jwv4) | [Model Context Protocol (mcp-kit clones)](https://breachidents.com/companies/model-context-protocol-mcp-kit-clones) | 1 | [Analysis](https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer) |
-| [`GHSA-ww85-xmfm-xwvq`](https://breachidents.com/advisories#GHSA-ww85-xmfm-xwvq) | [Model Context Protocol (mcp-kit clones)](https://breachidents.com/companies/model-context-protocol-mcp-kit-clones) | 1 | [Analysis](https://breachidents.com/incidents/mcp-kit-dec-2026-cross-registry-native-loader-walletstealer) |
-| [`CVE-2026-81735`](https://breachidents.com/advisories#CVE-2026-81735) | [ByteDance (UI-TARS)](https://breachidents.com/companies/bytedance-ui-tars) | 2 | [Analysis](https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm) |
-| [`GHSA-p68p-fq8j-3639`](https://breachidents.com/advisories#GHSA-p68p-fq8j-3639) | [ByteDance (UI-TARS)](https://breachidents.com/companies/bytedance-ui-tars) | 1 | [Analysis](https://breachidents.com/incidents/bytedance-ui-tars-dec-2026-cve-2026-81735-mcp-rce-unpatched-npm) |
-| [`CVE-2026-90436`](https://breachidents.com/advisories#CVE-2026-90436) | [Citrix (Endpoint Management)](https://breachidents.com/companies/citrix-endpoint-management) | 2 | [Analysis](https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach) |
+| [`CVE-2026-107101`](https://breachidents.com/advisories/CVE-2026-107101) | [Trellix \(HX Endpoint Security\)](https://breachidents.com/companies/trellix-hx-endpoint-security) | 3 | [Analysis](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover) |
+| [`CVE-2026-107105`](https://breachidents.com/advisories/CVE-2026-107105) | [Trellix \(HX Endpoint Security\)](https://breachidents.com/companies/trellix-hx-endpoint-security) | 3 | [Analysis](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover) |
+| [`CVE-2026-13403`](https://breachidents.com/advisories/CVE-2026-13403) | [Trellix \(HX Endpoint Security\)](https://breachidents.com/companies/trellix-hx-endpoint-security) | 3 | [Analysis](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover) |
+| [`CVE-2026-149358`](https://breachidents.com/advisories/CVE-2026-149358) | [CAREL \(boss HVAC/R Supervisors\)](https://breachidents.com/companies/carel-boss-hvac-r-supervisors) | 4 | [Analysis](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation) |
 | [`CVE-2026-150054`](https://breachidents.com/advisories#CVE-2026-150054) | [PaperCut](https://breachidents.com/companies/papercut) | 1 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
-| [`CVE-2026-160616`](https://breachidents.com/advisories#CVE-2026-160616) | [PaperCut](https://breachidents.com/companies/papercut) | 1 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
+| [`CVE-2026-152654`](https://breachidents.com/advisories/CVE-2026-152654) | [SonicWall SMA 1000](https://breachidents.com/companies/sonicwall-sma-1000) | 2 | [Analysis](https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass) |
+| [`CVE-2026-160616`](https://breachidents.com/advisories/CVE-2026-160616) | [PaperCut](https://breachidents.com/companies/papercut) | 2 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 | [`CVE-2026-160617`](https://breachidents.com/advisories#CVE-2026-160617) | [PaperCut](https://breachidents.com/companies/papercut) | 1 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
+| [`CVE-2026-160618`](https://breachidents.com/advisories/CVE-2026-160618) | [PaperCut](https://breachidents.com/companies/papercut) | 2 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
+| [`CVE-2026-160619`](https://breachidents.com/advisories/CVE-2026-160619) | [PaperCut](https://breachidents.com/companies/papercut) | 2 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
+| [`CVE-2026-160620`](https://breachidents.com/advisories#CVE-2026-160620) | [PaperCut](https://breachidents.com/companies/papercut) | 1 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
+| [`CVE-2026-160621`](https://breachidents.com/advisories#CVE-2026-160621) | [PaperCut](https://breachidents.com/companies/papercut) | 1 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 
 ### Recent Material Changes
 
+- **2026-12-31** (Rev B) [CAREL \(boss HVAC/R Supervisors\)](https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#rev-revb): Archived official CISA KEV catalog 2026.12.30 entry confirming CVE-2026-149358 (CAREL boss Supervisors Use of Weak Credentials) was added Dec 29, 2026 with a Jan 1, 2027 federal remediation deadline, closing the 8-day lag behind EU national CERT alerts.
+- **2026-12-31** (Rev B) [Citrix \(Endpoint Management\)](https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#rev-revb): Archived official MITRE CVE 5.2 CNA record (published Nov 6, 2026 by Apache) and CISA KEV catalog 2026.12.30 entry for CVE-2026-90436 (added Nov 18, 2026, due Nov 21, 2026).
+- **2026-12-31** (Rev C) [PaperCut](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#rev-revc): Archived CISA KEV catalog 2026.12.30 entries confirming active exploitation of four PaperCut NG/MF vulnerabilities added Dec 30 (CVE-2026-94182, CVE-2026-160616, CVE-2026-160618, and CVE-2026-160619) with federal deadlines of Jan 2 and Jan 13, 2027, plus MITRE CNA record for CVE-2026-94182.
+- **2026-12-31** (Rev B) [SonicWall SMA 1000](https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#rev-revb): Archived official CISA KEV catalog 2026.12.30 entry confirming CVE-2026-152654 (SonicWall SMA1000 Appliances Authentication Bypass) was added Dec 28, 2026 with a Dec 31 federal deadline, ten days after our initial alert.
+- **2026-12-31** (Rev B) [Trellix \(HX Endpoint Security\)](https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#rev-revb): Archived CISA KEV catalog 2026.12.30 entries confirming CISA added all three Trellix HX Console vulnerabilities (CVE-2026-13403, CVE-2026-107101, CVE-2026-107105) on Dec 30 with a Jan 2, 2027 federal deadline, closing the 14-day lag behind ENISA EUVD KEV.
+- **2026-12-31** (Rev B) [World Wide Web Consortium \(W3C\)](https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#rev-revb): Archived GitHub CNA MITRE record for CVE-2026-161211 (published Dec 28, 2026) and CISA KEV catalog 2026.12.30 entry adding CVE-2026-161211 (Validator Nu.Validator) on Dec 29 with a Jan 1, 2027 remediation deadline.
 - **2026-12-31** (Rev B) [Maybank Singapore](https://breachidents.com/incidents/maybank-singapore-dec-2026-maybank2u-web-cyberattack-227k-transfers#rev-revb): Upgraded root cause from Vector withheld to confirmed API and secrets (dual authentication & 2FA bypass) using the December 30 joint CSA and MAS press release confirming two weaknesses in Maybank's proprietary consumer internet banking app, full customer reimbursement, branch credential resets, ongoing pre-relaunch testing, and clean checks across other key Singapore banks.
 - **2026-12-31** (Published) [Mazda Motor Corporation](https://breachidents.com/incidents/mazda-dec-2026-auth-server-vulnerability-10831-accounts): On December 30, 2026, Mazda disclosed a December 24 to 25 vulnerability exploit on an internal authentication server exposing up to 10,831 staff, dealer, and supplier accounts (names, emails, IDs, passwords) and forcing partner system shutdowns while customer data stayed safe. How they got in: Unnamed vulnerability exploited on Mazda internal auth server Dec 24–25; CVE withheld. What stayed safe: Mazda customer personal information and credit card details stayed unaffected.
-- **2026-12-31** (Rev B) [Crypto-Wallet MCP Clones](https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#rev-revb): Expanded coverage after eight additional campaign 2026-12-metamask-mcp PyPI advisories published December 31 at 03:30 UTC (total 12 packages across 0.1.0, 0.2.0, and 0.3.0 waves), documenting Wave 3 _blob.py zlib obfuscation, CI/sandbox/2-day-dormancy evasion, rotated channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598, and live 04:23 UTC PyPI HTTP 404 purge across all 12 packages.
-- **2026-12-30** (Published) [Connections](https://breachidents.com/incidents/connections-dec-2026-wetu-itinerary-customer-data-breach): Belgian travel agency Connections confirmed that the December 2026 cyberattack on digital itinerary vendor Wetu exposed customer names, emails, travel dates, flights, hotels, and activities while core reservations stayed separate and valid. How they got in: Upstream Wetu error-log and API-key intrusion exposed synced trip itineraries. What stayed safe: Connections' core booking system and all customer travel reservations stayed unaffected.
-- **2026-12-30** (Published) [Crypto-Wallet MCP Clones](https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy): Twelve coordinated PyPI packages impersonating crypto-wallet MCP servers (campaign 2026-12-metamask-mcp) expanded across 3 waves from setup.py stealers into zlib-obfuscated, sandbox-evading daemons rotating ntfy.sh channels and hijacking EVM/BTC/XMR clipboards. How they got in: Twelve PyPI wallet MCP packages evolve from install hooks to sandbox-evading blobs. What stayed safe: Official MetaMask, OKX, Phantom, and Rabby repositories and wallets stayed unaffected.
-- **2026-12-30** (Published) [Wetu](https://breachidents.com/incidents/wetu-dec-2026-error-log-api-keys-3616-operators-breach): Travel itinerary platform Wetu disclosed a 28-day breach starting Dec 1 through an exposed internal error log, 18 misused client API keys, and an exploited login-email takeover bug hitting 3,616 operator accounts (1,523 deleted) and 350k to 400k traveller records, cascading to Connections. How they got in: Exposed internal error log, staff session, 18 API keys, and email-change takeover flaw. What stayed safe: Wetu file servers and dedicated passport, DOB, medical, and payment-card fields stayed unaffected.
-- **2026-12-30** (Published) [Zoho](https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach): On December 30, 2026, Zoho disclosed that attackers socially engineered two employees and used one work account to copy customer contact, contract, invoice, and support records while Zoho app data, logins, and payment cards stayed unaffected. How they got in: Social engineering compromised two Zoho work accounts; one copied CRM customer records. What stayed safe: Customer Zoho app data, passwords, tokens, card numbers, and bank accounts stayed unaffected.
-- **2026-12-30** (Published) [Aéroports de la Côte d'Azur](https://breachidents.com/incidents/aeroports-cote-azur-dec-2026-isoskele-passenger-data-breach): Aéroports de la Côte d'Azur (Nice Airport) disclosed on December 24, 2026 that a cyberattack on marketing vendor Isoskèle exposed online customer names, dates of birth, contact details, and client IDs while banking data and airport IT held safe. How they got in: Cyberattack on external marketing vendor Isoskèle exposed synced online client PII. What stayed safe: Airport IT infrastructure, online services, and customer banking details stayed unaffected.
 
 ## Machine-Readable Datasets & Schemas
 
+- [`data/kev.json`](data/kev.json): Verified CISA KEV catalog entries mapped 1:1 to eligible standalone advisory hubs, company dossiers, receipt permalinks, and primary source SHA-256 digests.
 - [`data/incidents.json`](data/incidents.json): Structured index of every published incident with entry-path evidence states (`confirmed`, `inferred`, `withheld`), confirmed vs reported safety boundaries, canonical URLs, and SHA-256 fingerprinted primary source links.
 - [`data/advisories.json`](data/advisories.json): Standalone multi-disclosure advisory and CVE reference records deduplicated strictly by underlying document SHA-256.
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
@@ -77,6 +116,8 @@ See all 21 documented multi-company vendor chains in [`indexes/chain-disclosures
 - Full investigations and interactive attack diagrams: https://breachidents.com
 - Advisory directory: https://breachidents.com/advisories
 - Live editorial changelog: https://breachidents.com/changes
+- Primary RSS feed: https://breachidents.com/feed.xml
+- Primary JSON feed: https://breachidents.com/feed.json
 - Updates RSS feed: https://breachidents.com/updates.xml
 - Updates JSON feed: https://breachidents.com/updates.json
 - LLM / agent index: https://breachidents.com/llms.txt

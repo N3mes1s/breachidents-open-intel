@@ -1,0 +1,597 @@
+{
+  "schemaVersion": "1.0.0",
+  "asOfUtcDay": "2026-12-31",
+  "source": "https://breachidents.com",
+  "license": "CC-BY-4.0",
+  "count": 31,
+  "entries": [
+    {
+      "id": "CVE-2026-107101",
+      "dateAdded": "2026-12-30",
+      "product": "Trellix HX Console",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-107101",
+      "companyUrls": [
+        "https://breachidents.com/companies/trellix-hx-endpoint-security"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30",
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107101",
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev"
+      ],
+      "sourceSha256": [
+        "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+        "b7eb852cff605929b44a611514e7a9d40ee7d6bad589caecf89297d0d075b4ae",
+        "cf731b554d2653025cd9de4317819066da11c7137e847469fdd0162a389625b2"
+      ]
+    },
+    {
+      "id": "CVE-2026-107105",
+      "dateAdded": "2026-12-30",
+      "product": "Trellix HX Console",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-107105",
+      "companyUrls": [
+        "https://breachidents.com/companies/trellix-hx-endpoint-security"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30",
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-107105",
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev"
+      ],
+      "sourceSha256": [
+        "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+        "6bd40a8d8eb73f161096292ab57459b1c8c6eaaf11b3ddb1fdd282d8cd1211a5",
+        "b7eb852cff605929b44a611514e7a9d40ee7d6bad589caecf89297d0d075b4ae"
+      ]
+    },
+    {
+      "id": "CVE-2026-13403",
+      "dateAdded": "2026-12-30",
+      "product": "Trellix HX Console",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-13403",
+      "companyUrls": [
+        "https://breachidents.com/companies/trellix-hx-endpoint-security"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cisa-kev-dec30",
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-cve-13403",
+        "https://breachidents.com/incidents/trellix-hx-dec-2026-cve-2026-13403-zero-day-edr-takeover#receipt-tx-enisa-kev"
+      ],
+      "sourceSha256": [
+        "011e50e57d0293c202d07b90af1dbab91fd36071cca9d9f5f9058349cee16797",
+        "5bcc7c4bffbc7cac9272e01a46184a07973285f4d64a3fe50edfa14ba1e15249",
+        "b7eb852cff605929b44a611514e7a9d40ee7d6bad589caecf89297d0d075b4ae"
+      ]
+    },
+    {
+      "id": "CVE-2026-160616",
+      "dateAdded": "2026-12-30",
+      "product": "PaperCut NG/MF",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-160616",
+      "companyUrls": [
+        "https://breachidents.com/companies/papercut"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin"
+      ],
+      "sourceSha256": [
+        "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+        "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294"
+      ]
+    },
+    {
+      "id": "CVE-2026-160618",
+      "dateAdded": "2026-12-30",
+      "product": "PaperCut NG/MF",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-160618",
+      "companyUrls": [
+        "https://breachidents.com/companies/papercut"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin"
+      ],
+      "sourceSha256": [
+        "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+        "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294"
+      ]
+    },
+    {
+      "id": "CVE-2026-160619",
+      "dateAdded": "2026-12-30",
+      "product": "PaperCut MF",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-160619",
+      "companyUrls": [
+        "https://breachidents.com/companies/papercut"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec29-bulletin"
+      ],
+      "sourceSha256": [
+        "47713edc7418e48be82f3c422033b07e4bad28f30df06881c699a9f3f9745dcf",
+        "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294"
+      ]
+    },
+    {
+      "id": "CVE-2026-94182",
+      "dateAdded": "2026-12-30",
+      "product": "PaperCut NG/MF",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-94182",
+      "companyUrls": [
+        "https://breachidents.com/companies/papercut"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-cisa-kev-dec30",
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-dec10-bulletin",
+        "https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain#receipt-pc-mitre-94182"
+      ],
+      "sourceSha256": [
+        "6acf78d3c4a954c6f2f5de9a8965c82f1287fea8263963977b9b4c768a6f5294",
+        "b456957e7515010edd47c4e72b2ce0aa4498e8e8da46d4f842bdc60c5868a93b",
+        "f58321a66fa0b964315001b10efb1177c4e13ebad2a5e7f7febacc294f1c4dfb"
+      ]
+    },
+    {
+      "id": "CVE-2026-149358",
+      "dateAdded": "2026-12-29",
+      "product": "CAREL boss Supervisors",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-149358",
+      "companyUrls": [
+        "https://breachidents.com/companies/carel-boss-hvac-r-supervisors"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-adv-26073",
+        "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-certfr-1750",
+        "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-cisa-kev-dec29",
+        "https://breachidents.com/incidents/carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation#receipt-carel-csirt-ita"
+      ],
+      "sourceSha256": [
+        "34d424ba35a568f1543878166d8c136f9d347c2d2817a2ed28c5405b8c16fe9d",
+        "36ee7ba651ae818906287e8478c693b6481ce20a5d5910b00b268a20fd175d95",
+        "b070e2a235b9bd4c817941164b0aaf839d77e41bba011edb9a5f41daee7024f1",
+        "d0c3499a2d160bd062cf26ade558475ac496b8be8da99416613a20bcbf55e50a"
+      ]
+    },
+    {
+      "id": "CVE-2026-161211",
+      "dateAdded": "2026-12-29",
+      "product": "Nu HTML Checker",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-161211",
+      "companyUrls": [
+        "https://breachidents.com/companies/world-wide-web-consortium-w3c"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-cisa-kev-dec29",
+        "https://breachidents.com/incidents/w3c-dec-2026-nu-html-checker-ghsa-h42g-x9f9-rgvr-rce-breach#receipt-w3c-mitre-161211"
+      ],
+      "sourceSha256": [
+        "1867a5598b87b16ef5f553ea9ca00d6282b15bf70cbcc39bb9ddf0130c0cac8b",
+        "24782d73237197a52071aeaaf6defacc320071d2c665cc066eeeef6ca01c5a23"
+      ]
+    },
+    {
+      "id": "CVE-2026-152654",
+      "dateAdded": "2026-12-28",
+      "product": "SonicWall SMA1000",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152654",
+      "companyUrls": [
+        "https://breachidents.com/companies/sonicwall-sma-1000"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-cisa-kev-dec28",
+        "https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass#receipt-sw-mitre"
+      ],
+      "sourceSha256": [
+        "0b7709d37d52d145fc38749945c3782dfea41fe3c033267e7fe579c6cc3378a2",
+        "290f8506b7de8c00e9ca989d67f3fd9530b34e037a477a4d136cabba5707a0fb"
+      ]
+    },
+    {
+      "id": "CVE-2026-125615",
+      "dateAdded": "2026-12-23",
+      "product": "Six Apart (Movable Type)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-125615",
+      "companyUrls": [
+        "https://breachidents.com/companies/six-apart-movable-type"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cisa-kev",
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-125615",
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-73624238",
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-932"
+      ],
+      "sourceSha256": [
+        "079a26fce0410b056fad360a12d15b92057181d9460fbbbc958d6cf87f175bd1",
+        "237f813debd968eaa723e52d9e3adb6583ede1cb24ae19941195f70906875641",
+        "31e2cad6db4fc27eb8500703a515136c48d9d514d1ad961da73fcfd2bfa265c7",
+        "ad2e318b3df04c551b92980820e87e8b91fb0080709d984a500f2fe80f3b678e"
+      ]
+    },
+    {
+      "id": "CVE-2026-144980",
+      "dateAdded": "2026-12-23",
+      "product": "Six Apart (Movable Type)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-144980",
+      "companyUrls": [
+        "https://breachidents.com/companies/six-apart-movable-type"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cisa-kev",
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-cve-144980",
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-jvn-87281170",
+        "https://breachidents.com/incidents/six-apart-movable-type-dec-2026-cve-2026-125615-144980-kev#receipt-mt-sixapart-933"
+      ],
+      "sourceSha256": [
+        "03ef0c92d389d5e8c05d13def83ead7dcd451a2976c5f76c02180c64a0e753fe",
+        "079a26fce0410b056fad360a12d15b92057181d9460fbbbc958d6cf87f175bd1",
+        "295f81df75a593c512f4f79de63170e850a8aec8f2cab4b9d3ff69a0524bffe7",
+        "309d57dea7b8bf5bc5fcf9d62d14a0c0c121e36dcde2d7143cc0d074e05e3c10"
+      ]
+    },
+    {
+      "id": "CVE-2026-156441",
+      "dateAdded": "2026-12-23",
+      "product": "Quantum (CatDV Server)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-156441",
+      "companyUrls": [
+        "https://breachidents.com/companies/quantum-catdv-server"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cisa-kev",
+        "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156441"
+      ],
+      "sourceSha256": [
+        "2f466a7edb73453b799292f029754ff511b6cc0b0afe892c2280c3faa345ec46",
+        "c70d5b7a39df78a0c6f0aa3e674bdb99a4f577c033a40ba4178d8f749a471ae3"
+      ]
+    },
+    {
+      "id": "CVE-2026-156442",
+      "dateAdded": "2026-12-23",
+      "product": "Quantum (CatDV Server)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-156442",
+      "companyUrls": [
+        "https://breachidents.com/companies/quantum-catdv-server"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cisa-kev",
+        "https://breachidents.com/incidents/quantum-catdv-dec-2026-cve-2026-156441-156442-zero-day-kev#receipt-qc-cve-156442"
+      ],
+      "sourceSha256": [
+        "2f466a7edb73453b799292f029754ff511b6cc0b0afe892c2280c3faa345ec46",
+        "790f1b5fc0112a8a3be073a2e063a5ee4d2b49757228fb8614c39251626b79c6"
+      ]
+    },
+    {
+      "id": "CVE-2026-138442",
+      "dateAdded": "2026-12-22",
+      "product": "ServiceNow",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-138442",
+      "companyUrls": [
+        "https://breachidents.com/companies/servicenow"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-cisa-kev",
+        "https://breachidents.com/incidents/servicenow-dec-2026-ai-platform-cve-2026-138442-sandbox-escape#receipt-sn-mitre"
+      ],
+      "sourceSha256": [
+        "003f50811831b11becff6c5bef4f9dcfc8382c2d9b309e9c3d9cc7bdf890dc5e",
+        "e0bbc1c8b5c695ecda672a29722a1a2caffd0a30050bc104f5a8f64e26e1890b"
+      ]
+    },
+    {
+      "id": "CVE-2026-145459",
+      "dateAdded": "2026-12-22",
+      "product": "Apple (iOS & iPadOS)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-145459",
+      "companyUrls": [
+        "https://breachidents.com/companies/apple-ios-ipados"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-150281",
+        "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-cisa-kev-dec22",
+        "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-maddie-x",
+        "https://breachidents.com/incidents/apple-dec-2026-ios-mobilebackup-cve-2026-145459-zero-day#receipt-ap-mitre-145459"
+      ],
+      "sourceSha256": [
+        "0b9d46f0607c9e4869ad32c875922324afe4f5214bcb78c23bbccb110d617393",
+        "22b375fc06d95dcba0e0f499bd9f94e3267ff0f21466d33dbad0c6e860e50a34",
+        "44d836847b0d4490a34e6a9678c5f7c30cc52554442bbc5ce48965c5699b42cd",
+        "53769a7a81bceeb22d53fdac6ade84db6ee4f1babe0610d6720b42a9d895daf3"
+      ]
+    },
+    {
+      "id": "CVE-2026-146868",
+      "dateAdded": "2026-12-18",
+      "product": "Mitel",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-146868",
+      "companyUrls": [
+        "https://breachidents.com/companies/mitel"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-cisa-kev",
+        "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+        "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre"
+      ],
+      "sourceSha256": [
+        "285c63442233471a098dd027a44ee45b2d7b9089e18d1f7f1e1c9a54167ab67a",
+        "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+        "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8"
+      ]
+    },
+    {
+      "id": "CVE-2026-146888",
+      "dateAdded": "2026-12-18",
+      "product": "Mitel",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-146888",
+      "companyUrls": [
+        "https://breachidents.com/companies/mitel"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-cisa-kev",
+        "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-misa",
+        "https://breachidents.com/incidents/mitel-dec-2026-micollab-misa-2026-0015-eight-exploited-cves#receipt-mt-mitre"
+      ],
+      "sourceSha256": [
+        "285c63442233471a098dd027a44ee45b2d7b9089e18d1f7f1e1c9a54167ab67a",
+        "ada7f9f2bf6055f7795e9a187084d7f59bdd8d858961593ac1df1f9347617a18",
+        "ffda1567712af684c0986fce46b384b690636cdba31cb3104fc9e2d937c4cff8"
+      ]
+    },
+    {
+      "id": "CVE-2026-152070",
+      "dateAdded": "2026-12-18",
+      "product": "Acronis",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152070",
+      "companyUrls": [
+        "https://breachidents.com/companies/acronis"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-cisa-kev",
+        "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-70"
+      ],
+      "sourceSha256": [
+        "3e5d19d0def1172f5e377c07cabf067c02d7f720cc2aa2b8bdb5260b56fd1b59",
+        "45e86713887097c81f5c1135dabecf804922fd3aa8487a5456034d5a69d81334"
+      ]
+    },
+    {
+      "id": "CVE-2026-152079",
+      "dateAdded": "2026-12-18",
+      "product": "Acronis",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-152079",
+      "companyUrls": [
+        "https://breachidents.com/companies/acronis"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-cisa-kev",
+        "https://breachidents.com/incidents/acronis-dec-2026-cpanel-backup-cve-2026-152079-152070-lpe#receipt-ac-mitre-79"
+      ],
+      "sourceSha256": [
+        "2587781d7ee533b7a7b4f7f02a0f6b15bc1ccde6ff0bd009ba3a9c53229eaab2",
+        "45e86713887097c81f5c1135dabecf804922fd3aa8487a5456034d5a69d81334"
+      ]
+    },
+    {
+      "id": "CVE-2026-133146",
+      "dateAdded": "2026-12-17",
+      "product": "Ping Identity (PingAM)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-133146",
+      "companyUrls": [
+        "https://breachidents.com/companies/ping-identity-pingam"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-kev",
+        "https://breachidents.com/incidents/ping-identity-dec-2026-pingam-cve-2026-133146-registration-privesc#receipt-pg-mitre"
+      ],
+      "sourceSha256": [
+        "d4563b4c93082fa6c44613694f87c4c71e65d697c0b128220f3466bfe7c65e69",
+        "ea17a1f98feb59913a8f2c5b907e3abdf4eed9f5fbcb429a8b6fb93eb20dccb5"
+      ]
+    },
+    {
+      "id": "CVE-2026-151754",
+      "dateAdded": "2026-12-17",
+      "product": "Barracuda Networks (Email Security Gateway)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-151754",
+      "companyUrls": [
+        "https://breachidents.com/companies/barracuda-networks-email-security-gateway"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-advisory",
+        "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-kev-dec17",
+        "https://breachidents.com/incidents/barracuda-dec-2026-esg-cve-2026-151754-log-command-injection#receipt-bc-mitre"
+      ],
+      "sourceSha256": [
+        "3c70e8482af3c164b4503443610e00a574f1d7688b3d16493ab46f394a902248",
+        "989ca0f8565929f3b5f7b09cd4304d0536ea475ad0cc52c6b9516fd4dc570dba",
+        "99cbf122a13795ff8ffa78adbc035fcd1b6d52ae9210cd6754ad15d622954801"
+      ]
+    },
+    {
+      "id": "CVE-2026-154269",
+      "dateAdded": "2026-12-17",
+      "product": "Drupal Core (JSON:API)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-154269",
+      "companyUrls": [
+        "https://breachidents.com/companies/drupal-core-json-api"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-kev-dec17",
+        "https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass#receipt-dr-sa-core"
+      ],
+      "sourceSha256": [
+        "21aa3dfc3ad5c29d004c00b88ee318ecd734717d24d0ed738f79ba0a7fcd8482",
+        "e1be3506e94e02c4dd231f01de149418f296038f2f73614515e11575671e7f85"
+      ]
+    },
+    {
+      "id": "CVE-2026-131524",
+      "dateAdded": "2026-12-16",
+      "product": "Cisco (Secure Firewall ASA & FTD)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-131524",
+      "companyUrls": [
+        "https://breachidents.com/companies/cisco-secure-firewall-asa-ftd"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cisa-kev",
+        "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-cve-nvd",
+        "https://breachidents.com/incidents/cisco-dec-2026-asa-ftd-vpn-rce-cve-2026-131524#receipt-cs-psirt-rce"
+      ],
+      "sourceSha256": [
+        "45798f2c1efdf6c949710694d39f5f8d9507d54ecd3a8b39b3867596c2961d91",
+        "4d56da80bd5cbff30363a3de76a3b05b90c98e3eeb7c3c806f3645bafa8b9642",
+        "7a8f607528bc2d868e7377c4e3afd6de90e75d392034a754cedb9ea8c971200b"
+      ]
+    },
+    {
+      "id": "CVE-2026-142383",
+      "dateAdded": "2026-12-16",
+      "product": "Fortinet (FortiWeb)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142383",
+      "companyUrls": [
+        "https://breachidents.com/companies/fortinet-fortiweb"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-cisa-kev",
+        "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-mitre-cve",
+        "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt",
+        "https://breachidents.com/incidents/fortinet-dec-2026-fortiweb-cve-2026-142383-auth-bypass#receipt-fw-psirt-dec18"
+      ],
+      "sourceSha256": [
+        "318358a29d7e3c3f3de819c95d2d8b89416a262ed64f37feadeb9ccbcb556554",
+        "90ac8cfcb0d08ac5ce9848ef09f3a2c5441f51db2499e26a900a1c64a10c548d",
+        "aa7739b09c0fc6a2a6b2bdfb3b74f5fc0a0bb421e58068c4f7c1dda54434579c",
+        "d08436aeaa4d84b4f50b1532586e1ae8a6cfeebeea499d2c06479d70685ec14a"
+      ]
+    },
+    {
+      "id": "CVE-2026-145705",
+      "dateAdded": "2026-12-16",
+      "product": "Microsoft IIS (NemesIIS)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-145705",
+      "companyUrls": [
+        "https://breachidents.com/companies/etherscan",
+        "https://breachidents.com/companies/microsoft-iis-nemesiis"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+        "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev-145705",
+        "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-msrc-145705"
+      ],
+      "sourceSha256": [
+        "557e04bd473d3f58b5c53cfa72d481091b37a23295aab34f1e47fa1c09917462",
+        "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
+        "b9c34325ed1783a3d084cb9dd8513d5d923aabf6b6f5807463b4e27c7e31b6cc"
+      ]
+    },
+    {
+      "id": "CVE-2026-142748",
+      "dateAdded": "2026-12-13",
+      "product": "Microsoft IIS (NemesIIS)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-142748",
+      "companyUrls": [
+        "https://breachidents.com/companies/etherscan",
+        "https://breachidents.com/companies/microsoft-iis-nemesiis",
+        "https://breachidents.com/companies/trend-micro"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-status-q6ybsk24b2rw",
+        "https://breachidents.com/incidents/etherscan-dec-2026-nemesiis-iis2bleed-server-breach#receipt-es-x-disclosure",
+        "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-cisa-kev",
+        "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-lupovis-ai-dec14",
+        "https://breachidents.com/incidents/nemesiis-dec-2026-iis-rce-artex-global-campaign#receipt-nm-microsoft-dec11",
+        "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-announce-jp",
+        "https://breachidents.com/incidents/trend-micro-dec-2026-nemesiis-iis-data-breach#receipt-tm-slcyber-advisory"
+      ],
+      "sourceSha256": [
+        "0e43e29becff074bc5bfcb492a9f1585f2d95a138653540831fccd739e02446e",
+        "168e287a6786e3d9bf3a4f03c5cde8e837efa5a4e04d1faa076686f52f3beeaf",
+        "5f4c2b7bcc3b51a883c352d5edff85469f34345ec986b6fb7ab177246d33a10e",
+        "757fa3b04db2f3f9d71e7bf509f91d2b375f2cdc133f2630faca74d6060244cb",
+        "ac54da0bf10f00c221c97e356bc184325d3886c5fa263fa36691bc661550318d",
+        "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af",
+        "dd50eebb8d7c3ad11d1fe8f5b71aa83c4101ce7e10ce36f26b25bec5ac29c8c1"
+      ]
+    },
+    {
+      "id": "CVE-2026-140097",
+      "dateAdded": "2026-12-11",
+      "product": "Vite (LILITH_VITE_V3)",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-140097",
+      "companyUrls": [
+        "https://breachidents.com/companies/vite-lilith-vite-v3"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-cisa-kev",
+        "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-ghsa",
+        "https://breachidents.com/incidents/vite-nov-2026-cve-2026-140097-lilith-ai-credential-stealer#receipt-vt-lupovis"
+      ],
+      "sourceSha256": [
+        "04284e40602d59a9e6541150bf64cedfaa53f4e793dda035d1d6f9195da806b8",
+        "66ce365a52e967ab9ce7d59d3c2a8723cc9679d48aada828f8ffdb540607f357",
+        "d1d9caabdaa8586d3d9f71e9af12fa4b79555b080d863c1b3e92b9f808f216af"
+      ]
+    },
+    {
+      "id": "CVE-2026-131914",
+      "dateAdded": "2026-11-24",
+      "product": "Idunno.AntiCsrf",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-131914",
+      "companyUrls": [
+        "https://breachidents.com/companies/idunno-anticsrf"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-kev",
+        "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mandiant",
+        "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-mitre",
+        "https://breachidents.com/incidents/idunno-anticsrf-nov-2026-cve-2026-131914-aspnet-deserialization-rce#receipt-id-nvd"
+      ],
+      "sourceSha256": [
+        "012cb0df0544b52c2e681c269c08ff5b9baeb57a205c1b52c5da7096a91b2122",
+        "9b0188dc406c299a91c9c71a3f9e41e075f369619d8c10686ad0b6251ce8f9e4",
+        "bb39c0235ca7894f123ec3b3d67c2e34580c57905964ed0a2c9d970535656ea9",
+        "e39819498ad654f6516d0b43192df5f2eb6a2ded9d79f46f096323e2e6c62e81"
+      ]
+    },
+    {
+      "id": "CVE-2026-90436",
+      "dateAdded": "2026-11-18",
+      "product": "Apache Axis 1.x / Citrix CEM",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2026-90436",
+      "companyUrls": [
+        "https://breachidents.com/companies/citrix-endpoint-management"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-axis-openwall",
+        "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-cisa-kev",
+        "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-mitre-90436",
+        "https://breachidents.com/incidents/citrix-endpoint-management-dec-2026-apache-axis-rce-cloud-breach#receipt-cx-rp15-apns"
+      ],
+      "sourceSha256": [
+        "052225687c1ae97783ff6f1be80a418ae3921527992ab341a8a63072eac10f84",
+        "22005bd24108b3d2f6a32fd7b2d4aaa27e053e69ff23d4f48733b27e35768f95",
+        "65e0c73147e7b4fa9df25b0d294cce91f2beeab28adae5ea664fb423ca1a4958",
+        "c9a8e973e50d003a098e0fd2f7a085178db0861f5b4baa2441826e635d1b6dbc"
+      ]
+    },
+    {
+      "id": "CVE-2017-10271",
+      "dateAdded": "2022-02-10",
+      "product": "HMRC",
+      "canonicalUrl": "https://breachidents.com/advisories/CVE-2017-10271",
+      "companyUrls": [
+        "https://breachidents.com/companies/hmrc"
+      ],
+      "receiptPermalinks": [
+        "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-kev",
+        "https://breachidents.com/incidents/hmrc-dec-2026-weblogic-cve-2017-10271-8-5m-breach#receipt-hmrc-mitre"
+      ],
+      "sourceSha256": [
+        "534f6f74d5d7a14663b40ce7912354184dd889777b86651bc999d0fd4a412e38",
+        "f234653600e4cad50bba5afe0ae56551306b409b96ebc0e1e1f4e5fc3d0e1d85"
+      ]
+    }
+  ]
+}
