@@ -3,8 +3,37 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 82,
+  "count": 83,
   "advisories": [
+    {
+      "id": "CVE-2026-149566",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-149566",
+      "relation": "cisa-kev",
+      "latestDateValue": "2026-12-31T10:35:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev",
+          "organization": "VMware vCenter (Broadcom)",
+          "companyUrl": "https://breachidents.com/companies/vmware-vcenter-broadcom",
+          "canonicalUrl": "https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev",
+          "title": "VMware vCenter CVE-2026-149566: CISA adds sendmail OS command injection to KEV with 72-hour deadline",
+          "incidentDate": "Dec 17–Dec 30, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "a39693d51e7df3cf7eb094746cc84e72e0f8aab23777c1163705232245b98d00",
+          "receiptId": "vmw-cisa-kev",
+          "permalink": "https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev#receipt-vmw-cisa-kev",
+          "sourceName": "CISA KEV Catalog",
+          "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "date": "Dec 30, 2026"
+        }
+      ]
+    },
     {
       "id": "CVE-2026-160777",
       "eligibleStandalone": false,

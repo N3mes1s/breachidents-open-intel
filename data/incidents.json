@@ -3,8 +3,128 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 248,
+  "count": 250,
   "incidents": [
+    {
+      "slug": "zoho-dec-2026-social-engineering-customer-crm-records-breach",
+      "organization": "Zoho",
+      "title": "Zoho: social engineering of two U.S. staff exposes customer CRM records; ManageEngine cleared",
+      "canonicalUrl": "https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach",
+      "incidentDate": "Dec 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "U.S. staff cred phishing",
+        "detail": "Two U.S. customer-facing Zoho staff tricked into giving login creds; CRM records copied",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Internal customer-records system holding contacts, subscriptions, renewals, invoices, contracts, and sales/support logs",
+      "whatHeldShort": "Customer Zoho app data, passwords, tokens, cards, bank accounts, and ManageEngine stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-31T10:37:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "zh-notice-dec31",
+          "label": "Zoho Blog",
+          "url": "https://blog.zoho.com/general/security-notice.html",
+          "permalink": "https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach#receipt-zh-notice-dec31",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T10:23:39Z",
+          "sha256": "51945f36c46bee3a038d6e530cebb1c257fdd63f97608bf58ea22ccce7e590b7"
+        }
+      ]
+    },
+    {
+      "slug": "subex-dec-2026-employee-systems-data-transfer-customer-remote-access-restriction",
+      "organization": "Subex Limited",
+      "title": "Subex Limited: suspected employee-system data transfers halt customer remote access",
+      "canonicalUrl": "https://breachidents.com/incidents/subex-dec-2026-employee-systems-data-transfer-customer-remote-access-restriction",
+      "incidentDate": "Dec 27–Dec 31, 2026",
+      "incidentDateIso": "2026-12-27",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Suspected unauthorized data transfers on certain employee systems; entry path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Certain Subex employee systems (suspected unauthorized data transfers; scope under verification)",
+      "whatHeldShort": "No material operational or financial impact found yet; customer remote access paused",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T10:36:00.000Z",
+      "modifiedDateValue": "2026-12-31T10:36:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sx-reg30",
+          "label": "Subex Limited (BSE 532348 / NSE SUBEXLTD)",
+          "url": "https://www.subex.com/storage/2026/12/Intimation-under-Reg-30-of-the-SEBI-Listing-Obligations-and-Disclosure-Requirements-Regulations-2015-Security-incidence.pdf.pdf",
+          "permalink": "https://breachidents.com/incidents/subex-dec-2026-employee-systems-data-transfer-customer-remote-access-restriction#receipt-sx-reg30",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T10:26:10Z",
+          "sha256": "4b888cae8a4028877b4b09856bf5a6b670849b63cedaab9bce36b09419b906de"
+        }
+      ]
+    },
+    {
+      "slug": "vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev",
+      "organization": "VMware vCenter (Broadcom)",
+      "title": "VMware vCenter CVE-2026-149566: CISA adds sendmail OS command injection to KEV with 72-hour deadline",
+      "canonicalUrl": "https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev",
+      "incidentDate": "Dec 17–Dec 30, 2026",
+      "incidentDateIso": "2026-12-17",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Sendmail OS cmd injection",
+        "detail": "Admin-authenticated CWE-78 command injection in vCenter sendmail workflow (CVE-2026-149566)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Underlying vCenter appliance OS shell from authenticated admin sendmail input (total technical impact)",
+      "whatHeldShort": "Patched vCenter 8.0 U3n, 9.0.2.0400, and 9.1.2.0100 builds stayed unaffected; unauthenticated callers blocked",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-31T10:35:00.000Z",
+      "modifiedDateValue": "2026-12-31T10:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "vmw-cisa-kev",
+          "label": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev#receipt-vmw-cisa-kev",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T10:23:51Z",
+          "sha256": "a39693d51e7df3cf7eb094746cc84e72e0f8aab23777c1163705232245b98d00"
+        },
+        {
+          "id": "vmw-mitre-cna",
+          "label": "CVE Program (VMware CNA)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-149566",
+          "permalink": "https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev#receipt-vmw-mitre-cna",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-31T10:23:51Z",
+          "sha256": "c266263bfb18bdc6eee2b18c38a8a1274b7003640facaa7310c2fc63e7a4f480"
+        },
+        {
+          "id": "vmw-nvd",
+          "label": "NIST NVD",
+          "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-149566",
+          "permalink": "https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev#receipt-vmw-nvd",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T10:25:20Z",
+          "sha256": "95ea771bbe41f7f4217e61b7c8bd2bfbf13cac2c4775d295c79bd381e97eb322"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-149566"
+      ]
+    },
     {
       "slug": "spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock",
       "organization": "Spain DGT (Directorate-General for Traffic)",
@@ -990,39 +1110,6 @@
           "published": "Dec 30, 2026",
           "savedAt": "2026-12-30T22:25:51Z",
           "sha256": "744826b5d50392328ff7eac723b58397b4e0b7ba0f5152502517566732914bb1"
-        }
-      ]
-    },
-    {
-      "slug": "zoho-dec-2026-social-engineering-customer-crm-records-breach",
-      "organization": "Zoho",
-      "title": "Zoho: social engineering of two employees exposes customer CRM and billing records",
-      "canonicalUrl": "https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach",
-      "incidentDate": "Dec 2026",
-      "incidentDateIso": "2026-12-30",
-      "disclosedDate": "Dec 30, 2026",
-      "vectorFilter": "API and secrets",
-      "initialAccess": {
-        "label": "Employee social engineering",
-        "detail": "Social engineering compromised two Zoho work accounts; one copied CRM customer records",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Internal customer-records system holding contacts, subscriptions, renewals, invoices, contracts, and sales/support logs",
-      "whatHeldShort": "Customer Zoho app data, passwords, tokens, card numbers, and bank accounts stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-30T22:45:00.000Z",
-      "modifiedDateValue": "2026-12-30T22:45:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "zh-notice",
-          "label": "Zoho Blog",
-          "url": "https://blog.zoho.com/general/security-notice.html",
-          "permalink": "https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach#receipt-zh-notice",
-          "published": "Dec 30, 2026",
-          "savedAt": "2026-12-30T22:26:45Z",
-          "sha256": "796061807aa907db45b4f636dc59578b4d726b66ace0ce065b3ddece5d4fd51d"
         }
       ]
     },
