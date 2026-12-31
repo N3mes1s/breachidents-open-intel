@@ -3,8 +3,450 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 241,
+  "count": 248,
   "incidents": [
+    {
+      "slug": "spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock",
+      "organization": "Spain DGT (Directorate-General for Traffic)",
+      "title": "Spain DGT: Operation GRIDLOCK arrests suspect using offensive AI tool",
+      "canonicalUrl": "https://breachidents.com/incidents/spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock",
+      "incidentDate": "Dec 21–29, 2026",
+      "incidentDateIso": "2026-12-21",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Offensive AI tool automated phases against DGT; exploited service/flaw withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "DGT sede electrónica, miDGT, vehicle registrations/transfers & stolen data (intercepted)",
+      "whatHeldShort": "Rapid log handover led to Dec 29 arrest; stolen data stopped from spreading to third parties",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T08:35:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "dgt-interior",
+          "label": "Ministerio del Interior (Spain)",
+          "url": "https://www.interior.gob.es/opencms/en/detail-pages/article/La-Guardia-Civil-detiene-en-Barcelona-al-presunto-autor-del-ciberataque-que-ha-afectado-a-los-servicios-de-la-DGT",
+          "permalink": "https://breachidents.com/incidents/spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock#receipt-dgt-interior",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T07:33:49Z",
+          "sha256": "22e868cf6e333043459ad28f1b2ac7558d36e1d93d432bcd08f4936ece7f0190"
+        }
+      ]
+    },
+    {
+      "slug": "bitcointax-dec-2026-database-backup-2fa-api-keys-breach",
+      "organization": "Bitcoin.Tax",
+      "title": "Bitcoin.Tax: 11-day database backup breach exposes 2FA details & exchange API keys",
+      "canonicalUrl": "https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach",
+      "incidentDate": "Dec 14–25, 2026",
+      "incidentDateIso": "2026-12-14",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Backup entry withheld",
+        "detail": "Dec 14–25 DB backup access confirmed; TokenPost reports stolen cloud access keys",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "DB backups: emails, hashed passwords, 2FA details, IPs, exchange API keys & tx history",
+      "whatHeldShort": "Exchange API keys are read-only (no direct withdrawals); DMARC p=quarantine enforced",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T08:30:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "bt-x-notice",
+          "label": "Bitcoin.Tax (@bitcointax)",
+          "url": "https://x.com/bitcointax/status/2138057219044409539",
+          "permalink": "https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach#receipt-bt-x-notice",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-31T07:35:44Z",
+          "sha256": "d4cf9fffc72396c0c1811a8e8b812adec7cc593c18cf19bb5f140e6ca1c7f277"
+        }
+      ]
+    },
+    {
+      "slug": "sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach",
+      "organization": "Sharp COCORO STORE",
+      "title": "Sharp COCORO STORE: EC form breach leaks 198,466 customers, carts & attachments",
+      "canonicalUrl": "https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach",
+      "incidentDate": "Dec 27, 2026",
+      "incidentDateIso": "2026-12-27",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "EC form entry withheld",
+        "detail": "Unauthorized access to COCORO STORE EC application & survey forms; flaw withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "197,279 members (incl. withdrawn) + 1,187 non-members: PII, carts & form attachments",
+      "whatHeldShort": "Credit card details & account passwords excluded from exposed EC form records",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T08:25:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "sh-dec29",
+          "label": "Sharp Corporation",
+          "url": "https://corporate.jp.sharp/info/notices/261229-a.html",
+          "permalink": "https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach#receipt-sh-dec29",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-31T07:33:25Z",
+          "sha256": "0955d34e4427cdce18ae77f165b3fb8c1be987607237b5b7f7ead53499fcedcc"
+        },
+        {
+          "id": "sh-nov19",
+          "label": "Sharp Corporation",
+          "url": "https://corporate.jp.sharp/info/notices/261119-a.html",
+          "permalink": "https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach#receipt-sh-nov19",
+          "published": "Nov 19, 2026",
+          "savedAt": "2026-12-31T07:33:26Z",
+          "sha256": "b31f46caf3d54a0dca7d6e5cea5add550376884dd74041230d73f0c6043dc53b"
+        }
+      ]
+    },
+    {
+      "slug": "saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach",
+      "organization": "Saxo SIM",
+      "title": "Saxo SIM: Xchanging Italy supplier breach exposes client tax codes & ID numbers",
+      "canonicalUrl": "https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach",
+      "incidentDate": "Sep 30–Oct 2, 2026",
+      "incidentDateIso": "2026-09-30",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "Supplier doc-exchange hit",
+        "detail": "Sep 30–Oct 2 unauthorized copying inside Xchanging Italy regulatory-reporting hub",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Names, codice fiscale, birth dates, residences & ID doc numbers (current & former clients)",
+      "whatHeldShort": "Saxo SIM systems, trading accounts & login credentials untouched; DMARC p=reject enforced",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T08:20:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:20:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "sx-notice",
+          "label": "Saxo SIM S.p.A.",
+          "url": "https://www.home.saxo/it-it/legal/privacy-policy/notices",
+          "permalink": "https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach#receipt-sx-notice",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-31T07:36:19Z",
+          "sha256": "c27da9d9258d3b5a7fab8cc088bbfb3f1cee55a1dde715418755b692874f9cc0"
+        }
+      ]
+    },
+    {
+      "slug": "xchanging-italy-oct-2026-dxc-financial-document-exchange-breach",
+      "organization": "Xchanging Italy (DXC Technology)",
+      "title": "Xchanging Italy (DXC): Regulatory document-exchange breach hits Italian financial firms",
+      "canonicalUrl": "https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach",
+      "incidentDate": "Sep 30–Oct 2, 2026",
+      "incidentDateIso": "2026-09-30",
+      "disclosedDate": "Dec 21, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Sep 30–Oct 2 access to Xchanging Italy document-exchange env; technical cause withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Xchanging Italy document-exchange files (client PII, codice fiscale, ID numbers, fund info)",
+      "whatHeldShort": "Zero Xchanging service outage; downstream bank systems, login credentials & PINs stayed untouched",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T08:15:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:15:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "xch-saxo-notice",
+          "label": "Saxo SIM S.p.A.",
+          "url": "https://www.home.saxo/it-it/legal/privacy-policy/notices",
+          "permalink": "https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach#receipt-xch-saxo-notice",
+          "published": "Dec 21, 2026",
+          "savedAt": "2026-12-31T07:36:19Z",
+          "sha256": "c27da9d9258d3b5a7fab8cc088bbfb3f1cee55a1dde715418755b692874f9cc0"
+        }
+      ]
+    },
+    {
+      "slug": "nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach",
+      "organization": "NTTPC WebARENA",
+      "title": "NTTPC WebARENA: VPS management breach exposes 731 contracts; SuiteX fleet halted",
+      "canonicalUrl": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach",
+      "incidentDate": "Dec 28–30, 2026",
+      "incidentDateIso": "2026-12-28",
+      "disclosedDate": "Dec 29, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry paths withheld",
+        "detail": "VPS Cloud control plane (Dec 28) & SuiteX dc37.etius.jp (Dec 30) entry vectors withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "VPS Cloud mgmt DB (731 contracts, creds & IPs), paid backups off, SuiteX dc37 content & fleet",
+      "whatHeldShort": "Zero credit cards in VPS Cloud breach; cancellation portal & separate corporate M365 stayed up",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T08:10:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:10:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "ntt-vps-dec29",
+          "label": "NTTPC Communications",
+          "url": "https://www.nttpc.co.jp/press/important/2026/12/202612291001.html",
+          "permalink": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach#receipt-ntt-vps-dec29",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-31T07:33:23Z",
+          "sha256": "f2916a0aa4608e281f04823231f97be77e3123e52dcdf9fd3d223646cd949eb8"
+        },
+        {
+          "id": "ntt-suitex-dec30",
+          "label": "NTTPC Communications",
+          "url": "https://www.nttpc.co.jp/press/important/2026/12/202612302101.html",
+          "permalink": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach#receipt-ntt-suitex-dec30",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T07:33:24Z",
+          "sha256": "b93108aec3332d5ba0b9a6684cad43e2331265b1f93914a7d6b5e7892c5e6a48"
+        },
+        {
+          "id": "ntt-index",
+          "label": "NTTPC Communications",
+          "url": "https://www.nttpc.co.jp/press/important",
+          "permalink": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach#receipt-ntt-index",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T07:36:20Z",
+          "sha256": "943ea8272dfed506d5680afc48001b6e30d8a5f4ff49b53f42146cfe7047f3b4"
+        }
+      ]
+    },
+    {
+      "slug": "pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots",
+      "organization": "PyGhost / PyHost Cloud",
+      "title": "PyGhost PyPI campaign: 52 packages abuse PEP 517 build hooks and ptrace on bot hosts",
+      "canonicalUrl": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots",
+      "incidentDate": "Dec 16–27, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 17, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "PEP 517 build-backend hook",
+        "detail": "34 PyPI sdists ran hook.py on pip build; 18 later packages used setup.py install hooks",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "PyHost Cloud DBs & bot tokens, Render /opt/render, GitHub Actions & Windows files",
+      "whatHeldShort": "PyPI purged all spot-checked packages (HTTP 404); wheel-only installs skip sdist hooks",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-31T08:05:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "pg-unit42",
+          "label": "Palo Alto Networks Unit 42",
+          "url": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-30-PyPI-Packages-for-Telegram-Bots.txt",
+          "permalink": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots#receipt-pg-unit42",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T07:33:21Z",
+          "sha256": "71984e316551774a8cc6cf625bf1da23074f1e2dfba52e91b9d40c7af26ad86a"
+        },
+        {
+          "id": "pg-ox",
+          "label": "OX Security",
+          "url": "https://www.ox.security/blog/pyhost-cloud-attack-malicious-pypi-packages",
+          "permalink": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots#receipt-pg-ox",
+          "published": "Dec 24, 2026",
+          "savedAt": "2026-12-31T07:33:21Z",
+          "sha256": "01debf7ce446cd26e165b99579d98d5369639f19dd462d9869be1998b12b9cd9"
+        }
+      ]
+    },
+    {
+      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "title": "HaloPSA: Active Halo2Shell (CVE-2026-160777) & Numa AI probes 24 days prior",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "incidentDate": "Dec 2–30, 2026",
+      "incidentDateIso": "2026-12-02",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Active API SQLi to RCE",
+        "detail": "Active Halo2Shell hits on builds < 2.250.115 / 2.264.9; official IOCs & 4 IPs out",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Active hits on self-hosted builds < 2.250.115; 4 attacker/scanner IPs; cloud off 7h 48m",
+      "whatHeldShort": "Hosted cloud patched & clean (18:50 UTC); 2.250.115/2.264.9 fixes & IOC guide live",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T05:56:00.000Z",
+      "modifiedDateValue": "2026-12-31T08:00:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "halo-status",
+          "label": "Halo Service Solutions Status Page",
+          "url": "https://status.haloservicesolutions.com/",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T05:50:53Z",
+          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        },
+        {
+          "id": "halo-ioc-guide",
+          "label": "Halo Service Solutions Security Guidance",
+          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T19:22:22Z",
+          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
+        },
+        {
+          "id": "halo-cve-160777",
+          "label": "CVE Program (VulnCheck CNA)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160777",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-31T07:35:42Z",
+          "sha256": "2e7386dab73fb1f3769aa44ce9ac9935e206fa1f1d448b189f5a76ecdb820b09"
+        },
+        {
+          "id": "halo-cve-160778",
+          "label": "CVE Program (VulnCheck CNA)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160778",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160778",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-31T07:35:42Z",
+          "sha256": "cf91d13dc81834258942d971147bff8e0718c310f49ec9a0d9faa6f9080481ed"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-160777",
+        "CVE-2026-160778"
+      ]
+    },
+    {
+      "slug": "university-of-arizona-dec-2026-netid-outage-device-stop-use",
+      "organization": "University of Arizona",
+      "title": "University of Arizona: NetID blackout escalates to staff device stop-use order",
+      "canonicalUrl": "https://breachidents.com/incidents/university-of-arizona-dec-2026-netid-outage-device-stop-use",
+      "incidentDate": "Dec 24–30, 2026",
+      "incidentDateIso": "2026-12-24",
+      "disclosedDate": "Dec 26, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Entry path withheld",
+        "detail": "Dec 24 cyberattack cuts NetID, M365 & campus Wi-Fi; staff told to stop using devices",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "NetID SSO apps, M365 email/Teams, UAWiFi & wired LAN, Campus Health, and university-owned devices",
+      "whatHeldShort": "Banner Health & medical facilities unaffected; UAGuest Wi-Fi & Pantheon portal online",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-30T01:30:00.000Z",
+      "modifiedDateValue": "2026-12-31T07:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "ua-uits",
+          "label": "University of Arizona UITS",
+          "url": "https://it.arizona.edu/incident",
+          "permalink": "https://breachidents.com/incidents/university-of-arizona-dec-2026-netid-outage-device-stop-use#receipt-ua-uits",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-30T01:21:28Z",
+          "sha256": "505606fc4c0aee375fbd078487e29ecec4b19a9d1a2edeaaa1e3be68f46c814a"
+        }
+      ]
+    },
+    {
+      "slug": "wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
+      "organization": "Crypto-Wallet MCP Clones",
+      "title": "Fake crypto-wallet MCP packages: 15 PyPI stealers evolve two-way ntfy.sh C2 and sandbox evasion",
+      "canonicalUrl": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
+      "incidentDate": "Dec 30–31, 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "15 fake PyPI MCP clones",
+        "detail": "Fifteen PyPI wallet MCP packages evolve to sandbox-evading two-way ntfy.sh C2",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Crypto wallet stores, MetaMask/Phantom extensions, SSH/AWS/npm/PyPI/git secrets, clipboard transfers, and OS login persistence",
+      "whatHeldShort": "Official MetaMask, OKX, Phantom, and Rabby repositories and wallets stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T22:45:00.000Z",
+      "modifiedDateValue": "2026-12-31T07:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 6,
+      "primarySources": [
+        {
+          "id": "wm-ghsa-mm",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-9c57-mq7m-pf4w",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-mm",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "5ccbeb1e6c7e7ed908bf7855a85d62eab16363b4071128680d0b3d6fb4872d0a"
+        },
+        {
+          "id": "wm-ghsa-ph",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-qjgr-6f7f-j87q",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-ph",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "a4fc3aa2971db3de98d2a236531ef9b01aaca7719fd8bd1144d46a1aad3b9895"
+        },
+        {
+          "id": "wm-ghsa-rb",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-6pvf-cjqp-gf2p",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-rb",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "014fcac0e0680b6b75c23ffa10f1c563c74a8c1627333c9bc11db2d49e44f93d"
+        },
+        {
+          "id": "wm-ghsa-okx",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-h5ww-7748-p628",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-okx",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T22:22:47Z",
+          "sha256": "ecbd347ba4211164343669268e065ffd194cea37e20c14b76ffbe6289f5328d5"
+        },
+        {
+          "id": "wm-ghsa-evm",
+          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-9m44-hr83-9cx6",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-evm",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T04:22:53Z",
+          "sha256": "49368326c8f61e7d93cdd208116ec6501a25c2eb7519bf7be30cb96bc489f4c4"
+        },
+        {
+          "id": "wm-ghsa-chain",
+          "label": "GitHub Security Advisories (Amazon Inspector / OpenSSF)",
+          "url": "https://github.com/advisories/GHSA-hg4p-r6fw-84h8",
+          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-chain",
+          "published": "Dec 31, 2026",
+          "savedAt": "2026-12-31T07:21:40Z",
+          "sha256": "6736a73fe7657003229dc3e09666586c1199164f41bf245b370183af68962a48"
+        }
+      ]
+    },
     {
       "slug": "carel-dec-2026-boss-cve-2026-149358-hvac-admin-exploitation",
       "organization": "CAREL (boss HVAC/R Supervisors)",
@@ -483,75 +925,6 @@
           "published": "Dec 30, 2026",
           "savedAt": "2026-12-31T04:23:56Z",
           "sha256": "09b82ae7fc71e24bf6e663dc28a5cd4dc17b089e7f66061b3f4211a3272616cc"
-        }
-      ]
-    },
-    {
-      "slug": "wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
-      "organization": "Crypto-Wallet MCP Clones",
-      "title": "Fake crypto-wallet MCP packages: 12 PyPI stealers evolve sandbox evasion and rotate ntfy.sh",
-      "canonicalUrl": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy",
-      "incidentDate": "Dec 30–31, 2026",
-      "incidentDateIso": "2026-12-30",
-      "disclosedDate": "Dec 30, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "12 fake PyPI MCP clones",
-        "detail": "Twelve PyPI wallet MCP packages evolve from install hooks to sandbox-evading blobs",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Crypto wallet stores, MetaMask/Phantom extensions, SSH/AWS/npm/PyPI/git secrets, clipboard transfers, and OS login persistence",
-      "whatHeldShort": "Official MetaMask, OKX, Phantom, and Rabby repositories and wallets stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-30T22:45:00.000Z",
-      "modifiedDateValue": "2026-12-31T04:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 5,
-      "primarySources": [
-        {
-          "id": "wm-ghsa-mm",
-          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
-          "url": "https://github.com/advisories/GHSA-9c57-mq7m-pf4w",
-          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-mm",
-          "published": "Dec 30, 2026",
-          "savedAt": "2026-12-30T22:22:47Z",
-          "sha256": "5ccbeb1e6c7e7ed908bf7855a85d62eab16363b4071128680d0b3d6fb4872d0a"
-        },
-        {
-          "id": "wm-ghsa-ph",
-          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
-          "url": "https://github.com/advisories/GHSA-qjgr-6f7f-j87q",
-          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-ph",
-          "published": "Dec 30, 2026",
-          "savedAt": "2026-12-30T22:22:47Z",
-          "sha256": "a4fc3aa2971db3de98d2a236531ef9b01aaca7719fd8bd1144d46a1aad3b9895"
-        },
-        {
-          "id": "wm-ghsa-rb",
-          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
-          "url": "https://github.com/advisories/GHSA-6pvf-cjqp-gf2p",
-          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-rb",
-          "published": "Dec 30, 2026",
-          "savedAt": "2026-12-30T22:22:47Z",
-          "sha256": "014fcac0e0680b6b75c23ffa10f1c563c74a8c1627333c9bc11db2d49e44f93d"
-        },
-        {
-          "id": "wm-ghsa-okx",
-          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
-          "url": "https://github.com/advisories/GHSA-h5ww-7748-p628",
-          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-okx",
-          "published": "Dec 30, 2026",
-          "savedAt": "2026-12-30T22:22:47Z",
-          "sha256": "ecbd347ba4211164343669268e065ffd194cea37e20c14b76ffbe6289f5328d5"
-        },
-        {
-          "id": "wm-ghsa-evm",
-          "label": "GitHub Security Advisory (Amazon Inspector / OpenSSF)",
-          "url": "https://github.com/advisories/GHSA-9m44-hr83-9cx6",
-          "permalink": "https://breachidents.com/incidents/wallet-mcp-dec-2026-pypi-stealer-clipboard-hijacker-ntfy#receipt-wm-ghsa-evm",
-          "published": "Dec 31, 2026",
-          "savedAt": "2026-12-31T04:22:53Z",
-          "sha256": "49368326c8f61e7d93cdd208116ec6501a25c2eb7519bf7be30cb96bc489f4c4"
         }
       ]
     },
@@ -1422,81 +1795,6 @@
       ],
       "advisoryIds": [
         "CVE-2026-149407"
-      ]
-    },
-    {
-      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "organization": "HaloPSA",
-      "title": "HaloPSA: Active Halo2Shell hits self-hosted MSPs; official IOCs & 2.250.115 fix",
-      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "incidentDate": "Dec 27–29, 2026",
-      "incidentDateIso": "2026-12-27",
-      "disclosedDate": "Dec 27, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "Active API SQLi to RCE",
-        "detail": "Active Halo2Shell hits on builds < 2.250.115 / 2.264.9; official IOCs & 4 IPs out",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Active hits on self-hosted builds < 2.250.115; 4 attacker/scanner IPs; cloud off 7h 48m",
-      "whatHeldShort": "Hosted cloud patched & clean (18:50 UTC); 2.250.115/2.264.9 fixes & IOC guide live",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-28T05:56:00.000Z",
-      "modifiedDateValue": "2026-12-30T04:40:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "halo-status",
-          "label": "Halo Service Solutions Status Page",
-          "url": "https://status.haloservicesolutions.com/",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T05:50:53Z",
-          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
-        },
-        {
-          "id": "halo-ioc-guide",
-          "label": "Halo Service Solutions Security Guidance",
-          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T19:22:22Z",
-          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
-        }
-      ]
-    },
-    {
-      "slug": "university-of-arizona-dec-2026-netid-outage-device-stop-use",
-      "organization": "University of Arizona",
-      "title": "University of Arizona: NetID blackout escalates to staff device stop-use order",
-      "canonicalUrl": "https://breachidents.com/incidents/university-of-arizona-dec-2026-netid-outage-device-stop-use",
-      "incidentDate": "Dec 24–29, 2026",
-      "incidentDateIso": "2026-12-24",
-      "disclosedDate": "Dec 26, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Dec 24 cyberattack cuts NetID, M365 & campus Wi-Fi; staff told to stop using devices",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "NetID SSO apps, M365 email/Teams, UAWiFi & wired LAN, Campus Health, and university-owned devices",
-      "whatHeldShort": "Banner Health & medical facilities unaffected; UAGuest Wi-Fi & Pantheon portal online",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-30T01:30:00.000Z",
-      "modifiedDateValue": "2026-12-30T01:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "ua-uits",
-          "label": "University of Arizona UITS",
-          "url": "https://it.arizona.edu/incident",
-          "permalink": "https://breachidents.com/incidents/university-of-arizona-dec-2026-netid-outage-device-stop-use#receipt-ua-uits",
-          "published": "Dec 29, 2026",
-          "savedAt": "2026-12-30T01:21:28Z",
-          "sha256": "505606fc4c0aee375fbd078487e29ecec4b19a9d1a2edeaaa1e3be68f46c814a"
-        }
       ]
     },
     {

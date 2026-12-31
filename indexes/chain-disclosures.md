@@ -1,6 +1,6 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-31` | Documented multi-company chains: `21` | License: `CC BY 4.0`
+Snapshot date (UTC): `2026-12-31` | Documented multi-company chains: `22` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
@@ -21,6 +21,17 @@ Snapshot: 2026-12-31 UTC | Organizations documented: 9 | Canonical chain: https:
 | [Casio](https://breachidents.com/companies/casio) (confirmed link) | Dec 22, 2026 | 1,350,867 JP, US, and UK shopper records (emails, names, phone numbers) synced to Yotpo | Per-country breakdown among Japan, the US, and the UK, exact historical date span of synced shopper records, and how attackers entered | Initial filing | [Casio Computer Co., Ltd. Corporate Release (casio.co.jp)](https://breachidents.com/incidents/casio-dec-2026-yotpo-1-35m-customer-records-breach#receipt-casio-jp-notice) (primary receipt) |
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
+### Xchanging Italy (DXC) financial reporting hub Disclosure Timeline
+
+Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-xchanging-italy-2026-financial-reporting-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [Xchanging Italy (DXC Technology)](https://breachidents.com/companies/xchanging-italy-dxc-technology) (origin) | Dec 21, 2026 | Xchanging Italy document-exchange files (client PII, codice fiscale, ID numbers, fund info) | Initial entry path withheld by vendor | Initial filing | [Saxo SIM S.p.A.](https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach#receipt-xch-saxo-notice) (primary receipt) |
+| [Saxo SIM](https://breachidents.com/companies/saxo-sim) (confirmed link) | Dec 21, 2026 | Names, codice fiscale, birth dates, residences & ID doc numbers (current & former clients) | Does not quantify how many current and former Saxo SIM clients were affected, specify how old the closed-account records were, or state | Initial filing | [Saxo SIM S.p.A.](https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach#receipt-sx-notice) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-xchanging-italy-2026-financial-reporting-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
 ### Isoskèle (La Poste) data marketing Disclosure Timeline
 

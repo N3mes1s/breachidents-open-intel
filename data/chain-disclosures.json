@@ -3,7 +3,7 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 21,
+  "count": 22,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -241,6 +241,66 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "xchanging-italy-2026-financial-reporting-cascade",
+      "title": "Xchanging Italy (DXC) financial reporting hub",
+      "canonicalUrl": "https://breachidents.com/chains#chain-xchanging-italy-2026-financial-reporting-cascade",
+      "summary": "Sep 30 to Oct 2, 2026 unauthorized access to Xchanging Italy's regulatory document-exchange environment copied client PII across Italian financial firms, officially confirmed by Saxo SIM and reported across ~30 firms including Eurizon and Deutsche Bank Italy.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2026-12-31",
+      "disclosures": [
+        {
+          "organization": "Xchanging Italy (DXC Technology)",
+          "companySlug": "xchanging-italy-dxc-technology",
+          "companyUrl": "https://breachidents.com/companies/xchanging-italy-dxc-technology",
+          "storySlug": "xchanging-italy-oct-2026-dxc-financial-document-exchange-breach",
+          "storyUrl": "https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 21, 2026",
+          "disclosureDateIso": "2026-12-21",
+          "confirmedImpact": "Xchanging Italy document-exchange files (client PII, codice fiscale, ID numbers, fund info)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Zero Xchanging service outage; downstream bank systems, login credentials & PINs stayed untouched",
+          "unresolvedQuestion": "Initial entry path withheld by vendor",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "xch-saxo-notice",
+            "label": "Saxo SIM S.p.A.",
+            "permalink": "https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach#receipt-xch-saxo-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "c27da9d9258d3b5a7fab8cc088bbfb3f1cee55a1dde715418755b692874f9cc0"
+          }
+        },
+        {
+          "organization": "Saxo SIM",
+          "companySlug": "saxo-sim",
+          "companyUrl": "https://breachidents.com/companies/saxo-sim",
+          "storySlug": "saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach",
+          "storyUrl": "https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 21, 2026",
+          "disclosureDateIso": "2026-12-21",
+          "confirmedImpact": "Names, codice fiscale, birth dates, residences & ID doc numbers (current & former clients)",
+          "safetyBoundaryConfirmed": false,
+          "safetyBoundaryText": "Saxo SIM systems, trading accounts & login credentials untouched; DMARC p=reject enforced",
+          "unresolvedQuestion": "Does not quantify how many current and former Saxo SIM clients were affected, specify how old the closed-account records were, or state",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "sx-notice",
+            "label": "Saxo SIM S.p.A.",
+            "permalink": "https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach#receipt-sx-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "c27da9d9258d3b5a7fab8cc088bbfb3f1cee55a1dde715418755b692874f9cc0"
           }
         }
       ]

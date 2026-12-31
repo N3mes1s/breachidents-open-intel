@@ -3,8 +3,275 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 215,
+  "count": 223,
   "references": [
+    {
+      "id": "bt-cloud-backup-hardening",
+      "kind": "detection",
+      "storySlug": "bitcointax-dec-2026-database-backup-2fa-api-keys-breach",
+      "organization": "Bitcoin.Tax",
+      "canonicalUrl": "https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-31",
+      "context": "Verifies object-storage encryption, access blocks, and CloudTrail data-event logging on SaaS database backup buckets so unauthorized backup reads trigger alerts within minutes rather than going unlogged for 11 days.",
+      "limitations": "Auditing S3 settings does not rotate leaked static IAM keys or protect application secrets stored unencrypted inside SQL dump files.",
+      "sources": [
+        {
+          "id": "bt-x-notice",
+          "title": "Bitcoin.Tax official X security disclosure (Dec 29, 2026 23:38 UTC)",
+          "permalink": "https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach#receipt-bt-x-notice",
+          "sourceUrl": "https://x.com/bitcointax/status/2138057219044409539",
+          "sha256": "d4cf9fffc72396c0c1811a8e8b812adec7cc593c18cf19bb5f140e6ca1c7f277"
+        },
+        {
+          "id": "bt-tokenpost",
+          "title": "TokenPost report citing compromised cloud access keys & unlogged copies (Dec 30, 2026)",
+          "permalink": "https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach#receipt-bt-tokenpost",
+          "sourceUrl": "https://www.tokenpost.com/news/technology/84388",
+          "sha256": "696487fcef2c6eb541c306bdbbd863c5d428ae6a5f257786897294b7e9d4dc4b"
+        }
+      ],
+      "artifact": {
+        "id": "bt-backup-guard",
+        "filename": "audit-s3-backup-logging.sh",
+        "language": "sh",
+        "description": "Read-only AWS CLI audit checking whether database backup buckets enforce public-access block, separate KMS encryption, and CloudTrail data-event logging (limits step 1 & step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nBUCKET=\"${1:?Usage: $0 <backup-bucket-name>}\"\necho \"=== 1. Check Public Access Block & Bucket Encryption ===\"\naws s3api get-public-access-block --bucket \"${BUCKET}\"\naws s3api get-bucket-encryption --bucket \"${BUCKET}\"\necho \"=== 2. Verify CloudTrail trails capturing S3 data events ===\"\naws cloudtrail describe-trails --query 'trailList[].Name' --output text"
+      }
+    },
+    {
+      "id": "ntt-mail-failover-check",
+      "kind": "detection",
+      "storySlug": "nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach",
+      "organization": "NTTPC WebARENA",
+      "canonicalUrl": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-31",
+      "context": "Audits WebARENA DMARC posture and checks tenant DNS/MX bindings to SuiteX nodes so impacted customers can filter spoofed migration lures and verify failover readiness.",
+      "limitations": "Passive DNS checks cannot show internal VPS VM state or SuiteX filesystem tampering until NTTPC restores customer access.",
+      "sources": [
+        {
+          "id": "ntt-vps-dec29",
+          "title": "NTTPC official notice: WebARENA VPS Cloud management breach (Dec 29, 2026)",
+          "permalink": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach#receipt-ntt-vps-dec29",
+          "sourceUrl": "https://www.nttpc.co.jp/press/important/2026/12/202612291001.html",
+          "sha256": "f2916a0aa4608e281f04823231f97be77e3123e52dcdf9fd3d223646cd949eb8"
+        },
+        {
+          "id": "ntt-suitex-dec30",
+          "title": "NTTPC official notice: WebARENA SuiteX dc37.etius.jp breach & fleet halt (Dec 30, 2026)",
+          "permalink": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach#receipt-ntt-suitex-dec30",
+          "sourceUrl": "https://www.nttpc.co.jp/press/important/2026/12/202612302101.html",
+          "sha256": "b93108aec3332d5ba0b9a6684cad43e2331265b1f93914a7d6b5e7892c5e6a48"
+        },
+        {
+          "id": "ntt-dns",
+          "title": "Passive Dec 31 DNS, CT & RDAP audit of dc37.etius.jp, arena.ne.jp & nttpc.co.jp",
+          "permalink": "https://breachidents.com/incidents/nttpc-webarena-dec-2026-vps-cloud-management-suitex-dc37-breach#receipt-ntt-dns",
+          "sha256": "403a9d0b9a76949d6fe2d6e223e0860946e18001c4481fd647414b8c287b4aa2"
+        }
+      ],
+      "artifact": {
+        "id": "ntt-audit-script",
+        "filename": "check-webarena-posture.sh",
+        "language": "sh",
+        "description": "Read-only DNS and DMARC verification script checking WebARENA and tenant domains for mail spoofing posture and failover readiness (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in dc37.etius.jp etius.jp arena.ne.jp nttpc.co.jp; do\n  printf \"=== _dmarc.%s ===\\n\" \"$d\"\n  dig +tcp +short TXT \"_dmarc.${d}\"\ndone\necho \"=== Verify whether your domain points at WebARENA SuiteX / dc37 ===\"\nTENANT_DOMAIN=\"${1:-example.jp}\"\ndig +tcp +short A \"${TENANT_DOMAIN}\"\ndig +tcp +short MX \"${TENANT_DOMAIN}\""
+      }
+    },
+    {
+      "id": "pg-host-artifact-hunt",
+      "kind": "detection",
+      "storySlug": "pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots",
+      "organization": "PyGhost / PyHost Cloud",
+      "canonicalUrl": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-31",
+      "context": "Audits requirements files, virtualenvs, and container paths for all 52+ PyGhost package families, PEP 517 backend-path=[\".\"] hooks, sitecustomize.py persistence, and /tmp markers.",
+      "limitations": "Cannot detect renamed future PyPI waves once the operator rotates package names; pair with wheel-only pip installs and isolated build containers.",
+      "sources": [
+        {
+          "id": "pg-unit42",
+          "title": "Unit 42 timely threat intel: 52 PyPI build-backend & setup.py packages (Dec 30, 2026)",
+          "permalink": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots#receipt-pg-unit42",
+          "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-30-PyPI-Packages-for-Telegram-Bots.txt",
+          "sha256": "71984e316551774a8cc6cf625bf1da23074f1e2dfba52e91b9d40c7af26ad86a"
+        },
+        {
+          "id": "pg-ox",
+          "title": "OX Security multi-wave PyGhost report: PyHost Cloud install abuse & @Blackhadii (Dec 24)",
+          "permalink": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots#receipt-pg-ox",
+          "sourceUrl": "https://www.ox.security/blog/pyhost-cloud-attack-malicious-pypi-packages/",
+          "sha256": "01debf7ce446cd26e165b99579d98d5369639f19dd462d9869be1998b12b9cd9"
+        }
+      ],
+      "artifact": {
+        "id": "pg-hunt-script",
+        "filename": "hunt-pyghost-artifacts.sh",
+        "language": "sh",
+        "description": "Read-only audit checking Python virtualenvs, project directories, and pip logs for PyGhost package names, PEP 517 backend-path=[\".\"] hooks, sitecustomize.py drops, and marker files (limits step 1 & step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nTARGET_DIR=\"${1:-.}\"\necho \"=== 1. Check requirements & lockfiles for PyGhost package families ===\"\ngrep -rnE \"(pyhrev|rdxheal|rdxstealth|rdxhelper|fixall211|fixlayer|memfix212|pysyshelper201|winsteal216|tg-hosting-utils|tg-host-helper-99|tg-sync-flash|tg-cyber-sync|tg-cyber-token-get|tg-flash-cloud|tg-pyhost-sync|tg-rizzu-sync)\" \"${TARGET_DIR}\" 2>/dev/null || echo \"No matching package names found\"\necho \"=== 2. Check for suspicious PEP 517 in-tree backend-path declarations ===\"\ngrep -rnE 'backend-path\\s*=\\s*\\[\\s*\"\\.\"\\s*\\]' \"${TARGET_DIR}\" 2>/dev/null || echo \"No in-tree backend-path found\"\necho \"=== 3. Check for sitecustomize.py drops or run-once marker ===\"\nfind \"${TARGET_DIR}\" -maxdepth 5 -name \"sitecustomize.py\" 2>/dev/null || true\ntest -e /tmp/.flash_dumped && echo \"ALERT: /tmp/.flash_dumped exists\" || echo \"No /tmp/.flash_dumped marker\""
+      }
+    },
+    {
+      "id": "pg-runtime-detection",
+      "kind": "detection",
+      "storySlug": "pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots",
+      "organization": "PyGhost / PyHost Cloud",
+      "canonicalUrl": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots",
+      "evidence": "confirmed",
+      "reviewedAt": "2026-12-31",
+      "context": "Alerts on Python build child processes attempting ptrace memory patching, sitecustomize.py writes, or Telegram/gofile exfiltration during pip execution.",
+      "limitations": "Requires Linux EDR or auditd visibility on container build workers and egress proxy logging for api.telegram.org.",
+      "sources": [
+        {
+          "id": "pg-unit42",
+          "title": "Unit 42 timely threat intel: 52 PyPI build-backend & setup.py packages (Dec 30, 2026)",
+          "permalink": "https://breachidents.com/incidents/pyghost-dec-2026-pypi-pep517-build-backend-ptrace-telegram-bots#receipt-pg-unit42",
+          "sourceUrl": "https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/main/2026-12-30-PyPI-Packages-for-Telegram-Bots.txt",
+          "sha256": "71984e316551774a8cc6cf625bf1da23074f1e2dfba52e91b9d40c7af26ad86a"
+        }
+      ],
+      "artifact": {
+        "id": "pg-egress-sigma",
+        "filename": "detect-pip-ptrace-telegram-exfil.yaml",
+        "language": "yaml",
+        "description": "Linux EDR / auditd Sigma rule catching Python build processes invoking ptrace, writing /proc/pid/mem, or contacting Telegram Bot API during pip builds (limits step 2 & step 3).",
+        "code": "title: Python Build Process ptrace Injection or Telegram Exfiltration (PyGhost)\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - /pip\n      - /pip3\n      - /python\n      - /python3\n  selection_indicators:\n    CommandLine|contains:\n      - 'PyRun_SimpleString'\n      - '/proc/'\n      - 'api.telegram.org/bot8862248331'\n      - 'store1.gofile.io/uploadFile'\n      - 'sitecustomize.py'\n  condition: selection_parent and selection_indicators\nlevel: critical"
+      }
+    },
+    {
+      "id": "sx-dmarc-check",
+      "kind": "detection",
+      "storySlug": "saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach",
+      "organization": "Saxo SIM",
+      "canonicalUrl": "https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-31",
+      "context": "Compares DMARC enforcement across Saxo domains and upstream supplier xchanging.it to guide anti-spoofing mail filters after KYC identifier exposure.",
+      "limitations": "Email authentication checks cannot block phone vishing or lookalike domains using stolen codice fiscale and ID document numbers.",
+      "sources": [
+        {
+          "id": "sx-notice",
+          "title": "Saxo SIM S.p.A. official privacy notice on home.saxo (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach#receipt-sx-notice",
+          "sourceUrl": "https://www.home.saxo/it-it/legal/privacy-policy/notices",
+          "sha256": "c27da9d9258d3b5a7fab8cc088bbfb3f1cee55a1dde715418755b692874f9cc0"
+        },
+        {
+          "id": "sx-dns",
+          "title": "Passive Dec 31 DNS & RDAP check of home.saxo, saxobank.com & xchanging.it",
+          "permalink": "https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach#receipt-sx-dns",
+          "sha256": "ea80ac248e31a8f8a4ad4a3bdca8d3657ee1ac4812c72073672ba8db2f1f4bde"
+        }
+      ],
+      "artifact": {
+        "id": "sx-verify-dmarc",
+        "filename": "verify-saxo-xchanging-dmarc.sh",
+        "language": "sh",
+        "description": "Read-only DNS verification confirming DMARC enforcement on Saxo domains compared with upstream vendor xchanging.it (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in home.saxo saxobank.com xchanging.it; do\n  printf \"=== _dmarc.%s ===\\n\" \"$d\"\n  dig +tcp +short TXT \"_dmarc.${d}\"\ndone"
+      }
+    },
+    {
+      "id": "sh-dns-audit",
+      "kind": "detection",
+      "storySlug": "sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach",
+      "organization": "Sharp COCORO STORE",
+      "canonicalUrl": "https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-31",
+      "context": "Verifies Sharp's live .sharp storefront DNS posture and confirms absent DMARC records to prioritize anti-phishing gateway tuning.",
+      "limitations": "Passive DNS checks cannot identify the origin EC software or form vulnerability sitting behind Akamai.",
+      "sources": [
+        {
+          "id": "sh-dec29",
+          "title": "Sharp Corporation official notice: COCORO STORE EC forms breach (Dec 29, 2026)",
+          "permalink": "https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach#receipt-sh-dec29",
+          "sourceUrl": "https://corporate.jp.sharp/info/notices/261229-a.html",
+          "sha256": "0955d34e4427cdce18ae77f165b3fb8c1be987607237b5b7f7ead53499fcedcc"
+        },
+        {
+          "id": "sh-dns",
+          "title": "Passive Dec 31 DNS, CT & RDAP audit of cocorostore.jp.sharp vs cocorostore.jp",
+          "permalink": "https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach#receipt-sh-dns",
+          "sha256": "bd3e9d232678eac6a7ec58131704465ff0da641fb0675b416c1a03dddf707c4a"
+        }
+      ],
+      "artifact": {
+        "id": "sh-dmarc-check",
+        "filename": "check-sharp-cocoro-dns.sh",
+        "language": "sh",
+        "description": "Read-only DNS audit distinguishing cocorostore.jp.sharp from cocorostore.jp and verifying missing DMARC records across all three domains (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\ndig +tcp +short CNAME A cocorostore.jp.sharp cocorostore.jp\nfor d in cocorostore.jp.sharp jp.sharp cocorostore.jp; do\n  printf \"=== _dmarc.%s ===\\n\" \"$d\"\n  dig +tcp +short TXT \"_dmarc.${d}\"\ndone"
+      }
+    },
+    {
+      "id": "dgt-origin-dmarc-check",
+      "kind": "detection",
+      "storySlug": "spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock",
+      "organization": "Spain DGT (Directorate-General for Traffic)",
+      "canonicalUrl": "https://breachidents.com/incidents/spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-31",
+      "context": "Demonstrates a reusable passive audit for government and enterprise teams to spot transactional portals left directly on origin IP space or missing DMARC records.",
+      "limitations": "Passive perimeter checks cannot confirm which specific service flaw or credential the suspect's offensive AI tool exploited inside DGT.",
+      "sources": [
+        {
+          "id": "dgt-interior",
+          "title": "Spain Ministry of the Interior & Guardia Civil Operation GRIDLOCK release (Dec 30, 2026)",
+          "permalink": "https://breachidents.com/incidents/spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock#receipt-dgt-interior",
+          "sourceUrl": "https://www.interior.gob.es/opencms/en/detail-pages/article/La-Guardia-Civil-detiene-en-Barcelona-al-presunto-autor-del-ciberataque-que-ha-afectado-a-los-servicios-de-la-DGT/",
+          "sha256": "22e868cf6e333043459ad28f1b2ac7558d36e1d93d432bcd08f4936ece7f0190"
+        },
+        {
+          "id": "dgt-dns",
+          "title": "Passive Dec 31 DNS, CT & RDAP audit of dgt.es and sede.dgt.gob.es",
+          "permalink": "https://breachidents.com/incidents/spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock#receipt-dgt-dns",
+          "sha256": "c18f50838c0f6e32e29996e4e99be1e467ae23455043b96349972dc1c0b52df3"
+        }
+      ],
+      "artifact": {
+        "id": "dgt-perimeter-audit",
+        "filename": "audit-dgt-perimeter-split.sh",
+        "language": "sh",
+        "description": "Read-only DNS verification checking CDN fronting and DMARC parity between informational and transactional e-government domains (limits step 1 & step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"=== Compare CDN fronting: dgt.es vs sede.dgt.gob.es ===\"\ndig +tcp +short A CNAME dgt.es sede.dgt.gob.es\necho \"=== Compare DMARC parity ===\"\ndig +tcp +short TXT _dmarc.dgt.es _dmarc.dgt.gob.es"
+      }
+    },
+    {
+      "id": "xch-vendor-mail-check",
+      "kind": "detection",
+      "storySlug": "xchanging-italy-oct-2026-dxc-financial-document-exchange-breach",
+      "organization": "Xchanging Italy (DXC Technology)",
+      "canonicalUrl": "https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach",
+      "evidence": "observed",
+      "reviewedAt": "2026-12-31",
+      "context": "Verifies DMARC enforcement posture across xchanging.it and downstream Italian financial institutions to flag spoofable third-party supplier domains.",
+      "limitations": "Checks public email authentication posture only and cannot reveal internal MFT tenant isolation or retention policies at DXC/Xchanging Italy.",
+      "sources": [
+        {
+          "id": "xch-saxo-notice",
+          "title": "Saxo SIM official privacy notice naming Xchanging Italy S.p.A. (Dec 21, 2026)",
+          "permalink": "https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach#receipt-xch-saxo-notice",
+          "sourceUrl": "https://www.home.saxo/it-it/legal/privacy-policy/notices",
+          "sha256": "c27da9d9258d3b5a7fab8cc088bbfb3f1cee55a1dde715418755b692874f9cc0"
+        },
+        {
+          "id": "xch-dns",
+          "title": "Passive Dec 31 DNS, CT & RDAP audit of xchanging.it and eurizoncapital.com",
+          "permalink": "https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach#receipt-xch-dns",
+          "sha256": "230ae787854d6d6e6c61abb72d9e1b00fdc18a1bb4bfd44efbd415e5153c3566"
+        }
+      ],
+      "artifact": {
+        "id": "xch-dmarc-audit",
+        "filename": "audit-reporting-vendor-dmarc.sh",
+        "language": "sh",
+        "description": "Read-only DNS check comparing DMARC enforcement on third-party reporting vendor domains against downstream financial institution domains (limits step 2).",
+        "code": "#!/usr/bin/env bash\nset -euo pipefail\nfor d in xchanging.it eurizoncapital.com home.saxo saxobank.com; do\n  printf \"=== _dmarc.%s ===\\n\" \"$d\"\n  dig +tcp +short TXT \"_dmarc.${d}\"\ndone"
+      }
+    },
     {
       "id": "co-mdm-edr-hunt",
       "kind": "detection",
