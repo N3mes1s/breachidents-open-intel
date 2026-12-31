@@ -2,7 +2,7 @@
 
 Searchable CISA KEV, CVE, and company breach timelines with verified primary sources, SHA-256 receipts, and open JSON datasets published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-31` | Stories indexed: `250` | Verified CISA KEV hubs: `31` | Tracked advisories: `83` (`33` standalone) | Reviewed defender refs: `223`
+Snapshot date (UTC): `2026-12-31` | Stories indexed: `251` | Verified CISA KEV hubs: `31` | Tracked advisories: `85` (`33` standalone) | Reviewed defender refs: `223`
 
 ## Recently Added CISA KEV Entries
 
@@ -23,12 +23,12 @@ Full verified KEV dataset: [`indexes/kev.md`](indexes/kev.md) | [`data/kev.json`
 
 | Organization | Vector | Updated (UTC) | Investigation & Receipt |
 | --- | --- | --- | --- |
+| [GLPI \(Teclib\)](https://breachidents.com/companies/glpi-teclib) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev) / [Receipt](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev#receipt-glpi-cisa-kev) |
 | [Zoho](https://breachidents.com/companies/zoho) | API and secrets | 2026-12-31 | [Investigation](https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach) / [Receipt](https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach#receipt-zh-notice-dec31) |
 | [Subex Limited](https://breachidents.com/companies/subex-limited) | Vector withheld | 2026-12-31 | [Investigation](https://breachidents.com/incidents/subex-dec-2026-employee-systems-data-transfer-customer-remote-access-restriction) / [Receipt](https://breachidents.com/incidents/subex-dec-2026-employee-systems-data-transfer-customer-remote-access-restriction#receipt-sx-reg30) |
 | [VMware vCenter \(Broadcom\)](https://breachidents.com/companies/vmware-vcenter-broadcom) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev) / [Receipt](https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev#receipt-vmw-cisa-kev) |
 | [Spain DGT \(Directorate-General for Traffic\)](https://breachidents.com/companies/spain-dgt-directorate-general-for-traffic) | Vector withheld | 2026-12-31 | [Investigation](https://breachidents.com/incidents/spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock) / [Receipt](https://breachidents.com/incidents/spain-dgt-dec-2026-ai-assisted-cyberattack-operation-gridlock#receipt-dgt-interior) |
 | [Bitcoin.Tax](https://breachidents.com/companies/bitcoin-tax) | Vector withheld | 2026-12-31 | [Investigation](https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach) / [Receipt](https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach#receipt-bt-x-notice) |
-| [Sharp COCORO STORE](https://breachidents.com/companies/sharp-cocoro-store) | Vector withheld | 2026-12-31 | [Investigation](https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach) / [Receipt](https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach#receipt-sh-dec29) |
 
 ## Attack-Pattern Lookup
 
@@ -37,7 +37,7 @@ Full verified KEV dataset: [`indexes/kev.md`](indexes/kev.md) | [`data/kev.json`
 - **[Leaked cloud key](https://breachidents.com/topics/leaked-cloud-key)** (2 documented breaches)
 - **[Source-control account](https://breachidents.com/topics/source-control-account)** (5 documented breaches)
 - **[API and secrets](https://breachidents.com/topics/api-and-secrets)** (26 documented breaches)
-- **[Server and web RCE](https://breachidents.com/topics/server-and-web-rce)** (38 documented breaches)
+- **[Server and web RCE](https://breachidents.com/topics/server-and-web-rce)** (39 documented breaches)
 - **[Third-party vendor](https://breachidents.com/topics/third-party-vendor)** (22 documented breaches)
 - **[Vector withheld](https://breachidents.com/topics/vector-withheld)** (79 documented breaches)
 
@@ -75,6 +75,8 @@ See all 22 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 | Identifier | Organizations | Primary Archives | Canonical Link |
 | --- | --- | ---: | --- |
+| [`CVE-2020-15175`](https://breachidents.com/advisories#CVE-2020-15175) | [GLPI \(Teclib\)](https://breachidents.com/companies/glpi-teclib) | 1 | [Analysis](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev) |
+| [`CVE-2026-52728`](https://breachidents.com/advisories#CVE-2026-52728) | [GLPI \(Teclib\)](https://breachidents.com/companies/glpi-teclib) | 1 | [Analysis](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev) |
 | [`CVE-2026-149566`](https://breachidents.com/advisories#CVE-2026-149566) | [VMware vCenter \(Broadcom\)](https://breachidents.com/companies/vmware-vcenter-broadcom) | 1 | [Analysis](https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev) |
 | [`CVE-2026-160777`](https://breachidents.com/advisories#CVE-2026-160777) | [HaloPSA](https://breachidents.com/companies/halopsa) | 1 | [Analysis](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown) |
 | [`CVE-2026-160778`](https://breachidents.com/advisories#CVE-2026-160778) | [HaloPSA](https://breachidents.com/companies/halopsa) | 1 | [Analysis](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown) |
@@ -85,11 +87,10 @@ See all 22 documented multi-company vendor chains in [`indexes/chain-disclosures
 | [`CVE-2026-150054`](https://breachidents.com/advisories#CVE-2026-150054) | [PaperCut](https://breachidents.com/companies/papercut) | 1 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 | [`CVE-2026-152654`](https://breachidents.com/advisories/CVE-2026-152654) | [SonicWall SMA 1000](https://breachidents.com/companies/sonicwall-sma-1000) | 2 | [Analysis](https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass) |
 | [`CVE-2026-160616`](https://breachidents.com/advisories/CVE-2026-160616) | [PaperCut](https://breachidents.com/companies/papercut) | 2 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
-| [`CVE-2026-160617`](https://breachidents.com/advisories#CVE-2026-160617) | [PaperCut](https://breachidents.com/companies/papercut) | 1 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
-| [`CVE-2026-160618`](https://breachidents.com/advisories/CVE-2026-160618) | [PaperCut](https://breachidents.com/companies/papercut) | 2 | [Analysis](https://breachidents.com/incidents/papercut-ng-mf-dec-2026-ai-assisted-zero-day-exploit-chain) |
 
 ### Recent Material Changes
 
+- **2026-12-31** (Published) [GLPI \(Teclib\)](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev): CISA added GLPI GenericObject PHP code injection CVE-2026-52728 (CVSS 4.0 8.9) and legacy GLPI .htaccess deletion CVE-2020-15175 (CVSS 3.1 7.4) to KEV on December 29 with a January 1, 2027 deadline and mandatory forensic triage. How they got in: GenericObject locale PHP injection (GLPI 10) and pluginimage .htaccess deletion (< 9.5.2). What stayed safe: GLPI 10 with GenericObject 2.14.15+ and patched GLPI 9.5.2+ builds stayed unaffected.
 - **2026-12-31** (Rev B) [Zoho](https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach#rev-revb): Archived Zoho's December 31 notice update clarifying that both socially engineered staff were U.S.-based customer-facing employees tricked into handing over their Zoho login credentials, confirming those staff had no access to customer-owned app data, disclosing U.S. law enforcement notification, and explicitly clearing ManageEngine and other Zoho Corp. brands running on separate systems.
 - **2026-12-31** (Published) [Subex Limited](https://breachidents.com/incidents/subex-dec-2026-employee-systems-data-transfer-customer-remote-access-restriction): On December 31, 2026, telecom software vendor Subex Limited disclosed in a BSE/NSE SEBI Regulation 30 filing suspected unauthorized data transfers on employee systems discovered December 27, temporary restrictions on remote access to customer environments, and a CERT-In report. How they got in: Suspected unauthorized data transfers on certain employee systems; entry path withheld. Reported status: No material operational or financial impact found yet; customer remote access paused.
 - **2026-12-31** (Published) [VMware vCenter \(Broadcom\)](https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev): CISA added Broadcom VMware vCenter sendmail command injection CVE-2026-149566 (VMSA-2026-0012, CVSS 7.2) to KEV on December 30 with a January 2, 2027 federal deadline and mandatory forensic triage, requiring upgrades to 8.0 U3n, 9.0.2.0400, or 9.1.2.0100 with no workarounds. How they got in: Admin-authenticated CWE-78 command injection in vCenter sendmail workflow (CVE-2026-149566). What stayed safe: Patched vCenter 8.0 U3n, 9.0.2.0400, and 9.1.2.0100 builds stayed unaffected; unauthenticated callers blocked.
@@ -97,7 +98,6 @@ See all 22 documented multi-company vendor chains in [`indexes/chain-disclosures
 - **2026-12-31** (Published) [Bitcoin.Tax](https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach): Bitcoin.Tax confirmed attackers accessed its database backups between Dec 14 and Dec 25 and told users to treat all account data, hashed passwords, 2FA details, read-only exchange API keys, and transaction histories as stolen. Official entry details stay withheld. How they got in: Dec 14–25 DB backup access confirmed; TokenPost reports stolen cloud access keys. Reported status: Exchange API keys are read-only (no direct withdrawals); DMARC p=quarantine enforced.
 - **2026-12-31** (Published) [Sharp COCORO STORE](https://breachidents.com/incidents/sharp-cocoro-store-dec-2026-ec-forms-198k-customer-breach): Sharp confirmed unauthorized access to application and survey forms inside COCORO STORE's EC system, exposing 198,466 members (including withdrawn accounts) and non-members with cart items and attachments, forcing a Dec 27 store halt. Cards and passwords stayed safe. How they got in: Unauthorized access to COCORO STORE EC application & survey forms; flaw withheld. Reported status: Credit card details & account passwords excluded from exposed EC form records.
 - **2026-12-31** (Published) [Saxo SIM](https://breachidents.com/incidents/saxo-sim-dec-2026-xchanging-italy-regulatory-reporting-breach): Saxo SIM notified current and former Italian brokerage clients on Dec 21 that a Sep 30 to Oct 2 breach at regulatory-reporting supplier Xchanging Italy copied files holding names, codice fiscale, birth dates, addresses, and ID document numbers. Saxo systems and logins stayed safe. How they got in: Sep 30–Oct 2 unauthorized copying inside Xchanging Italy regulatory-reporting hub. Reported status: Saxo SIM systems, trading accounts & login credentials untouched; DMARC p=reject enforced.
-- **2026-12-31** (Published) [Xchanging Italy \(DXC Technology\)](https://breachidents.com/incidents/xchanging-italy-oct-2026-dxc-financial-document-exchange-breach): Unauthorized access to Xchanging Italy's document-exchange environment between Sep 30 and Oct 2, 2026 copied client reporting files affecting Saxo SIM and reportedly ~30 Italian financial firms including Eurizon and Deutsche Bank Italy. Entry path and DXC statement remain withheld. How they got in: Sep 30–Oct 2 access to Xchanging Italy document-exchange env; technical cause withheld. Reported status: Zero Xchanging service outage; downstream bank systems, login credentials & PINs stayed untouched.
 
 ## Machine-Readable Datasets & Schemas
 

@@ -3,8 +3,63 @@
   "asOfUtcDay": "2026-12-31",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 250,
+  "count": 251,
   "incidents": [
+    {
+      "slug": "glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev",
+      "organization": "GLPI (Teclib)",
+      "title": "GLPI CVE-2026-52728 & CVE-2020-15175: CISA flags silent RCE patch and .htaccess deletion in KEV",
+      "canonicalUrl": "https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev",
+      "incidentDate": "Jun 24–Dec 29, 2026",
+      "incidentDateIso": "2026-06-24",
+      "disclosedDate": "Dec 23, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Locale PHP & .htaccess",
+        "detail": "GenericObject locale PHP injection (GLPI 10) and pluginimage .htaccess deletion (< 9.5.2)",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Web-server PHP execution in GenericObject locale files (GLPI 10) and /files/ sessions (< 9.5.2)",
+      "whatHeldShort": "GLPI 10 with GenericObject 2.14.15+ and patched GLPI 9.5.2+ builds stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-31T13:30:00.000Z",
+      "modifiedDateValue": "2026-12-31T13:30:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "glpi-cisa-kev",
+          "label": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+          "permalink": "https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev#receipt-glpi-cisa-kev",
+          "published": "Dec 29, 2026",
+          "savedAt": "2026-12-31T13:24:26Z",
+          "sha256": "0bc1477460126f83305828b318432f3da08b62957239dc8e93b55d5433e9ff62"
+        },
+        {
+          "id": "glpi-changelog",
+          "label": "GitHub (pluginsGLPI/genericobject)",
+          "url": "https://github.com/pluginsGLPI/genericobject/blob/2.14.15/CHANGELOG.md",
+          "permalink": "https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev#receipt-glpi-changelog",
+          "published": "Jun 24, 2026",
+          "savedAt": "2026-12-31T13:25:28Z",
+          "sha256": "ec0d2f172d35e57e5106419bb1f0b4f73423d3eeb2d19e2df2bb0c10f80f0031"
+        },
+        {
+          "id": "glpi-mitre-cna",
+          "label": "CVE Program / GitHub CNA & CISA ADP",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-52728",
+          "permalink": "https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev#receipt-glpi-mitre-cna",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-31T13:24:26Z",
+          "sha256": "e6de6d08f9f35c489cef4b19332c9624d48f463fcc16f5c9ba5d581f3d605145"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-52728",
+        "CVE-2020-15175"
+      ]
+    },
     {
       "slug": "zoho-dec-2026-social-engineering-customer-crm-records-breach",
       "organization": "Zoho",
