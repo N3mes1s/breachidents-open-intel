@@ -8,22 +8,22 @@
     {
       "slug": "datadog-dec-2026-stored-application-key-partner-api-keys-breach",
       "organization": "Datadog",
-      "title": "Datadog: Stored application key exposed partner API keys, org settings, and contacts",
+      "title": "Datadog: Leaked employee credentials reached stored app key and partner API keys",
       "canonicalUrl": "https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach",
       "incidentDate": "Dec 28–31, 2026",
       "incidentDateIso": "2026-12-28",
       "disclosedDate": "Dec 30, 2026",
       "vectorFilter": "Vector withheld",
       "initialAccess": {
-        "label": "Entry path withheld",
-        "detail": "Attacker entered a Datadog system (path withheld) and abused a stored application key",
+        "label": "Leaked staff creds",
+        "detail": "Datadog confirmed leaked employee credentials hit a stored app key; leak path withheld",
         "evidence": "withheld"
       },
       "whatItReachedShort": "Stored application key -> partner live API keys, organization settings, and user names and emails",
       "whatHeldShort": "No account edits reported; wider non-partner customer base reported unaffected",
       "safetyBoundaryConfirmed": false,
       "publishedAt": "2026-12-31T19:35:00.000Z",
-      "modifiedDateValue": "2026-12-31T19:35:00.000Z",
+      "modifiedDateValue": "2026-12-31T22:25:00.000Z",
       "hasPreciseModifiedTime": true,
       "primaryReceiptCount": 4,
       "primarySources": [
@@ -63,6 +63,70 @@
           "savedAt": "2026-12-31T19:26:31Z",
           "sha256": "6b0b9a0e8518d1b6200ba34cecba0a085f5280f162bd4b9a3d039f5cb320582a"
         }
+      ]
+    },
+    {
+      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "organization": "HaloPSA",
+      "title": "HaloPSA: Active Halo2Shell (CVE-2026-160777) & Numa AI probes 24 days prior",
+      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+      "incidentDate": "Dec 2–31, 2026",
+      "incidentDateIso": "2026-12-02",
+      "disclosedDate": "Dec 27, 2026",
+      "vectorFilter": "Server and web RCE",
+      "initialAccess": {
+        "label": "Active API SQLi to RCE",
+        "detail": "Active Halo2Shell hits on builds < 2.250.115 / 2.264.9; official IOCs & 4 IPs out",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Active hits on self-hosted builds < 2.250.115; 4 attacker/scanner IPs; cloud off 7h 48m",
+      "whatHeldShort": "Hosted cloud patched & clean (18:50 UTC); 2.250.115/2.264.9 fixes & IOC guide live",
+      "safetyBoundaryConfirmed": false,
+      "publishedAt": "2026-12-28T05:56:00.000Z",
+      "modifiedDateValue": "2026-12-31T22:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 4,
+      "primarySources": [
+        {
+          "id": "halo-status",
+          "label": "Halo Service Solutions Status Page",
+          "url": "https://status.haloservicesolutions.com/",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T05:50:53Z",
+          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
+        },
+        {
+          "id": "halo-ioc-guide",
+          "label": "Halo Service Solutions Security Guidance",
+          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-28T19:22:22Z",
+          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
+        },
+        {
+          "id": "halo-cve-160777",
+          "label": "CVE Program (VulnCheck CNA)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160777",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-31T07:35:42Z",
+          "sha256": "2e7386dab73fb1f3769aa44ce9ac9935e206fa1f1d448b189f5a76ecdb820b09"
+        },
+        {
+          "id": "halo-cve-160778",
+          "label": "CVE Program (VulnCheck CNA)",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160778",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160778",
+          "published": "Dec 28, 2026",
+          "savedAt": "2026-12-31T07:35:42Z",
+          "sha256": "cf91d13dc81834258942d971147bff8e0718c310f49ec9a0d9faa6f9080481ed"
+        }
+      ],
+      "advisoryIds": [
+        "CVE-2026-160777",
+        "CVE-2026-160778"
       ]
     },
     {
@@ -589,70 +653,6 @@
           "savedAt": "2026-12-31T07:33:21Z",
           "sha256": "01debf7ce446cd26e165b99579d98d5369639f19dd462d9869be1998b12b9cd9"
         }
-      ]
-    },
-    {
-      "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "organization": "HaloPSA",
-      "title": "HaloPSA: Active Halo2Shell (CVE-2026-160777) & Numa AI probes 24 days prior",
-      "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-      "incidentDate": "Dec 2–30, 2026",
-      "incidentDateIso": "2026-12-02",
-      "disclosedDate": "Dec 27, 2026",
-      "vectorFilter": "Server and web RCE",
-      "initialAccess": {
-        "label": "Active API SQLi to RCE",
-        "detail": "Active Halo2Shell hits on builds < 2.250.115 / 2.264.9; official IOCs & 4 IPs out",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Active hits on self-hosted builds < 2.250.115; 4 attacker/scanner IPs; cloud off 7h 48m",
-      "whatHeldShort": "Hosted cloud patched & clean (18:50 UTC); 2.250.115/2.264.9 fixes & IOC guide live",
-      "safetyBoundaryConfirmed": false,
-      "publishedAt": "2026-12-28T05:56:00.000Z",
-      "modifiedDateValue": "2026-12-31T08:00:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 4,
-      "primarySources": [
-        {
-          "id": "halo-status",
-          "label": "Halo Service Solutions Status Page",
-          "url": "https://status.haloservicesolutions.com/",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T05:50:53Z",
-          "sha256": "6d3273fe06fc32587404bc1c588baccdf84533842cabfb17bf098bb20369b8ea"
-        },
-        {
-          "id": "halo-ioc-guide",
-          "label": "Halo Service Solutions Security Guidance",
-          "url": "https://www.usehalo.com/checking-for-a-halo2shell-exploit",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-ioc-guide",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-28T19:22:22Z",
-          "sha256": "61359cfa7b4d0911981b550643a97b2558b8b599dcb130258406e2c2a85350e1"
-        },
-        {
-          "id": "halo-cve-160777",
-          "label": "CVE Program (VulnCheck CNA)",
-          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160777",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160777",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-31T07:35:42Z",
-          "sha256": "2e7386dab73fb1f3769aa44ce9ac9935e206fa1f1d448b189f5a76ecdb820b09"
-        },
-        {
-          "id": "halo-cve-160778",
-          "label": "CVE Program (VulnCheck CNA)",
-          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-160778",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160778",
-          "published": "Dec 28, 2026",
-          "savedAt": "2026-12-31T07:35:42Z",
-          "sha256": "cf91d13dc81834258942d971147bff8e0718c310f49ec9a0d9faa6f9080481ed"
-        }
-      ],
-      "advisoryIds": [
-        "CVE-2026-160777",
-        "CVE-2026-160778"
       ]
     },
     {

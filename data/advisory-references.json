@@ -6,6 +6,64 @@
   "count": 85,
   "advisories": [
     {
+      "id": "CVE-2026-160777",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160777",
+      "relation": "cve",
+      "latestDateValue": "2026-12-31T22:25:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+          "organization": "HaloPSA",
+          "companyUrl": "https://breachidents.com/companies/halopsa",
+          "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+          "title": "HaloPSA: Active Halo2Shell (CVE-2026-160777) & Numa AI probes 24 days prior",
+          "incidentDate": "Dec 2–31, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "2e7386dab73fb1f3769aa44ce9ac9935e206fa1f1d448b189f5a76ecdb820b09",
+          "receiptId": "halo-cve-160777",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160777",
+          "sourceName": "CVE Program (VulnCheck CNA)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-160777",
+          "date": "Dec 28, 2026"
+        }
+      ]
+    },
+    {
+      "id": "CVE-2026-160778",
+      "eligibleStandalone": false,
+      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160778",
+      "relation": "cve",
+      "latestDateValue": "2026-12-31T22:25:00.000Z",
+      "uniquePrimaryCount": 1,
+      "stories": [
+        {
+          "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+          "organization": "HaloPSA",
+          "companyUrl": "https://breachidents.com/companies/halopsa",
+          "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
+          "title": "HaloPSA: Active Halo2Shell (CVE-2026-160777) & Numa AI probes 24 days prior",
+          "incidentDate": "Dec 2–31, 2026",
+          "evidence": "confirmed"
+        }
+      ],
+      "disclosures": [
+        {
+          "sha256": "cf91d13dc81834258942d971147bff8e0718c310f49ec9a0d9faa6f9080481ed",
+          "receiptId": "halo-cve-160778",
+          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160778",
+          "sourceName": "CVE Program (VulnCheck CNA)",
+          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-160778",
+          "date": "Dec 28, 2026"
+        }
+      ]
+    },
+    {
       "id": "CVE-2020-15175",
       "eligibleStandalone": false,
       "canonicalUrl": "https://breachidents.com/advisories#CVE-2020-15175",
@@ -89,64 +147,6 @@
           "sourceName": "CISA KEV Catalog",
           "sourceUrl": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
           "date": "Dec 30, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160777",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160777",
-      "relation": "cve",
-      "latestDateValue": "2026-12-31T08:00:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-          "organization": "HaloPSA",
-          "companyUrl": "https://breachidents.com/companies/halopsa",
-          "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-          "title": "HaloPSA: Active Halo2Shell (CVE-2026-160777) & Numa AI probes 24 days prior",
-          "incidentDate": "Dec 2–30, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "2e7386dab73fb1f3769aa44ce9ac9935e206fa1f1d448b189f5a76ecdb820b09",
-          "receiptId": "halo-cve-160777",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160777",
-          "sourceName": "CVE Program (VulnCheck CNA)",
-          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-160777",
-          "date": "Dec 28, 2026"
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-160778",
-      "eligibleStandalone": false,
-      "canonicalUrl": "https://breachidents.com/advisories#CVE-2026-160778",
-      "relation": "cve",
-      "latestDateValue": "2026-12-31T08:00:00.000Z",
-      "uniquePrimaryCount": 1,
-      "stories": [
-        {
-          "slug": "halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-          "organization": "HaloPSA",
-          "companyUrl": "https://breachidents.com/companies/halopsa",
-          "canonicalUrl": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown",
-          "title": "HaloPSA: Active Halo2Shell (CVE-2026-160777) & Numa AI probes 24 days prior",
-          "incidentDate": "Dec 2–30, 2026",
-          "evidence": "confirmed"
-        }
-      ],
-      "disclosures": [
-        {
-          "sha256": "cf91d13dc81834258942d971147bff8e0718c310f49ec9a0d9faa6f9080481ed",
-          "receiptId": "halo-cve-160778",
-          "permalink": "https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-cve-160778",
-          "sourceName": "CVE Program (VulnCheck CNA)",
-          "sourceUrl": "https://cveawg.mitre.org/api/cve/CVE-2026-160778",
-          "date": "Dec 28, 2026"
         }
       ]
     },
