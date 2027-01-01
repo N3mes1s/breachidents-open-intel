@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-31",
+  "asOfUtcDay": "2027-01-01",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 22,
+  "count": 23,
   "chains": [
     {
       "chainId": "yotpo-2026-saas-cascade",
@@ -241,6 +241,71 @@
             "sourceTier": "primary-receipt",
             "actionLabel": "Inspect primary receipt",
             "sha256": "3114ad64f5944dc8ae742ea813fa4cdccca5500575952854f9a6ebe47ad74fe6"
+          }
+        }
+      ]
+    },
+    {
+      "chainId": "scylladb-2026-cloud-control-plane-cascade",
+      "title": "ScyllaDB Cloud control plane",
+      "canonicalUrl": "https://breachidents.com/chains#chain-scylladb-2026-cloud-control-plane-cascade",
+      "summary": "An unauthenticated zero-day SSRF in ScyllaDB's internet-facing Jenkins build monitor led to production control-plane access across 11 customer clusters (Dec 16–19); Crypto.com became the first confirmed named downstream victim on Dec 31, disclosing potential Exchange transaction data exposure while customer funds stayed safe.",
+      "organizationCount": 2,
+      "latestUpdateIso": "2027-01-01",
+      "disclosures": [
+        {
+          "organization": "ScyllaDB",
+          "companySlug": "scylladb",
+          "companyUrl": "https://breachidents.com/companies/scylladb",
+          "storySlug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+          "storyUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+          "role": "origin",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 18, 2026",
+          "disclosureDateIso": "2026-12-18",
+          "confirmedImpact": "Jenkins creds, private GitHub repos, AWS Secrets Manager CQL passwords, 11 customer clusters & Wave 2 IAM/GCP keys",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "ScyllaDB database software and published releases stayed untouched",
+          "unresolvedQuestion": "Internal resource names, exact build-monitor software name/CVE, and individual identities of the 11 breached customer organizations.",
+          "latestMaterialUpdate": {
+            "revisionId": "Rev G",
+            "date": "Jan 1, 2027",
+            "isoDay": "2027-01-01",
+            "summary": "Linked newly confirmed downstream victim Crypto.com (Dec 31 05:20 UTC @cryptocom disclosure confirming Crypto.com Exchange transaction data impact from ScyllaDB while customer"
+          },
+          "receipt": {
+            "id": "sc-nebusec-report",
+            "label": "NebuSec Independent Forensic Report",
+            "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
+          }
+        },
+        {
+          "organization": "Crypto.com",
+          "companySlug": "crypto-com",
+          "companyUrl": "https://breachidents.com/companies/crypto-com",
+          "storySlug": "cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure",
+          "storyUrl": "https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure",
+          "role": "downstream",
+          "relationshipEvidence": "confirmed",
+          "disclosureDate": "Dec 31, 2026",
+          "disclosureDateIso": "2026-12-31",
+          "confirmedImpact": "Upstream ScyllaDB Cloud cluster access -> Crypto.com Exchange customer transaction data",
+          "safetyBoundaryConfirmed": true,
+          "safetyBoundaryText": "Customer funds stayed safe and unaffected; non-Exchange systems and custody stayed isolated",
+          "unresolvedQuestion": "Does not state the number of affected Exchange accounts, exact transaction fields or date ranges exposed, whether the cluster ran in",
+          "latestMaterialUpdate": null,
+          "receipt": {
+            "id": "cc-x-notice",
+            "label": "Crypto.com (@cryptocom)",
+            "permalink": "https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure#receipt-cc-x-notice",
+            "primaryVerified": true,
+            "sourceTier": "primary-receipt",
+            "actionLabel": "Inspect primary receipt",
+            "sha256": "7a506c0343332daaae673b048ee9bff4face9400c5d11928bf9eb6a68602fb71"
           }
         }
       ]

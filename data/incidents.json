@@ -1,10 +1,247 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2026-12-31",
+  "asOfUtcDay": "2027-01-01",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 253,
+  "count": 257,
   "incidents": [
+    {
+      "slug": "plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
+      "organization": "Plaud",
+      "title": "Plaud: Unauthorized AWS cloud storage access exposed customer voice recordings and AI summaries",
+      "canonicalUrl": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
+      "incidentDate": "Dec 15–31, 2026",
+      "incidentDateIso": "2026-12-15",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "AWS storage access",
+        "detail": "Unauthorized access to AWS cloud storage; technical entry path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "AWS cloud storage -> customer workspace voice recordings, transcriptions & AI summaries",
+      "whatHeldShort": "Physical Plaud devices stayed secure; global operations remained online; AWS access stopped",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T07:50:00.000Z",
+      "modifiedDateValue": "2027-01-01T07:50:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "plaud-notice",
+          "label": "Plaud Security Notice",
+          "url": "https://security.plaud.ai/notice",
+          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-notice",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:43:28Z",
+          "sha256": "b75cfb3858c6a99a4a3bfccd894a9c4e51ee34d8c6369651358a6e07cdecfa27"
+        },
+        {
+          "id": "plaud-advisories",
+          "label": "Plaud Security Advisories",
+          "url": "https://security.plaud.ai/advisories",
+          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-advisories",
+          "published": "Dec 21, 2026",
+          "savedAt": "2027-01-01T07:44:28Z",
+          "sha256": "40e4ada9fdc12643180ce41aaa9891a3717879e3077e78a4bccfc9667f4f1e33"
+        },
+        {
+          "id": "plaud-dpa-trust",
+          "label": "Plaud DPA & Trust Center",
+          "url": "https://www.plaud.ai/pages/data-processing-addendum",
+          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-dpa-trust",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T07:45:10Z",
+          "sha256": "b984adc9f73cf54e4f925003a32d83a1c5534c8a60823840c8ca353c5d1ec047"
+        }
+      ]
+    },
+    {
+      "slug": "cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure",
+      "organization": "Crypto.com",
+      "title": "Crypto.com: ScyllaDB Cloud breach exposed Exchange customer transaction data",
+      "canonicalUrl": "https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure",
+      "incidentDate": "Dec 16–31, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "Third-party vendor",
+      "initialAccess": {
+        "label": "ScyllaDB Cloud breach",
+        "detail": "Upstream ScyllaDB Cloud breach (Jenkins SSRF -> control plane) reached customer clusters",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Upstream ScyllaDB Cloud cluster access -> Crypto.com Exchange customer transaction data",
+      "whatHeldShort": "Customer funds stayed safe and unaffected; non-Exchange systems and custody stayed isolated",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T07:35:00.000Z",
+      "modifiedDateValue": "2027-01-01T07:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "cc-x-notice",
+          "label": "Crypto.com (@cryptocom)",
+          "url": "https://x.com/cryptocom/status/2138505495875063824",
+          "permalink": "https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure#receipt-cc-x-notice",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:23:10Z",
+          "sha256": "7a506c0343332daaae673b048ee9bff4face9400c5d11928bf9eb6a68602fb71"
+        },
+        {
+          "id": "cc-status-api",
+          "label": "Crypto.com Statuspage API",
+          "url": "https://status.crypto.com/api/v2/incidents.json",
+          "permalink": "https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure#receipt-cc-status-api",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T07:23:51Z",
+          "sha256": "7a4375bb5f08e0cc01d7e132e6ac4f6cc486b00225023a092aa11937d1056b34"
+        }
+      ]
+    },
+    {
+      "slug": "foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach",
+      "organization": "Foxit",
+      "title": "Foxit: Admin Console cross-tenant flaw leaked Entra ID secrets hit across 100 tenants",
+      "canonicalUrl": "https://breachidents.com/incidents/foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach",
+      "incidentDate": "Nov 24–Dec 31, 2026",
+      "incidentDateIso": "2026-11-24",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Cross-tenant authz bug",
+        "detail": "Cross-tenant authorization flaw in Foxit Admin Console exposed Entra ID & SAML secrets",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Admin Console cross-tenant authz -> Entra ID secrets & SAML creds -> 591 sign-ins in 100 tenants",
+      "whatHeldShort": "Admin Console flaw blocked Dec 30; Oct PHP systems and read-only Entra apps stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T07:35:00.000Z",
+      "modifiedDateValue": "2027-01-01T07:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "foxit-advisory",
+          "label": "Foxit Security Advisories",
+          "url": "https://www.foxit.com/support/security-advisories",
+          "permalink": "https://breachidents.com/incidents/foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach#receipt-foxit-advisory",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:23:50Z",
+          "sha256": "d14140073d62cec9a3679c698235b754d27df335f07dfcd9d66b7b17c5829fe3"
+        },
+        {
+          "id": "foxit-x-notice",
+          "label": "Foxit (@foxitsoftware)",
+          "url": "https://x.com/foxitsoftware/status/2138732879970529399",
+          "permalink": "https://breachidents.com/incidents/foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach#receipt-foxit-x-notice",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:22:05Z",
+          "sha256": "1207c26f5ed5217c203a48a5a27b73d1a1fc78d88a211278f13a76082674746f"
+        }
+      ]
+    },
+    {
+      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "organization": "ScyllaDB",
+      "title": "ScyllaDB Cloud: Build-monitor SSRF steals Jenkins creds and sparks Dec 19 re-entry",
+      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
+      "incidentDate": "Dec 16–21, 2026",
+      "incidentDateIso": "2026-12-16",
+      "disclosedDate": "Dec 18, 2026",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "Build-monitor SSRF -> CI",
+        "detail": "Unauthenticated zero-day SSRF in public Jenkins build monitor leaked admin token and decrypted CI secrets",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Jenkins creds, private GitHub repos, AWS Secrets Manager CQL passwords, 11 customer clusters & Wave 2 IAM/GCP keys",
+      "whatHeldShort": "ScyllaDB database software and published releases stayed untouched",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-19T08:55:00.000Z",
+      "modifiedDateValue": "2027-01-01T07:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "sc-nebusec-report",
+          "label": "NebuSec Independent Forensic Report",
+          "url": "https://nebusec.ai/research/scylladb-security-incident",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T11:21:19Z",
+          "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
+        },
+        {
+          "id": "sc-status-api",
+          "label": "ScyllaDB Cloud Statuspage",
+          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
+          "published": "Dec 19, 2026",
+          "savedAt": "2026-12-19T08:19:15Z",
+          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
+        },
+        {
+          "id": "sc-dor-dec22",
+          "label": "ScyllaDB Official Blog (Dor Laor)",
+          "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident",
+          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-dor-dec22",
+          "published": "Dec 22, 2026",
+          "savedAt": "2026-12-23T11:21:19Z",
+          "sha256": "2f0288e25570049c1541190c3f64a42052d8b5447876ce942ab9c1d84b88fb00"
+        }
+      ]
+    },
+    {
+      "slug": "zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach",
+      "organization": "Zapier",
+      "title": "Zapier: Compromised staff account queried Looker for 4 months, exposing plaintext Zap keys",
+      "canonicalUrl": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach",
+      "incidentDate": "Mar 30–Jul 27, 2026",
+      "incidentDateIso": "2026-03-30",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Staff account hit",
+        "detail": "Compromised Zapier team member account opened Looker; staff compromise path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Looker queries -> customer PII, password hashes, tickets & plaintext Zap step API keys/tokens",
+      "whatHeldShort": "Standard App Connections, live Zap execution payloads, and customer logins stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T07:35:00.000Z",
+      "modifiedDateValue": "2027-01-01T07:35:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "zapier-bulletin",
+          "label": "Zapier Security Bulletin",
+          "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
+          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-bulletin",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:23:50Z",
+          "sha256": "2cc241d7d91ca966051c41b7e9e38b9d07a8bd1a1a9106013186f5acf9d394ad"
+        },
+        {
+          "id": "zapier-x-notice",
+          "label": "Zapier (@zapier)",
+          "url": "https://x.com/zapier/status/2138762458269413532",
+          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-x-notice",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:22:05Z",
+          "sha256": "0b521cf22f3ead5bb73d85bbdafeb21ae184de99be50a594e6477ac9ecc08354"
+        },
+        {
+          "id": "zapier-status-api",
+          "label": "Zapier Statuspage API",
+          "url": "https://status.zapier.com/api/v2/incidents.json",
+          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-status-api",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T07:21:33Z",
+          "sha256": "08998da12b61a5c71698b360374d6174b62e5415a411cd324318d75abd347ad6"
+        }
+      ]
+    },
     {
       "slug": "datadog-dec-2026-stored-application-key-partner-api-keys-breach",
       "organization": "Datadog",
@@ -4297,57 +4534,6 @@
           "published": "Dec 19, 2026",
           "savedAt": "2026-12-23T14:23:13Z",
           "sha256": "7fbb70943c10ae0ab7e2b0872149cc9c97de3b9af64a6f96e07387711aefc395"
-        }
-      ]
-    },
-    {
-      "slug": "scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "organization": "ScyllaDB",
-      "title": "ScyllaDB Cloud: Build-monitor SSRF steals Jenkins creds and sparks Dec 19 re-entry",
-      "canonicalUrl": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach",
-      "incidentDate": "Dec 16–21, 2026",
-      "incidentDateIso": "2026-12-16",
-      "disclosedDate": "Dec 18, 2026",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "Build-monitor SSRF -> CI",
-        "detail": "Unauthenticated zero-day SSRF in public Jenkins build monitor leaked admin token and decrypted CI secrets",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Jenkins creds, private GitHub repos, AWS Secrets Manager CQL passwords, 11 customer clusters & Wave 2 IAM/GCP keys",
-      "whatHeldShort": "ScyllaDB database software and published releases stayed untouched",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-19T08:55:00.000Z",
-      "modifiedDateValue": "2026-12-23T11:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "sc-nebusec-report",
-          "label": "NebuSec Independent Forensic Report",
-          "url": "https://nebusec.ai/research/scylladb-security-incident",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report",
-          "published": "Dec 22, 2026",
-          "savedAt": "2026-12-23T11:21:19Z",
-          "sha256": "db57316148ac3209eef4bd893486bf2d6986c6b5de87c6561e83721cfd900ece"
-        },
-        {
-          "id": "sc-status-api",
-          "label": "ScyllaDB Cloud Statuspage",
-          "url": "https://status.cloud.scylladb.com/incidents/8fs1nfq141x0",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-status-api",
-          "published": "Dec 19, 2026",
-          "savedAt": "2026-12-19T08:19:15Z",
-          "sha256": "39ace135a319d5a304761d20719f4b1a481bf732d0d5fb87d2555ae86fbe8623"
-        },
-        {
-          "id": "sc-dor-dec22",
-          "label": "ScyllaDB Official Blog (Dor Laor)",
-          "url": "https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident",
-          "permalink": "https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-dor-dec22",
-          "published": "Dec 22, 2026",
-          "savedAt": "2026-12-23T11:21:19Z",
-          "sha256": "2f0288e25570049c1541190c3f64a42052d8b5447876ce942ab9c1d84b88fb00"
         }
       ]
     },

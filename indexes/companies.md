@@ -1,6 +1,6 @@
 # Company Breach Dossiers Index
 
-Snapshot date (UTC): `2026-12-31` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
+Snapshot date (UTC): `2027-01-01` | Full directory: [breachidents.com/companies](https://breachidents.com/companies)
 
 | Company | Stories | Primary Sources | Latest Incident | Dossier & Latest Investigation |
 | --- | ---: | ---: | --- | --- |
@@ -71,6 +71,7 @@ Snapshot date (UTC): `2026-12-31` | Full directory: [breachidents.com/companies]
 | [Rollbit](https://breachidents.com/companies/rollbit) | 1 | 1 | 2026-12-17 | [Vendor brief](https://breachidents.com/companies/rollbit) / [Story](https://breachidents.com/incidents/rollbit-dec-2026-getid-checkin-kyc-dev-breach) |
 | [VMware vCenter \(Broadcom\)](https://breachidents.com/companies/vmware-vcenter-broadcom) | 1 | 3 | 2026-12-17 | [Vendor brief](https://breachidents.com/companies/vmware-vcenter-broadcom) / [Story](https://breachidents.com/incidents/vmware-vcenter-dec-2026-cve-2026-149566-sendmail-rce-kev) |
 | [AdvancedMD](https://breachidents.com/companies/advancedmd) | 1 | 3 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/advancedmd) / [Story](https://breachidents.com/incidents/advancedmd-dec-2026-ehr-platform-unauthorized-activity-outage) |
+| [Crypto.com](https://breachidents.com/companies/crypto-com) | 1 | 2 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/crypto-com) / [Story](https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure) |
 | [CSG Systems \(CSG Forte\)](https://breachidents.com/companies/csg-systems-csg-forte) | 1 | 3 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/csg-systems-csg-forte) / [Story](https://breachidents.com/incidents/csg-forte-dec-2026-cyberattack-payment-billing-shutdown) |
 | [Drupal Core \(JSON:API\)](https://breachidents.com/companies/drupal-core-json-api) | 1 | 4 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/drupal-core-json-api) / [Story](https://breachidents.com/incidents/drupal-dec-2026-jsonapi-cve-2026-154269-access-bypass) |
 | [Erie Indemnity](https://breachidents.com/companies/erie-indemnity) | 1 | 1 | 2026-12-16 | [Vendor brief](https://breachidents.com/companies/erie-indemnity) / [Story](https://breachidents.com/incidents/erie-indemnity-dec-2026-sec-8k-policy-claims-exfiltration) |
@@ -81,6 +82,7 @@ Snapshot date (UTC): `2026-12-31` | Full directory: [breachidents.com/companies]
 | [itch.io](https://breachidents.com/companies/itch-io) | 1 | 1 | 2026-12-15 | [Vendor brief](https://breachidents.com/companies/itch-io) / [Story](https://breachidents.com/incidents/itch-io-dec-2026-legacy-2015-database-api-key-replay-breach) |
 | [Lantern VPN](https://breachidents.com/companies/lantern-vpn) | 1 | 1 | 2026-12-15 | [Vendor brief](https://breachidents.com/companies/lantern-vpn) / [Story](https://breachidents.com/incidents/lantern-vpn-dec-2026-vault-signing-keys-direct-apk-exposure) |
 | [Lowe's \(lowes.com\)](https://breachidents.com/companies/lowe-s-lowes-com) | 1 | 1 | 2026-12-15 | [Vendor brief](https://breachidents.com/companies/lowe-s-lowes-com) / [Story](https://breachidents.com/incidents/lowes-dec-2026-cdn-react-webrtc-card-skimmer) |
+| [Plaud](https://breachidents.com/companies/plaud) | 1 | 3 | 2026-12-15 | [Vendor brief](https://breachidents.com/companies/plaud) / [Story](https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach) |
 | [SonicWall SMA 1000](https://breachidents.com/companies/sonicwall-sma-1000) | 1 | 2 | 2026-12-15 | [Vendor brief](https://breachidents.com/companies/sonicwall-sma-1000) / [Story](https://breachidents.com/incidents/sonicwall-dec-2026-sma1000-cve-2026-152654-rest-api-bypass) |
 | [Bitcoin.Tax](https://breachidents.com/companies/bitcoin-tax) | 1 | 1 | 2026-12-14 | [Vendor brief](https://breachidents.com/companies/bitcoin-tax) / [Story](https://breachidents.com/incidents/bitcointax-dec-2026-database-backup-2fa-api-keys-breach) |
 | [Fujicco](https://breachidents.com/companies/fujicco) | 1 | 2 | 2026-12-14 | [Vendor brief](https://breachidents.com/companies/fujicco) / [Story](https://breachidents.com/incidents/fujicco-dec-2026-ecommerce-core-db-2-43m-dual-breach) |
@@ -175,6 +177,7 @@ Snapshot date (UTC): `2026-12-31` | Full directory: [breachidents.com/companies]
 | [Mixpanel](https://breachidents.com/companies/mixpanel) | 1 | 1 | 2026-11-26 | [Vendor brief](https://breachidents.com/companies/mixpanel) / [Story](https://breachidents.com/incidents/mixpanel-dec-2026-webapp-vuln-credential-revocation) |
 | [easyDNS](https://breachidents.com/companies/easydns) | 1 | 0 | 2026-11-25 | [Vendor brief](https://breachidents.com/companies/easydns) / [Story](https://breachidents.com/incidents/easydns-nov-2026-monitoring-aws-keys) |
 | [Saxo Bank](https://breachidents.com/companies/saxo-bank) | 1 | 1 | 2026-11-25 | [Vendor brief](https://breachidents.com/companies/saxo-bank) / [Story](https://breachidents.com/incidents/saxo-bank-dec-2026-au10tix-kyc-id-document-breach) |
+| [Foxit](https://breachidents.com/companies/foxit) | 1 | 2 | 2026-11-24 | [Vendor brief](https://breachidents.com/companies/foxit) / [Story](https://breachidents.com/incidents/foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach) |
 | [pyxcp](https://breachidents.com/companies/pyxcp) | 1 | 2 | 2026-11-24 | [Vendor brief](https://breachidents.com/companies/pyxcp) / [Story](https://breachidents.com/incidents/pyxcp-dec-2026-pypi-trusted-publishing-infostealer) |
 | [Hex \(hex.pm\)](https://breachidents.com/companies/hex-hex-pm) | 1 | 2 | 2026-11-23 | [Vendor brief](https://breachidents.com/companies/hex-hex-pm) / [Story](https://breachidents.com/incidents/hex-pm-nov-2026-ai-agent-binary-to-term-rce) |
 | [Interac](https://breachidents.com/companies/interac) | 1 | 1 | 2026-11-23 | [Vendor brief](https://breachidents.com/companies/interac) / [Story](https://breachidents.com/incidents/interac-nov-2026-ai-assisted-reporting-tools-breach) |
@@ -238,6 +241,7 @@ Snapshot date (UTC): `2026-12-31` | Full directory: [breachidents.com/companies]
 | [GitHub](https://breachidents.com/companies/github) | 1 | 2 | 2026-05-18 | [Vendor brief](https://breachidents.com/companies/github) / [Story](https://breachidents.com/incidents/github-may-2026-nx-console-internal-repos-ghes-key) |
 | [Nx Console](https://breachidents.com/companies/nx-console) | 1 | 1 | 2026-05-11 | [Vendor brief](https://breachidents.com/companies/nx-console) / [Story](https://breachidents.com/incidents/nx-console-may-2026-vscode-extension-supply-chain) |
 | [TanStack](https://breachidents.com/companies/tanstack) | 1 | 1 | 2026-05-11 | [Vendor brief](https://breachidents.com/companies/tanstack) / [Story](https://breachidents.com/incidents/tanstack-may-2026-oidc-cache-poisoning-npm) |
+| [Zapier](https://breachidents.com/companies/zapier) | 1 | 3 | 2026-03-30 | [Vendor brief](https://breachidents.com/companies/zapier) / [Story](https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach) |
 | [LiteLLM](https://breachidents.com/companies/litellm) | 1 | 0 | 2026-03-24 | [Vendor brief](https://breachidents.com/companies/litellm) / [Story](https://breachidents.com/incidents/litellm-mar-2026-pypi-pth-stealer) |
 | [Aqua Security Trivy](https://breachidents.com/companies/aqua-security-trivy) | 1 | 0 | 2026-03-19 | [Vendor brief](https://breachidents.com/companies/aqua-security-trivy) / [Story](https://breachidents.com/incidents/aqua-trivy-mar-2026-supply-chain-cascade) |
 | [Checkmarx](https://breachidents.com/companies/checkmarx) | 1 | 0 | 2026-03-19 | [Vendor brief](https://breachidents.com/companies/checkmarx) / [Story](https://breachidents.com/incidents/checkmarx-mar-2026-trivy-actions-cascade) |

@@ -2,7 +2,7 @@
 
 Searchable CISA KEV, CVE, and company breach timelines with verified primary sources, SHA-256 receipts, and open JSON datasets published by [breachidents.com](https://breachidents.com).
 
-Snapshot date (UTC): `2026-12-31` | Stories indexed: `253` | Verified CISA KEV hubs: `31` | Tracked advisories: `85` (`33` standalone) | Reviewed defender refs: `223`
+Snapshot date (UTC): `2027-01-01` | Stories indexed: `257` | Verified CISA KEV hubs: `31` | Tracked advisories: `85` (`33` standalone) | Reviewed defender refs: `223`
 
 ## Recently Added CISA KEV Entries
 
@@ -23,12 +23,12 @@ Full verified KEV dataset: [`indexes/kev.md`](indexes/kev.md) | [`data/kev.json`
 
 | Organization | Vector | Updated (UTC) | Investigation & Receipt |
 | --- | --- | --- | --- |
+| [Plaud](https://breachidents.com/companies/plaud) | Vector withheld | 2027-01-01 | [Investigation](https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach) / [Receipt](https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-notice) |
+| [Crypto.com](https://breachidents.com/companies/crypto-com) | Third-party vendor | 2027-01-01 | [Investigation](https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure) / [Receipt](https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure#receipt-cc-x-notice) |
+| [Foxit](https://breachidents.com/companies/foxit) | API and secrets | 2027-01-01 | [Investigation](https://breachidents.com/incidents/foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach) / [Receipt](https://breachidents.com/incidents/foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach#receipt-foxit-advisory) |
+| [ScyllaDB](https://breachidents.com/companies/scylladb) | CI supply chain | 2027-01-01 | [Investigation](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach) / [Receipt](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report) |
+| [Zapier](https://breachidents.com/companies/zapier) | Vector withheld | 2027-01-01 | [Investigation](https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach) / [Receipt](https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-bulletin) |
 | [Datadog](https://breachidents.com/companies/datadog) | Vector withheld | 2026-12-31 | [Investigation](https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach) / [Receipt](https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach#receipt-ddog-docs-keys) |
-| [HaloPSA](https://breachidents.com/companies/halopsa) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown) / [Receipt](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#receipt-halo-status) |
-| [Vail Resorts](https://breachidents.com/companies/vail-resorts) | Vector withheld | 2026-12-31 | [Investigation](https://breachidents.com/incidents/vail-resorts-dec-2026-89m-guest-employee-records-inception-breach) / [Receipt](https://breachidents.com/incidents/vail-resorts-dec-2026-89m-guest-employee-records-inception-breach#receipt-vail-hibp) |
-| [1Password](https://breachidents.com/companies/1password) | Source-control account | 2026-12-31 | [Investigation](https://breachidents.com/incidents/1password-nov-2026-github-ci-injection) / [Receipt](https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-rca-dec17) |
-| [GLPI \(Teclib\)](https://breachidents.com/companies/glpi-teclib) | Server and web RCE | 2026-12-31 | [Investigation](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev) / [Receipt](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev#receipt-glpi-cisa-kev) |
-| [Zoho](https://breachidents.com/companies/zoho) | API and secrets | 2026-12-31 | [Investigation](https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach) / [Receipt](https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach#receipt-zh-notice-dec31) |
 
 ## Attack-Pattern Lookup
 
@@ -36,10 +36,10 @@ Full verified KEV dataset: [`indexes/kev.md`](indexes/kev.md) | [`data/kev.json`
 - **[CI supply chain](https://breachidents.com/topics/ci-supply-chain)** (40 documented breaches)
 - **[Leaked cloud key](https://breachidents.com/topics/leaked-cloud-key)** (2 documented breaches)
 - **[Source-control account](https://breachidents.com/topics/source-control-account)** (5 documented breaches)
-- **[API and secrets](https://breachidents.com/topics/api-and-secrets)** (26 documented breaches)
+- **[API and secrets](https://breachidents.com/topics/api-and-secrets)** (27 documented breaches)
 - **[Server and web RCE](https://breachidents.com/topics/server-and-web-rce)** (39 documented breaches)
-- **[Third-party vendor](https://breachidents.com/topics/third-party-vendor)** (22 documented breaches)
-- **[Vector withheld](https://breachidents.com/topics/vector-withheld)** (81 documented breaches)
+- **[Third-party vendor](https://breachidents.com/topics/third-party-vendor)** (23 documented breaches)
+- **[Vector withheld](https://breachidents.com/topics/vector-withheld)** (83 documented breaches)
 
 ## Browsable Indexes
 
@@ -53,7 +53,7 @@ Full verified KEV dataset: [`indexes/kev.md`](indexes/kev.md) | [`data/kev.json`
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Snapshot: 2026-12-31 UTC | Organizations documented: 9 | Canonical chain: https:
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
-See all 22 documented multi-company vendor chains in [`indexes/chain-disclosures.md`](indexes/chain-disclosures.md) or [`data/chain-disclosures.json`](data/chain-disclosures.json).
+See all 23 documented multi-company vendor chains in [`indexes/chain-disclosures.md`](indexes/chain-disclosures.md) or [`data/chain-disclosures.json`](data/chain-disclosures.json).
 
 ### Tracked Advisories Quick Reference
 
@@ -90,14 +90,14 @@ See all 22 documented multi-company vendor chains in [`indexes/chain-disclosures
 
 ### Recent Material Changes
 
+- **2027-01-01** (Published) [Plaud](https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach): AI voice recorder maker Plaud confirmed on December 31 that unauthorized access to a limited portion of its AWS cloud storage detected December 15 exposed recordings, transcriptions, and AI summaries from a subset of customer workspaces, while physical devices stayed secure. How they got in: Unauthorized access to AWS cloud storage; technical entry path withheld. What stayed safe: Physical Plaud devices stayed secure; global operations remained online; AWS access stopped.
+- **2027-01-01** (Published) [Crypto.com](https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure): Crypto.com confirmed on December 31 that third-party database provider ScyllaDB notified it of the December 16–19 Cloud breach, exposing Crypto.com Exchange customer transaction data while customer funds stayed safe and unaffected. How they got in: Upstream ScyllaDB Cloud breach (Jenkins SSRF -> control plane) reached customer clusters. What stayed safe: Customer funds stayed safe and unaffected; non-Exchange systems and custody stayed isolated.
+- **2027-01-01** (Published) [Foxit](https://breachidents.com/incidents/foxit-dec-2026-admin-console-cross-tenant-entra-secrets-breach): Foxit confirmed attackers exploited a cross-tenant authorization vulnerability in Foxit Admin Console to steal SAML SSO and Microsoft Entra ID client secrets, before 149.88.98.71 ran 591 automated Entra sign-ins across 100 customer tenants in 16 minutes on December 31. How they got in: Cross-tenant authorization flaw in Foxit Admin Console exposed Entra ID & SAML secrets. What stayed safe: Admin Console flaw blocked Dec 30; Oct PHP systems and read-only Entra apps stayed unaffected.
+- **2027-01-01** (Rev G) [ScyllaDB](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#rev-revg): Linked newly confirmed downstream victim Crypto.com (Dec 31 05:20 UTC @cryptocom disclosure confirming Crypto.com Exchange transaction data impact from ScyllaDB while customer funds stayed safe), launching Linked Chain #23 (scylladb-2026-cloud-control-plane-cascade) as the first publicly named customer among the 11 breached ScyllaDB Cloud clusters.
+- **2027-01-01** (Published) [Zapier](https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach): Zapier disclosed on December 31 that an intruder used a compromised employee account to query Looker between March 30 and July 27, 2026, exposing customer records, password hashes, support tickets, and plaintext API keys pasted into active, paused, and deleted Zap steps. How they got in: Compromised Zapier team member account opened Looker; staff compromise path withheld. What stayed safe: Standard App Connections, live Zap execution payloads, and customer logins stayed unaffected.
 - **2026-12-31** (Rev B) [Datadog](https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach#rev-revb): Archived Reuters's December 31 22:01 UTC dispatch recording Datadog's on-the-record confirmation that leaked employee credentials led to unauthorized access across some accounts belonging to a small number of Datadog Partner Network firms, that the issue has been identified and remediated, and that other systems and customers remain unaffected, while confirming SEC EDGAR CIK 0001561550 and datadoghq.com still carried no direct public advisory or Form 8-K as of 22:21 UTC.
 - **2026-12-31** (Rev G) [HaloPSA](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown#rev-revg): Archived Halo Service Solutions' 22nd official Status.io update (Dec 31 14:56 UTC) responding directly to the Lupovis Dec 2–4 probing report (confirming the customer reported it, anonymous ticket creation was turned off, and zero token, admin, or customer data access occurred without using the published flaw), warning of ongoing AI-driven platform scanning including Artex, urging agent SSO/MFA and API-app pruning, and recording CISA's December 31 KEV addition of CVE-2026-160777.
 - **2026-12-31** (Published) [Datadog](https://breachidents.com/incidents/datadog-dec-2026-stored-application-key-partner-api-keys-breach): Datadog confirmed to Reuters on December 31 that leaked employee credentials exposed a small number of Datadog Partner Network accounts, after reporting cited a stored application key reaching partner live API keys, org settings, and user contacts. How they got in: Datadog confirmed leaked employee credentials hit a stored app key; leak path withheld. Reported status: No account edits reported; wider non-partner customer base reported unaffected.
-- **2026-12-31** (Published) [Vail Resorts](https://breachidents.com/incidents/vail-resorts-dec-2026-89m-guest-employee-records-inception-breach): Have I Been Pwned verified 8,945,406 unique email addresses from the December 2026 Vail Resorts breach claimed by Inception, including Epic Pass purchases, partial card data, and staff pay rates, while Vail filed zero SEC Form 8-K cyber notices. How they got in: Vail confirmed unauthorized system access; Inception SSO campaign claimed. What stayed safe: Mountain operations, lift systems, and core business operations stayed unaffected.
-- **2026-12-31** (Rev C) [1Password](https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#rev-revc): Corrected our GitHub release tag rule. It only covered tags starting with "v" or "release-", so it would have missed the attacker's own tag, release/2026.11.19.dump-git, which 1Password published in its December 17 technical analysis. The rule now covers every tag under release/. Its description also promised code-owner approvals and no bypass, which the rule never did. If you copied it before December 31, copy it again.
-- **2026-12-31** (Published) [GLPI \(Teclib\)](https://breachidents.com/incidents/glpi-dec-2026-cve-2026-52728-cve-2020-15175-genericobject-rce-kev): CISA added GLPI GenericObject PHP code injection CVE-2026-52728 (CVSS 4.0 8.9) and legacy GLPI .htaccess deletion CVE-2020-15175 (CVSS 3.1 7.4) to KEV on December 29 with a January 1, 2027 deadline and mandatory forensic triage. How they got in: GenericObject locale PHP injection (GLPI 10) and pluginimage .htaccess deletion (< 9.5.2). What stayed safe: GLPI 10 with GenericObject 2.14.15+ and patched GLPI 9.5.2+ builds stayed unaffected.
-- **2026-12-31** (Rev B) [Zoho](https://breachidents.com/incidents/zoho-dec-2026-social-engineering-customer-crm-records-breach#rev-revb): Archived Zoho's December 31 notice update clarifying that both socially engineered staff were U.S.-based customer-facing employees tricked into handing over their Zoho login credentials, confirming those staff had no access to customer-owned app data, disclosing U.S. law enforcement notification, and explicitly clearing ManageEngine and other Zoho Corp. brands running on separate systems.
-- **2026-12-31** (Published) [Subex Limited](https://breachidents.com/incidents/subex-dec-2026-employee-systems-data-transfer-customer-remote-access-restriction): On December 31, 2026, telecom software vendor Subex Limited disclosed in a BSE/NSE SEBI Regulation 30 filing suspected unauthorized data transfers on employee systems discovered December 27, temporary restrictions on remote access to customer environments, and a CERT-In report. How they got in: Suspected unauthorized data transfers on certain employee systems; entry path withheld. Reported status: No material operational or financial impact found yet; customer remote access paused.
 
 ## Machine-Readable Datasets & Schemas
 
@@ -107,7 +107,7 @@ See all 22 documented multi-company vendor chains in [`indexes/chain-disclosures
 - [`data/advisory-references.json`](data/advisory-references.json): Complete tracked advisory catalog (both standalone hubs and single-disclosure references).
 - [`data/defender-references.json`](data/defender-references.json): Explicitly reviewed detection scripts and indicators with scope limitations and SHA-256 source receipts.
 - [`data/chain-disclosures.json`](data/chain-disclosures.json): Citation-ready multi-company vendor chain disclosure timelines linking each organization to its latest material update and permanent receipt.
-- [`digests/daily/2026-12-31.md`](digests/daily/2026-12-31.md) and [`digests/weekly/2026-W53.md`](digests/weekly/2026-W53.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
+- [`digests/daily/2027-01-01.md`](digests/daily/2027-01-01.md) and [`digests/weekly/2026-W53.md`](digests/weekly/2026-W53.md): Source-supported engineering digests where every factual sentence binds to a timestamped primary receipt.
 - [`schemas/`](schemas/): JSON Schemas (Draft 2020-12) validating all machine-readable datasets.
 - [`checksums.sha256`](checksums.sha256): Deterministic SHA-256 verification manifest covering every file in this snapshot.
 

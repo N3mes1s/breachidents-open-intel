@@ -1,12 +1,12 @@
 # Vendor Chain Disclosure Trackers
 
-Snapshot date (UTC): `2026-12-31` | Documented multi-company chains: `22` | License: `CC BY 4.0`
+Snapshot date (UTC): `2027-01-01` | Documented multi-company chains: `23` | License: `CC BY 4.0`
 
 Each table tracks independently documented organizations linked through reviewed supply-chain relationships on [breachidents.com/chains](https://breachidents.com/chains). Link evidence (`confirmed link` vs `inferred link`) and source tiers (`primary receipt`, `archived secondary note`, `story only`) are preserved explicitly.
 
 ### Yotpo e-commerce SaaS, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 9 | Canonical chain: https://breachidents.com/chains#chain-yotpo-2026-saas-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -22,9 +22,20 @@ Snapshot: 2026-12-31 UTC | Organizations documented: 9 | Canonical chain: https:
 
 Source: [breachidents.com](https://breachidents.com/chains#chain-yotpo-2026-saas-cascade) (CC BY 4.0; preserve canonical and receipt links).
 
+### ScyllaDB Cloud control plane Disclosure Timeline
+
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-scylladb-2026-cloud-control-plane-cascade
+
+| Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
+| --- | --- | --- | --- | --- | --- |
+| [ScyllaDB](https://breachidents.com/companies/scylladb) (origin) | Dec 18, 2026 | Jenkins creds, private GitHub repos, AWS Secrets Manager CQL passwords, 11 customer clusters & Wave 2 IAM/GCP keys | Internal resource names, exact build-monitor software name/CVE, and individual identities of the 11 breached customer organizations. | Rev G (Jan 1, 2027) | [NebuSec Independent Forensic Report](https://breachidents.com/incidents/scylladb-dec-2026-cloud-control-plane-cql-passwords-breach#receipt-sc-nebusec-report) (primary receipt) |
+| [Crypto.com](https://breachidents.com/companies/crypto-com) (confirmed link) | Dec 31, 2026 | Upstream ScyllaDB Cloud cluster access -> Crypto.com Exchange customer transaction data | Does not state the number of affected Exchange accounts, exact transaction fields or date ranges exposed, whether the cluster ran in | Initial filing | [Crypto.com (@cryptocom)](https://breachidents.com/incidents/cryptocom-dec-2026-scylladb-exchange-transaction-data-exposure#receipt-cc-x-notice) (primary receipt) |
+
+Source: [breachidents.com](https://breachidents.com/chains#chain-scylladb-2026-cloud-control-plane-cascade) (CC BY 4.0; preserve canonical and receipt links).
+
 ### Xchanging Italy (DXC) financial reporting hub Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-xchanging-italy-2026-financial-reporting-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-xchanging-italy-2026-financial-reporting-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -35,7 +46,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-xchanging-italy
 
 ### Isoskèle (La Poste) data marketing Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-isoskele-2026-data-marketing-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-isoskele-2026-data-marketing-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -48,7 +59,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-isoskele-2026-d
 
 ### Nightfall AI DLP integration keys Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-nightfall-2026-dlp-integration-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-nightfall-2026-dlp-integration-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +71,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-nightfall-2026-
 
 ### Josys SaaS API integration keys Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-josys-2026-integration-key-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-josys-2026-integration-key-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -71,7 +82,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-josys-2026-inte
 
 ### Wetu travel itinerary platform Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-wetu-2026-itinerary-platform-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-wetu-2026-itinerary-platform-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -82,7 +93,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-wetu-2026-itine
 
 ### QuickFetch WebRTC supply-chain skimmers, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-quickfetch-2026-webrtc-skimmer-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -95,7 +106,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-quickfetch-2026
 
 ### OutSystems retained cloud backup breach Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-outsystems-2026-backup-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-outsystems-2026-backup-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -106,7 +117,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-outsystems-2026
 
 ### Checkin.com / GetID, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-checkin-getid-2026-kyc-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-checkin-getid-2026-kyc-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -117,7 +128,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-checkin-getid-2
 
 ### AU10TIX, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-au10tix-2026-idv-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-au10tix-2026-idv-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -129,7 +140,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-au10tix-2026-id
 
 ### Bazaarvoice AWS integration, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-bazaarvoice-2026-aws-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-bazaarvoice-2026-aws-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -140,7 +151,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-bazaarvoice-202
 
 ### NemesIIS & IIS2Bleed, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-nemesiis-2026-iis-campaign
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-nemesiis-2026-iis-campaign
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -152,7 +163,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-nemesiis-2026-i
 
 ### StreamAMG sports OTT hosting, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-streamamg-2026-ott-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-streamamg-2026-ott-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -163,7 +174,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-streamamg-2026-
 
 ### LG CNS & LG Group, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-lg-cns-2026-cloudpc-cascade
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-lg-cns-2026-cloudpc-cascade
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -175,7 +186,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-lg-cns-2026-clo
 
 ### APEXX Global to Ryanair and Jet2, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-apexx-2026
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-apexx-2026
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -187,7 +198,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-apexx-2026) (CC
 
 ### Deployteq, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-deployteq-2026-supply-chain
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-deployteq-2026-supply-chain
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -199,7 +210,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-deployteq-2026-
 
 ### Pipedream, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-pipedream-2026-supply-chain
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-pipedream-2026-supply-chain
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -210,7 +221,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-pipedream-2026-
 
 ### TanStack to GitHub, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-tanstack-nx-github-2026
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-tanstack-nx-github-2026
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -222,7 +233,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-tanstack-nx-git
 
 ### NHN Cloud, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-nhn-cloud-hypervisor-2026
+Snapshot: 2027-01-01 UTC | Organizations documented: 2 | Canonical chain: https://breachidents.com/chains#chain-nhn-cloud-hypervisor-2026
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -233,7 +244,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-nhn-cloud-hyper
 
 ### Fireworks AI, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 6 | Canonical chain: https://breachidents.com/chains#chain-fireworks-2026-supply-chain
+Snapshot: 2027-01-01 UTC | Organizations documented: 6 | Canonical chain: https://breachidents.com/chains#chain-fireworks-2026-supply-chain
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -248,7 +259,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-fireworks-2026-
 
 ### Aqua Security Trivy, 2026 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-trivy-2026-supply-chain
+Snapshot: 2027-01-01 UTC | Organizations documented: 4 | Canonical chain: https://breachidents.com/chains#chain-trivy-2026-supply-chain
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |
@@ -261,7 +272,7 @@ Source: [breachidents.com](https://breachidents.com/chains#chain-trivy-2026-supp
 
 ### Salesloft Drift, 2025 Disclosure Timeline
 
-Snapshot: 2026-12-31 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-salesloft-drift-2025
+Snapshot: 2027-01-01 UTC | Organizations documented: 3 | Canonical chain: https://breachidents.com/chains#chain-salesloft-drift-2025
 
 | Company | Disclosed | Documented impact | Unresolved | Latest material update | Supporting source |
 | --- | --- | --- | --- | --- | --- |

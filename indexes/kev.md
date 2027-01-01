@@ -1,6 +1,6 @@
 # Verified CISA KEV Index
 
-Snapshot date (UTC): `2026-12-31` | Verified KEV hubs: `31` | Live directory: [breachidents.com/advisories](https://breachidents.com/advisories)
+Snapshot date (UTC): `2027-01-01` | Verified KEV hubs: `31` | Live directory: [breachidents.com/advisories](https://breachidents.com/advisories)
 
 | CVE | Product | KEV Added | Company Dossier | Primary Evidence |
 | --- | --- | --- | --- | --- |
