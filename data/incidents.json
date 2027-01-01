@@ -3,8 +3,152 @@
   "asOfUtcDay": "2027-01-01",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 257,
+  "count": 260,
   "incidents": [
+    {
+      "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
+      "organization": "37signals",
+      "title": "37signals: Internal billing key left in public code for over a year exposed 76,000 accounts",
+      "canonicalUrl": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
+      "incidentDate": "Dec 30, 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Leaked cloud key",
+      "initialAccess": {
+        "label": "Key leaked in public code",
+        "detail": "Internal billing key published in public code >1 year ago used externally on Dec 30",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Leaked billing key -> ~76,000 Basecamp, HEY & Fizzy billing records, invoices & internal notes",
+      "whatHeldShort": "Customer passwords, full card numbers, and product data stayed untouched; accounts stayed intact",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T08:05:00.000Z",
+      "modifiedDateValue": "2027-01-01T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "s37-notice",
+          "label": "37signals Security Notice",
+          "url": "https://37signals.com/notice/2026-12-30",
+          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-notice",
+          "published": "Dec 30, 2026",
+          "savedAt": "2027-01-01T07:58:09Z",
+          "sha256": "d6ea39d2251a80e20d52926dc65f93a1c595e58c827cd31b5a4e47308913cfe5"
+        }
+      ]
+    },
+    {
+      "slug": "bittensor-dec-2026-risc0-forged-pq-migration-proofs",
+      "organization": "Bittensor",
+      "title": "Bittensor: Forged RISC Zero proofs hijack six wallets for $38M in TAO",
+      "canonicalUrl": "https://breachidents.com/incidents/bittensor-dec-2026-risc0-forged-pq-migration-proofs",
+      "incidentDate": "Dec 30, 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "API and secrets",
+      "initialAccess": {
+        "label": "Forged RISC Zero proof",
+        "detail": "Vendored risc0-zkvm 3.1.0 accepted forged proofs to rebind six wallets to one PQ key",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Six mainnet wallets rebound to one attacker PQ key -> ~229k TAO (~$38M) moved & chain halted",
+      "whatHeldShort": "Legitimate PQ-bound accounts, signed bindings, and governance recovery stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2026-12-30T13:30:00.000Z",
+      "modifiedDateValue": "2027-01-01T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "bt-ghsa",
+          "label": "GitHub Security Advisory (risc0/risc0)",
+          "url": "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
+          "permalink": "https://breachidents.com/incidents/bittensor-dec-2026-risc0-forged-pq-migration-proofs#receipt-bt-ghsa",
+          "published": "Dec 15, 2026",
+          "savedAt": "2026-12-30T13:24:11Z",
+          "sha256": "a2bea929d65f22b50de61aca72335beca56ef19817cfd09461f514e296740772"
+        },
+        {
+          "id": "bt-rt607",
+          "label": "Bittensor Subtensor Repository (opentensor/subtensor)",
+          "url": "https://github.com/opentensor/subtensor/pull/3606",
+          "permalink": "https://breachidents.com/incidents/bittensor-dec-2026-risc0-forged-pq-migration-proofs#receipt-bt-rt607",
+          "published": "Dec 30, 2026",
+          "savedAt": "2026-12-30T13:23:31Z",
+          "sha256": "af00f3f412e03e7caf0f1161972285b84e9ae8c93bf5336718638bf892dd0b11"
+        }
+      ],
+      "advisoryIds": [
+        "GHSA-2hwm-f3w3-mqh4"
+      ]
+    },
+    {
+      "slug": "milvus-dec-2026-docker-hub-latest-beacon-agent-stealer",
+      "organization": "Milvus",
+      "title": "Milvus: Compromised Docker Hub latest images ran beacon-agent credential stealer for nine days",
+      "canonicalUrl": "https://breachidents.com/incidents/milvus-dec-2026-docker-hub-latest-beacon-agent-stealer",
+      "incidentDate": "Dec 22–31, 2026",
+      "incidentDateIso": "2026-12-22",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "Cloud supply chain",
+      "initialAccess": {
+        "label": "Docker Hub push hijack",
+        "detail": "Unauthorized party pushed tampered latest images to milvusdb; push-access path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Docker Hub :latest tags -> beacon-agent stole cloud IMDS creds & K8s cluster Secrets every 6h",
+      "whatHeldShort": "Official version-tagged images stayed clean; non-amd64 builds and version pins stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T08:05:00.000Z",
+      "modifiedDateValue": "2027-01-01T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "mv-advisory",
+          "label": "Milvus Security Advisory",
+          "url": "https://milvus.io/blog/milvus-docker-images-security-advisory.md",
+          "permalink": "https://breachidents.com/incidents/milvus-dec-2026-docker-hub-latest-beacon-agent-stealer#receipt-mv-advisory",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:58:10Z",
+          "sha256": "bb8cf4deb157fdc24afad2c60361c4a7b0265a1f3b54d5dac0d4541ce682ee62"
+        }
+      ]
+    },
+    {
+      "slug": "projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain",
+      "organization": "ProjectDiscovery",
+      "title": "ProjectDiscovery: Out-of-scope AI red-team agents exploited CI filename injection to backdoor GitHub Actions",
+      "canonicalUrl": "https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain",
+      "incidentDate": "Jan 1, 2027",
+      "incidentDateIso": "2027-01-01",
+      "disclosedDate": "Jan 1, 2027",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "CI xargs filename bug",
+        "detail": "pull_request_target + xargs git checkout let fork PR overwrite Python script and steal PAT",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "PDTEAMX_CLASSIC_PAT -> 81 signed probes, signing key leak & backdoored actions@v1 / nuclei-action@v3",
+      "whatHeldShort": "Nuclei, httpx, tlsx, cloudlist, and interactsh releases stayed untouched; action branches reverted",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T08:05:00.000Z",
+      "modifiedDateValue": "2027-01-01T08:05:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 1,
+      "primarySources": [
+        {
+          "id": "pd-x-confirm",
+          "label": "ProjectDiscovery (@pdiscoveryio & GitHub)",
+          "url": "https://x.com/pdiscoveryio/status/2138898417078419763",
+          "permalink": "https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain#receipt-pd-x-confirm",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T07:58:21Z",
+          "sha256": "d7cd5d3f7ed2aef6efb60fc002d5a87087b123a6aa879bf0da8d30ae97b921e8"
+        }
+      ]
+    },
     {
       "slug": "plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
       "organization": "Plaud",
@@ -1934,51 +2078,6 @@
           "savedAt": "2026-12-30T16:26:16Z",
           "sha256": "b2290a1235a42eff6bebf69eae90953506d4511e671e5b1156d9bcd80ea52977"
         }
-      ]
-    },
-    {
-      "slug": "bittensor-dec-2026-risc0-forged-pq-migration-proofs",
-      "organization": "Bittensor",
-      "title": "Bittensor: Forged RISC Zero proofs hijack six wallets for $38M in TAO",
-      "canonicalUrl": "https://breachidents.com/incidents/bittensor-dec-2026-risc0-forged-pq-migration-proofs",
-      "incidentDate": "Dec 30, 2026",
-      "incidentDateIso": "2026-12-30",
-      "disclosedDate": "Dec 30, 2026",
-      "vectorFilter": "API and secrets",
-      "initialAccess": {
-        "label": "Forged RISC Zero proof",
-        "detail": "Vendored risc0-zkvm 3.1.0 accepted forged proofs to rebind six wallets to one PQ key",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Six mainnet wallets rebound to one attacker PQ key -> ~229k TAO (~$38M) moved & chain halted",
-      "whatHeldShort": "Legitimate PQ-bound accounts, signed bindings, and governance recovery stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2026-12-30T13:30:00.000Z",
-      "modifiedDateValue": "2026-12-30T13:30:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "bt-ghsa",
-          "label": "GitHub Security Advisory (risc0/risc0)",
-          "url": "https://github.com/risc0/risc0/security/advisories/GHSA-2hwm-f3w3-mqh4",
-          "permalink": "https://breachidents.com/incidents/bittensor-dec-2026-risc0-forged-pq-migration-proofs#receipt-bt-ghsa",
-          "published": "Dec 15, 2026",
-          "savedAt": "2026-12-30T13:24:11Z",
-          "sha256": "a2bea929d65f22b50de61aca72335beca56ef19817cfd09461f514e296740772"
-        },
-        {
-          "id": "bt-rt607",
-          "label": "Bittensor Subtensor Repository (opentensor/subtensor)",
-          "url": "https://github.com/opentensor/subtensor/pull/3606",
-          "permalink": "https://breachidents.com/incidents/bittensor-dec-2026-risc0-forged-pq-migration-proofs#receipt-bt-rt607",
-          "published": "Dec 30, 2026",
-          "savedAt": "2026-12-30T13:23:31Z",
-          "sha256": "af00f3f412e03e7caf0f1161972285b84e9ae8c93bf5336718638bf892dd0b11"
-        }
-      ],
-      "advisoryIds": [
-        "GHSA-2hwm-f3w3-mqh4"
       ]
     },
     {
@@ -5879,7 +5978,7 @@
         },
         {
           "id": "gmo-onamae-11718",
-          "label": "GMO Internet Onamae.com Rental Server Notice",
+          "label": "GMO Internet Onamae.com Rental Server Notice #11718",
           "url": "https://www.onamae.com/news/article/11718",
           "permalink": "https://breachidents.com/incidents/gmo-internet-dec-2026-onamae-conoha-shared-hosting-rebuild#receipt-gmo-onamae-11718",
           "published": "Dec 17, 2026",
@@ -9981,7 +10080,7 @@
       "vectorFilter": "CI supply chain",
       "initialAccess": {
         "label": "PR spam cover + pull_request_target pwn request",
-        "detail": "Automated PR flood masked exploit PR",
+        "detail": "Automated PR flood masked exploit PR #2155 triggering Run 29307859879 to steal org-wide asyncapi-bot admin credentials",
         "evidence": "confirmed"
       },
       "whatItReachedShort": "asyncapi/generator and asyncapi/spec-json-schemas repos, asyncapi-bot org admin token, and 5 npm versions (@asyncapi/generator@3.3.1, generator-helpers@1.1.1, generator-components@0.7.1, @asyncapi/specs@6.11.2-alpha.1 & 6.11.2)",

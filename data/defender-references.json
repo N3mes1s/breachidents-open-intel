@@ -4209,7 +4209,7 @@
       "sources": [
         {
           "id": "gem-issue-30958",
-          "title": "SafeDep disclosure in google-gemini/gemini-cli Issue",
+          "title": "SafeDep disclosure in google-gemini/gemini-cli Issue #30958 (Dec 19, 2026) & broken bot reply",
           "permalink": "https://breachidents.com/incidents/gemini-cli-dec-2026-workflow-run-fork-pr-secret-theft#receipt-gem-issue-30958",
           "sourceUrl": "https://github.com/google-gemini/gemini-cli/issues/30958",
           "sha256": "7c57233de0a8aafe920445ad2ae15eb80fa9064b5fbd7928f930025b63dfb937"
