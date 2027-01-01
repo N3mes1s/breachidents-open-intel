@@ -6,6 +6,48 @@
   "count": 260,
   "incidents": [
     {
+      "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
+      "organization": "37signals",
+      "title": "37signals: Internal billing key left in public code for over a year exposed 76,000 accounts",
+      "canonicalUrl": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
+      "incidentDate": "Dec 30, 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Leaked cloud key",
+      "initialAccess": {
+        "label": "gitleaks:allow prod key",
+        "detail": "Shared dev/prod Queenbee key in basecamp/fizzy silenced with gitleaks:allow",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Leaked Queenbee key -> 75,868 billing accounts (43,668 closed) across all 37signals products",
+      "whatHeldShort": "Customer passwords, full card numbers, and product data stayed untouched; accounts stayed intact",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T08:05:00.000Z",
+      "modifiedDateValue": "2027-01-01T19:26:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "s37-notice",
+          "label": "37signals Security Notice",
+          "url": "https://37signals.com/notice/2026-12-30",
+          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-notice",
+          "published": "Dec 30, 2026",
+          "savedAt": "2027-01-01T07:58:09Z",
+          "sha256": "d6ea39d2251a80e20d52926dc65f93a1c595e58c827cd31b5a4e47308913cfe5"
+        },
+        {
+          "id": "s37-postmortem",
+          "label": "37signals Engineering Post-Mortem",
+          "url": "https://37signals.com/notice/2026-12-30/post-mortem",
+          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-postmortem",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T19:22:33Z",
+          "sha256": "0b67a1c7a34fa998340b0a1150f67f44e222b79654e3a9ae32a17bbfb20517ed"
+        }
+      ]
+    },
+    {
       "slug": "plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
       "organization": "Plaud",
       "title": "Plaud: Unauthorized AWS cloud storage access exposed customer voice recordings and AI summaries",
@@ -53,39 +95,6 @@
           "published": "Jan 1, 2027",
           "savedAt": "2027-01-01T07:45:10Z",
           "sha256": "b984adc9f73cf54e4f925003a32d83a1c5534c8a60823840c8ca353c5d1ec047"
-        }
-      ]
-    },
-    {
-      "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
-      "organization": "37signals",
-      "title": "37signals: Internal billing key left in public code for over a year exposed 76,000 accounts",
-      "canonicalUrl": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
-      "incidentDate": "Dec 30, 2026",
-      "incidentDateIso": "2026-12-30",
-      "disclosedDate": "Dec 30, 2026",
-      "vectorFilter": "Leaked cloud key",
-      "initialAccess": {
-        "label": "Key leaked in public code",
-        "detail": "Internal billing key published in public code >1 year ago used externally on Dec 30",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Leaked billing key -> ~76,000 Basecamp, HEY & Fizzy billing records, invoices & internal notes",
-      "whatHeldShort": "Customer passwords, full card numbers, and product data stayed untouched; accounts stayed intact",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2027-01-01T08:05:00.000Z",
-      "modifiedDateValue": "2027-01-01T08:05:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "s37-notice",
-          "label": "37signals Security Notice",
-          "url": "https://37signals.com/notice/2026-12-30",
-          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-notice",
-          "published": "Dec 30, 2026",
-          "savedAt": "2027-01-01T07:58:09Z",
-          "sha256": "d6ea39d2251a80e20d52926dc65f93a1c595e58c827cd31b5a4e47308913cfe5"
         }
       ]
     },
