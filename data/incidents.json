@@ -6,6 +6,57 @@
   "count": 260,
   "incidents": [
     {
+      "slug": "plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
+      "organization": "Plaud",
+      "title": "Plaud: Unauthorized AWS cloud storage access exposed customer voice recordings and AI summaries",
+      "canonicalUrl": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
+      "incidentDate": "Dec 15–31, 2026",
+      "incidentDateIso": "2026-12-15",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "AWS storage access",
+        "detail": "Unauthorized access to AWS cloud storage; technical entry path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "AWS cloud storage -> customer workspace voice recordings, transcriptions & AI summaries",
+      "whatHeldShort": "Physical Plaud devices stayed secure; global operations remained online; AWS access stopped",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T07:50:00.000Z",
+      "modifiedDateValue": "2027-01-01T16:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "plaud-notice",
+          "label": "Plaud Security Notice",
+          "url": "https://security.plaud.ai/notice",
+          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-notice",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:43:28Z",
+          "sha256": "b75cfb3858c6a99a4a3bfccd894a9c4e51ee34d8c6369651358a6e07cdecfa27"
+        },
+        {
+          "id": "plaud-advisories",
+          "label": "Plaud Security Advisories",
+          "url": "https://security.plaud.ai/advisories",
+          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-advisories",
+          "published": "Dec 21, 2026",
+          "savedAt": "2027-01-01T07:44:28Z",
+          "sha256": "40e4ada9fdc12643180ce41aaa9891a3717879e3077e78a4bccfc9667f4f1e33"
+        },
+        {
+          "id": "plaud-dpa-trust",
+          "label": "Plaud DPA & Trust Center",
+          "url": "https://www.plaud.ai/pages/data-processing-addendum",
+          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-dpa-trust",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T07:45:10Z",
+          "sha256": "b984adc9f73cf54e4f925003a32d83a1c5534c8a60823840c8ca353c5d1ec047"
+        }
+      ]
+    },
+    {
       "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
       "organization": "37signals",
       "title": "37signals: Internal billing key left in public code for over a year exposed 76,000 accounts",
@@ -146,57 +197,6 @@
           "published": "Jan 1, 2027",
           "savedAt": "2027-01-01T07:58:21Z",
           "sha256": "d7cd5d3f7ed2aef6efb60fc002d5a87087b123a6aa879bf0da8d30ae97b921e8"
-        }
-      ]
-    },
-    {
-      "slug": "plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
-      "organization": "Plaud",
-      "title": "Plaud: Unauthorized AWS cloud storage access exposed customer voice recordings and AI summaries",
-      "canonicalUrl": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach",
-      "incidentDate": "Dec 15–31, 2026",
-      "incidentDateIso": "2026-12-15",
-      "disclosedDate": "Dec 31, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "AWS storage access",
-        "detail": "Unauthorized access to AWS cloud storage; technical entry path withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "AWS cloud storage -> customer workspace voice recordings, transcriptions & AI summaries",
-      "whatHeldShort": "Physical Plaud devices stayed secure; global operations remained online; AWS access stopped",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2027-01-01T07:50:00.000Z",
-      "modifiedDateValue": "2027-01-01T07:50:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "plaud-notice",
-          "label": "Plaud Security Notice",
-          "url": "https://security.plaud.ai/notice",
-          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-notice",
-          "published": "Dec 31, 2026",
-          "savedAt": "2027-01-01T07:43:28Z",
-          "sha256": "b75cfb3858c6a99a4a3bfccd894a9c4e51ee34d8c6369651358a6e07cdecfa27"
-        },
-        {
-          "id": "plaud-advisories",
-          "label": "Plaud Security Advisories",
-          "url": "https://security.plaud.ai/advisories",
-          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-advisories",
-          "published": "Dec 21, 2026",
-          "savedAt": "2027-01-01T07:44:28Z",
-          "sha256": "40e4ada9fdc12643180ce41aaa9891a3717879e3077e78a4bccfc9667f4f1e33"
-        },
-        {
-          "id": "plaud-dpa-trust",
-          "label": "Plaud DPA & Trust Center",
-          "url": "https://www.plaud.ai/pages/data-processing-addendum",
-          "permalink": "https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach#receipt-plaud-dpa-trust",
-          "published": "Jan 1, 2027",
-          "savedAt": "2027-01-01T07:45:10Z",
-          "sha256": "b984adc9f73cf54e4f925003a32d83a1c5534c8a60823840c8ca353c5d1ec047"
         }
       ]
     },
@@ -572,7 +572,7 @@
       "publishedAt": "2026-11-26T09:00:00.000Z",
       "modifiedDateValue": "2026-12-31T16:11:00.000Z",
       "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
+      "primaryReceiptCount": 3,
       "primarySources": [
         {
           "id": "op-rca-dec17",
@@ -591,6 +591,15 @@
           "published": "Nov 25, 2026",
           "savedAt": "2026-12-17T21:31:00Z",
           "sha256": "b3850ccb46dcaaf5170f4ed277a45aa68db234fde3b7071b740e6984e4cf8d86"
+        },
+        {
+          "id": "op-tech-dec17",
+          "label": "1Password Security Blog (technical analysis)",
+          "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
+          "permalink": "https://breachidents.com/incidents/1password-nov-2026-github-ci-injection#receipt-op-tech-dec17",
+          "published": "Dec 17, 2026",
+          "savedAt": "2026-12-31T09:17:20Z",
+          "sha256": "df2d859c59eb72cad51309698a9c5834d4c108b1087218cb08a802bc4980b4c1"
         }
       ]
     },

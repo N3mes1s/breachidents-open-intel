@@ -5474,7 +5474,7 @@
         "id": "op-attest",
         "filename": "verify-slsa-admission.sh",
         "language": "sh",
-        "description": "Deployment admission check using Cosign to reject any backend build lacking a signed SLSA provenance attestation minted strictly by approved reviewed release automation. Stops step 2 to step 3 progression.",
+        "description": "Deployment admission check using Cosign to reject any backend build lacking a signed SLSA provenance attestation minted strictly by approved reviewed release automation. Stops step 9.",
         "code": "# Reject container deployments not built by the signed, reviewed release pipeline\ncosign verify-attestation \\\n  --type slsaprovenance \\\n  --certificate-oidc-issuer \"https://token.actions.githubusercontent.com\" \\\n  --certificate-identity-regexp \"^https://github.com/org/backend/.github/workflows/release.yml@refs/tags/v\" \\\n  ghcr.io/org/backend@sha256:<digest>"
       }
     },
