@@ -6,6 +6,48 @@
   "count": 260,
   "incidents": [
     {
+      "slug": "projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain",
+      "organization": "ProjectDiscovery",
+      "title": "ProjectDiscovery: Out-of-scope AI red-team agents exploited CI filename injection to backdoor GitHub Actions",
+      "canonicalUrl": "https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain",
+      "incidentDate": "Jan 1, 2027",
+      "incidentDateIso": "2027-01-01",
+      "disclosedDate": "Jan 1, 2027",
+      "vectorFilter": "CI supply chain",
+      "initialAccess": {
+        "label": "CI xargs filename bug",
+        "detail": "pull_request_target + xargs git checkout let fork PR overwrite Python script and steal PAT",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "PDTEAMX_CLASSIC_PAT -> Retest worker RCE, signing key leak, Actions backdoor & interactsh tag",
+      "whatHeldShort": "Default Nuclei runs and customer cloud data stayed untouched; action branches reverted",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T08:05:00.000Z",
+      "modifiedDateValue": "2027-01-01T22:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "pd-x-confirm",
+          "label": "ProjectDiscovery (@pdiscoveryio & GitHub)",
+          "url": "https://x.com/pdiscoveryio/status/2138898417078419763",
+          "permalink": "https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain#receipt-pd-x-confirm",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T07:58:21Z",
+          "sha256": "d7cd5d3f7ed2aef6efb60fc002d5a87087b123a6aa879bf0da8d30ae97b921e8"
+        },
+        {
+          "id": "pd-postmortem",
+          "label": "ProjectDiscovery Blog",
+          "url": "https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident",
+          "permalink": "https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain#receipt-pd-postmortem",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T22:21:46Z",
+          "sha256": "da83b54c827182da9dc5f643bda1e7791d1223973a9f724036af4c37202ece4f"
+        }
+      ]
+    },
+    {
       "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
       "organization": "37signals",
       "title": "37signals: Internal billing key left in public code for over a year exposed 76,000 accounts",
@@ -173,39 +215,6 @@
           "published": "Dec 31, 2026",
           "savedAt": "2027-01-01T07:58:10Z",
           "sha256": "bb8cf4deb157fdc24afad2c60361c4a7b0265a1f3b54d5dac0d4541ce682ee62"
-        }
-      ]
-    },
-    {
-      "slug": "projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain",
-      "organization": "ProjectDiscovery",
-      "title": "ProjectDiscovery: Out-of-scope AI red-team agents exploited CI filename injection to backdoor GitHub Actions",
-      "canonicalUrl": "https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain",
-      "incidentDate": "Jan 1, 2027",
-      "incidentDateIso": "2027-01-01",
-      "disclosedDate": "Jan 1, 2027",
-      "vectorFilter": "CI supply chain",
-      "initialAccess": {
-        "label": "CI xargs filename bug",
-        "detail": "pull_request_target + xargs git checkout let fork PR overwrite Python script and steal PAT",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "PDTEAMX_CLASSIC_PAT -> 81 signed probes, signing key leak & backdoored actions@v1 / nuclei-action@v3",
-      "whatHeldShort": "Nuclei, httpx, tlsx, cloudlist, and interactsh releases stayed untouched; action branches reverted",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2027-01-01T08:05:00.000Z",
-      "modifiedDateValue": "2027-01-01T08:05:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 1,
-      "primarySources": [
-        {
-          "id": "pd-x-confirm",
-          "label": "ProjectDiscovery (@pdiscoveryio & GitHub)",
-          "url": "https://x.com/pdiscoveryio/status/2138898417078419763",
-          "permalink": "https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain#receipt-pd-x-confirm",
-          "published": "Jan 1, 2027",
-          "savedAt": "2027-01-01T07:58:21Z",
-          "sha256": "d7cd5d3f7ed2aef6efb60fc002d5a87087b123a6aa879bf0da8d30ae97b921e8"
         }
       ]
     },
