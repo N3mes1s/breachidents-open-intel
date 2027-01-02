@@ -1,6 +1,6 @@
 # Tracked Advisories & CVEs Index
 
-Snapshot date (UTC): `2027-01-01` | Directory: [breachidents.com/advisories](https://breachidents.com/advisories)
+Snapshot date (UTC): `2027-01-02` | Directory: [breachidents.com/advisories](https://breachidents.com/advisories)
 
 | Identifier | Tier | Organizations | Primary Archives | Latest Update | Canonical Analysis & Receipt |
 | --- | --- | --- | ---: | --- | --- |

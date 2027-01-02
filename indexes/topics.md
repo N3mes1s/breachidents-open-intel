@@ -1,10 +1,10 @@
 # Attack Patterns (Topics) Index
 
-Snapshot date (UTC): `2027-01-01` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
+Snapshot date (UTC): `2027-01-02` | Full directory: [breachidents.com/topics](https://breachidents.com/topics)
 
 | Attack Pattern | Stories | Confirmed Entry | Withheld | Latest Investigation |
 | --- | ---: | ---: | ---: | --- |
-| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 83 | 0 | 83 | [Plaud](https://breachidents.com/incidents/plaud-dec-2026-aws-cloud-storage-recordings-transcripts-breach) |
+| [Vector withheld](https://breachidents.com/topics/vector-withheld) | 83 | 0 | 83 | [Zapier](https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach) |
 | [CI supply chain](https://breachidents.com/topics/ci-supply-chain) | 41 | 30 | 10 | [ProjectDiscovery](https://breachidents.com/incidents/projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain) |
 | [Cloud supply chain](https://breachidents.com/topics/cloud-supply-chain) | 39 | 32 | 7 | [Milvus](https://breachidents.com/incidents/milvus-dec-2026-docker-hub-latest-beacon-agent-stealer) |
 | [Server and web RCE](https://breachidents.com/topics/server-and-web-rce) | 39 | 36 | 3 | [HaloPSA](https://breachidents.com/incidents/halopsa-dec-2026-halo2shell-unauth-rce-global-cloud-shutdown) |

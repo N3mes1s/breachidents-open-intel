@@ -1,10 +1,103 @@
 {
   "schemaVersion": "1.0.0",
-  "asOfUtcDay": "2027-01-01",
+  "asOfUtcDay": "2027-01-02",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
   "count": 260,
   "incidents": [
+    {
+      "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
+      "organization": "37signals",
+      "title": "37signals: Internal billing key left in public code for over a year exposed 76,000 accounts",
+      "canonicalUrl": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
+      "incidentDate": "Dec 30, 2026",
+      "incidentDateIso": "2026-12-30",
+      "disclosedDate": "Dec 30, 2026",
+      "vectorFilter": "Leaked cloud key",
+      "initialAccess": {
+        "label": "gitleaks:allow prod key",
+        "detail": "Shared dev/prod Queenbee key in basecamp/fizzy silenced with gitleaks:allow",
+        "evidence": "confirmed"
+      },
+      "whatItReachedShort": "Leaked Queenbee key -> 75,868 billing accounts (43,668 closed) across all 37signals products",
+      "whatHeldShort": "Customer passwords, full card numbers, and product data stayed untouched; accounts stayed intact",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T08:05:00.000Z",
+      "modifiedDateValue": "2027-01-02T01:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "s37-notice",
+          "label": "37signals Security Notice",
+          "url": "https://37signals.com/notice/2026-12-30",
+          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-notice",
+          "published": "Dec 30, 2026",
+          "savedAt": "2027-01-01T07:58:09Z",
+          "sha256": "d6ea39d2251a80e20d52926dc65f93a1c595e58c827cd31b5a4e47308913cfe5"
+        },
+        {
+          "id": "s37-postmortem",
+          "label": "37signals Engineering Post-Mortem",
+          "url": "https://37signals.com/notice/2026-12-30/post-mortem",
+          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-postmortem",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T19:22:33Z",
+          "sha256": "0b67a1c7a34fa998340b0a1150f67f44e222b79654e3a9ae32a17bbfb20517ed"
+        }
+      ]
+    },
+    {
+      "slug": "zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach",
+      "organization": "Zapier",
+      "title": "Zapier: Compromised staff account queried Looker for 4 months, exposing plaintext Zap keys",
+      "canonicalUrl": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach",
+      "incidentDate": "Mar 30–Jul 27, 2026",
+      "incidentDateIso": "2026-03-30",
+      "disclosedDate": "Dec 31, 2026",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Staff account hit",
+        "detail": "Compromised Zapier team member account opened Looker; staff compromise path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Looker queries -> customer PII, password hashes, tickets & plaintext Zap step API keys/tokens",
+      "whatHeldShort": "Standard App Connections, live Zap execution payloads, and customer logins stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-01T07:35:00.000Z",
+      "modifiedDateValue": "2027-01-02T01:25:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 3,
+      "primarySources": [
+        {
+          "id": "zapier-bulletin",
+          "label": "Zapier Security Bulletin",
+          "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
+          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-bulletin",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:23:50Z",
+          "sha256": "2cc241d7d91ca966051c41b7e9e38b9d07a8bd1a1a9106013186f5acf9d394ad"
+        },
+        {
+          "id": "zapier-x-notice",
+          "label": "Zapier (@zapier)",
+          "url": "https://x.com/zapier/status/2138762458269413532",
+          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-x-notice",
+          "published": "Dec 31, 2026",
+          "savedAt": "2027-01-01T07:22:05Z",
+          "sha256": "0b521cf22f3ead5bb73d85bbdafeb21ae184de99be50a594e6477ac9ecc08354"
+        },
+        {
+          "id": "zapier-status-api",
+          "label": "Zapier Statuspage API",
+          "url": "https://status.zapier.com/api/v2/incidents.json",
+          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-status-api",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-01T07:21:33Z",
+          "sha256": "08998da12b61a5c71698b360374d6174b62e5415a411cd324318d75abd347ad6"
+        }
+      ]
+    },
     {
       "slug": "projectdiscovery-jan-2027-nuclei-templates-ci-redteam-agent-supply-chain",
       "organization": "ProjectDiscovery",
@@ -44,48 +137,6 @@
           "published": "Jan 1, 2027",
           "savedAt": "2027-01-01T22:21:46Z",
           "sha256": "da83b54c827182da9dc5f643bda1e7791d1223973a9f724036af4c37202ece4f"
-        }
-      ]
-    },
-    {
-      "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
-      "organization": "37signals",
-      "title": "37signals: Internal billing key left in public code for over a year exposed 76,000 accounts",
-      "canonicalUrl": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
-      "incidentDate": "Dec 30, 2026",
-      "incidentDateIso": "2026-12-30",
-      "disclosedDate": "Dec 30, 2026",
-      "vectorFilter": "Leaked cloud key",
-      "initialAccess": {
-        "label": "gitleaks:allow prod key",
-        "detail": "Shared dev/prod Queenbee key in basecamp/fizzy silenced with gitleaks:allow",
-        "evidence": "confirmed"
-      },
-      "whatItReachedShort": "Leaked Queenbee key -> 75,868 billing accounts (43,668 closed) across all 37signals products",
-      "whatHeldShort": "Customer passwords, full card numbers, and product data stayed untouched; accounts stayed intact",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2027-01-01T08:05:00.000Z",
-      "modifiedDateValue": "2027-01-01T19:26:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 2,
-      "primarySources": [
-        {
-          "id": "s37-notice",
-          "label": "37signals Security Notice",
-          "url": "https://37signals.com/notice/2026-12-30",
-          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-notice",
-          "published": "Dec 30, 2026",
-          "savedAt": "2027-01-01T07:58:09Z",
-          "sha256": "d6ea39d2251a80e20d52926dc65f93a1c595e58c827cd31b5a4e47308913cfe5"
-        },
-        {
-          "id": "s37-postmortem",
-          "label": "37signals Engineering Post-Mortem",
-          "url": "https://37signals.com/notice/2026-12-30/post-mortem",
-          "permalink": "https://breachidents.com/incidents/37signals-dec-2026-leaked-public-code-billing-key-76k-accounts#receipt-s37-postmortem",
-          "published": "Jan 1, 2027",
-          "savedAt": "2027-01-01T19:22:33Z",
-          "sha256": "0b67a1c7a34fa998340b0a1150f67f44e222b79654e3a9ae32a17bbfb20517ed"
         }
       ]
     },
@@ -350,57 +401,6 @@
           "published": "Dec 22, 2026",
           "savedAt": "2026-12-23T11:21:19Z",
           "sha256": "2f0288e25570049c1541190c3f64a42052d8b5447876ce942ab9c1d84b88fb00"
-        }
-      ]
-    },
-    {
-      "slug": "zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach",
-      "organization": "Zapier",
-      "title": "Zapier: Compromised staff account queried Looker for 4 months, exposing plaintext Zap keys",
-      "canonicalUrl": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach",
-      "incidentDate": "Mar 30–Jul 27, 2026",
-      "incidentDateIso": "2026-03-30",
-      "disclosedDate": "Dec 31, 2026",
-      "vectorFilter": "Vector withheld",
-      "initialAccess": {
-        "label": "Staff account hit",
-        "detail": "Compromised Zapier team member account opened Looker; staff compromise path withheld",
-        "evidence": "withheld"
-      },
-      "whatItReachedShort": "Looker queries -> customer PII, password hashes, tickets & plaintext Zap step API keys/tokens",
-      "whatHeldShort": "Standard App Connections, live Zap execution payloads, and customer logins stayed unaffected",
-      "safetyBoundaryConfirmed": true,
-      "publishedAt": "2027-01-01T07:35:00.000Z",
-      "modifiedDateValue": "2027-01-01T07:35:00.000Z",
-      "hasPreciseModifiedTime": true,
-      "primaryReceiptCount": 3,
-      "primarySources": [
-        {
-          "id": "zapier-bulletin",
-          "label": "Zapier Security Bulletin",
-          "url": "https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool",
-          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-bulletin",
-          "published": "Dec 31, 2026",
-          "savedAt": "2027-01-01T07:23:50Z",
-          "sha256": "2cc241d7d91ca966051c41b7e9e38b9d07a8bd1a1a9106013186f5acf9d394ad"
-        },
-        {
-          "id": "zapier-x-notice",
-          "label": "Zapier (@zapier)",
-          "url": "https://x.com/zapier/status/2138762458269413532",
-          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-x-notice",
-          "published": "Dec 31, 2026",
-          "savedAt": "2027-01-01T07:22:05Z",
-          "sha256": "0b521cf22f3ead5bb73d85bbdafeb21ae184de99be50a594e6477ac9ecc08354"
-        },
-        {
-          "id": "zapier-status-api",
-          "label": "Zapier Statuspage API",
-          "url": "https://status.zapier.com/api/v2/incidents.json",
-          "permalink": "https://breachidents.com/incidents/zapier-dec-2026-looker-analytics-plaintext-zap-credentials-breach#receipt-zapier-status-api",
-          "published": "Jan 1, 2027",
-          "savedAt": "2027-01-01T07:21:33Z",
-          "sha256": "08998da12b61a5c71698b360374d6174b62e5415a411cd324318d75abd347ad6"
         }
       ]
     },
