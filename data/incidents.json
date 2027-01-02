@@ -3,8 +3,92 @@
   "asOfUtcDay": "2027-01-02",
   "source": "https://breachidents.com",
   "license": "CC-BY-4.0",
-  "count": 260,
+  "count": 262,
   "incidents": [
+    {
+      "slug": "relay-protocol-jan-2027-depository-self-deposit-loop-exploit",
+      "organization": "Relay Protocol",
+      "title": "Relay Protocol: Unguarded self-deposit loop turned a 31.5 ETH balance into a ~$12M solver drain",
+      "canonicalUrl": "https://breachidents.com/incidents/relay-protocol-jan-2027-depository-self-deposit-loop-exploit",
+      "incidentDate": "Jan 1, 2027",
+      "incidentDateIso": "2027-01-01",
+      "disclosedDate": "Jan 1, 2027",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Allocator key withheld",
+        "detail": "Valid allocator signatures bypassed on-chain builder; signing key leak path withheld",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "Allocator signatures -> 858.81 ETH direct sweep + 208 self-deposit calls draining 5,913.93 ETH from solvers",
+      "whatHeldShort": "Completed user swaps and wallet token approvals stayed unaffected; user funds stayed safe",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-02T07:40:00.000Z",
+      "modifiedDateValue": "2027-01-02T07:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "relay-x-official",
+          "label": "Relay Protocol (@RelayProtocol)",
+          "url": "https://x.com/RelayProtocol/status/2139089561355534772",
+          "permalink": "https://breachidents.com/incidents/relay-protocol-jan-2027-depository-self-deposit-loop-exploit#receipt-relay-x-official",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-02T07:32:50Z",
+          "sha256": "b0721e02e0e8739226dd2bc51b4cab5e3e31ce69e2d2a62ad5c1bf1de68049c5"
+        },
+        {
+          "id": "relay-status",
+          "label": "Relay Status Page",
+          "url": "https://status.relay.link/",
+          "permalink": "https://breachidents.com/incidents/relay-protocol-jan-2027-depository-self-deposit-loop-exploit#receipt-relay-status",
+          "published": "Jan 2, 2027",
+          "savedAt": "2027-01-02T07:32:49Z",
+          "sha256": "13a7b88ccbeca0f9e298964da278c01bde870441b5b913c5c4331a021d1e434d"
+        }
+      ]
+    },
+    {
+      "slug": "thingsboard-cloud-dec-2026-us-secrets-storage-encryption-keys-breach",
+      "organization": "ThingsBoard",
+      "title": "ThingsBoard Cloud: AI-automated US intrusion stole Secrets Storage with its encryption keys",
+      "canonicalUrl": "https://breachidents.com/incidents/thingsboard-cloud-dec-2026-us-secrets-storage-encryption-keys-breach",
+      "incidentDate": "Dec 31, 2026",
+      "incidentDateIso": "2026-12-31",
+      "disclosedDate": "Jan 1, 2027",
+      "vectorFilter": "Vector withheld",
+      "initialAccess": {
+        "label": "Cloud entry withheld",
+        "detail": "Automated cloud-specific entry path; technical details withheld until Jan 10",
+        "evidence": "withheld"
+      },
+      "whatItReachedShort": "US Cloud DB -> Secrets Storage + encryption keys, device creds, AI logs & EU monitoring system",
+      "whatHeldShort": "EU region customer database, EU secrets, and self-managed ThingsBoard stayed unaffected",
+      "safetyBoundaryConfirmed": true,
+      "publishedAt": "2027-01-02T07:40:00.000Z",
+      "modifiedDateValue": "2027-01-02T07:40:00.000Z",
+      "hasPreciseModifiedTime": true,
+      "primaryReceiptCount": 2,
+      "primarySources": [
+        {
+          "id": "tb-blog",
+          "label": "ThingsBoard Blog (CEO Andrii Shvaika)",
+          "url": "https://thingsboard.io/blog/thingsboard-cloud-security-incident",
+          "permalink": "https://breachidents.com/incidents/thingsboard-cloud-dec-2026-us-secrets-storage-encryption-keys-breach#receipt-tb-blog",
+          "published": "Jan 1, 2027",
+          "savedAt": "2027-01-02T07:31:43Z",
+          "sha256": "e5b94c3ba6315679cd9fecb11bb24d80cefa7675d75dc3efa9263ab46b37a484"
+        },
+        {
+          "id": "tb-secrets-doc",
+          "label": "ThingsBoard Cloud Documentation",
+          "url": "https://thingsboard.io/docs/paas/user-guide/security/secrets-storage",
+          "permalink": "https://breachidents.com/incidents/thingsboard-cloud-dec-2026-us-secrets-storage-encryption-keys-breach#receipt-tb-secrets-doc",
+          "published": "Jan 2, 2027",
+          "savedAt": "2027-01-02T07:31:43Z",
+          "sha256": "982189535241399f3c548c74ff742d1fb825dcff158f23966273236807aa43b6"
+        }
+      ]
+    },
     {
       "slug": "37signals-dec-2026-leaked-public-code-billing-key-76k-accounts",
       "organization": "37signals",
